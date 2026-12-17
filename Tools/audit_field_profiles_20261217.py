@@ -13,8 +13,8 @@ CASES = {
 }
 
 
-def check(plant_background=False, room_more=False, figures=False, beasts=False, room_test=False):
-    index, files = audit(outdoor=True, plant_background=plant_background, room_more=room_more, figures=figures, beasts=beasts, room_test=room_test)
+def check(plant_background=False, room_more=False, figures=False, beasts=False, room_test=False, pet_mixed=False):
+    index, files = audit(outdoor=True, plant_background=plant_background, room_more=room_more, figures=figures, beasts=beasts, room_test=room_test, pet_mixed=pet_mixed)
     ref = index['parent']
     inputs = {}
 
@@ -57,7 +57,7 @@ def check(plant_background=False, room_more=False, figures=False, beasts=False, 
             result[key] = dict(cases=CASES[key], label_order=names, allowed=canonical,
                                profile_status=status, weights=p['weights'], splits=splits,
                                missing_background=[k for k,v in splits.items() if not v['backgrounds']])
-            if room_more or figures or beasts or room_test:
+            if room_more or figures or beasts or room_test or pet_mixed:
                 support = {}
                 for split, counts in splits.items():
                     rows = [r for r in index['records'] if r['profile'] == key and r['split'] == split]
@@ -82,6 +82,7 @@ if __name__ == '__main__':
     parser.add_argument('--figures', action='store_true')
     parser.add_argument('--beasts', action='store_true')
     parser.add_argument('--room-test', action='store_true')
+    parser.add_argument('--pet-mixed', action='store_true')
     args = parser.parse_args()
-    print(json.dumps(check(args.plant_background, args.room_more, args.figures, args.beasts, args.room_test), indent=2, sort_keys=True))
+    print(json.dumps(check(args.plant_background, args.room_more, args.figures, args.beasts, args.room_test, args.pet_mixed), indent=2, sort_keys=True))
 

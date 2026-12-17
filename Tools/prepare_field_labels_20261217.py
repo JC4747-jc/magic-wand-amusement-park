@@ -76,7 +76,8 @@ def decode(labels, row, profile, size):
     return classes
 
 
-def audit(include_willow=False, joint_review=False, include_vase=False, plant_test=False, lighter=False, desk=False, places=False, room=False, context=False, pet=False, outdoor=False, plant_background=False, room_more=False, figures=False, beasts=False, room_test=False):
+def audit(include_willow=False, joint_review=False, include_vase=False, plant_test=False, lighter=False, desk=False, places=False, room=False, context=False, pet=False, outdoor=False, plant_background=False, room_more=False, figures=False, beasts=False, room_test=False, pet_mixed=False):
+    room_test = room_test or pet_mixed
     beasts = beasts or room_test
     figures = figures or beasts
     room_more = room_more or figures
@@ -159,6 +160,10 @@ def audit(include_willow=False, joint_review=False, include_vase=False, plant_te
         batches['room-test'] = ('room', 'room-test.zip',
             '08199798503d30cf15913879cf690ebe58ca71353696328b2311d23405dce1b1')
         parent, expected = '72e288551778e37d33be64ee157d43b97728ad97', (239,3,567)
+    if pet_mixed:
+        batches['pet-mixed'] = ('pet', 'pet-mixed.zip',
+            'f486d05aa47ddc3cfb534847da95fb02ea20b3a577840d830a79680fa7772a9f')
+        parent, expected = '1e06e81c368d6615053df66063c6f084350c4fe5', (264,3,568)
     inputs, pairs, files, raw, held, pixels, hashes, repeats = {}, {}, {}, {}, {}, {}, {}, []
     groups = defaultdict(set)
     padded_matches = []
@@ -172,10 +177,15 @@ def audit(include_willow=False, joint_review=False, include_vase=False, plant_te
         require(pin in (digest(buf), digest(buf.replace(b'\n', b'\r\n'))), meta)
         data = json.loads(buf)
         if profile == 'pet':
-            files['pet/sources/face-points.json'] = json.dumps({
+            dest = 'pet/sources/face-points.json'
+            points = json.loads(files[dest])['points'] if dest in files else {}
+            for record in data['records']:
+                require(record['image_id'] not in points, record['image_id'])
+                points[record['image_id']] = record['face_points']
+            files[dest] = json.dumps({
                 'scope': 'Monocular pixel hints per box, null if uncertain. Not stereo truth.',
                 'order': ['nose', 'screen-left eye', 'screen-right eye'],
-                'points': {r['image_id']: r['face_points'] for r in data['records']}
+                'points': points
             }, indent=2).encode()
         blob = (ROOT/path).read_bytes()
         require(digest(blob) == data['archive_sha256'], path)
@@ -208,6 +218,9 @@ def audit(include_willow=False, joint_review=False, include_vase=False, plant_te
                 if batch == 'room-test':
                     require(r['source_group'] not in groups and split == 'test'
                             and r['boxes_xyxy'] and set(r['box_classes']).intersection(('couch','dining table')) and r['review'], key)
+                if batch == 'pet-mixed':
+                    require(r['source_group'] not in groups and split == 'train'
+                            and r['boxes_xyxy'] and set(r['box_classes']).intersection(('Cat','Dog')) and r['review'], key)
                 if batch == 'statue-places':
                     require(split in ('valid','test') and r['source_group'] not in groups, key)
                 if batch == 'plant-solo':
@@ -317,9 +330,10 @@ def main():
     parser.add_argument('--figures', action='store_true', help='Include additional stone figure annotations')
     parser.add_argument('--beasts', action='store_true', help='Include additional bronze animal annotations')
     parser.add_argument('--room-test', action='store_true', help='Include additional held-out couch and dining table annotations')
+    parser.add_argument('--pet-mixed', action='store_true', help='Include additional training cat and dog annotations')
     parser.add_argument('--outdoor', action='store_true', help='Include seventeen batches and outdoor negatives for tree and statue')
     args = parser.parse_args()
-    result, files = audit(args.include_willow, args.joint_review, args.include_vase, args.plant_test, args.lighter, args.desk, args.places, args.room, args.context, args.pet, args.outdoor, args.plant_background, args.room_more, args.figures, args.beasts, args.room_test)
+    result, files = audit(args.include_willow, args.joint_review, args.include_vase, args.plant_test, args.lighter, args.desk, args.places, args.room, args.context, args.pet, args.outdoor, args.plant_background, args.room_more, args.figures, args.beasts, args.room_test, args.pet_mixed)
     index = (json.dumps(result, indent=2, ensure_ascii=False)+'\n').encode()
     print(json.dumps({k:v for k,v in result.items() if k not in ('records','inputs')}))
     print('index SHA256', digest(index))
