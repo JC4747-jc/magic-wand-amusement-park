@@ -118,6 +118,8 @@ namespace MagicMR
         ParkActor pointingTarget;
         bool requireGestureRelease;
         float lastHandSampleAt=-1;
+        // An input reset cannot prove physical release after selection, UI capture or tracking loss.
+        bool waitForPinchRelease;
         float headSampleAt=-1,headMotionBlockedUntil;
         Vector3 previousHeadPosition;
         Quaternion previousHeadRotation;
@@ -589,11 +591,16 @@ namespace MagicMR
         }
         public EditDimension ProcessHandSample(TabletopHandSample frame,bool fresh) {
             LastRecognizedDimension=EditDimension.None;LastMagicAccepted=false;
+            if(rightHandUiCapture)waitForPinchRelease=true;
             if(!fresh||!frame.Valid||rightHandUiCapture) {ResetHandInteraction();lastHandSampleAt=-1;return EditDimension.None;}
             lastHandSampleAt=frame.gesture.time;
             var index=frame.gesture.index;
             bool pinch=frame.gesture.pinch<=TabletopGestureRules.PinchEnterMeters;
-            bool began=pinch&&!pinchHeld;pinchHeld=pinch;fistHeld=frame.gesture.fist;
+            if(frame.gesture.pinch>=TabletopGestureRules.PinchReleaseMeters)waitForPinchRelease=false;
+            bool began=pinch&&!waitForPinchRelease;
+            if(began)waitForPinchRelease=true;
+            pinchHeld=began||(pinchHeld&&waitForPinchRelease);
+            fistHeld=frame.gesture.fist;
             if(selected&&!selected.tracked) {ResetHandInteraction();return EditDimension.None;}
             if(selected){selected.Preview(index,true);selected.FollowRoomPhotoPalm(frame.gesture.palm);}
             if(began) {

@@ -435,6 +435,22 @@ public static partial class CalibratedRoomMagicChainChecks
         controller.ProcessHandSample(Hand(open,.02f,second-anchor),true);
         Require(controller.PlaneConfirmationPending&&!target.RoomWindowWallPlaced&&!controller.LastMagicAccepted,
             "A held pinch placed or cast the window.");
+        // Crossing the entry threshold alone must not create the second corner.
+        controller.ProcessHandSample(Hand(open,.045f,second-anchor),true);
+        controller.ProcessHandSample(Hand(open,.02f,second-anchor),true);
+        Require(controller.PlaneConfirmationPending&&!target.RoomWindowWallPlaced,
+            "Pinch jitter placed the second window corner.");
+        controller.ProcessHandSample(default,false);
+        controller.ProcessHandSample(Hand(open,.02f,second-anchor),true);
+        Require(controller.PlaneConfirmationPending&&!target.RoomWindowWallPlaced,
+            "Tracking recovery replayed a held window pinch.");
+        controller.ProcessHandSample(Hand(open,.08f,second-anchor),true);
+        controller.SetRightHandUiCapture(true);
+        try { controller.ProcessHandSample(Hand(open,.02f,second-anchor),true); }
+        finally { controller.SetRightHandUiCapture(false); }
+        controller.ProcessHandSample(Hand(open,.02f,second-anchor),true);
+        Require(controller.PlaneConfirmationPending&&!target.RoomWindowWallPlaced,
+            "UI capture handed a closed pinch to wall placement.");
         Require(!controller.ConfirmManualPlane(first+.02f*right,true) &&
                 !controller.ConfirmManualPlane(second+.2f*Vector3.up,true), "An invalid wall edge was accepted.");
         controller.ProcessHandSample(Hand(open,.08f,second-anchor),true);
