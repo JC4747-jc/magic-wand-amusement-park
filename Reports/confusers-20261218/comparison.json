@@ -1,0 +1,6111 @@
+{
+  "status": "COMPARED_DEVELOPMENT_ONLY",
+  "accepted_for_deployment": false,
+  "experiment": "six-compare",
+  "run_id": "six-win-compare-confusers-20261218-1",
+  "runner": "4955142027b07d44897be0670827e765bcc3b70c9f09550476dde6e110ce387b",
+  "policy": "a3b06d96751d7d67b0cabfd0aff141afbc215198fad6b6624fd93cf2150514a0",
+  "valid": "596b901ccc0084388a6ce6f7f667d90d17ac9d6e53d4dae3aebc153f7b51a722",
+  "positive": "3b05851e875f77bf9d6b63d5e2199ea1fcb79b2665328ebbd8a86c1a51399611",
+  "queue": "0cc90ffd8e8b3aa6f2680472a25f0c19665dfc94a500a9baef6bc0e26008d21e",
+  "scope": "Development comparison, separate groups",
+  "torch": "2.14.1+cu126",
+  "ultralytics": "8.4.212",
+  "training": {
+    "plant-distance": {
+      "status": "CANDIDATE_TRAINED_DEVELOPMENT_ONLY",
+      "accepted_for_deployment": false,
+      "experiment": "plant",
+      "run_id": "plant-win-distance-20261218-1",
+      "runner": "7b817639155b102e728e6d945594639f8d7d13b2bc45af20e6d6491a615d1105",
+      "policy": "a3b06d96751d7d67b0cabfd0aff141afbc215198fad6b6624fd93cf2150514a0",
+      "source": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+      "dev": "2fd3d45531f5fcd20c28775108df430568ad46b6865eced296c7f856ca9c7960",
+      "names": [
+        "PottedPlant"
+      ],
+      "splits": {
+        "train": {
+          "images": 29,
+          "boxes": {
+            "PottedPlant": 56
+          }
+        },
+        "valid": {
+          "images": 11,
+          "boxes": {
+            "PottedPlant": 15
+          }
+        }
+      },
+      "stats": {
+        "batches": 160,
+        "optimizer_steps": 160,
+        "parameter_changed": true,
+        "epochs": [
+          {
+            "epoch": 1,
+            "losses": {
+              "box_loss": 1.0891093015670776,
+              "cls_loss": 3.051330327987671,
+              "dfl_loss": 1.3779079914093018
+            }
+          },
+          {
+            "epoch": 2,
+            "losses": {
+              "box_loss": 1.2142131328582764,
+              "cls_loss": 1.8781850337982178,
+              "dfl_loss": 1.601101040840149
+            }
+          },
+          {
+            "epoch": 3,
+            "losses": {
+              "box_loss": 1.1738600730895996,
+              "cls_loss": 1.581318974494934,
+              "dfl_loss": 1.4509797096252441
+            }
+          },
+          {
+            "epoch": 4,
+            "losses": {
+              "box_loss": 1.3393402099609375,
+              "cls_loss": 1.5720219612121582,
+              "dfl_loss": 1.7888801097869873
+            }
+          },
+          {
+            "epoch": 5,
+            "losses": {
+              "box_loss": 1.1359893083572388,
+              "cls_loss": 1.3104058504104614,
+              "dfl_loss": 1.4519336223602295
+            }
+          },
+          {
+            "epoch": 6,
+            "losses": {
+              "box_loss": 1.1692596673965454,
+              "cls_loss": 1.3720108270645142,
+              "dfl_loss": 1.628807544708252
+            }
+          },
+          {
+            "epoch": 7,
+            "losses": {
+              "box_loss": 1.1745853424072266,
+              "cls_loss": 1.2738903760910034,
+              "dfl_loss": 1.3757845163345337
+            }
+          },
+          {
+            "epoch": 8,
+            "losses": {
+              "box_loss": 1.0772126913070679,
+              "cls_loss": 1.1263684034347534,
+              "dfl_loss": 1.4843242168426514
+            }
+          },
+          {
+            "epoch": 9,
+            "losses": {
+              "box_loss": 0.7487396001815796,
+              "cls_loss": 0.9718875288963318,
+              "dfl_loss": 1.1804859638214111
+            }
+          },
+          {
+            "epoch": 10,
+            "losses": {
+              "box_loss": 0.7743838429450989,
+              "cls_loss": 1.2035067081451416,
+              "dfl_loss": 1.0311169624328613
+            }
+          },
+          {
+            "epoch": 11,
+            "losses": {
+              "box_loss": 0.7545613050460815,
+              "cls_loss": 0.8312516808509827,
+              "dfl_loss": 1.0833745002746582
+            }
+          },
+          {
+            "epoch": 12,
+            "losses": {
+              "box_loss": 0.7766207456588745,
+              "cls_loss": 0.8821750283241272,
+              "dfl_loss": 1.184330940246582
+            }
+          },
+          {
+            "epoch": 13,
+            "losses": {
+              "box_loss": 0.8276113271713257,
+              "cls_loss": 0.8387572765350342,
+              "dfl_loss": 1.0755113363265991
+            }
+          },
+          {
+            "epoch": 14,
+            "losses": {
+              "box_loss": 0.7194144129753113,
+              "cls_loss": 0.7914640307426453,
+              "dfl_loss": 1.1128028631210327
+            }
+          },
+          {
+            "epoch": 15,
+            "losses": {
+              "box_loss": 0.7975539565086365,
+              "cls_loss": 0.7491679191589355,
+              "dfl_loss": 1.126294493675232
+            }
+          },
+          {
+            "epoch": 16,
+            "losses": {
+              "box_loss": 0.7150076627731323,
+              "cls_loss": 0.6839356422424316,
+              "dfl_loss": 1.027238368988037
+            }
+          },
+          {
+            "epoch": 17,
+            "losses": {
+              "box_loss": 0.7833181023597717,
+              "cls_loss": 0.7014634609222412,
+              "dfl_loss": 1.2482473850250244
+            }
+          },
+          {
+            "epoch": 18,
+            "losses": {
+              "box_loss": 0.5537705421447754,
+              "cls_loss": 0.5415575504302979,
+              "dfl_loss": 0.9964337348937988
+            }
+          },
+          {
+            "epoch": 19,
+            "losses": {
+              "box_loss": 0.46250152587890625,
+              "cls_loss": 0.7362015247344971,
+              "dfl_loss": 0.8768814206123352
+            }
+          },
+          {
+            "epoch": 20,
+            "losses": {
+              "box_loss": 0.6587451696395874,
+              "cls_loss": 0.6386997699737549,
+              "dfl_loss": 1.0438668727874756
+            }
+          }
+        ]
+      },
+      "options": {
+        "epochs": 20,
+        "patience": 20,
+        "batch": 4,
+        "workers": 0,
+        "device": 0,
+        "cache": false,
+        "name": "train",
+        "exist_ok": false,
+        "save": true,
+        "save_period": -1,
+        "plots": false,
+        "amp": false,
+        "optimizer": "AdamW",
+        "nbs": 4,
+        "seed": 42,
+        "deterministic": true,
+        "mosaic": 0,
+        "mixup": 0,
+        "copy_paste": 0,
+        "close_mosaic": 0,
+        "compile": false,
+        "verbose": false,
+        "imgsz": 640,
+        "freeze": 10,
+        "lr0": 0.0005,
+        "warmup_epochs": 1
+      },
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "torch": "2.14.1+cu126",
+      "ultralytics": "8.4.212",
+      "best": "89fcbb9ad3a24da0c7d100e64af28fda485f1d6dc5fe2521eae59cfa459a0e62",
+      "metrics": [
+        {
+          "epoch": "1",
+          "time": "1.24845",
+          "train/box_loss": "1.08911",
+          "train/cls_loss": "3.05133",
+          "train/dfl_loss": "1.37791",
+          "metrics/precision(B)": "0.29961",
+          "metrics/recall(B)": "0.73333",
+          "metrics/mAP50(B)": "0.45619",
+          "metrics/mAP50-95(B)": "0.24331",
+          "val/box_loss": "2.01505",
+          "val/cls_loss": "9.66199",
+          "val/dfl_loss": "1.81137",
+          "lr/pg0": "0.0004375",
+          "lr/pg1": "0.0004375",
+          "lr/pg2": "0.0129375"
+        },
+        {
+          "epoch": "2",
+          "time": "2.16908",
+          "train/box_loss": "1.21421",
+          "train/cls_loss": "1.87819",
+          "train/dfl_loss": "1.6011",
+          "metrics/precision(B)": "0.31735",
+          "metrics/recall(B)": "0.4",
+          "metrics/mAP50(B)": "0.27887",
+          "metrics/mAP50-95(B)": "0.15992",
+          "val/box_loss": "1.84531",
+          "val/cls_loss": "3.64495",
+          "val/dfl_loss": "1.77478",
+          "lr/pg0": "0.00047525",
+          "lr/pg1": "0.00047525",
+          "lr/pg2": "0.00047525"
+        },
+        {
+          "epoch": "3",
+          "time": "2.92505",
+          "train/box_loss": "1.17386",
+          "train/cls_loss": "1.58132",
+          "train/dfl_loss": "1.45098",
+          "metrics/precision(B)": "0.4195",
+          "metrics/recall(B)": "0.66667",
+          "metrics/mAP50(B)": "0.52832",
+          "metrics/mAP50-95(B)": "0.22888",
+          "val/box_loss": "1.75371",
+          "val/cls_loss": "5.84406",
+          "val/dfl_loss": "1.75872",
+          "lr/pg0": "0.0004505",
+          "lr/pg1": "0.0004505",
+          "lr/pg2": "0.0004505"
+        },
+        {
+          "epoch": "4",
+          "time": "3.65003",
+          "train/box_loss": "1.33934",
+          "train/cls_loss": "1.57202",
+          "train/dfl_loss": "1.78888",
+          "metrics/precision(B)": "0.57459",
+          "metrics/recall(B)": "0.53333",
+          "metrics/mAP50(B)": "0.52631",
+          "metrics/mAP50-95(B)": "0.23451",
+          "val/box_loss": "1.90286",
+          "val/cls_loss": "2.96685",
+          "val/dfl_loss": "2.25617",
+          "lr/pg0": "0.00042575",
+          "lr/pg1": "0.00042575",
+          "lr/pg2": "0.00042575"
+        },
+        {
+          "epoch": "5",
+          "time": "4.36664",
+          "train/box_loss": "1.13599",
+          "train/cls_loss": "1.31041",
+          "train/dfl_loss": "1.45193",
+          "metrics/precision(B)": "0.49727",
+          "metrics/recall(B)": "0.6",
+          "metrics/mAP50(B)": "0.5428",
+          "metrics/mAP50-95(B)": "0.17289",
+          "val/box_loss": "1.90049",
+          "val/cls_loss": "4.86356",
+          "val/dfl_loss": "2.2259",
+          "lr/pg0": "0.000401",
+          "lr/pg1": "0.000401",
+          "lr/pg2": "0.000401"
+        },
+        {
+          "epoch": "6",
+          "time": "5.07102",
+          "train/box_loss": "1.16926",
+          "train/cls_loss": "1.37201",
+          "train/dfl_loss": "1.62881",
+          "metrics/precision(B)": "0.42606",
+          "metrics/recall(B)": "0.6",
+          "metrics/mAP50(B)": "0.46057",
+          "metrics/mAP50-95(B)": "0.18714",
+          "val/box_loss": "1.96328",
+          "val/cls_loss": "2.37071",
+          "val/dfl_loss": "2.10427",
+          "lr/pg0": "0.00037625",
+          "lr/pg1": "0.00037625",
+          "lr/pg2": "0.00037625"
+        },
+        {
+          "epoch": "7",
+          "time": "5.80012",
+          "train/box_loss": "1.17459",
+          "train/cls_loss": "1.27389",
+          "train/dfl_loss": "1.37578",
+          "metrics/precision(B)": "0.73021",
+          "metrics/recall(B)": "0.46667",
+          "metrics/mAP50(B)": "0.49745",
+          "metrics/mAP50-95(B)": "0.20957",
+          "val/box_loss": "2.01484",
+          "val/cls_loss": "2.48048",
+          "val/dfl_loss": "2.24444",
+          "lr/pg0": "0.0003515",
+          "lr/pg1": "0.0003515",
+          "lr/pg2": "0.0003515"
+        },
+        {
+          "epoch": "8",
+          "time": "6.56033",
+          "train/box_loss": "1.07721",
+          "train/cls_loss": "1.12637",
+          "train/dfl_loss": "1.48432",
+          "metrics/precision(B)": "0.41533",
+          "metrics/recall(B)": "0.46667",
+          "metrics/mAP50(B)": "0.35469",
+          "metrics/mAP50-95(B)": "0.14319",
+          "val/box_loss": "1.90674",
+          "val/cls_loss": "3.26991",
+          "val/dfl_loss": "1.98477",
+          "lr/pg0": "0.00032675",
+          "lr/pg1": "0.00032675",
+          "lr/pg2": "0.00032675"
+        },
+        {
+          "epoch": "9",
+          "time": "7.26694",
+          "train/box_loss": "0.74874",
+          "train/cls_loss": "0.97189",
+          "train/dfl_loss": "1.18049",
+          "metrics/precision(B)": "0.56645",
+          "metrics/recall(B)": "0.46667",
+          "metrics/mAP50(B)": "0.42925",
+          "metrics/mAP50-95(B)": "0.16821",
+          "val/box_loss": "1.80351",
+          "val/cls_loss": "2.39167",
+          "val/dfl_loss": "1.75695",
+          "lr/pg0": "0.000302",
+          "lr/pg1": "0.000302",
+          "lr/pg2": "0.000302"
+        },
+        {
+          "epoch": "10",
+          "time": "8.00047",
+          "train/box_loss": "0.77438",
+          "train/cls_loss": "1.20351",
+          "train/dfl_loss": "1.03112",
+          "metrics/precision(B)": "0.58796",
+          "metrics/recall(B)": "0.66667",
+          "metrics/mAP50(B)": "0.47746",
+          "metrics/mAP50-95(B)": "0.20959",
+          "val/box_loss": "1.58244",
+          "val/cls_loss": "2.20833",
+          "val/dfl_loss": "1.59863",
+          "lr/pg0": "0.00027725",
+          "lr/pg1": "0.00027725",
+          "lr/pg2": "0.00027725"
+        },
+        {
+          "epoch": "11",
+          "time": "8.7215",
+          "train/box_loss": "0.75456",
+          "train/cls_loss": "0.83125",
+          "train/dfl_loss": "1.08337",
+          "metrics/precision(B)": "0.69084",
+          "metrics/recall(B)": "0.59619",
+          "metrics/mAP50(B)": "0.61183",
+          "metrics/mAP50-95(B)": "0.3555",
+          "val/box_loss": "1.4383",
+          "val/cls_loss": "1.33564",
+          "val/dfl_loss": "1.38648",
+          "lr/pg0": "0.0002525",
+          "lr/pg1": "0.0002525",
+          "lr/pg2": "0.0002525"
+        },
+        {
+          "epoch": "12",
+          "time": "9.46925",
+          "train/box_loss": "0.77662",
+          "train/cls_loss": "0.88218",
+          "train/dfl_loss": "1.18433",
+          "metrics/precision(B)": "0.57828",
+          "metrics/recall(B)": "0.54932",
+          "metrics/mAP50(B)": "0.57556",
+          "metrics/mAP50-95(B)": "0.32463",
+          "val/box_loss": "1.53148",
+          "val/cls_loss": "1.47373",
+          "val/dfl_loss": "1.54023",
+          "lr/pg0": "0.00022775",
+          "lr/pg1": "0.00022775",
+          "lr/pg2": "0.00022775"
+        },
+        {
+          "epoch": "13",
+          "time": "10.1669",
+          "train/box_loss": "0.82761",
+          "train/cls_loss": "0.83876",
+          "train/dfl_loss": "1.07551",
+          "metrics/precision(B)": "0.56336",
+          "metrics/recall(B)": "0.51701",
+          "metrics/mAP50(B)": "0.45177",
+          "metrics/mAP50-95(B)": "0.24717",
+          "val/box_loss": "1.63067",
+          "val/cls_loss": "2.65493",
+          "val/dfl_loss": "1.63599",
+          "lr/pg0": "0.000203",
+          "lr/pg1": "0.000203",
+          "lr/pg2": "0.000203"
+        },
+        {
+          "epoch": "14",
+          "time": "10.866",
+          "train/box_loss": "0.71941",
+          "train/cls_loss": "0.79146",
+          "train/dfl_loss": "1.1128",
+          "metrics/precision(B)": "0.55836",
+          "metrics/recall(B)": "0.53333",
+          "metrics/mAP50(B)": "0.45033",
+          "metrics/mAP50-95(B)": "0.21751",
+          "val/box_loss": "1.77972",
+          "val/cls_loss": "1.80801",
+          "val/dfl_loss": "1.5933",
+          "lr/pg0": "0.00017825",
+          "lr/pg1": "0.00017825",
+          "lr/pg2": "0.00017825"
+        },
+        {
+          "epoch": "15",
+          "time": "11.6044",
+          "train/box_loss": "0.79755",
+          "train/cls_loss": "0.74917",
+          "train/dfl_loss": "1.12629",
+          "metrics/precision(B)": "0.54241",
+          "metrics/recall(B)": "0.53333",
+          "metrics/mAP50(B)": "0.5182",
+          "metrics/mAP50-95(B)": "0.24132",
+          "val/box_loss": "1.88193",
+          "val/cls_loss": "1.61196",
+          "val/dfl_loss": "1.79218",
+          "lr/pg0": "0.0001535",
+          "lr/pg1": "0.0001535",
+          "lr/pg2": "0.0001535"
+        },
+        {
+          "epoch": "16",
+          "time": "12.3314",
+          "train/box_loss": "0.71501",
+          "train/cls_loss": "0.68394",
+          "train/dfl_loss": "1.02724",
+          "metrics/precision(B)": "0.66926",
+          "metrics/recall(B)": "0.53333",
+          "metrics/mAP50(B)": "0.53181",
+          "metrics/mAP50-95(B)": "0.26991",
+          "val/box_loss": "1.78486",
+          "val/cls_loss": "1.6212",
+          "val/dfl_loss": "1.73368",
+          "lr/pg0": "0.00012875",
+          "lr/pg1": "0.00012875",
+          "lr/pg2": "0.00012875"
+        },
+        {
+          "epoch": "17",
+          "time": "13.019",
+          "train/box_loss": "0.78332",
+          "train/cls_loss": "0.70146",
+          "train/dfl_loss": "1.24825",
+          "metrics/precision(B)": "0.59139",
+          "metrics/recall(B)": "0.6",
+          "metrics/mAP50(B)": "0.50171",
+          "metrics/mAP50-95(B)": "0.24925",
+          "val/box_loss": "1.60342",
+          "val/cls_loss": "1.58696",
+          "val/dfl_loss": "1.5185",
+          "lr/pg0": "0.000104",
+          "lr/pg1": "0.000104",
+          "lr/pg2": "0.000104"
+        },
+        {
+          "epoch": "18",
+          "time": "13.7171",
+          "train/box_loss": "0.55377",
+          "train/cls_loss": "0.54156",
+          "train/dfl_loss": "0.99643",
+          "metrics/precision(B)": "0.63609",
+          "metrics/recall(B)": "0.6",
+          "metrics/mAP50(B)": "0.50192",
+          "metrics/mAP50-95(B)": "0.26016",
+          "val/box_loss": "1.47562",
+          "val/cls_loss": "1.61583",
+          "val/dfl_loss": "1.41446",
+          "lr/pg0": "7.925e-05",
+          "lr/pg1": "7.925e-05",
+          "lr/pg2": "7.925e-05"
+        },
+        {
+          "epoch": "19",
+          "time": "14.4212",
+          "train/box_loss": "0.4625",
+          "train/cls_loss": "0.7362",
+          "train/dfl_loss": "0.87688",
+          "metrics/precision(B)": "0.63838",
+          "metrics/recall(B)": "0.58913",
+          "metrics/mAP50(B)": "0.52256",
+          "metrics/mAP50-95(B)": "0.26904",
+          "val/box_loss": "1.47659",
+          "val/cls_loss": "1.61204",
+          "val/dfl_loss": "1.43576",
+          "lr/pg0": "5.45e-05",
+          "lr/pg1": "5.45e-05",
+          "lr/pg2": "5.45e-05"
+        },
+        {
+          "epoch": "20",
+          "time": "15.1457",
+          "train/box_loss": "0.65875",
+          "train/cls_loss": "0.6387",
+          "train/dfl_loss": "1.04387",
+          "metrics/precision(B)": "0.64011",
+          "metrics/recall(B)": "0.59333",
+          "metrics/mAP50(B)": "0.52167",
+          "metrics/mAP50-95(B)": "0.26107",
+          "val/box_loss": "1.51366",
+          "val/cls_loss": "1.60917",
+          "val/dfl_loss": "1.48409",
+          "lr/pg0": "2.975e-05",
+          "lr/pg1": "2.975e-05",
+          "lr/pg2": "2.975e-05"
+        }
+      ],
+      "peak_allocated": 461074944,
+      "report_hash": "8a367a34277935ad8276a3ca22f63bb266b51f69ee69e3ecbab9402d07408bf8",
+      "resource_hash": "3d40afe12c56125fb4f4e5c7946e54f14acefe4d5f013a6c7ce28bcfe8f7d90d",
+      "min_sample_ram": 5.194
+    },
+    "plant-confusers": {
+      "status": "CANDIDATE_TRAINED_DEVELOPMENT_ONLY",
+      "accepted_for_deployment": false,
+      "experiment": "plant",
+      "run_id": "plant-win-confusers-20261218-1",
+      "runner": "1f0f26bda2532536afd6f0141e73e7bb495b58d8ab4233bebbe8c75cf0c6abf2",
+      "policy": "a3b06d96751d7d67b0cabfd0aff141afbc215198fad6b6624fd93cf2150514a0",
+      "source": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+      "additional_labels": "ee59518475c83c0fe9868b20a48e647493cc536b58d5d5d9f36df760646738b3",
+      "dev": "2fd3d45531f5fcd20c28775108df430568ad46b6865eced296c7f856ca9c7960",
+      "names": [
+        "PottedPlant"
+      ],
+      "splits": {
+        "train": {
+          "images": 39,
+          "boxes": {
+            "PottedPlant": 56
+          }
+        },
+        "valid": {
+          "images": 11,
+          "boxes": {
+            "PottedPlant": 15
+          }
+        }
+      },
+      "stats": {
+        "batches": 200,
+        "optimizer_steps": 200,
+        "parameter_changed": true,
+        "epochs": [
+          {
+            "epoch": 1,
+            "losses": {
+              "box_loss": 0.9361971020698547,
+              "cls_loss": 3.5639493465423584,
+              "dfl_loss": 1.307853102684021
+            }
+          },
+          {
+            "epoch": 2,
+            "losses": {
+              "box_loss": 1.27754807472229,
+              "cls_loss": 2.720367193222046,
+              "dfl_loss": 1.5038518905639648
+            }
+          },
+          {
+            "epoch": 3,
+            "losses": {
+              "box_loss": 1.5008631944656372,
+              "cls_loss": 2.4169013500213623,
+              "dfl_loss": 1.9426488876342773
+            }
+          },
+          {
+            "epoch": 4,
+            "losses": {
+              "box_loss": 1.4320663213729858,
+              "cls_loss": 2.1030852794647217,
+              "dfl_loss": 1.8579126596450806
+            }
+          },
+          {
+            "epoch": 5,
+            "losses": {
+              "box_loss": 1.3603543043136597,
+              "cls_loss": 1.995238184928894,
+              "dfl_loss": 1.7398303747177124
+            }
+          },
+          {
+            "epoch": 6,
+            "losses": {
+              "box_loss": 1.373249888420105,
+              "cls_loss": 1.9582312107086182,
+              "dfl_loss": 1.8250349760055542
+            }
+          },
+          {
+            "epoch": 7,
+            "losses": {
+              "box_loss": 1.2519546747207642,
+              "cls_loss": 1.4018065929412842,
+              "dfl_loss": 1.7439603805541992
+            }
+          },
+          {
+            "epoch": 8,
+            "losses": {
+              "box_loss": 1.1739486455917358,
+              "cls_loss": 1.4887127876281738,
+              "dfl_loss": 1.523934245109558
+            }
+          },
+          {
+            "epoch": 9,
+            "losses": {
+              "box_loss": 1.1217423677444458,
+              "cls_loss": 1.4155477285385132,
+              "dfl_loss": 1.4349584579467773
+            }
+          },
+          {
+            "epoch": 10,
+            "losses": {
+              "box_loss": 0.8593730330467224,
+              "cls_loss": 1.1918768882751465,
+              "dfl_loss": 1.3616864681243896
+            }
+          },
+          {
+            "epoch": 11,
+            "losses": {
+              "box_loss": 1.0036900043487549,
+              "cls_loss": 1.0734713077545166,
+              "dfl_loss": 1.3777607679367065
+            }
+          },
+          {
+            "epoch": 12,
+            "losses": {
+              "box_loss": 0.9499684572219849,
+              "cls_loss": 1.13573157787323,
+              "dfl_loss": 1.4225000143051147
+            }
+          },
+          {
+            "epoch": 13,
+            "losses": {
+              "box_loss": 0.808742344379425,
+              "cls_loss": 0.8974840044975281,
+              "dfl_loss": 1.1975964307785034
+            }
+          },
+          {
+            "epoch": 14,
+            "losses": {
+              "box_loss": 0.9819232821464539,
+              "cls_loss": 0.8626253008842468,
+              "dfl_loss": 1.4708256721496582
+            }
+          },
+          {
+            "epoch": 15,
+            "losses": {
+              "box_loss": 0.8249412775039673,
+              "cls_loss": 0.8769418597221375,
+              "dfl_loss": 1.2800185680389404
+            }
+          },
+          {
+            "epoch": 16,
+            "losses": {
+              "box_loss": 0.5947569012641907,
+              "cls_loss": 0.8497704863548279,
+              "dfl_loss": 0.953597366809845
+            }
+          },
+          {
+            "epoch": 17,
+            "losses": {
+              "box_loss": 0.670977771282196,
+              "cls_loss": 0.733551561832428,
+              "dfl_loss": 1.182793378829956
+            }
+          },
+          {
+            "epoch": 18,
+            "losses": {
+              "box_loss": 0.72629314661026,
+              "cls_loss": 0.7823315858840942,
+              "dfl_loss": 1.1917719841003418
+            }
+          },
+          {
+            "epoch": 19,
+            "losses": {
+              "box_loss": 0.6028463244438171,
+              "cls_loss": 0.7203080654144287,
+              "dfl_loss": 1.1094881296157837
+            }
+          },
+          {
+            "epoch": 20,
+            "losses": {
+              "box_loss": 0.5930978655815125,
+              "cls_loss": 0.6820235252380371,
+              "dfl_loss": 1.0773465633392334
+            }
+          }
+        ]
+      },
+      "options": {
+        "epochs": 20,
+        "patience": 20,
+        "batch": 4,
+        "workers": 0,
+        "device": 0,
+        "cache": false,
+        "name": "train",
+        "exist_ok": false,
+        "save": true,
+        "save_period": -1,
+        "plots": false,
+        "amp": false,
+        "optimizer": "AdamW",
+        "nbs": 4,
+        "seed": 42,
+        "deterministic": true,
+        "mosaic": 0,
+        "mixup": 0,
+        "copy_paste": 0,
+        "close_mosaic": 0,
+        "compile": false,
+        "verbose": false,
+        "imgsz": 640,
+        "freeze": 10,
+        "lr0": 0.0005,
+        "warmup_epochs": 1
+      },
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "torch": "2.14.1+cu126",
+      "ultralytics": "8.4.212",
+      "best": "57ee2a816bd820885ba8ea8d99683630879efa9ccb91bd503a7e1204cc2e1b8c",
+      "metrics": [
+        {
+          "epoch": "1",
+          "time": "1.47136",
+          "train/box_loss": "0.9362",
+          "train/cls_loss": "3.56395",
+          "train/dfl_loss": "1.30785",
+          "metrics/precision(B)": "0.51933",
+          "metrics/recall(B)": "0.4",
+          "metrics/mAP50(B)": "0.32525",
+          "metrics/mAP50-95(B)": "0.14401",
+          "val/box_loss": "2.15722",
+          "val/cls_loss": "2.93515",
+          "val/dfl_loss": "2.08026",
+          "lr/pg0": "0.00045",
+          "lr/pg1": "0.00045",
+          "lr/pg2": "0.01045"
+        },
+        {
+          "epoch": "2",
+          "time": "2.60383",
+          "train/box_loss": "1.27755",
+          "train/cls_loss": "2.72037",
+          "train/dfl_loss": "1.50385",
+          "metrics/precision(B)": "0.26421",
+          "metrics/recall(B)": "0.26667",
+          "metrics/mAP50(B)": "0.25454",
+          "metrics/mAP50-95(B)": "0.1399",
+          "val/box_loss": "2.19049",
+          "val/cls_loss": "5.80843",
+          "val/dfl_loss": "2.27732",
+          "lr/pg0": "0.00047525",
+          "lr/pg1": "0.00047525",
+          "lr/pg2": "0.00047525"
+        },
+        {
+          "epoch": "3",
+          "time": "3.50427",
+          "train/box_loss": "1.50086",
+          "train/cls_loss": "2.4169",
+          "train/dfl_loss": "1.94265",
+          "metrics/precision(B)": "0.08692",
+          "metrics/recall(B)": "0.2",
+          "metrics/mAP50(B)": "0.11011",
+          "metrics/mAP50-95(B)": "0.03624",
+          "val/box_loss": "2.47553",
+          "val/cls_loss": "13.5773",
+          "val/dfl_loss": "2.85385",
+          "lr/pg0": "0.0004505",
+          "lr/pg1": "0.0004505",
+          "lr/pg2": "0.0004505"
+        },
+        {
+          "epoch": "4",
+          "time": "4.40845",
+          "train/box_loss": "1.43207",
+          "train/cls_loss": "2.10309",
+          "train/dfl_loss": "1.85791",
+          "metrics/precision(B)": "0.30367",
+          "metrics/recall(B)": "0.32048",
+          "metrics/mAP50(B)": "0.35403",
+          "metrics/mAP50-95(B)": "0.14676",
+          "val/box_loss": "1.97335",
+          "val/cls_loss": "5.91302",
+          "val/dfl_loss": "3.57379",
+          "lr/pg0": "0.00042575",
+          "lr/pg1": "0.00042575",
+          "lr/pg2": "0.00042575"
+        },
+        {
+          "epoch": "5",
+          "time": "5.28891",
+          "train/box_loss": "1.36035",
+          "train/cls_loss": "1.99524",
+          "train/dfl_loss": "1.73983",
+          "metrics/precision(B)": "0.45455",
+          "metrics/recall(B)": "0.53333",
+          "metrics/mAP50(B)": "0.509",
+          "metrics/mAP50-95(B)": "0.22719",
+          "val/box_loss": "1.76335",
+          "val/cls_loss": "4.18708",
+          "val/dfl_loss": "2.02641",
+          "lr/pg0": "0.000401",
+          "lr/pg1": "0.000401",
+          "lr/pg2": "0.000401"
+        },
+        {
+          "epoch": "6",
+          "time": "6.17952",
+          "train/box_loss": "1.37325",
+          "train/cls_loss": "1.95823",
+          "train/dfl_loss": "1.82503",
+          "metrics/precision(B)": "0.49936",
+          "metrics/recall(B)": "0.46667",
+          "metrics/mAP50(B)": "0.37484",
+          "metrics/mAP50-95(B)": "0.1718",
+          "val/box_loss": "1.82164",
+          "val/cls_loss": "3.87909",
+          "val/dfl_loss": "1.91835",
+          "lr/pg0": "0.00037625",
+          "lr/pg1": "0.00037625",
+          "lr/pg2": "0.00037625"
+        },
+        {
+          "epoch": "7",
+          "time": "7.07899",
+          "train/box_loss": "1.25195",
+          "train/cls_loss": "1.40181",
+          "train/dfl_loss": "1.74396",
+          "metrics/precision(B)": "0.52889",
+          "metrics/recall(B)": "0.46667",
+          "metrics/mAP50(B)": "0.40246",
+          "metrics/mAP50-95(B)": "0.18899",
+          "val/box_loss": "1.96904",
+          "val/cls_loss": "2.58776",
+          "val/dfl_loss": "2.09672",
+          "lr/pg0": "0.0003515",
+          "lr/pg1": "0.0003515",
+          "lr/pg2": "0.0003515"
+        },
+        {
+          "epoch": "8",
+          "time": "7.98206",
+          "train/box_loss": "1.17395",
+          "train/cls_loss": "1.48871",
+          "train/dfl_loss": "1.52393",
+          "metrics/precision(B)": "0.29884",
+          "metrics/recall(B)": "0.6",
+          "metrics/mAP50(B)": "0.3324",
+          "metrics/mAP50-95(B)": "0.11055",
+          "val/box_loss": "1.94897",
+          "val/cls_loss": "3.61496",
+          "val/dfl_loss": "1.84867",
+          "lr/pg0": "0.00032675",
+          "lr/pg1": "0.00032675",
+          "lr/pg2": "0.00032675"
+        },
+        {
+          "epoch": "9",
+          "time": "8.88506",
+          "train/box_loss": "1.12174",
+          "train/cls_loss": "1.41555",
+          "train/dfl_loss": "1.43496",
+          "metrics/precision(B)": "0.4581",
+          "metrics/recall(B)": "0.6",
+          "metrics/mAP50(B)": "0.35963",
+          "metrics/mAP50-95(B)": "0.13371",
+          "val/box_loss": "1.95707",
+          "val/cls_loss": "2.66921",
+          "val/dfl_loss": "2.26059",
+          "lr/pg0": "0.000302",
+          "lr/pg1": "0.000302",
+          "lr/pg2": "0.000302"
+        },
+        {
+          "epoch": "10",
+          "time": "9.75817",
+          "train/box_loss": "0.85937",
+          "train/cls_loss": "1.19188",
+          "train/dfl_loss": "1.36169",
+          "metrics/precision(B)": "0.54544",
+          "metrics/recall(B)": "0.6",
+          "metrics/mAP50(B)": "0.43322",
+          "metrics/mAP50-95(B)": "0.19351",
+          "val/box_loss": "1.84184",
+          "val/cls_loss": "1.96011",
+          "val/dfl_loss": "2.0435",
+          "lr/pg0": "0.00027725",
+          "lr/pg1": "0.00027725",
+          "lr/pg2": "0.00027725"
+        },
+        {
+          "epoch": "11",
+          "time": "10.6125",
+          "train/box_loss": "1.00369",
+          "train/cls_loss": "1.07347",
+          "train/dfl_loss": "1.37776",
+          "metrics/precision(B)": "0.55966",
+          "metrics/recall(B)": "0.59351",
+          "metrics/mAP50(B)": "0.48932",
+          "metrics/mAP50-95(B)": "0.19905",
+          "val/box_loss": "2.02276",
+          "val/cls_loss": "1.74979",
+          "val/dfl_loss": "2.06716",
+          "lr/pg0": "0.0002525",
+          "lr/pg1": "0.0002525",
+          "lr/pg2": "0.0002525"
+        },
+        {
+          "epoch": "12",
+          "time": "11.4811",
+          "train/box_loss": "0.94997",
+          "train/cls_loss": "1.13573",
+          "train/dfl_loss": "1.4225",
+          "metrics/precision(B)": "0.53923",
+          "metrics/recall(B)": "0.6",
+          "metrics/mAP50(B)": "0.50887",
+          "metrics/mAP50-95(B)": "0.21323",
+          "val/box_loss": "1.98687",
+          "val/cls_loss": "1.78881",
+          "val/dfl_loss": "2.09866",
+          "lr/pg0": "0.00022775",
+          "lr/pg1": "0.00022775",
+          "lr/pg2": "0.00022775"
+        },
+        {
+          "epoch": "13",
+          "time": "12.3266",
+          "train/box_loss": "0.80874",
+          "train/cls_loss": "0.89748",
+          "train/dfl_loss": "1.1976",
+          "metrics/precision(B)": "0.41761",
+          "metrics/recall(B)": "0.6",
+          "metrics/mAP50(B)": "0.39203",
+          "metrics/mAP50-95(B)": "0.19083",
+          "val/box_loss": "1.91399",
+          "val/cls_loss": "2.10671",
+          "val/dfl_loss": "1.93039",
+          "lr/pg0": "0.000203",
+          "lr/pg1": "0.000203",
+          "lr/pg2": "0.000203"
+        },
+        {
+          "epoch": "14",
+          "time": "13.2251",
+          "train/box_loss": "0.98192",
+          "train/cls_loss": "0.86263",
+          "train/dfl_loss": "1.47083",
+          "metrics/precision(B)": "0.3971",
+          "metrics/recall(B)": "0.66667",
+          "metrics/mAP50(B)": "0.39345",
+          "metrics/mAP50-95(B)": "0.20342",
+          "val/box_loss": "1.96193",
+          "val/cls_loss": "2.1884",
+          "val/dfl_loss": "1.99865",
+          "lr/pg0": "0.00017825",
+          "lr/pg1": "0.00017825",
+          "lr/pg2": "0.00017825"
+        },
+        {
+          "epoch": "15",
+          "time": "14.0916",
+          "train/box_loss": "0.82494",
+          "train/cls_loss": "0.87694",
+          "train/dfl_loss": "1.28002",
+          "metrics/precision(B)": "0.59447",
+          "metrics/recall(B)": "0.53333",
+          "metrics/mAP50(B)": "0.48118",
+          "metrics/mAP50-95(B)": "0.21998",
+          "val/box_loss": "1.93173",
+          "val/cls_loss": "1.7738",
+          "val/dfl_loss": "2.04698",
+          "lr/pg0": "0.0001535",
+          "lr/pg1": "0.0001535",
+          "lr/pg2": "0.0001535"
+        },
+        {
+          "epoch": "16",
+          "time": "14.9333",
+          "train/box_loss": "0.59476",
+          "train/cls_loss": "0.84977",
+          "train/dfl_loss": "0.9536",
+          "metrics/precision(B)": "0.83895",
+          "metrics/recall(B)": "0.46667",
+          "metrics/mAP50(B)": "0.5247",
+          "metrics/mAP50-95(B)": "0.2333",
+          "val/box_loss": "2.01746",
+          "val/cls_loss": "1.7705",
+          "val/dfl_loss": "2.12089",
+          "lr/pg0": "0.00012875",
+          "lr/pg1": "0.00012875",
+          "lr/pg2": "0.00012875"
+        },
+        {
+          "epoch": "17",
+          "time": "15.8046",
+          "train/box_loss": "0.67098",
+          "train/cls_loss": "0.73355",
+          "train/dfl_loss": "1.18279",
+          "metrics/precision(B)": "0.82457",
+          "metrics/recall(B)": "0.46667",
+          "metrics/mAP50(B)": "0.51183",
+          "metrics/mAP50-95(B)": "0.2376",
+          "val/box_loss": "2.05223",
+          "val/cls_loss": "1.70907",
+          "val/dfl_loss": "2.15435",
+          "lr/pg0": "0.000104",
+          "lr/pg1": "0.000104",
+          "lr/pg2": "0.000104"
+        },
+        {
+          "epoch": "18",
+          "time": "16.6327",
+          "train/box_loss": "0.72629",
+          "train/cls_loss": "0.78233",
+          "train/dfl_loss": "1.19177",
+          "metrics/precision(B)": "0.81863",
+          "metrics/recall(B)": "0.46667",
+          "metrics/mAP50(B)": "0.5157",
+          "metrics/mAP50-95(B)": "0.23702",
+          "val/box_loss": "2.00058",
+          "val/cls_loss": "1.65652",
+          "val/dfl_loss": "2.15725",
+          "lr/pg0": "7.925e-05",
+          "lr/pg1": "7.925e-05",
+          "lr/pg2": "7.925e-05"
+        },
+        {
+          "epoch": "19",
+          "time": "17.4924",
+          "train/box_loss": "0.60285",
+          "train/cls_loss": "0.72031",
+          "train/dfl_loss": "1.10949",
+          "metrics/precision(B)": "0.68632",
+          "metrics/recall(B)": "0.58442",
+          "metrics/mAP50(B)": "0.54404",
+          "metrics/mAP50-95(B)": "0.24592",
+          "val/box_loss": "1.90279",
+          "val/cls_loss": "1.55105",
+          "val/dfl_loss": "2.07151",
+          "lr/pg0": "5.45e-05",
+          "lr/pg1": "5.45e-05",
+          "lr/pg2": "5.45e-05"
+        },
+        {
+          "epoch": "20",
+          "time": "18.3918",
+          "train/box_loss": "0.5931",
+          "train/cls_loss": "0.68202",
+          "train/dfl_loss": "1.07735",
+          "metrics/precision(B)": "0.81655",
+          "metrics/recall(B)": "0.46667",
+          "metrics/mAP50(B)": "0.53157",
+          "metrics/mAP50-95(B)": "0.2375",
+          "val/box_loss": "1.94542",
+          "val/cls_loss": "1.56215",
+          "val/dfl_loss": "2.09614",
+          "lr/pg0": "2.975e-05",
+          "lr/pg1": "2.975e-05",
+          "lr/pg2": "2.975e-05"
+        }
+      ],
+      "peak_allocated": 461074944,
+      "report_hash": "f2c70d86d21f494a8710487f020e46ae083cd4edf764ba59676d3eba1aead1bb",
+      "resource_hash": "fe2c656106cd2c3ccbfafb49b786fad274f47d0ad86c40538628026f08267275",
+      "min_sample_ram": 4.904
+    },
+    "tree-distance": {
+      "status": "CANDIDATE_TRAINED_DEVELOPMENT_ONLY",
+      "accepted_for_deployment": false,
+      "experiment": "tree",
+      "run_id": "tree-win-distance-20261218-1",
+      "runner": "7b817639155b102e728e6d945594639f8d7d13b2bc45af20e6d6491a615d1105",
+      "policy": "a3b06d96751d7d67b0cabfd0aff141afbc215198fad6b6624fd93cf2150514a0",
+      "source": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+      "dev": "2fd3d45531f5fcd20c28775108df430568ad46b6865eced296c7f856ca9c7960",
+      "names": [
+        "Tree"
+      ],
+      "splits": {
+        "train": {
+          "images": 39,
+          "boxes": {
+            "Tree": 39
+          }
+        },
+        "valid": {
+          "images": 8,
+          "boxes": {
+            "Tree": 6
+          }
+        }
+      },
+      "stats": {
+        "batches": 200,
+        "optimizer_steps": 200,
+        "parameter_changed": true,
+        "epochs": [
+          {
+            "epoch": 1,
+            "losses": {
+              "box_loss": 0.8637748956680298,
+              "cls_loss": 2.5602359771728516,
+              "dfl_loss": 1.2594177722930908
+            }
+          },
+          {
+            "epoch": 2,
+            "losses": {
+              "box_loss": 0.8888996243476868,
+              "cls_loss": 1.8640928268432617,
+              "dfl_loss": 1.339502215385437
+            }
+          },
+          {
+            "epoch": 3,
+            "losses": {
+              "box_loss": 0.8881760835647583,
+              "cls_loss": 1.39485764503479,
+              "dfl_loss": 1.324364423751831
+            }
+          },
+          {
+            "epoch": 4,
+            "losses": {
+              "box_loss": 0.7500371932983398,
+              "cls_loss": 1.0399372577667236,
+              "dfl_loss": 1.1946303844451904
+            }
+          },
+          {
+            "epoch": 5,
+            "losses": {
+              "box_loss": 0.7206000685691833,
+              "cls_loss": 0.8699671030044556,
+              "dfl_loss": 1.1810884475708008
+            }
+          },
+          {
+            "epoch": 6,
+            "losses": {
+              "box_loss": 0.8308005332946777,
+              "cls_loss": 0.876975953578949,
+              "dfl_loss": 1.1925156116485596
+            }
+          },
+          {
+            "epoch": 7,
+            "losses": {
+              "box_loss": 0.8258025050163269,
+              "cls_loss": 0.8662441372871399,
+              "dfl_loss": 1.2591488361358643
+            }
+          },
+          {
+            "epoch": 8,
+            "losses": {
+              "box_loss": 0.7678233981132507,
+              "cls_loss": 0.8359969258308411,
+              "dfl_loss": 1.1343806982040405
+            }
+          },
+          {
+            "epoch": 9,
+            "losses": {
+              "box_loss": 0.6450323462486267,
+              "cls_loss": 0.6903871893882751,
+              "dfl_loss": 1.102853775024414
+            }
+          },
+          {
+            "epoch": 10,
+            "losses": {
+              "box_loss": 0.6696329116821289,
+              "cls_loss": 0.6455212831497192,
+              "dfl_loss": 1.0727280378341675
+            }
+          },
+          {
+            "epoch": 11,
+            "losses": {
+              "box_loss": 0.6818827986717224,
+              "cls_loss": 0.6790749430656433,
+              "dfl_loss": 1.1413673162460327
+            }
+          },
+          {
+            "epoch": 12,
+            "losses": {
+              "box_loss": 0.5782769322395325,
+              "cls_loss": 0.5988636016845703,
+              "dfl_loss": 1.0242215394973755
+            }
+          },
+          {
+            "epoch": 13,
+            "losses": {
+              "box_loss": 0.5803481936454773,
+              "cls_loss": 0.6400779485702515,
+              "dfl_loss": 1.056465983390808
+            }
+          },
+          {
+            "epoch": 14,
+            "losses": {
+              "box_loss": 0.5513558983802795,
+              "cls_loss": 0.5325804948806763,
+              "dfl_loss": 0.9693107008934021
+            }
+          },
+          {
+            "epoch": 15,
+            "losses": {
+              "box_loss": 0.5835386514663696,
+              "cls_loss": 0.4841400682926178,
+              "dfl_loss": 0.9858369827270508
+            }
+          },
+          {
+            "epoch": 16,
+            "losses": {
+              "box_loss": 0.47518396377563477,
+              "cls_loss": 0.4627186357975006,
+              "dfl_loss": 0.9826364517211914
+            }
+          },
+          {
+            "epoch": 17,
+            "losses": {
+              "box_loss": 0.47798213362693787,
+              "cls_loss": 0.4716694951057434,
+              "dfl_loss": 0.948793351650238
+            }
+          },
+          {
+            "epoch": 18,
+            "losses": {
+              "box_loss": 0.44427114725112915,
+              "cls_loss": 0.43215370178222656,
+              "dfl_loss": 0.9193191528320312
+            }
+          },
+          {
+            "epoch": 19,
+            "losses": {
+              "box_loss": 0.4505372941493988,
+              "cls_loss": 0.4522526264190674,
+              "dfl_loss": 0.9637832641601562
+            }
+          },
+          {
+            "epoch": 20,
+            "losses": {
+              "box_loss": 0.41250577569007874,
+              "cls_loss": 0.42770811915397644,
+              "dfl_loss": 0.9291980862617493
+            }
+          }
+        ]
+      },
+      "options": {
+        "epochs": 20,
+        "patience": 20,
+        "batch": 4,
+        "workers": 0,
+        "device": 0,
+        "cache": false,
+        "name": "train",
+        "exist_ok": false,
+        "save": true,
+        "save_period": -1,
+        "plots": false,
+        "amp": false,
+        "optimizer": "AdamW",
+        "nbs": 4,
+        "seed": 42,
+        "deterministic": true,
+        "mosaic": 0,
+        "mixup": 0,
+        "copy_paste": 0,
+        "close_mosaic": 0,
+        "compile": false,
+        "verbose": false,
+        "imgsz": 640,
+        "freeze": 10,
+        "lr0": 0.0005,
+        "warmup_epochs": 1
+      },
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "torch": "2.14.1+cu126",
+      "ultralytics": "8.4.212",
+      "best": "91dda3c45505362971c6dcdd79eb844021ff365453e18ac8fee7bdfb2471edbe",
+      "metrics": [
+        {
+          "epoch": "1",
+          "time": "1.3753",
+          "train/box_loss": "0.86377",
+          "train/cls_loss": "2.56024",
+          "train/dfl_loss": "1.25942",
+          "metrics/precision(B)": "0.69284",
+          "metrics/recall(B)": "0.66667",
+          "metrics/mAP50(B)": "0.57106",
+          "metrics/mAP50-95(B)": "0.40636",
+          "val/box_loss": "1.1029",
+          "val/cls_loss": "7.11975",
+          "val/dfl_loss": "1.68186",
+          "lr/pg0": "0.00045",
+          "lr/pg1": "0.00045",
+          "lr/pg2": "0.01045"
+        },
+        {
+          "epoch": "2",
+          "time": "2.43339",
+          "train/box_loss": "0.8889",
+          "train/cls_loss": "1.86409",
+          "train/dfl_loss": "1.3395",
+          "metrics/precision(B)": "0.16581",
+          "metrics/recall(B)": "0.83333",
+          "metrics/mAP50(B)": "0.44311",
+          "metrics/mAP50-95(B)": "0.15499",
+          "val/box_loss": "1.41667",
+          "val/cls_loss": "18.6804",
+          "val/dfl_loss": "2.14733",
+          "lr/pg0": "0.00047525",
+          "lr/pg1": "0.00047525",
+          "lr/pg2": "0.00047525"
+        },
+        {
+          "epoch": "3",
+          "time": "3.28755",
+          "train/box_loss": "0.88818",
+          "train/cls_loss": "1.39486",
+          "train/dfl_loss": "1.32436",
+          "metrics/precision(B)": "0.2586",
+          "metrics/recall(B)": "1",
+          "metrics/mAP50(B)": "0.85125",
+          "metrics/mAP50-95(B)": "0.59278",
+          "val/box_loss": "0.79593",
+          "val/cls_loss": "7.35219",
+          "val/dfl_loss": "1.52694",
+          "lr/pg0": "0.0004505",
+          "lr/pg1": "0.0004505",
+          "lr/pg2": "0.0004505"
+        },
+        {
+          "epoch": "4",
+          "time": "4.15848",
+          "train/box_loss": "0.75004",
+          "train/cls_loss": "1.03994",
+          "train/dfl_loss": "1.19463",
+          "metrics/precision(B)": "0.52489",
+          "metrics/recall(B)": "1",
+          "metrics/mAP50(B)": "0.97214",
+          "metrics/mAP50-95(B)": "0.63281",
+          "val/box_loss": "1.03782",
+          "val/cls_loss": "4.91366",
+          "val/dfl_loss": "2.73256",
+          "lr/pg0": "0.00042575",
+          "lr/pg1": "0.00042575",
+          "lr/pg2": "0.00042575"
+        },
+        {
+          "epoch": "5",
+          "time": "5.02344",
+          "train/box_loss": "0.7206",
+          "train/cls_loss": "0.86997",
+          "train/dfl_loss": "1.18109",
+          "metrics/precision(B)": "0.54303",
+          "metrics/recall(B)": "0.83333",
+          "metrics/mAP50(B)": "0.78544",
+          "metrics/mAP50-95(B)": "0.56794",
+          "val/box_loss": "1.12143",
+          "val/cls_loss": "2.91581",
+          "val/dfl_loss": "2.0953",
+          "lr/pg0": "0.000401",
+          "lr/pg1": "0.000401",
+          "lr/pg2": "0.000401"
+        },
+        {
+          "epoch": "6",
+          "time": "5.83795",
+          "train/box_loss": "0.8308",
+          "train/cls_loss": "0.87698",
+          "train/dfl_loss": "1.19252",
+          "metrics/precision(B)": "0.41312",
+          "metrics/recall(B)": "0.83333",
+          "metrics/mAP50(B)": "0.84763",
+          "metrics/mAP50-95(B)": "0.45061",
+          "val/box_loss": "1.27877",
+          "val/cls_loss": "5.89421",
+          "val/dfl_loss": "2.11967",
+          "lr/pg0": "0.00037625",
+          "lr/pg1": "0.00037625",
+          "lr/pg2": "0.00037625"
+        },
+        {
+          "epoch": "7",
+          "time": "6.70231",
+          "train/box_loss": "0.8258",
+          "train/cls_loss": "0.86624",
+          "train/dfl_loss": "1.25915",
+          "metrics/precision(B)": "0.5737",
+          "metrics/recall(B)": "0.83333",
+          "metrics/mAP50(B)": "0.87067",
+          "metrics/mAP50-95(B)": "0.53081",
+          "val/box_loss": "1.23171",
+          "val/cls_loss": "4.59175",
+          "val/dfl_loss": "2.05849",
+          "lr/pg0": "0.0003515",
+          "lr/pg1": "0.0003515",
+          "lr/pg2": "0.0003515"
+        },
+        {
+          "epoch": "8",
+          "time": "7.53771",
+          "train/box_loss": "0.76782",
+          "train/cls_loss": "0.836",
+          "train/dfl_loss": "1.13438",
+          "metrics/precision(B)": "0.83049",
+          "metrics/recall(B)": "0.8191",
+          "metrics/mAP50(B)": "0.86",
+          "metrics/mAP50-95(B)": "0.64916",
+          "val/box_loss": "1.05271",
+          "val/cls_loss": "1.45976",
+          "val/dfl_loss": "1.76951",
+          "lr/pg0": "0.00032675",
+          "lr/pg1": "0.00032675",
+          "lr/pg2": "0.00032675"
+        },
+        {
+          "epoch": "9",
+          "time": "8.43772",
+          "train/box_loss": "0.64503",
+          "train/cls_loss": "0.69039",
+          "train/dfl_loss": "1.10285",
+          "metrics/precision(B)": "0.97291",
+          "metrics/recall(B)": "0.83333",
+          "metrics/mAP50(B)": "0.899",
+          "metrics/mAP50-95(B)": "0.68915",
+          "val/box_loss": "0.73978",
+          "val/cls_loss": "1.39526",
+          "val/dfl_loss": "1.2209",
+          "lr/pg0": "0.000302",
+          "lr/pg1": "0.000302",
+          "lr/pg2": "0.000302"
+        },
+        {
+          "epoch": "10",
+          "time": "9.28403",
+          "train/box_loss": "0.66963",
+          "train/cls_loss": "0.64552",
+          "train/dfl_loss": "1.07273",
+          "metrics/precision(B)": "0.97718",
+          "metrics/recall(B)": "1",
+          "metrics/mAP50(B)": "0.995",
+          "metrics/mAP50-95(B)": "0.76169",
+          "val/box_loss": "0.83609",
+          "val/cls_loss": "1.18641",
+          "val/dfl_loss": "1.36681",
+          "lr/pg0": "0.00027725",
+          "lr/pg1": "0.00027725",
+          "lr/pg2": "0.00027725"
+        },
+        {
+          "epoch": "11",
+          "time": "10.1546",
+          "train/box_loss": "0.68188",
+          "train/cls_loss": "0.67907",
+          "train/dfl_loss": "1.14137",
+          "metrics/precision(B)": "0.96727",
+          "metrics/recall(B)": "1",
+          "metrics/mAP50(B)": "0.995",
+          "metrics/mAP50-95(B)": "0.8271",
+          "val/box_loss": "0.86144",
+          "val/cls_loss": "0.86693",
+          "val/dfl_loss": "1.37111",
+          "lr/pg0": "0.0002525",
+          "lr/pg1": "0.0002525",
+          "lr/pg2": "0.0002525"
+        },
+        {
+          "epoch": "12",
+          "time": "11.0879",
+          "train/box_loss": "0.57828",
+          "train/cls_loss": "0.59886",
+          "train/dfl_loss": "1.02422",
+          "metrics/precision(B)": "0.85082",
+          "metrics/recall(B)": "1",
+          "metrics/mAP50(B)": "0.97214",
+          "metrics/mAP50-95(B)": "0.79573",
+          "val/box_loss": "0.74637",
+          "val/cls_loss": "1.10238",
+          "val/dfl_loss": "1.31821",
+          "lr/pg0": "0.00022775",
+          "lr/pg1": "0.00022775",
+          "lr/pg2": "0.00022775"
+        },
+        {
+          "epoch": "13",
+          "time": "12.0356",
+          "train/box_loss": "0.58035",
+          "train/cls_loss": "0.64008",
+          "train/dfl_loss": "1.05647",
+          "metrics/precision(B)": "0.81139",
+          "metrics/recall(B)": "1",
+          "metrics/mAP50(B)": "0.97214",
+          "metrics/mAP50-95(B)": "0.80804",
+          "val/box_loss": "0.79088",
+          "val/cls_loss": "0.6771",
+          "val/dfl_loss": "1.40763",
+          "lr/pg0": "0.000203",
+          "lr/pg1": "0.000203",
+          "lr/pg2": "0.000203"
+        },
+        {
+          "epoch": "14",
+          "time": "12.8763",
+          "train/box_loss": "0.55136",
+          "train/cls_loss": "0.53258",
+          "train/dfl_loss": "0.96931",
+          "metrics/precision(B)": "0.97543",
+          "metrics/recall(B)": "1",
+          "metrics/mAP50(B)": "0.995",
+          "metrics/mAP50-95(B)": "0.83308",
+          "val/box_loss": "0.71863",
+          "val/cls_loss": "0.60789",
+          "val/dfl_loss": "1.36225",
+          "lr/pg0": "0.00017825",
+          "lr/pg1": "0.00017825",
+          "lr/pg2": "0.00017825"
+        },
+        {
+          "epoch": "15",
+          "time": "13.7586",
+          "train/box_loss": "0.58354",
+          "train/cls_loss": "0.48414",
+          "train/dfl_loss": "0.98584",
+          "metrics/precision(B)": "0.98305",
+          "metrics/recall(B)": "1",
+          "metrics/mAP50(B)": "0.995",
+          "metrics/mAP50-95(B)": "0.8475",
+          "val/box_loss": "0.70395",
+          "val/cls_loss": "0.60106",
+          "val/dfl_loss": "1.29348",
+          "lr/pg0": "0.0001535",
+          "lr/pg1": "0.0001535",
+          "lr/pg2": "0.0001535"
+        },
+        {
+          "epoch": "16",
+          "time": "14.6129",
+          "train/box_loss": "0.47518",
+          "train/cls_loss": "0.46272",
+          "train/dfl_loss": "0.98264",
+          "metrics/precision(B)": "1",
+          "metrics/recall(B)": "0.99417",
+          "metrics/mAP50(B)": "0.995",
+          "metrics/mAP50-95(B)": "0.81202",
+          "val/box_loss": "0.71046",
+          "val/cls_loss": "0.6334",
+          "val/dfl_loss": "1.26457",
+          "lr/pg0": "0.00012875",
+          "lr/pg1": "0.00012875",
+          "lr/pg2": "0.00012875"
+        },
+        {
+          "epoch": "17",
+          "time": "15.4965",
+          "train/box_loss": "0.47798",
+          "train/cls_loss": "0.47167",
+          "train/dfl_loss": "0.94879",
+          "metrics/precision(B)": "0.98353",
+          "metrics/recall(B)": "1",
+          "metrics/mAP50(B)": "0.995",
+          "metrics/mAP50-95(B)": "0.86425",
+          "val/box_loss": "0.68351",
+          "val/cls_loss": "0.56858",
+          "val/dfl_loss": "1.30503",
+          "lr/pg0": "0.000104",
+          "lr/pg1": "0.000104",
+          "lr/pg2": "0.000104"
+        },
+        {
+          "epoch": "18",
+          "time": "16.3699",
+          "train/box_loss": "0.44427",
+          "train/cls_loss": "0.43215",
+          "train/dfl_loss": "0.91932",
+          "metrics/precision(B)": "0.9868",
+          "metrics/recall(B)": "1",
+          "metrics/mAP50(B)": "0.995",
+          "metrics/mAP50-95(B)": "0.84917",
+          "val/box_loss": "0.68967",
+          "val/cls_loss": "0.55682",
+          "val/dfl_loss": "1.31474",
+          "lr/pg0": "7.925e-05",
+          "lr/pg1": "7.925e-05",
+          "lr/pg2": "7.925e-05"
+        },
+        {
+          "epoch": "19",
+          "time": "17.2547",
+          "train/box_loss": "0.45054",
+          "train/cls_loss": "0.45225",
+          "train/dfl_loss": "0.96378",
+          "metrics/precision(B)": "0.98669",
+          "metrics/recall(B)": "1",
+          "metrics/mAP50(B)": "0.995",
+          "metrics/mAP50-95(B)": "0.84917",
+          "val/box_loss": "0.67671",
+          "val/cls_loss": "0.52394",
+          "val/dfl_loss": "1.28207",
+          "lr/pg0": "5.45e-05",
+          "lr/pg1": "5.45e-05",
+          "lr/pg2": "5.45e-05"
+        },
+        {
+          "epoch": "20",
+          "time": "18.121",
+          "train/box_loss": "0.41251",
+          "train/cls_loss": "0.42771",
+          "train/dfl_loss": "0.9292",
+          "metrics/precision(B)": "0.98888",
+          "metrics/recall(B)": "1",
+          "metrics/mAP50(B)": "0.995",
+          "metrics/mAP50-95(B)": "0.86333",
+          "val/box_loss": "0.66836",
+          "val/cls_loss": "0.49244",
+          "val/dfl_loss": "1.2651",
+          "lr/pg0": "2.975e-05",
+          "lr/pg1": "2.975e-05",
+          "lr/pg2": "2.975e-05"
+        }
+      ],
+      "peak_allocated": 461074944,
+      "report_hash": "d0f2ed619f06d4e36c496e325938a4ee94ee060bcdf03de92286276ccfa58d35",
+      "resource_hash": "e001cc336979a92679ef067306073a46d739b526b6955d82e707a8c3d52935eb",
+      "min_sample_ram": 5.233
+    },
+    "tree-confusers": {
+      "status": "CANDIDATE_TRAINED_DEVELOPMENT_ONLY",
+      "accepted_for_deployment": false,
+      "experiment": "tree",
+      "run_id": "tree-win-confusers-20261218-1",
+      "runner": "1f0f26bda2532536afd6f0141e73e7bb495b58d8ab4233bebbe8c75cf0c6abf2",
+      "policy": "a3b06d96751d7d67b0cabfd0aff141afbc215198fad6b6624fd93cf2150514a0",
+      "source": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+      "additional_labels": "ee59518475c83c0fe9868b20a48e647493cc536b58d5d5d9f36df760646738b3",
+      "dev": "2fd3d45531f5fcd20c28775108df430568ad46b6865eced296c7f856ca9c7960",
+      "names": [
+        "Tree"
+      ],
+      "splits": {
+        "train": {
+          "images": 49,
+          "boxes": {
+            "Tree": 39
+          }
+        },
+        "valid": {
+          "images": 8,
+          "boxes": {
+            "Tree": 6
+          }
+        }
+      },
+      "stats": {
+        "batches": 260,
+        "optimizer_steps": 260,
+        "parameter_changed": true,
+        "epochs": [
+          {
+            "epoch": 1,
+            "losses": {
+              "box_loss": 0.8635125160217285,
+              "cls_loss": 2.9219391345977783,
+              "dfl_loss": 1.3177531957626343
+            }
+          },
+          {
+            "epoch": 2,
+            "losses": {
+              "box_loss": 1.1523113250732422,
+              "cls_loss": 1.5466636419296265,
+              "dfl_loss": 1.4533065557479858
+            }
+          },
+          {
+            "epoch": 3,
+            "losses": {
+              "box_loss": 0.9731571674346924,
+              "cls_loss": 1.43355131149292,
+              "dfl_loss": 1.393393635749817
+            }
+          },
+          {
+            "epoch": 4,
+            "losses": {
+              "box_loss": 0.9636443853378296,
+              "cls_loss": 1.5782095193862915,
+              "dfl_loss": 1.3568388223648071
+            }
+          },
+          {
+            "epoch": 5,
+            "losses": {
+              "box_loss": 0.891666829586029,
+              "cls_loss": 1.2008723020553589,
+              "dfl_loss": 1.2661842107772827
+            }
+          },
+          {
+            "epoch": 6,
+            "losses": {
+              "box_loss": 0.9849711656570435,
+              "cls_loss": 1.156187653541565,
+              "dfl_loss": 1.4001190662384033
+            }
+          },
+          {
+            "epoch": 7,
+            "losses": {
+              "box_loss": 0.8756694197654724,
+              "cls_loss": 0.9484057426452637,
+              "dfl_loss": 1.2232033014297485
+            }
+          },
+          {
+            "epoch": 8,
+            "losses": {
+              "box_loss": 0.7288317084312439,
+              "cls_loss": 0.8546068668365479,
+              "dfl_loss": 1.0883519649505615
+            }
+          },
+          {
+            "epoch": 9,
+            "losses": {
+              "box_loss": 0.7441380023956299,
+              "cls_loss": 0.684052586555481,
+              "dfl_loss": 1.2161892652511597
+            }
+          },
+          {
+            "epoch": 10,
+            "losses": {
+              "box_loss": 0.6495928764343262,
+              "cls_loss": 0.7586374282836914,
+              "dfl_loss": 1.0673961639404297
+            }
+          },
+          {
+            "epoch": 11,
+            "losses": {
+              "box_loss": 0.6933083534240723,
+              "cls_loss": 0.7375472187995911,
+              "dfl_loss": 1.0757616758346558
+            }
+          },
+          {
+            "epoch": 12,
+            "losses": {
+              "box_loss": 0.6886542439460754,
+              "cls_loss": 0.6745679974555969,
+              "dfl_loss": 1.1366347074508667
+            }
+          },
+          {
+            "epoch": 13,
+            "losses": {
+              "box_loss": 0.6258772611618042,
+              "cls_loss": 0.7010948657989502,
+              "dfl_loss": 0.9768772721290588
+            }
+          },
+          {
+            "epoch": 14,
+            "losses": {
+              "box_loss": 0.6055300831794739,
+              "cls_loss": 0.6448768973350525,
+              "dfl_loss": 1.0081431865692139
+            }
+          },
+          {
+            "epoch": 15,
+            "losses": {
+              "box_loss": 0.5602604746818542,
+              "cls_loss": 0.5852469205856323,
+              "dfl_loss": 0.9818716645240784
+            }
+          },
+          {
+            "epoch": 16,
+            "losses": {
+              "box_loss": 0.5815354585647583,
+              "cls_loss": 0.5555484890937805,
+              "dfl_loss": 1.041571021080017
+            }
+          },
+          {
+            "epoch": 17,
+            "losses": {
+              "box_loss": 0.5222732424736023,
+              "cls_loss": 0.5864570736885071,
+              "dfl_loss": 1.0013320446014404
+            }
+          },
+          {
+            "epoch": 18,
+            "losses": {
+              "box_loss": 0.5176426768302917,
+              "cls_loss": 0.5035750865936279,
+              "dfl_loss": 1.0246964693069458
+            }
+          },
+          {
+            "epoch": 19,
+            "losses": {
+              "box_loss": 0.4283961057662964,
+              "cls_loss": 0.4336691200733185,
+              "dfl_loss": 0.8909109830856323
+            }
+          },
+          {
+            "epoch": 20,
+            "losses": {
+              "box_loss": 0.45458561182022095,
+              "cls_loss": 0.449799120426178,
+              "dfl_loss": 0.8841865658760071
+            }
+          }
+        ]
+      },
+      "options": {
+        "epochs": 20,
+        "patience": 20,
+        "batch": 4,
+        "workers": 0,
+        "device": 0,
+        "cache": false,
+        "name": "train",
+        "exist_ok": false,
+        "save": true,
+        "save_period": -1,
+        "plots": false,
+        "amp": false,
+        "optimizer": "AdamW",
+        "nbs": 4,
+        "seed": 42,
+        "deterministic": true,
+        "mosaic": 0,
+        "mixup": 0,
+        "copy_paste": 0,
+        "close_mosaic": 0,
+        "compile": false,
+        "verbose": false,
+        "imgsz": 640,
+        "freeze": 10,
+        "lr0": 0.0005,
+        "warmup_epochs": 1
+      },
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "torch": "2.14.1+cu126",
+      "ultralytics": "8.4.212",
+      "best": "e5c3d3e1444d07a58bb3535901fc74a3eabf5c50d6611f15e88102d2f224e70d",
+      "metrics": [
+        {
+          "epoch": "1",
+          "time": "1.52705",
+          "train/box_loss": "0.86351",
+          "train/cls_loss": "2.92194",
+          "train/dfl_loss": "1.31775",
+          "metrics/precision(B)": "0.53453",
+          "metrics/recall(B)": "0.5",
+          "metrics/mAP50(B)": "0.49468",
+          "metrics/mAP50-95(B)": "0.42427",
+          "val/box_loss": "1.0535",
+          "val/cls_loss": "2.47648",
+          "val/dfl_loss": "2.06201",
+          "lr/pg0": "0.000461538",
+          "lr/pg1": "0.000461538",
+          "lr/pg2": "0.00815385"
+        },
+        {
+          "epoch": "2",
+          "time": "2.73963",
+          "train/box_loss": "1.15231",
+          "train/cls_loss": "1.54666",
+          "train/dfl_loss": "1.45331",
+          "metrics/precision(B)": "0.27693",
+          "metrics/recall(B)": "0.66667",
+          "metrics/mAP50(B)": "0.58329",
+          "metrics/mAP50-95(B)": "0.3676",
+          "val/box_loss": "1.27039",
+          "val/cls_loss": "6.67068",
+          "val/dfl_loss": "1.9146",
+          "lr/pg0": "0.00047525",
+          "lr/pg1": "0.00047525",
+          "lr/pg2": "0.00047525"
+        },
+        {
+          "epoch": "3",
+          "time": "3.75147",
+          "train/box_loss": "0.97316",
+          "train/cls_loss": "1.43355",
+          "train/dfl_loss": "1.39339",
+          "metrics/precision(B)": "0.21429",
+          "metrics/recall(B)": "0.5",
+          "metrics/mAP50(B)": "0.35678",
+          "metrics/mAP50-95(B)": "0.26645",
+          "val/box_loss": "0.92348",
+          "val/cls_loss": "47.5022",
+          "val/dfl_loss": "2.54289",
+          "lr/pg0": "0.0004505",
+          "lr/pg1": "0.0004505",
+          "lr/pg2": "0.0004505"
+        },
+        {
+          "epoch": "4",
+          "time": "4.81358",
+          "train/box_loss": "0.96364",
+          "train/cls_loss": "1.57821",
+          "train/dfl_loss": "1.35684",
+          "metrics/precision(B)": "0.53243",
+          "metrics/recall(B)": "1",
+          "metrics/mAP50(B)": "0.90267",
+          "metrics/mAP50-95(B)": "0.62206",
+          "val/box_loss": "0.90811",
+          "val/cls_loss": "5.42061",
+          "val/dfl_loss": "1.42716",
+          "lr/pg0": "0.00042575",
+          "lr/pg1": "0.00042575",
+          "lr/pg2": "0.00042575"
+        },
+        {
+          "epoch": "5",
+          "time": "5.84275",
+          "train/box_loss": "0.89167",
+          "train/cls_loss": "1.20087",
+          "train/dfl_loss": "1.26618",
+          "metrics/precision(B)": "0.5882",
+          "metrics/recall(B)": "0.95575",
+          "metrics/mAP50(B)": "0.81058",
+          "metrics/mAP50-95(B)": "0.56544",
+          "val/box_loss": "1.09158",
+          "val/cls_loss": "5.08342",
+          "val/dfl_loss": "2.08327",
+          "lr/pg0": "0.000401",
+          "lr/pg1": "0.000401",
+          "lr/pg2": "0.000401"
+        },
+        {
+          "epoch": "6",
+          "time": "6.88156",
+          "train/box_loss": "0.98497",
+          "train/cls_loss": "1.15619",
+          "train/dfl_loss": "1.40012",
+          "metrics/precision(B)": "0.83675",
+          "metrics/recall(B)": "1",
+          "metrics/mAP50(B)": "0.97214",
+          "metrics/mAP50-95(B)": "0.7236",
+          "val/box_loss": "0.89624",
+          "val/cls_loss": "1.50099",
+          "val/dfl_loss": "1.52659",
+          "lr/pg0": "0.00037625",
+          "lr/pg1": "0.00037625",
+          "lr/pg2": "0.00037625"
+        },
+        {
+          "epoch": "7",
+          "time": "7.90123",
+          "train/box_loss": "0.87567",
+          "train/cls_loss": "0.94841",
+          "train/dfl_loss": "1.2232",
+          "metrics/precision(B)": "0.95741",
+          "metrics/recall(B)": "1",
+          "metrics/mAP50(B)": "0.995",
+          "metrics/mAP50-95(B)": "0.74483",
+          "val/box_loss": "0.79574",
+          "val/cls_loss": "1.23308",
+          "val/dfl_loss": "1.34807",
+          "lr/pg0": "0.0003515",
+          "lr/pg1": "0.0003515",
+          "lr/pg2": "0.0003515"
+        },
+        {
+          "epoch": "8",
+          "time": "8.9429",
+          "train/box_loss": "0.72883",
+          "train/cls_loss": "0.85461",
+          "train/dfl_loss": "1.08835",
+          "metrics/precision(B)": "0.98488",
+          "metrics/recall(B)": "1",
+          "metrics/mAP50(B)": "0.995",
+          "metrics/mAP50-95(B)": "0.83097",
+          "val/box_loss": "0.71974",
+          "val/cls_loss": "0.82249",
+          "val/dfl_loss": "1.33455",
+          "lr/pg0": "0.00032675",
+          "lr/pg1": "0.00032675",
+          "lr/pg2": "0.00032675"
+        },
+        {
+          "epoch": "9",
+          "time": "9.98034",
+          "train/box_loss": "0.74414",
+          "train/cls_loss": "0.68405",
+          "train/dfl_loss": "1.21619",
+          "metrics/precision(B)": "0.95468",
+          "metrics/recall(B)": "0.83333",
+          "metrics/mAP50(B)": "0.955",
+          "metrics/mAP50-95(B)": "0.66232",
+          "val/box_loss": "1.11341",
+          "val/cls_loss": "0.94817",
+          "val/dfl_loss": "1.59416",
+          "lr/pg0": "0.000302",
+          "lr/pg1": "0.000302",
+          "lr/pg2": "0.000302"
+        },
+        {
+          "epoch": "10",
+          "time": "11.0221",
+          "train/box_loss": "0.64959",
+          "train/cls_loss": "0.75864",
+          "train/dfl_loss": "1.0674",
+          "metrics/precision(B)": "0.9979",
+          "metrics/recall(B)": "1",
+          "metrics/mAP50(B)": "0.995",
+          "metrics/mAP50-95(B)": "0.7482",
+          "val/box_loss": "0.74166",
+          "val/cls_loss": "0.73208",
+          "val/dfl_loss": "1.38567",
+          "lr/pg0": "0.00027725",
+          "lr/pg1": "0.00027725",
+          "lr/pg2": "0.00027725"
+        },
+        {
+          "epoch": "11",
+          "time": "12.0449",
+          "train/box_loss": "0.69331",
+          "train/cls_loss": "0.73755",
+          "train/dfl_loss": "1.07576",
+          "metrics/precision(B)": "1",
+          "metrics/recall(B)": "0.98015",
+          "metrics/mAP50(B)": "0.995",
+          "metrics/mAP50-95(B)": "0.76933",
+          "val/box_loss": "0.8878",
+          "val/cls_loss": "0.65048",
+          "val/dfl_loss": "1.5136",
+          "lr/pg0": "0.0002525",
+          "lr/pg1": "0.0002525",
+          "lr/pg2": "0.0002525"
+        },
+        {
+          "epoch": "12",
+          "time": "13.0805",
+          "train/box_loss": "0.68865",
+          "train/cls_loss": "0.67457",
+          "train/dfl_loss": "1.13663",
+          "metrics/precision(B)": "1",
+          "metrics/recall(B)": "0.99478",
+          "metrics/mAP50(B)": "0.995",
+          "metrics/mAP50-95(B)": "0.8556",
+          "val/box_loss": "0.63509",
+          "val/cls_loss": "0.62413",
+          "val/dfl_loss": "1.2035",
+          "lr/pg0": "0.00022775",
+          "lr/pg1": "0.00022775",
+          "lr/pg2": "0.00022775"
+        },
+        {
+          "epoch": "13",
+          "time": "14.1096",
+          "train/box_loss": "0.62588",
+          "train/cls_loss": "0.70109",
+          "train/dfl_loss": "0.97688",
+          "metrics/precision(B)": "0.99873",
+          "metrics/recall(B)": "1",
+          "metrics/mAP50(B)": "0.995",
+          "metrics/mAP50-95(B)": "0.74885",
+          "val/box_loss": "0.8115",
+          "val/cls_loss": "0.65102",
+          "val/dfl_loss": "1.43305",
+          "lr/pg0": "0.000203",
+          "lr/pg1": "0.000203",
+          "lr/pg2": "0.000203"
+        },
+        {
+          "epoch": "14",
+          "time": "15.1519",
+          "train/box_loss": "0.60553",
+          "train/cls_loss": "0.64488",
+          "train/dfl_loss": "1.00814",
+          "metrics/precision(B)": "0.99325",
+          "metrics/recall(B)": "1",
+          "metrics/mAP50(B)": "0.995",
+          "metrics/mAP50-95(B)": "0.78803",
+          "val/box_loss": "0.76619",
+          "val/cls_loss": "0.65876",
+          "val/dfl_loss": "1.29466",
+          "lr/pg0": "0.00017825",
+          "lr/pg1": "0.00017825",
+          "lr/pg2": "0.00017825"
+        },
+        {
+          "epoch": "15",
+          "time": "16.1806",
+          "train/box_loss": "0.56026",
+          "train/cls_loss": "0.58525",
+          "train/dfl_loss": "0.98187",
+          "metrics/precision(B)": "0.98681",
+          "metrics/recall(B)": "0.83333",
+          "metrics/mAP50(B)": "0.94167",
+          "metrics/mAP50-95(B)": "0.78656",
+          "val/box_loss": "0.77205",
+          "val/cls_loss": "0.58403",
+          "val/dfl_loss": "1.26714",
+          "lr/pg0": "0.0001535",
+          "lr/pg1": "0.0001535",
+          "lr/pg2": "0.0001535"
+        },
+        {
+          "epoch": "16",
+          "time": "17.2097",
+          "train/box_loss": "0.58154",
+          "train/cls_loss": "0.55555",
+          "train/dfl_loss": "1.04157",
+          "metrics/precision(B)": "0.99337",
+          "metrics/recall(B)": "0.83333",
+          "metrics/mAP50(B)": "0.97214",
+          "metrics/mAP50-95(B)": "0.8475",
+          "val/box_loss": "0.64893",
+          "val/cls_loss": "0.6227",
+          "val/dfl_loss": "1.14733",
+          "lr/pg0": "0.00012875",
+          "lr/pg1": "0.00012875",
+          "lr/pg2": "0.00012875"
+        },
+        {
+          "epoch": "17",
+          "time": "18.2556",
+          "train/box_loss": "0.52227",
+          "train/cls_loss": "0.58646",
+          "train/dfl_loss": "1.00133",
+          "metrics/precision(B)": "0.84562",
+          "metrics/recall(B)": "1",
+          "metrics/mAP50(B)": "0.97214",
+          "metrics/mAP50-95(B)": "0.85575",
+          "val/box_loss": "0.66041",
+          "val/cls_loss": "0.6147",
+          "val/dfl_loss": "1.1673",
+          "lr/pg0": "0.000104",
+          "lr/pg1": "0.000104",
+          "lr/pg2": "0.000104"
+        },
+        {
+          "epoch": "18",
+          "time": "19.2681",
+          "train/box_loss": "0.51764",
+          "train/cls_loss": "0.50358",
+          "train/dfl_loss": "1.0247",
+          "metrics/precision(B)": "1",
+          "metrics/recall(B)": "0.99822",
+          "metrics/mAP50(B)": "0.995",
+          "metrics/mAP50-95(B)": "0.8391",
+          "val/box_loss": "0.60587",
+          "val/cls_loss": "0.51975",
+          "val/dfl_loss": "1.11444",
+          "lr/pg0": "7.925e-05",
+          "lr/pg1": "7.925e-05",
+          "lr/pg2": "7.925e-05"
+        },
+        {
+          "epoch": "19",
+          "time": "20.3307",
+          "train/box_loss": "0.4284",
+          "train/cls_loss": "0.43367",
+          "train/dfl_loss": "0.89091",
+          "metrics/precision(B)": "0.9986",
+          "metrics/recall(B)": "1",
+          "metrics/mAP50(B)": "0.995",
+          "metrics/mAP50-95(B)": "0.87898",
+          "val/box_loss": "0.5519",
+          "val/cls_loss": "0.50024",
+          "val/dfl_loss": "1.068",
+          "lr/pg0": "5.45e-05",
+          "lr/pg1": "5.45e-05",
+          "lr/pg2": "5.45e-05"
+        },
+        {
+          "epoch": "20",
+          "time": "21.3807",
+          "train/box_loss": "0.45459",
+          "train/cls_loss": "0.4498",
+          "train/dfl_loss": "0.88419",
+          "metrics/precision(B)": "0.99528",
+          "metrics/recall(B)": "1",
+          "metrics/mAP50(B)": "0.995",
+          "metrics/mAP50-95(B)": "0.87898",
+          "val/box_loss": "0.52986",
+          "val/cls_loss": "0.51107",
+          "val/dfl_loss": "1.06712",
+          "lr/pg0": "2.975e-05",
+          "lr/pg1": "2.975e-05",
+          "lr/pg2": "2.975e-05"
+        }
+      ],
+      "peak_allocated": 461074944,
+      "report_hash": "b811e78ddac7c7eb3707e2613a2e6ea5937d7a44c566683aad78253b86202dac",
+      "resource_hash": "3e191b52cda60df66a7d6f2f54080ccd0e24039753a7c7e7b44aae70897993e4",
+      "min_sample_ram": 5.121
+    }
+  },
+  "profiles": {
+    "plant": {
+      "distance": {
+        "status": "OK",
+        "sha256": "89fcbb9ad3a24da0c7d100e64af28fda485f1d6dc5fe2521eae59cfa459a0e62",
+        "max_det": 8,
+        "first_ms": 1286.9296000062604,
+        "median_rest_ms": 9.150800004135817,
+        "classes": {
+          "PottedPlant": {
+            "tp": 15,
+            "fp": 15,
+            "fn": 10
+          }
+        },
+        "frames": {
+          "3293663": {
+            "group": "negative",
+            "image": "aa5d8e75301acfc9f3eb79ca0be7adaf711e8ce61c025ef6bf37d8c3b16898f6",
+            "detections": [],
+            "counts": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [],
+            "kept": [],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "53792359": {
+            "group": "negative",
+            "image": "2218e6b5aafb853c2f05fcc903bffd55adcb588e45ee0933fdf9661ea33d2294",
+            "detections": [],
+            "counts": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [],
+            "kept": [],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "63120353": {
+            "group": "negative",
+            "image": "daa60b42dd59a4ce36cd5365e34262d9daf38ae8a43ef71db924c3d0fa29656a",
+            "detections": [],
+            "counts": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [],
+            "kept": [],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "152755468": {
+            "group": "negative",
+            "image": "ee0b5e298e721542f71b5c5a37d3dd38d26d4f87a270b87f1f1937fcf801f18c",
+            "detections": [
+              [
+                "PottedPlant",
+                0.6457768082618713,
+                [
+                  77.23312377929688,
+                  61.31043243408203,
+                  439.74713134765625,
+                  493.8128967285156
+                ]
+              ],
+              [
+                "PottedPlant",
+                0.5118685364723206,
+                [
+                  20.43402099609375,
+                  55.27334213256836,
+                  371.0959167480469,
+                  397.4281921386719
+                ]
+              ]
+            ],
+            "counts": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 2,
+                "fn": 0
+              }
+            },
+            "gt": [],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 0
+              }
+            }
+          },
+          "10936336": {
+            "group": "negative",
+            "image": "f486943d1228b26ad8dab2c27b8ec309738c2f6c089f10d22ea0fa74e304c010",
+            "detections": [
+              [
+                "PottedPlant",
+                0.8785434365272522,
+                [
+                  4.3591718673706055,
+                  41.72919464111328,
+                  496.4797058105469,
+                  453.466552734375
+                ]
+              ],
+              [
+                "PottedPlant",
+                0.4096248149871826,
+                [
+                  18.95997428894043,
+                  14.722228050231934,
+                  496.1437683105469,
+                  348.86590576171875
+                ]
+              ]
+            ],
+            "counts": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 2,
+                "fn": 0
+              }
+            },
+            "gt": [],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 0
+              }
+            }
+          },
+          "17659012": {
+            "group": "negative",
+            "image": "2fd6f6655a2edc8992dc6928684f73f1bb7a89f640d8cfdd1a04dbb39dfca0b4",
+            "detections": [],
+            "counts": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [],
+            "kept": [],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "55351349": {
+            "group": "negative",
+            "image": "91ea356ea84a73e4e21e3f29a94b7434676bde7facf8da63c4a3282df99f3d59",
+            "detections": [
+              [
+                "PottedPlant",
+                0.9042506217956543,
+                [
+                  62.826812744140625,
+                  8.088238716125488,
+                  389.08575439453125,
+                  377.7745361328125
+                ]
+              ],
+              [
+                "PottedPlant",
+                0.6872273087501526,
+                [
+                  63.33332061767578,
+                  89.1534423828125,
+                  347.9146423339844,
+                  385.0
+                ]
+              ]
+            ],
+            "counts": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 2,
+                "fn": 0
+              }
+            },
+            "gt": [],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 0
+              }
+            }
+          },
+          "170597202": {
+            "group": "negative",
+            "image": "6aae12b478475c8358701335fe0e4755ffa62acfa6b0ac9a3942795c43aaa3b2",
+            "detections": [],
+            "counts": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [],
+            "kept": [],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "171342727": {
+            "group": "negative",
+            "image": "08640669775e1af6b5d39efedcccd161396d328e77e9936e35b9dd5b1cec262a",
+            "detections": [
+              [
+                "PottedPlant",
+                0.6843441724777222,
+                [
+                  41.368343353271484,
+                  302.3994140625,
+                  318.5343017578125,
+                  493.46343994140625
+                ]
+              ],
+              [
+                "PottedPlant",
+                0.41519424319267273,
+                [
+                  7.259894847869873,
+                  20.625064849853516,
+                  447.82818603515625,
+                  452.9069519042969
+                ]
+              ]
+            ],
+            "counts": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 2,
+                "fn": 0
+              }
+            },
+            "gt": [],
+            "kept": [
+              0,
+              1
+            ],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 2,
+                "fn": 0
+              }
+            }
+          },
+          "186138637": {
+            "group": "negative",
+            "image": "3409e4c9306cf8930a7b5d6599b26d85460dc60a2a4918fb9f25a1e99b6e453a",
+            "detections": [
+              [
+                "PottedPlant",
+                0.5657556653022766,
+                [
+                  29.912439346313477,
+                  61.66233444213867,
+                  452.5548095703125,
+                  582.5397338867188
+                ]
+              ]
+            ],
+            "counts": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 0
+              }
+            },
+            "gt": [],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 0
+              }
+            }
+          },
+          "27698663": {
+            "group": "positive",
+            "image": "96f636b79c74ced0f11b01b581ec5063cba99993b0c121553ac61f5c7dacfc57",
+            "detections": [
+              [
+                "PottedPlant",
+                0.4740919768810272,
+                [
+                  0.0,
+                  21.68461036682129,
+                  473.21221923828125,
+                  457.670166015625
+                ]
+              ],
+              [
+                "PottedPlant",
+                0.4631195068359375,
+                [
+                  119.88976287841797,
+                  454.0814208984375,
+                  309.498779296875,
+                  667.0
+                ]
+              ]
+            ],
+            "counts": {
+              "PottedPlant": {
+                "tp": 1,
+                "fp": 1,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "PottedPlant",
+                [
+                  0,
+                  8,
+                  491,
+                  658
+                ]
+              ]
+            ],
+            "kept": [
+              0,
+              1
+            ],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 1,
+                "fp": 1,
+                "fn": 0
+              }
+            }
+          },
+          "53929800": {
+            "group": "positive",
+            "image": "f82e2ecfb62fc59b8ecfa8bf4b9e1a7897a968c4bcfc481d502ca8614d81dc60",
+            "detections": [
+              [
+                "PottedPlant",
+                0.6051336526870728,
+                [
+                  256.3238525390625,
+                  145.1577911376953,
+                  315.98876953125,
+                  173.65452575683594
+                ]
+              ],
+              [
+                "PottedPlant",
+                0.5067339539527893,
+                [
+                  132.48849487304688,
+                  205.93832397460938,
+                  236.4605255126953,
+                  225.01568603515625
+                ]
+              ]
+            ],
+            "counts": {
+              "PottedPlant": {
+                "tp": 1,
+                "fp": 1,
+                "fn": 2
+              }
+            },
+            "gt": [
+              [
+                "PottedPlant",
+                [
+                  156,
+                  137,
+                  225,
+                  178
+                ]
+              ],
+              [
+                "PottedPlant",
+                [
+                  260,
+                  144,
+                  320,
+                  191
+                ]
+              ],
+              [
+                "PottedPlant",
+                [
+                  323,
+                  149,
+                  378,
+                  178
+                ]
+              ]
+            ],
+            "kept": [
+              0,
+              1
+            ],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 1,
+                "fp": 1,
+                "fn": 2
+              }
+            }
+          },
+          "108411548": {
+            "group": "positive",
+            "image": "611519fc5e34ddfc6bac9679d292b681073f3ea30cfa3d0831697ea5a46fb899",
+            "detections": [
+              [
+                "PottedPlant",
+                0.9861104488372803,
+                [
+                  115.80126190185547,
+                  90.53050231933594,
+                  288.81634521484375,
+                  178.98609924316406
+                ]
+              ],
+              [
+                "PottedPlant",
+                0.9242456555366516,
+                [
+                  349.25115966796875,
+                  244.904052734375,
+                  400.16546630859375,
+                  319.9168395996094
+                ]
+              ],
+              [
+                "PottedPlant",
+                0.7142143845558167,
+                [
+                  99.02291107177734,
+                  172.40399169921875,
+                  145.53158569335938,
+                  241.0904998779297
+                ]
+              ],
+              [
+                "PottedPlant",
+                0.7064590454101562,
+                [
+                  158.15773010253906,
+                  257.0840759277344,
+                  211.79843139648438,
+                  328.4125061035156
+                ]
+              ],
+              [
+                "PottedPlant",
+                0.6005839705467224,
+                [
+                  434.7716369628906,
+                  150.5203094482422,
+                  500.0,
+                  241.8999786376953
+                ]
+              ],
+              [
+                "PottedPlant",
+                0.44305628538131714,
+                [
+                  310.939453125,
+                  178.1535186767578,
+                  352.7915344238281,
+                  236.85659790039062
+                ]
+              ]
+            ],
+            "counts": {
+              "PottedPlant": {
+                "tp": 6,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "PottedPlant",
+                [
+                  120,
+                  83,
+                  285,
+                  174
+                ]
+              ],
+              [
+                "PottedPlant",
+                [
+                  98,
+                  175,
+                  145,
+                  239
+                ]
+              ],
+              [
+                "PottedPlant",
+                [
+                  311,
+                  181,
+                  352,
+                  238
+                ]
+              ],
+              [
+                "PottedPlant",
+                [
+                  435,
+                  171,
+                  481,
+                  240
+                ]
+              ],
+              [
+                "PottedPlant",
+                [
+                  158,
+                  256,
+                  210,
+                  325
+                ]
+              ],
+              [
+                "PottedPlant",
+                [
+                  347,
+                  244,
+                  402,
+                  319
+                ]
+              ]
+            ],
+            "kept": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 6,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "plant/commons-58925193": {
+            "group": "valid",
+            "image": "7022715966dec5e0132c671b582eb740859488051a36bd4834fa5d1aab239ee8",
+            "detections": [],
+            "counts": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 2
+              }
+            },
+            "gt": [
+              [
+                "PottedPlant",
+                [
+                  154.00000000000003,
+                  159.000000019,
+                  188.0,
+                  219.000000111
+                ]
+              ],
+              [
+                "PottedPlant",
+                [
+                  266.99999999999994,
+                  197.000000096,
+                  298.0,
+                  225.000000064
+                ]
+              ]
+            ],
+            "kept": [],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 2
+              }
+            }
+          },
+          "plant/commons-9737865": {
+            "group": "valid",
+            "image": "a023ff28f347637d476a4daf72bf68d6567a8357e63b20ad68ecc0cfc6e456ac",
+            "detections": [],
+            "counts": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 2
+              }
+            },
+            "gt": [
+              [
+                "PottedPlant",
+                [
+                  8.999999999999998,
+                  205.0000001775,
+                  34.0,
+                  264.0000000825
+                ]
+              ],
+              [
+                "PottedPlant",
+                [
+                  169.0,
+                  208.9999999065,
+                  231.0,
+                  359.9999997495
+                ]
+              ]
+            ],
+            "kept": [],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 2
+              }
+            }
+          },
+          "plant/coco-404484": {
+            "group": "valid",
+            "image": "2bb53bad0d62a5c61dec1cc61a5fa1761bfc953aaaad16db9fd8ca9609e07a73",
+            "detections": [],
+            "counts": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1
+              }
+            },
+            "gt": [
+              [
+                "PottedPlant",
+                [
+                  206.0,
+                  74.00000003999999,
+                  311.0,
+                  153.99999995999997
+                ]
+              ]
+            ],
+            "kept": [],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1
+              }
+            }
+          },
+          "plant/commons-116617715": {
+            "group": "valid",
+            "image": "7afcab7cc50599b10975d5e8285468bfee83873efe5eea8e673d4e0f26c04ed6",
+            "detections": [],
+            "counts": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1
+              }
+            },
+            "gt": [
+              [
+                "PottedPlant",
+                [
+                  161.99999999999997,
+                  153.9999999375,
+                  189.0,
+                  188.0000000625
+                ]
+              ]
+            ],
+            "kept": [],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1
+              }
+            }
+          },
+          "plant/commons-16521592": {
+            "group": "valid",
+            "image": "255d56b6e20f2400476cadc679e19f2065693973faa355b6824c7b82ebf7a490",
+            "detections": [
+              [
+                "PottedPlant",
+                0.5811533331871033,
+                [
+                  180.95852661132812,
+                  30.54203987121582,
+                  255.3922882080078,
+                  148.0121307373047
+                ]
+              ],
+              [
+                "PottedPlant",
+                0.5066476464271545,
+                [
+                  342.010986328125,
+                  65.39582824707031,
+                  389.69561767578125,
+                  147.30271911621094
+                ]
+              ]
+            ],
+            "counts": {
+              "PottedPlant": {
+                "tp": 1,
+                "fp": 1,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "PottedPlant",
+                [
+                  176.0,
+                  36.99999993749999,
+                  252.0,
+                  125.9999998125
+                ]
+              ]
+            ],
+            "kept": [
+              0,
+              1
+            ],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 1,
+                "fp": 1,
+                "fn": 0
+              }
+            }
+          },
+          "plant/commons-30320997": {
+            "group": "valid",
+            "image": "18f9a3fa0002a85ba2357cf5c9499e030e55d159a6a49dc86074a9af72e13f9a",
+            "detections": [
+              [
+                "PottedPlant",
+                0.5000958442687988,
+                [
+                  204.80300903320312,
+                  0.14096498489379883,
+                  286.0128173828125,
+                  60.41572189331055
+                ]
+              ]
+            ],
+            "counts": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 2
+              }
+            },
+            "gt": [
+              [
+                "PottedPlant",
+                [
+                  213.0,
+                  110.0000000625,
+                  236.00000000000003,
+                  129.9999999375
+                ]
+              ],
+              [
+                "PottedPlant",
+                [
+                  264.0,
+                  105.00000000000001,
+                  287.00000000000006,
+                  129.0
+                ]
+              ]
+            ],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 2
+              }
+            }
+          },
+          "plant/f6c96385814bff1b": {
+            "group": "valid",
+            "image": "b357e7f17134fea1ef600b721d7a34a610628d7300d73ab1c036cbd86212de2f",
+            "detections": [
+              [
+                "PottedPlant",
+                0.9137150049209595,
+                [
+                  144.7388458251953,
+                  0.0,
+                  738.3392944335938,
+                  952.1808471679688
+                ]
+              ]
+            ],
+            "counts": {
+              "PottedPlant": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "PottedPlant",
+                [
+                  187.73333350399997,
+                  25.600000000000023,
+                  746.6666664960001,
+                  985.6
+                ]
+              ]
+            ],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "plant/coco-571804": {
+            "group": "valid",
+            "image": "a0346dacab34e81d781d8012ec50b4f114c713630ee1a956fce60f76897d620f",
+            "detections": [
+              [
+                "PottedPlant",
+                0.4486331343650818,
+                [
+                  456.60919189453125,
+                  266.405517578125,
+                  559.6538696289062,
+                  337.6243896484375
+                ]
+              ],
+              [
+                "PottedPlant",
+                0.4257810115814209,
+                [
+                  349.1943359375,
+                  265.4810485839844,
+                  447.22637939453125,
+                  331.4120788574219
+                ]
+              ]
+            ],
+            "counts": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 2,
+                "fn": 0
+              }
+            },
+            "gt": [],
+            "kept": [
+              0,
+              1
+            ],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 2,
+                "fn": 0
+              }
+            }
+          },
+          "plant/commons-11018859": {
+            "group": "valid",
+            "image": "1218ee20c09b7487fae7f795bfa6cebc40b9ef1d4278b81b01fa015f80692855",
+            "detections": [
+              [
+                "PottedPlant",
+                0.6295782923698425,
+                [
+                  425.8043212890625,
+                  119.31475830078125,
+                  463.9608459472656,
+                  194.5845184326172
+                ]
+              ],
+              [
+                "PottedPlant",
+                0.5255099534988403,
+                [
+                  175.42312622070312,
+                  114.92652893066406,
+                  211.89935302734375,
+                  192.0992431640625
+                ]
+              ]
+            ],
+            "counts": {
+              "PottedPlant": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "PottedPlant",
+                [
+                  174.00000000000003,
+                  113.00000005350002,
+                  225.0,
+                  203.9999999625
+                ]
+              ],
+              [
+                "PottedPlant",
+                [
+                  426.0,
+                  111.999999888,
+                  468.0,
+                  207.99999979199998
+                ]
+              ]
+            ],
+            "kept": [
+              0,
+              1
+            ],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "plant/commons-3205067": {
+            "group": "valid",
+            "image": "c618aa99ce15c21a9c189cf90e8ec24a587c8411738e8087735db8bc6ecb8a11",
+            "detections": [
+              [
+                "PottedPlant",
+                0.9903456568717957,
+                [
+                  539.8357543945312,
+                  340.9251403808594,
+                  820.4811401367188,
+                  593.2510986328125
+                ]
+              ],
+              [
+                "PottedPlant",
+                0.9585216045379639,
+                [
+                  263.45941162109375,
+                  363.20233154296875,
+                  466.52392578125,
+                  610.1053466796875
+                ]
+              ]
+            ],
+            "counts": {
+              "PottedPlant": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "PottedPlant",
+                [
+                  261.99999984,
+                  321.0000004799999,
+                  503.99999951999996,
+                  614.00000016
+                ]
+              ],
+              [
+                "PottedPlant",
+                [
+                  525.99999984,
+                  345.99999996,
+                  818.99999952,
+                  596.9999998799999
+                ]
+              ]
+            ],
+            "kept": [
+              0,
+              1
+            ],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "plant/eccb080e57b2aac5": {
+            "group": "valid",
+            "image": "176a555fd0c55c7908d2d495603800daeae5d6e0e98c87f79fcbd8ede3792859",
+            "detections": [
+              [
+                "PottedPlant",
+                0.9833934903144836,
+                [
+                  122.76958465576172,
+                  233.85118103027344,
+                  352.1997985839844,
+                  453.5560607910156
+                ]
+              ]
+            ],
+            "counts": {
+              "PottedPlant": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "PottedPlant",
+                [
+                  102.4,
+                  227.73584914000003,
+                  345.6,
+                  452.26415086
+                ]
+              ]
+            ],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          }
+        },
+        "summary": {
+          "valid": {
+            "counts": {
+              "tp": 7,
+              "fp": 4,
+              "fn": 8
+            },
+            "filtered": {
+              "tp": 7,
+              "fp": 4,
+              "fn": 8
+            }
+          },
+          "negative": {
+            "counts": {
+              "tp": 0,
+              "fp": 9,
+              "fn": 0
+            },
+            "filtered": {
+              "tp": 0,
+              "fp": 6,
+              "fn": 0
+            }
+          },
+          "positive": {
+            "counts": {
+              "tp": 8,
+              "fp": 2,
+              "fn": 2
+            },
+            "filtered": {
+              "tp": 8,
+              "fp": 2,
+              "fn": 2
+            }
+          }
+        }
+      },
+      "confusers": {
+        "status": "OK",
+        "sha256": "57ee2a816bd820885ba8ea8d99683630879efa9ccb91bd503a7e1204cc2e1b8c",
+        "max_det": 8,
+        "first_ms": 71.81860000127926,
+        "median_rest_ms": 8.018300002731849,
+        "classes": {
+          "PottedPlant": {
+            "tp": 16,
+            "fp": 4,
+            "fn": 9
+          }
+        },
+        "frames": {
+          "3293663": {
+            "group": "negative",
+            "image": "aa5d8e75301acfc9f3eb79ca0be7adaf711e8ce61c025ef6bf37d8c3b16898f6",
+            "detections": [],
+            "counts": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [],
+            "kept": [],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "53792359": {
+            "group": "negative",
+            "image": "2218e6b5aafb853c2f05fcc903bffd55adcb588e45ee0933fdf9661ea33d2294",
+            "detections": [],
+            "counts": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [],
+            "kept": [],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "63120353": {
+            "group": "negative",
+            "image": "daa60b42dd59a4ce36cd5365e34262d9daf38ae8a43ef71db924c3d0fa29656a",
+            "detections": [],
+            "counts": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [],
+            "kept": [],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "152755468": {
+            "group": "negative",
+            "image": "ee0b5e298e721542f71b5c5a37d3dd38d26d4f87a270b87f1f1937fcf801f18c",
+            "detections": [],
+            "counts": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [],
+            "kept": [],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "10936336": {
+            "group": "negative",
+            "image": "f486943d1228b26ad8dab2c27b8ec309738c2f6c089f10d22ea0fa74e304c010",
+            "detections": [],
+            "counts": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [],
+            "kept": [],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "17659012": {
+            "group": "negative",
+            "image": "2fd6f6655a2edc8992dc6928684f73f1bb7a89f640d8cfdd1a04dbb39dfca0b4",
+            "detections": [],
+            "counts": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [],
+            "kept": [],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "55351349": {
+            "group": "negative",
+            "image": "91ea356ea84a73e4e21e3f29a94b7434676bde7facf8da63c4a3282df99f3d59",
+            "detections": [],
+            "counts": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [],
+            "kept": [],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "170597202": {
+            "group": "negative",
+            "image": "6aae12b478475c8358701335fe0e4755ffa62acfa6b0ac9a3942795c43aaa3b2",
+            "detections": [],
+            "counts": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [],
+            "kept": [],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "171342727": {
+            "group": "negative",
+            "image": "08640669775e1af6b5d39efedcccd161396d328e77e9936e35b9dd5b1cec262a",
+            "detections": [],
+            "counts": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [],
+            "kept": [],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "186138637": {
+            "group": "negative",
+            "image": "3409e4c9306cf8930a7b5d6599b26d85460dc60a2a4918fb9f25a1e99b6e453a",
+            "detections": [],
+            "counts": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [],
+            "kept": [],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "27698663": {
+            "group": "positive",
+            "image": "96f636b79c74ced0f11b01b581ec5063cba99993b0c121553ac61f5c7dacfc57",
+            "detections": [],
+            "counts": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1
+              }
+            },
+            "gt": [
+              [
+                "PottedPlant",
+                [
+                  0,
+                  8,
+                  491,
+                  658
+                ]
+              ]
+            ],
+            "kept": [],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1
+              }
+            }
+          },
+          "53929800": {
+            "group": "positive",
+            "image": "f82e2ecfb62fc59b8ecfa8bf4b9e1a7897a968c4bcfc481d502ca8614d81dc60",
+            "detections": [
+              [
+                "PottedPlant",
+                0.886472225189209,
+                [
+                  258.0614929199219,
+                  145.3957977294922,
+                  317.0884704589844,
+                  176.3921661376953
+                ]
+              ],
+              [
+                "PottedPlant",
+                0.7902889251708984,
+                [
+                  321.7418518066406,
+                  144.40684509277344,
+                  381.9237365722656,
+                  178.4940948486328
+                ]
+              ],
+              [
+                "PottedPlant",
+                0.6073441505432129,
+                [
+                  155.91815185546875,
+                  144.01553344726562,
+                  228.13723754882812,
+                  175.95164489746094
+                ]
+              ]
+            ],
+            "counts": {
+              "PottedPlant": {
+                "tp": 3,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "PottedPlant",
+                [
+                  156,
+                  137,
+                  225,
+                  178
+                ]
+              ],
+              [
+                "PottedPlant",
+                [
+                  260,
+                  144,
+                  320,
+                  191
+                ]
+              ],
+              [
+                "PottedPlant",
+                [
+                  323,
+                  149,
+                  378,
+                  178
+                ]
+              ]
+            ],
+            "kept": [
+              0,
+              1,
+              2
+            ],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 3,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "108411548": {
+            "group": "positive",
+            "image": "611519fc5e34ddfc6bac9679d292b681073f3ea30cfa3d0831697ea5a46fb899",
+            "detections": [
+              [
+                "PottedPlant",
+                0.9550378322601318,
+                [
+                  350.8905029296875,
+                  246.66494750976562,
+                  400.166748046875,
+                  316.7287292480469
+                ]
+              ],
+              [
+                "PottedPlant",
+                0.953413188457489,
+                [
+                  98.47435760498047,
+                  172.82345581054688,
+                  145.57818603515625,
+                  238.3827667236328
+                ]
+              ],
+              [
+                "PottedPlant",
+                0.9398317933082581,
+                [
+                  310.3201904296875,
+                  180.60032653808594,
+                  353.2315673828125,
+                  236.23377990722656
+                ]
+              ],
+              [
+                "PottedPlant",
+                0.9351577162742615,
+                [
+                  159.44052124023438,
+                  256.6845397949219,
+                  212.58444213867188,
+                  326.9635314941406
+                ]
+              ],
+              [
+                "PottedPlant",
+                0.9323480725288391,
+                [
+                  435.31298828125,
+                  150.80093383789062,
+                  486.34332275390625,
+                  239.6136474609375
+                ]
+              ],
+              [
+                "PottedPlant",
+                0.7982416152954102,
+                [
+                  119.04745483398438,
+                  80.2955093383789,
+                  289.25213623046875,
+                  181.50570678710938
+                ]
+              ]
+            ],
+            "counts": {
+              "PottedPlant": {
+                "tp": 6,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "PottedPlant",
+                [
+                  120,
+                  83,
+                  285,
+                  174
+                ]
+              ],
+              [
+                "PottedPlant",
+                [
+                  98,
+                  175,
+                  145,
+                  239
+                ]
+              ],
+              [
+                "PottedPlant",
+                [
+                  311,
+                  181,
+                  352,
+                  238
+                ]
+              ],
+              [
+                "PottedPlant",
+                [
+                  435,
+                  171,
+                  481,
+                  240
+                ]
+              ],
+              [
+                "PottedPlant",
+                [
+                  158,
+                  256,
+                  210,
+                  325
+                ]
+              ],
+              [
+                "PottedPlant",
+                [
+                  347,
+                  244,
+                  402,
+                  319
+                ]
+              ]
+            ],
+            "kept": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 6,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "plant/commons-58925193": {
+            "group": "valid",
+            "image": "7022715966dec5e0132c671b582eb740859488051a36bd4834fa5d1aab239ee8",
+            "detections": [],
+            "counts": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 2
+              }
+            },
+            "gt": [
+              [
+                "PottedPlant",
+                [
+                  154.00000000000003,
+                  159.000000019,
+                  188.0,
+                  219.000000111
+                ]
+              ],
+              [
+                "PottedPlant",
+                [
+                  266.99999999999994,
+                  197.000000096,
+                  298.0,
+                  225.000000064
+                ]
+              ]
+            ],
+            "kept": [],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 2
+              }
+            }
+          },
+          "plant/commons-9737865": {
+            "group": "valid",
+            "image": "a023ff28f347637d476a4daf72bf68d6567a8357e63b20ad68ecc0cfc6e456ac",
+            "detections": [],
+            "counts": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 2
+              }
+            },
+            "gt": [
+              [
+                "PottedPlant",
+                [
+                  8.999999999999998,
+                  205.0000001775,
+                  34.0,
+                  264.0000000825
+                ]
+              ],
+              [
+                "PottedPlant",
+                [
+                  169.0,
+                  208.9999999065,
+                  231.0,
+                  359.9999997495
+                ]
+              ]
+            ],
+            "kept": [],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 2
+              }
+            }
+          },
+          "plant/coco-404484": {
+            "group": "valid",
+            "image": "2bb53bad0d62a5c61dec1cc61a5fa1761bfc953aaaad16db9fd8ca9609e07a73",
+            "detections": [],
+            "counts": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1
+              }
+            },
+            "gt": [
+              [
+                "PottedPlant",
+                [
+                  206.0,
+                  74.00000003999999,
+                  311.0,
+                  153.99999995999997
+                ]
+              ]
+            ],
+            "kept": [],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1
+              }
+            }
+          },
+          "plant/commons-116617715": {
+            "group": "valid",
+            "image": "7afcab7cc50599b10975d5e8285468bfee83873efe5eea8e673d4e0f26c04ed6",
+            "detections": [
+              [
+                "PottedPlant",
+                0.6291857361793518,
+                [
+                  273.1907958984375,
+                  185.1287841796875,
+                  310.0751953125,
+                  220.55868530273438
+                ]
+              ]
+            ],
+            "counts": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 1
+              }
+            },
+            "gt": [
+              [
+                "PottedPlant",
+                [
+                  161.99999999999997,
+                  153.9999999375,
+                  189.0,
+                  188.0000000625
+                ]
+              ]
+            ],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 1
+              }
+            }
+          },
+          "plant/commons-16521592": {
+            "group": "valid",
+            "image": "255d56b6e20f2400476cadc679e19f2065693973faa355b6824c7b82ebf7a490",
+            "detections": [
+              [
+                "PottedPlant",
+                0.9549933671951294,
+                [
+                  345.0055236816406,
+                  65.5409927368164,
+                  392.205322265625,
+                  147.52818298339844
+                ]
+              ],
+              [
+                "PottedPlant",
+                0.6487908959388733,
+                [
+                  181.0973663330078,
+                  28.347837448120117,
+                  253.63946533203125,
+                  143.17742919921875
+                ]
+              ]
+            ],
+            "counts": {
+              "PottedPlant": {
+                "tp": 1,
+                "fp": 1,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "PottedPlant",
+                [
+                  176.0,
+                  36.99999993749999,
+                  252.0,
+                  125.9999998125
+                ]
+              ]
+            ],
+            "kept": [
+              0,
+              1
+            ],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 1,
+                "fp": 1,
+                "fn": 0
+              }
+            }
+          },
+          "plant/commons-30320997": {
+            "group": "valid",
+            "image": "18f9a3fa0002a85ba2357cf5c9499e030e55d159a6a49dc86074a9af72e13f9a",
+            "detections": [
+              [
+                "PottedPlant",
+                0.629503071308136,
+                [
+                  205.6652069091797,
+                  0.0,
+                  286.277099609375,
+                  53.3430290222168
+                ]
+              ],
+              [
+                "PottedPlant",
+                0.4598493278026581,
+                [
+                  211.5592498779297,
+                  94.91424560546875,
+                  239.64895629882812,
+                  129.40115356445312
+                ]
+              ]
+            ],
+            "counts": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 2,
+                "fn": 2
+              }
+            },
+            "gt": [
+              [
+                "PottedPlant",
+                [
+                  213.0,
+                  110.0000000625,
+                  236.00000000000003,
+                  129.9999999375
+                ]
+              ],
+              [
+                "PottedPlant",
+                [
+                  264.0,
+                  105.00000000000001,
+                  287.00000000000006,
+                  129.0
+                ]
+              ]
+            ],
+            "kept": [
+              0,
+              1
+            ],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 2,
+                "fn": 2
+              }
+            }
+          },
+          "plant/f6c96385814bff1b": {
+            "group": "valid",
+            "image": "b357e7f17134fea1ef600b721d7a34a610628d7300d73ab1c036cbd86212de2f",
+            "detections": [
+              [
+                "PottedPlant",
+                0.7318659424781799,
+                [
+                  128.2261962890625,
+                  28.474609375,
+                  711.5093994140625,
+                  1024.0
+                ]
+              ]
+            ],
+            "counts": {
+              "PottedPlant": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "PottedPlant",
+                [
+                  187.73333350399997,
+                  25.600000000000023,
+                  746.6666664960001,
+                  985.6
+                ]
+              ]
+            ],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "plant/coco-571804": {
+            "group": "valid",
+            "image": "a0346dacab34e81d781d8012ec50b4f114c713630ee1a956fce60f76897d620f",
+            "detections": [],
+            "counts": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [],
+            "kept": [],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "plant/commons-11018859": {
+            "group": "valid",
+            "image": "1218ee20c09b7487fae7f795bfa6cebc40b9ef1d4278b81b01fa015f80692855",
+            "detections": [
+              [
+                "PottedPlant",
+                0.6577183604240417,
+                [
+                  173.78866577148438,
+                  115.74199676513672,
+                  212.98193359375,
+                  205.02438354492188
+                ]
+              ],
+              [
+                "PottedPlant",
+                0.5199905037879944,
+                [
+                  424.473388671875,
+                  119.59783935546875,
+                  466.3282470703125,
+                  186.541259765625
+                ]
+              ]
+            ],
+            "counts": {
+              "PottedPlant": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "PottedPlant",
+                [
+                  174.00000000000003,
+                  113.00000005350002,
+                  225.0,
+                  203.9999999625
+                ]
+              ],
+              [
+                "PottedPlant",
+                [
+                  426.0,
+                  111.999999888,
+                  468.0,
+                  207.99999979199998
+                ]
+              ]
+            ],
+            "kept": [
+              0,
+              1
+            ],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "plant/commons-3205067": {
+            "group": "valid",
+            "image": "c618aa99ce15c21a9c189cf90e8ec24a587c8411738e8087735db8bc6ecb8a11",
+            "detections": [
+              [
+                "PottedPlant",
+                0.9270550608634949,
+                [
+                  264.04730224609375,
+                  381.81475830078125,
+                  455.650634765625,
+                  612.00048828125
+                ]
+              ],
+              [
+                "PottedPlant",
+                0.5641592144966125,
+                [
+                  528.8544921875,
+                  341.942138671875,
+                  823.7708129882812,
+                  590.14453125
+                ]
+              ]
+            ],
+            "counts": {
+              "PottedPlant": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "PottedPlant",
+                [
+                  261.99999984,
+                  321.0000004799999,
+                  503.99999951999996,
+                  614.00000016
+                ]
+              ],
+              [
+                "PottedPlant",
+                [
+                  525.99999984,
+                  345.99999996,
+                  818.99999952,
+                  596.9999998799999
+                ]
+              ]
+            ],
+            "kept": [
+              0,
+              1
+            ],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "plant/eccb080e57b2aac5": {
+            "group": "valid",
+            "image": "176a555fd0c55c7908d2d495603800daeae5d6e0e98c87f79fcbd8ede3792859",
+            "detections": [
+              [
+                "PottedPlant",
+                0.8097673058509827,
+                [
+                  141.4822540283203,
+                  226.1747589111328,
+                  344.90814208984375,
+                  456.3044128417969
+                ]
+              ]
+            ],
+            "counts": {
+              "PottedPlant": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "PottedPlant",
+                [
+                  102.4,
+                  227.73584914000003,
+                  345.6,
+                  452.26415086
+                ]
+              ]
+            ],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          }
+        },
+        "summary": {
+          "valid": {
+            "counts": {
+              "tp": 7,
+              "fp": 4,
+              "fn": 8
+            },
+            "filtered": {
+              "tp": 7,
+              "fp": 4,
+              "fn": 8
+            }
+          },
+          "negative": {
+            "counts": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "filtered": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "positive": {
+            "counts": {
+              "tp": 9,
+              "fp": 0,
+              "fn": 1
+            },
+            "filtered": {
+              "tp": 9,
+              "fp": 0,
+              "fn": 1
+            }
+          }
+        }
+      }
+    },
+    "tree": {
+      "distance": {
+        "status": "OK",
+        "sha256": "91dda3c45505362971c6dcdd79eb844021ff365453e18ac8fee7bdfb2471edbe",
+        "max_det": 8,
+        "first_ms": 75.53570000163745,
+        "median_rest_ms": 8.660949999466538,
+        "classes": {
+          "Tree": {
+            "tp": 12,
+            "fp": 4,
+            "fn": 0
+          }
+        },
+        "frames": {
+          "201644449": {
+            "group": "negative",
+            "image": "eddafb0dc5f538f90194068fd537bfb7483fde4b995ce93333216ac5bcd602cd",
+            "detections": [],
+            "counts": {
+              "Tree": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [],
+            "kept": [],
+            "filtered": {
+              "Tree": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "34693795": {
+            "group": "negative",
+            "image": "0e40656533907429d2692cd4243373fe5b62792e2a6ef797e78cf5202a05dabe",
+            "detections": [
+              [
+                "Tree",
+                0.7868744730949402,
+                [
+                  231.40077209472656,
+                  31.127235412597656,
+                  302.2782287597656,
+                  119.5961685180664
+                ]
+              ]
+            ],
+            "counts": {
+              "Tree": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 0
+              }
+            },
+            "gt": [],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "Tree": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 0
+              }
+            }
+          },
+          "31402471": {
+            "group": "negative",
+            "image": "10ea85fac08ec293d095325c1ee0bfb8e028d2041f7dc72a2a571bb70441e92f",
+            "detections": [],
+            "counts": {
+              "Tree": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [],
+            "kept": [],
+            "filtered": {
+              "Tree": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "34656581": {
+            "group": "negative",
+            "image": "676362b0d0ca6a0de8659ab4f2aed0d657d79b2273cdf87cd3a1031fff1b627b",
+            "detections": [],
+            "counts": {
+              "Tree": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [],
+            "kept": [],
+            "filtered": {
+              "Tree": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "58060664": {
+            "group": "negative",
+            "image": "21b4e7411e79082786d80d3a203ecfd9014a8ddffdb053ff03d2d1ef307e229f",
+            "detections": [],
+            "counts": {
+              "Tree": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [],
+            "kept": [],
+            "filtered": {
+              "Tree": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "22394531": {
+            "group": "positive",
+            "image": "988b0acc5dea3686cd0ab39d151551b6fed49d508d87c30973228baae1554489",
+            "detections": [
+              [
+                "Tree",
+                0.8304891586303711,
+                [
+                  24.70574378967285,
+                  126.86432647705078,
+                  318.94744873046875,
+                  282.7286071777344
+                ]
+              ]
+            ],
+            "counts": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "Tree",
+                [
+                  12,
+                  127,
+                  318,
+                  282
+                ]
+              ]
+            ],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "72651635": {
+            "group": "positive",
+            "image": "39d397fb28dfd89da8c56835dc59c8ca8c39b9cf0c09c7aa8da84b489dfcd706",
+            "detections": [
+              [
+                "Tree",
+                0.9393230080604553,
+                [
+                  116.09693908691406,
+                  213.4664764404297,
+                  403.30206298828125,
+                  406.6875305175781
+                ]
+              ]
+            ],
+            "counts": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "Tree",
+                [
+                  113,
+                  210,
+                  402,
+                  406
+                ]
+              ]
+            ],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "73130999": {
+            "group": "positive",
+            "image": "ebb3ba3840eabaa35347fd919771e6a51811934fdf0cb5caab6d8ba54e64e9de",
+            "detections": [
+              [
+                "Tree",
+                0.93428635597229,
+                [
+                  64.63504028320312,
+                  8.963062286376953,
+                  430.1940002441406,
+                  310.7098388671875
+                ]
+              ],
+              [
+                "Tree",
+                0.6354694366455078,
+                [
+                  435.41375732421875,
+                  263.7844543457031,
+                  445.6048889160156,
+                  278.06756591796875
+                ]
+              ]
+            ],
+            "counts": {
+              "Tree": {
+                "tp": 1,
+                "fp": 1,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "Tree",
+                [
+                  67,
+                  16,
+                  441,
+                  308
+                ]
+              ]
+            ],
+            "kept": [
+              0,
+              1
+            ],
+            "filtered": {
+              "Tree": {
+                "tp": 1,
+                "fp": 1,
+                "fn": 0
+              }
+            }
+          },
+          "134557570": {
+            "group": "positive",
+            "image": "a7a9f5bdf6cf071bf470706e5197214f3034ecd0f95d3cc01d7c099fb57dc895",
+            "detections": [
+              [
+                "Tree",
+                0.9107186198234558,
+                [
+                  34.93960952758789,
+                  35.35704803466797,
+                  375.0830078125,
+                  339.2356262207031
+                ]
+              ]
+            ],
+            "counts": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "Tree",
+                [
+                  37,
+                  9,
+                  361,
+                  340
+                ]
+              ]
+            ],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "162341111": {
+            "group": "positive",
+            "image": "be34ae52852f0c929508853811ba8ab622226330fd4181f1c024b13e15972012",
+            "detections": [
+              [
+                "Tree",
+                0.6300182938575745,
+                [
+                  267.5482177734375,
+                  425.80291748046875,
+                  323.77349853515625,
+                  472.7513732910156
+                ]
+              ]
+            ],
+            "counts": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "Tree",
+                [
+                  268,
+                  427,
+                  323,
+                  473
+                ]
+              ]
+            ],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "178839972": {
+            "group": "positive",
+            "image": "d2180cc71bc278945380cbcbd9878bf8e55df50e3faf875c64f91ce944984bc0",
+            "detections": [
+              [
+                "Tree",
+                0.8857905864715576,
+                [
+                  12.164163589477539,
+                  9.286046028137207,
+                  476.90325927734375,
+                  354.7892761230469
+                ]
+              ]
+            ],
+            "counts": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "Tree",
+                [
+                  8,
+                  16,
+                  500,
+                  358
+                ]
+              ]
+            ],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "tree/commons-9002176": {
+            "group": "valid",
+            "image": "55d2aa2f04645932df0ca3a19e0291847a4fab8195ef2725109f827378030deb",
+            "detections": [
+              [
+                "Tree",
+                0.6388757824897766,
+                [
+                  0.0,
+                  9.98252010345459,
+                  494.2315979003906,
+                  667.0
+                ]
+              ]
+            ],
+            "counts": {
+              "Tree": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 0
+              }
+            },
+            "gt": [],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "Tree": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 0
+              }
+            }
+          },
+          "tree/commons-34656434": {
+            "group": "valid",
+            "image": "d92e350647f58e9eefd51445006c3e355e57b7fbfe518ef847c2004ce26bcbea",
+            "detections": [
+              [
+                "Tree",
+                0.8330893516540527,
+                [
+                  35.28425216674805,
+                  35.551517486572266,
+                  800.3370971679688,
+                  885.3688354492188
+                ]
+              ],
+              [
+                "Tree",
+                0.5237387418746948,
+                [
+                  816.1534423828125,
+                  672.6502075195312,
+                  950.652587890625,
+                  839.1915893554688
+                ]
+              ]
+            ],
+            "counts": {
+              "Tree": {
+                "tp": 1,
+                "fp": 1,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "Tree",
+                [
+                  11.999999520000024,
+                  43.99999974000004,
+                  843.99999984,
+                  1031.99999994
+                ]
+              ]
+            ],
+            "kept": [
+              0,
+              1
+            ],
+            "filtered": {
+              "Tree": {
+                "tp": 1,
+                "fp": 1,
+                "fn": 0
+              }
+            }
+          },
+          "tree/commons-40489878": {
+            "group": "valid",
+            "image": "2e7e796afdb11973dbe8036e64a69d3cae481cf5606529d560ca85fa09edf6f5",
+            "detections": [],
+            "counts": {
+              "Tree": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [],
+            "kept": [],
+            "filtered": {
+              "Tree": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "tree/commons-51299314": {
+            "group": "valid",
+            "image": "8641865ee0fd57597f568b392ec379954ce5f99f6640672890bf53e8afb6db2b",
+            "detections": [
+              [
+                "Tree",
+                0.9109852313995361,
+                [
+                  61.120418548583984,
+                  527.9049072265625,
+                  933.871337890625,
+                  1261.1407470703125
+                ]
+              ]
+            ],
+            "counts": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "Tree",
+                [
+                  42.00000047999994,
+                  496.00000008,
+                  920.0000001599999,
+                  1281.9999996000001
+                ]
+              ]
+            ],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "tree/commons-80958368": {
+            "group": "valid",
+            "image": "9388a390ee001b55eb1e4d8fc40c7e034584c3fe49042e33dcbc8d9e7f7e2035",
+            "detections": [
+              [
+                "Tree",
+                0.9752463698387146,
+                [
+                  408.2420654296875,
+                  92.77445983886719,
+                  891.1257934570312,
+                  588.3486938476562
+                ]
+              ]
+            ],
+            "counts": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "Tree",
+                [
+                  395.00000016,
+                  97.00000014600002,
+                  894.9999998400001,
+                  601.999999998
+                ]
+              ]
+            ],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "tree/commons-92956066": {
+            "group": "valid",
+            "image": "7a431186c345c4c76fe2d3b41cb2527ae3f0bece271c0b8983154dedead3437b",
+            "detections": [
+              [
+                "Tree",
+                0.9581230878829956,
+                [
+                  52.061153411865234,
+                  483.1405029296875,
+                  913.9974975585938,
+                  1203.3211669921875
+                ]
+              ]
+            ],
+            "counts": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "Tree",
+                [
+                  56.00000016000003,
+                  484.000000101,
+                  909.9999998400001,
+                  1216.000000711
+                ]
+              ]
+            ],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "tree/geo-3102594": {
+            "group": "valid",
+            "image": "af0656e65c65b730b134539940574196cd99b03c1f6cba698953ea0136771dd8",
+            "detections": [
+              [
+                "Tree",
+                0.8824558854103088,
+                [
+                  247.0662841796875,
+                  84.8035888671875,
+                  477.05999755859375,
+                  284.17559814453125
+                ]
+              ]
+            ],
+            "counts": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "Tree",
+                [
+                  244.0,
+                  82.00000007999999,
+                  474.0,
+                  288.00000024
+                ]
+              ]
+            ],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "tree/geo-8237866": {
+            "group": "valid",
+            "image": "dc7453ee81c2a229292e4225fc60df8acbaff02ed956bcac2c60aee611bd88a0",
+            "detections": [
+              [
+                "Tree",
+                0.8686286807060242,
+                [
+                  477.2290344238281,
+                  177.15756225585938,
+                  567.45263671875,
+                  270.6324157714844
+                ]
+              ]
+            ],
+            "counts": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "Tree",
+                [
+                  480.0,
+                  176.99999975999998,
+                  565.0,
+                  268.99999992
+                ]
+              ]
+            ],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          }
+        },
+        "summary": {
+          "valid": {
+            "counts": {
+              "tp": 6,
+              "fp": 2,
+              "fn": 0
+            },
+            "filtered": {
+              "tp": 6,
+              "fp": 2,
+              "fn": 0
+            }
+          },
+          "negative": {
+            "counts": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0
+            },
+            "filtered": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0
+            }
+          },
+          "positive": {
+            "counts": {
+              "tp": 6,
+              "fp": 1,
+              "fn": 0
+            },
+            "filtered": {
+              "tp": 6,
+              "fp": 1,
+              "fn": 0
+            }
+          }
+        },
+        "willow_sensitivity_only": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 0
+        }
+      },
+      "confusers": {
+        "status": "OK",
+        "sha256": "e5c3d3e1444d07a58bb3535901fc74a3eabf5c50d6611f15e88102d2f224e70d",
+        "max_det": 8,
+        "first_ms": 70.61340000655036,
+        "median_rest_ms": 8.831700004520826,
+        "classes": {
+          "Tree": {
+            "tp": 12,
+            "fp": 2,
+            "fn": 0
+          }
+        },
+        "frames": {
+          "201644449": {
+            "group": "negative",
+            "image": "eddafb0dc5f538f90194068fd537bfb7483fde4b995ce93333216ac5bcd602cd",
+            "detections": [],
+            "counts": {
+              "Tree": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [],
+            "kept": [],
+            "filtered": {
+              "Tree": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "34693795": {
+            "group": "negative",
+            "image": "0e40656533907429d2692cd4243373fe5b62792e2a6ef797e78cf5202a05dabe",
+            "detections": [],
+            "counts": {
+              "Tree": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [],
+            "kept": [],
+            "filtered": {
+              "Tree": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "31402471": {
+            "group": "negative",
+            "image": "10ea85fac08ec293d095325c1ee0bfb8e028d2041f7dc72a2a571bb70441e92f",
+            "detections": [],
+            "counts": {
+              "Tree": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [],
+            "kept": [],
+            "filtered": {
+              "Tree": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "34656581": {
+            "group": "negative",
+            "image": "676362b0d0ca6a0de8659ab4f2aed0d657d79b2273cdf87cd3a1031fff1b627b",
+            "detections": [],
+            "counts": {
+              "Tree": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [],
+            "kept": [],
+            "filtered": {
+              "Tree": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "58060664": {
+            "group": "negative",
+            "image": "21b4e7411e79082786d80d3a203ecfd9014a8ddffdb053ff03d2d1ef307e229f",
+            "detections": [],
+            "counts": {
+              "Tree": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [],
+            "kept": [],
+            "filtered": {
+              "Tree": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "22394531": {
+            "group": "positive",
+            "image": "988b0acc5dea3686cd0ab39d151551b6fed49d508d87c30973228baae1554489",
+            "detections": [
+              [
+                "Tree",
+                0.7039424777030945,
+                [
+                  28.49740982055664,
+                  126.16993713378906,
+                  319.27557373046875,
+                  279.7613525390625
+                ]
+              ]
+            ],
+            "counts": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "Tree",
+                [
+                  12,
+                  127,
+                  318,
+                  282
+                ]
+              ]
+            ],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "72651635": {
+            "group": "positive",
+            "image": "39d397fb28dfd89da8c56835dc59c8ca8c39b9cf0c09c7aa8da84b489dfcd706",
+            "detections": [
+              [
+                "Tree",
+                0.8026888370513916,
+                [
+                  113.10780334472656,
+                  212.63482666015625,
+                  397.4057922363281,
+                  407.5555114746094
+                ]
+              ]
+            ],
+            "counts": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "Tree",
+                [
+                  113,
+                  210,
+                  402,
+                  406
+                ]
+              ]
+            ],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "73130999": {
+            "group": "positive",
+            "image": "ebb3ba3840eabaa35347fd919771e6a51811934fdf0cb5caab6d8ba54e64e9de",
+            "detections": [
+              [
+                "Tree",
+                0.854362428188324,
+                [
+                  39.97107696533203,
+                  272.66998291015625,
+                  50.892234802246094,
+                  293.5093078613281
+                ]
+              ],
+              [
+                "Tree",
+                0.7710838317871094,
+                [
+                  67.5480728149414,
+                  13.444687843322754,
+                  435.6385192871094,
+                  310.8358459472656
+                ]
+              ],
+              [
+                "Tree",
+                0.42897799611091614,
+                [
+                  38.64897537231445,
+                  271.1781005859375,
+                  54.196475982666016,
+                  293.40557861328125
+                ]
+              ]
+            ],
+            "counts": {
+              "Tree": {
+                "tp": 1,
+                "fp": 2,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "Tree",
+                [
+                  67,
+                  16,
+                  441,
+                  308
+                ]
+              ]
+            ],
+            "kept": [
+              0,
+              1
+            ],
+            "filtered": {
+              "Tree": {
+                "tp": 1,
+                "fp": 1,
+                "fn": 0
+              }
+            }
+          },
+          "134557570": {
+            "group": "positive",
+            "image": "a7a9f5bdf6cf071bf470706e5197214f3034ecd0f95d3cc01d7c099fb57dc895",
+            "detections": [
+              [
+                "Tree",
+                0.6383324861526489,
+                [
+                  31.493806838989258,
+                  49.369956970214844,
+                  370.2227478027344,
+                  343.87774658203125
+                ]
+              ]
+            ],
+            "counts": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "Tree",
+                [
+                  37,
+                  9,
+                  361,
+                  340
+                ]
+              ]
+            ],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "162341111": {
+            "group": "positive",
+            "image": "be34ae52852f0c929508853811ba8ab622226330fd4181f1c024b13e15972012",
+            "detections": [
+              [
+                "Tree",
+                0.5944767594337463,
+                [
+                  268.5567626953125,
+                  424.8758239746094,
+                  324.2033996582031,
+                  472.623291015625
+                ]
+              ]
+            ],
+            "counts": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "Tree",
+                [
+                  268,
+                  427,
+                  323,
+                  473
+                ]
+              ]
+            ],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "178839972": {
+            "group": "positive",
+            "image": "d2180cc71bc278945380cbcbd9878bf8e55df50e3faf875c64f91ce944984bc0",
+            "detections": [
+              [
+                "Tree",
+                0.5558664798736572,
+                [
+                  8.556032180786133,
+                  10.033726692199707,
+                  448.2011413574219,
+                  357.1103210449219
+                ]
+              ]
+            ],
+            "counts": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "Tree",
+                [
+                  8,
+                  16,
+                  500,
+                  358
+                ]
+              ]
+            ],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "tree/commons-9002176": {
+            "group": "valid",
+            "image": "55d2aa2f04645932df0ca3a19e0291847a4fab8195ef2725109f827378030deb",
+            "detections": [],
+            "counts": {
+              "Tree": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [],
+            "kept": [],
+            "filtered": {
+              "Tree": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "tree/commons-34656434": {
+            "group": "valid",
+            "image": "d92e350647f58e9eefd51445006c3e355e57b7fbfe518ef847c2004ce26bcbea",
+            "detections": [
+              [
+                "Tree",
+                0.4560548961162567,
+                [
+                  35.549415588378906,
+                  44.162567138671875,
+                  845.1126098632812,
+                  927.4178466796875
+                ]
+              ]
+            ],
+            "counts": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "Tree",
+                [
+                  11.999999520000024,
+                  43.99999974000004,
+                  843.99999984,
+                  1031.99999994
+                ]
+              ]
+            ],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "tree/commons-40489878": {
+            "group": "valid",
+            "image": "2e7e796afdb11973dbe8036e64a69d3cae481cf5606529d560ca85fa09edf6f5",
+            "detections": [],
+            "counts": {
+              "Tree": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [],
+            "kept": [],
+            "filtered": {
+              "Tree": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "tree/commons-51299314": {
+            "group": "valid",
+            "image": "8641865ee0fd57597f568b392ec379954ce5f99f6640672890bf53e8afb6db2b",
+            "detections": [
+              [
+                "Tree",
+                0.8012166619300842,
+                [
+                  40.22042465209961,
+                  548.7230224609375,
+                  927.114501953125,
+                  1282.1392822265625
+                ]
+              ]
+            ],
+            "counts": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "Tree",
+                [
+                  42.00000047999994,
+                  496.00000008,
+                  920.0000001599999,
+                  1281.9999996000001
+                ]
+              ]
+            ],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "tree/commons-80958368": {
+            "group": "valid",
+            "image": "9388a390ee001b55eb1e4d8fc40c7e034584c3fe49042e33dcbc8d9e7f7e2035",
+            "detections": [
+              [
+                "Tree",
+                0.850034236907959,
+                [
+                  403.4079895019531,
+                  96.25199890136719,
+                  878.2979736328125,
+                  596.2255249023438
+                ]
+              ]
+            ],
+            "counts": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "Tree",
+                [
+                  395.00000016,
+                  97.00000014600002,
+                  894.9999998400001,
+                  601.999999998
+                ]
+              ]
+            ],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "tree/commons-92956066": {
+            "group": "valid",
+            "image": "7a431186c345c4c76fe2d3b41cb2527ae3f0bece271c0b8983154dedead3437b",
+            "detections": [
+              [
+                "Tree",
+                0.7514699101448059,
+                [
+                  40.2648811340332,
+                  483.40045166015625,
+                  915.1453857421875,
+                  1216.8385009765625
+                ]
+              ]
+            ],
+            "counts": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "Tree",
+                [
+                  56.00000016000003,
+                  484.000000101,
+                  909.9999998400001,
+                  1216.000000711
+                ]
+              ]
+            ],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "tree/geo-3102594": {
+            "group": "valid",
+            "image": "af0656e65c65b730b134539940574196cd99b03c1f6cba698953ea0136771dd8",
+            "detections": [
+              [
+                "Tree",
+                0.9235420227050781,
+                [
+                  242.95150756835938,
+                  88.9302978515625,
+                  470.9834899902344,
+                  279.6600341796875
+                ]
+              ]
+            ],
+            "counts": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "Tree",
+                [
+                  244.0,
+                  82.00000007999999,
+                  474.0,
+                  288.00000024
+                ]
+              ]
+            ],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "tree/geo-8237866": {
+            "group": "valid",
+            "image": "dc7453ee81c2a229292e4225fc60df8acbaff02ed956bcac2c60aee611bd88a0",
+            "detections": [
+              [
+                "Tree",
+                0.9680564403533936,
+                [
+                  477.62750244140625,
+                  178.89678955078125,
+                  568.9949340820312,
+                  266.7757568359375
+                ]
+              ]
+            ],
+            "counts": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "Tree",
+                [
+                  480.0,
+                  176.99999975999998,
+                  565.0,
+                  268.99999992
+                ]
+              ]
+            ],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          }
+        },
+        "summary": {
+          "valid": {
+            "counts": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 0
+            },
+            "filtered": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "negative": {
+            "counts": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "filtered": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "positive": {
+            "counts": {
+              "tp": 6,
+              "fp": 2,
+              "fn": 0
+            },
+            "filtered": {
+              "tp": 6,
+              "fp": 1,
+              "fn": 0
+            }
+          }
+        },
+        "willow_sensitivity_only": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 1
+        }
+      }
+    }
+  },
+  "settings": {
+    "device": "cuda:0",
+    "half": false,
+    "imgsz": 640,
+    "conf": 0.399,
+    "iou": 0.7,
+    "max_det": 1
+  },
+  "source": "c7ac2d27ece6db85a47ae6cf0fad3d27a78ebc77b7a9d9955986ec392893a859",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "inputs": {
+    "scene_profiles.json": "4c3a776c4133c60ff9be810630c1aa7002775230f98a03bb3fdfa020d78f8781",
+    "score_six_boxes.py": "b401a6471bba4a267f277af4d8178ec9cc75546623a36c20f4830135100af526",
+    "tcp_server.py": "10607c9a6a03bfb4e8875b3107f85608e382b90415e232dace093b2bf678acdd",
+    "detector_config.py": "b047405f41cd10523d6e51ab25ee8a1673a8219de8ce4ece7a684277b2f5640b",
+    "scene_protocol.py": "34470897e578a1caa9a63541cf2ed6e895416da94e520a4cc2d45dbaafab9ee6",
+    "scene_router.py": "40cd347bdf06a58266be18b7d0a1915554137c3412e4215c4675a16040737743",
+    "discovery.py": "5b3eca0f82f5f728286538a1306a0cbc8cd0aa809c931bc9a51dad467a8aa679",
+    "model_artifact.py": "521b330e8b38ee6a93fe6475e168d8dc90aa9a6bcad035db8d17e07ee1060cab"
+  },
+  "samples": [
+    {
+      "elapsed_s": 0.0,
+      "host_free_bytes": 6868836352,
+      "process_rss_bytes": 654176256,
+      "gpu_free_bytes": 5326766080,
+      "run_bytes": 594,
+      "artifact_bytes": 0,
+      "torch_allocated_bytes": 0,
+      "torch_reserved_bytes": 0
+    },
+    {
+      "elapsed_s": 1.64,
+      "host_free_bytes": 6197919744,
+      "process_rss_bytes": 1327398912,
+      "gpu_free_bytes": 5249171456,
+      "run_bytes": 858,
+      "artifact_bytes": 0,
+      "torch_allocated_bytes": 12491776,
+      "torch_reserved_bytes": 62914560
+    },
+    {
+      "elapsed_s": 1.953,
+      "host_free_bytes": 6203068416,
+      "process_rss_bytes": 1324826624,
+      "gpu_free_bytes": 5238685696,
+      "run_bytes": 1123,
+      "artifact_bytes": 0,
+      "torch_allocated_bytes": 24983040,
+      "torch_reserved_bytes": 73400320
+    },
+    {
+      "elapsed_s": 2.25,
+      "host_free_bytes": 6190108672,
+      "process_rss_bytes": 1336459264,
+      "gpu_free_bytes": 5234491392,
+      "run_bytes": 1363,
+      "artifact_bytes": 0,
+      "torch_allocated_bytes": 30266880,
+      "torch_reserved_bytes": 77594624
+    },
+    {
+      "elapsed_s": 2.531,
+      "host_free_bytes": 6190563328,
+      "process_rss_bytes": 1329594368,
+      "gpu_free_bytes": 5234491392,
+      "run_bytes": 1604,
+      "artifact_bytes": 0,
+      "torch_allocated_bytes": 30266880,
+      "torch_reserved_bytes": 77594624
+    }
+  ],
+  "report_hash": "07d36f685fb945b250e3191de2148c307bcd1f7dd6f99eb4082286f873aaae29",
+  "resource_hash": "3a63ff98d6e7ab8ef45c88410dcf19eafd9f91e6d3685dc7322cf1b935589883",
+  "min_sample_ram": 6.196
+}
