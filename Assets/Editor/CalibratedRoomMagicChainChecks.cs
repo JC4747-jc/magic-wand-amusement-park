@@ -237,8 +237,10 @@ public static partial class CalibratedRoomMagicChainChecks
         CalibratedParkReplayChecks.Set(receiver, "right", File.ReadAllBytes(Path.Combine(Input, "right.gray")));
         CalibratedParkReplayChecks.Set(receiver, "intrinsics", new Vector4(k[0], k[1], k[2], k[3]));
         CalibratedParkReplayChecks.Set(receiver, "baseline", config.baselineMetres);
-        CalibratedParkReplayChecks.Set(receiver, "capturePose", new Pose(new Vector3(.12f,-.04f,.3f), Quaternion.Euler(0,20,0)));
-        CalibratedParkReplayChecks.Set(receiver, "cameraPose", new Pose(new Vector3(.03f,.01f,0), Quaternion.identity));
+        CalibratedParkReplayChecks.Set(receiver, "capturePose", ReplayHead);
+        // Match the optical reflection fixture in StereoIntegrationChecks for the room.
+        var rotation = !Plant && !Variants ? Quaternion.Euler(180,0,0) : Quaternion.identity;
+        CalibratedParkReplayChecks.Set(receiver, "cameraPose", new Pose(new Vector3(.03f,.01f,0), rotation));
         replyIndex = 1; // Cold request excluded; use the measured warm ages.
         started = nextReply = Time.unscaledTime;
         initialized = true;
@@ -784,6 +786,71 @@ public static partial class CalibratedRoomMagicChainChecks
         finally { step.Invoke(target,new object[]{0f,Time.unscaledTime}); }
     }
 
+    static float PanelExtent(Camera camera)
+    {
+        float extent = 0;
+        var corners = new Vector3[4];
+        foreach (var name in new[] { "Shared status", "Shared scene menu" })
+        {
+            var panel = Camera.main.transform.Find(name) as RectTransform;
+            Require(panel && panel.gameObject.activeInHierarchy, "Missing " + name);
+            panel.GetWorldCorners(corners);
+            foreach (var corner in corners)
+            {
+                var point = camera.WorldToViewportPoint(corner);
+                Require(point.z > camera.nearClipPlane && point.z < camera.farClipPlane, name + " outside depth range");
+                extent = Mathf.Max(extent, Mathf.Abs(point.x - .5f), Mathf.Abs(point.y - .5f));
+            }
+        }
+        return extent;
+    }
+
+    static Pose ReplayHead => new Pose(new Vector3(.12f,-.04f,.3f), Quaternion.Euler(0,20,0));
+
+    static void CaptureRoomMain()
+    {
+        var camera = Camera.main;
+        var active = RenderTexture.active;
+        var prior = camera.targetTexture;
+        var pose = new Pose(camera.transform.position, camera.transform.rotation);
+        var surface = RenderTexture.GetTemporary(1024,1024,24);
+        var pixels = new Texture2D(1024,1024,TextureFormat.RGBA32,false);
+        try
+        {
+            camera.targetTexture = surface;
+            camera.aspect = 1;
+            var center = target.visual.TransformPoint(new Vector3(0,.38f,.025f));
+            Require(Vector3.Distance(pose.position,ReplayHead.position)<.001f &&
+                    Quaternion.Angle(pose.rotation,ReplayHead.rotation)<.1f, "Replay head drift");
+            transitions.Add($"Synthetic PICF head {ReplayHead.position}, projection {camera.WorldToViewportPoint(center)}, clip {camera.nearClipPlane}..{camera.farClipPlane}");
+            var point = camera.WorldToViewportPoint(center);
+            Require(point.z>camera.nearClipPlane && point.z<camera.farClipPlane &&
+                    point.x>0 && point.x<1 && point.y>0 && point.y<1, "Room center outside replay head view");
+            camera.Render();
+            var margin = .5f - PanelExtent(camera);
+            transitions.Add($"Room main FOV {camera.fieldOfView:F2}, square panel margin {margin:F4}");
+            Require(margin >= .01f, "Main room panels clipped");
+            RenderTexture.active = surface;
+            pixels.ReadPixels(new Rect(0,0,1024,1024),0,0);
+            pixels.Apply();
+            var rgba = pixels.GetPixels32();
+            int visible = 0;
+            for (int i=0; i<rgba.Length; i++)
+                if (i%1024>=400 && rgba[i].a>30) visible++;
+            Require(visible>5000 && pixels.GetPixel(1000,1000).a<.02f, "Room effects missing or passthrough blocked");
+            transitions.Add($"Room pixels outside menu at alpha >30: {visible}");
+            File.WriteAllBytes(Path.Combine(Output,"room-main.png"),pixels.EncodeToPNG());
+        }
+        finally
+        {
+            camera.targetTexture = prior;
+            camera.ResetAspect();
+            RenderTexture.active = active;
+            RenderTexture.ReleaseTemporary(surface);
+            UnityEngine.Object.DestroyImmediate(pixels);
+        }
+    }
+
     static void Capture(string filename = null)
     {
         var go = new GameObject("Room chain test camera");
@@ -791,7 +858,7 @@ public static partial class CalibratedRoomMagicChainChecks
         var center = target.visual.TransformPoint(new Vector3(0,Plant?.28f:.38f,.025f));
         bool passthroughReview = !Plant && !Variants;
         var view = target.transform;
-        camera.transform.position = center + view.TransformDirection(new Vector3(.7f,passthroughReview ? .62f : .3f,-1.5f));
+        camera.transform.position = center + view.TransformDirection(new Vector3(passthroughReview ? -.55f : .7f,passthroughReview ? .62f : .3f,-1.5f));
         camera.transform.LookAt(center);
         camera.orthographic = !passthroughReview;
         camera.fieldOfView = 42;
@@ -933,6 +1000,10 @@ public static partial class CalibratedRoomMagicChainChecks
                 if (!FromBridge || EnterFromBridge()) Initialize();
                 return;
             }
+            // Editor XR updates can overwrite a one-time pose. Drive each simulated
+            // sample with the same head transform as the recorded stereo fixture.
+            if (!Plant && !Variants)
+                Camera.main.transform.SetPositionAndRotation(ReplayHead.position,ReplayHead.rotation);
             float now = Time.unscaledTime;
             if (Plant && target) maximumMouth=Mathf.Max(maximumMouth,target.PlantVoiceMouth);
             Require(errors == 0 && now-started < 30f, "Room chain reported runtime errors or timed out.");
@@ -1020,6 +1091,7 @@ public static partial class CalibratedRoomMagicChainChecks
                 return;
             }
             Capture();
+            if (!Plant && !Variants) CaptureRoomMain();
             CheckEffects();
             transitions.Add($"All four effects coexisted; {recognized} valid {(Live?"live":"recorded")} responses refreshed exactly one target.");
             withholdingReplies = true;
