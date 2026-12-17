@@ -1,0 +1,164 @@
+{
+  "parent": "d4bbef6867bfd182e53ca44ab7c851afe4c04715",
+  "original": "ce56569088642c41b76858e9a698427061b0c66bc759b2acc9421c213e93564a",
+  "revision": "fda3e76d53f1b3e520af30628916414bcd571d75f00bc9053c42033d21d226cd",
+  "original_review": "54eaf6c90db3fa2093b53bce948d6ae5e7463c311c9b2a938bf657b3c30351c6",
+  "changed_members": [
+    "tree/valid/labels/commons-34656434.txt"
+  ],
+  "decisions": {
+    "pet/commons-52117486": {
+      "image": "pet/valid/images/commons-52117486.jpg",
+      "image_sha256": "d8af3e6a59f89740d2124d44fc8771ff4d8a46605f74aeaedc459d73aa0b4671",
+      "label": "pet/valid/labels/commons-52117486.txt",
+      "before": "f85d3633b796939a7325a5ca6f525ca47e1955c8296c06b058ba09fc0acca38d",
+      "after": "f85d3633b796939a7325a5ca6f525ca47e1955c8296c06b058ba09fc0acca38d",
+      "action": "keep",
+      "reason": "左侧长吻、下垂耳的狗，右侧三角耳、条纹脸的猫。两个框覆盖墙顶以上可见部分。"
+    },
+    "room/commons-23228287": {
+      "image": "room/valid/images/commons-23228287.jpg",
+      "image_sha256": "9f30328dd5adcc4ad7c0ba1438e44a71b09587353020e08e9ff24347cb82e064",
+      "label": "room/valid/labels/commons-23228287.txt",
+      "before": "c06aaf1ff21dfb40f45db4f4fc223f6f280e85f3380b835484f1f7055d83b7f2",
+      "after": "c06aaf1ff21dfb40f45db4f4fc223f6f280e85f3380b835484f1f7055d83b7f2",
+      "action": "keep",
+      "reason": "后排金色椅背左边缘和上缘可辨，保留小框。桌下遮挡区域不外推。共四椅一桌。"
+    },
+    "room/commons-458854": {
+      "image": "room/valid/images/commons-458854.jpg",
+      "image_sha256": "1d6a6e9cf3dafe6b7e8fdc5698ba827b7db847805f93fba26e77357fac9dd552",
+      "label": "room/valid/labels/commons-458854.txt",
+      "before": "7d18d853d6acfe5334d127f33f5f22a0c09d9a96004f558b845e548fb1af2160",
+      "after": "7d18d853d6acfe5334d127f33f5f22a0c09d9a96004f558b845e548fb1af2160",
+      "action": "keep",
+      "reason": "左侧有截断黑椅，桌后可见第二把椅子的靠背。壁炉前是多层横板，没有明确椅座和靠背。保留两椅一桌。"
+    },
+    "statue/commons-16506855": {
+      "image": "statue/valid/images/commons-16506855.jpg",
+      "image_sha256": "5cb9c6163731b753ec0af67e017173f61f4cd7aaf49b5566754f66b098946eac",
+      "label": "statue/valid/labels/commons-16506855.txt",
+      "before": "ef4db478c1627407045bb0463488585fc7b59d532b69c4b8b26051197a57a64d",
+      "after": "ef4db478c1627407045bb0463488585fc7b59d532b69c4b8b26051197a57a64d",
+      "action": "keep",
+      "reason": "球和权杖均由雕像手持，与人物同属可见雕塑轮廓。框底在足部，未计入石座。"
+    },
+    "tree/commons-34656434": {
+      "image": "tree/valid/images/commons-34656434.jpg",
+      "image_sha256": "d92e350647f58e9eefd51445006c3e355e57b7fbfe518ef847c2004ce26bcbea",
+      "label": "tree/valid/labels/commons-34656434.txt",
+      "before": "d7bed198aea02d946485816c904b206f8d09aae451357c9b90a390fe5c87bf32",
+      "after": "cfb0809b8130b6e45eb493dda1c53f926f6da4d5f73fcdd9d9171c9687365a16",
+      "action": "append",
+      "reason": "右岸可见独立树干、树冠和落地点。按单株整树规则追加右后方一株，保留前景树框。"
+    }
+  },
+  "counts": {
+    "valid": 96,
+    "boxes": 759,
+    "background": 120,
+    "train": 548
+  },
+  "profiles": {
+    "bugs": {
+      "train": {
+        "images": 182,
+        "boxes": {
+          "Cockroach": 63,
+          "Spider": 77
+        }
+      },
+      "valid": {
+        "images": 16,
+        "boxes": {
+          "Cockroach": 8,
+          "Spider": 7
+        }
+      }
+    },
+    "pet": {
+      "train": {
+        "images": 104,
+        "boxes": {
+          "Cat": 66,
+          "Dog": 45
+        }
+      },
+      "valid": {
+        "images": 16,
+        "boxes": {
+          "Cat": 15,
+          "Dog": 13
+        }
+      }
+    },
+    "plant": {
+      "train": {
+        "images": 39,
+        "boxes": {
+          "PottedPlant": 56
+        }
+      },
+      "valid": {
+        "images": 11,
+        "boxes": {
+          "PottedPlant": 15
+        }
+      }
+    },
+    "room": {
+      "train": {
+        "images": 68,
+        "boxes": {
+          "chair": 88,
+          "couch": 24,
+          "bed": 24,
+          "dining table": 23
+        }
+      },
+      "valid": {
+        "images": 25,
+        "boxes": {
+          "chair": 28,
+          "couch": 9,
+          "bed": 8,
+          "dining table": 7
+        }
+      }
+    },
+    "statue": {
+      "train": {
+        "images": 106,
+        "boxes": {
+          "Statue": 57,
+          "BronzeBeast": 62
+        }
+      },
+      "valid": {
+        "images": 20,
+        "boxes": {
+          "Statue": 12,
+          "BronzeBeast": 6
+        }
+      }
+    },
+    "tree": {
+      "train": {
+        "images": 49,
+        "boxes": {
+          "Tree": 39
+        }
+      },
+      "valid": {
+        "images": 8,
+        "boxes": {
+          "Tree": 7
+        }
+      }
+    }
+  },
+  "review_after_predictions": true,
+  "independent_review": false,
+  "frozen_test_used": false,
+  "deployed": false
+}
