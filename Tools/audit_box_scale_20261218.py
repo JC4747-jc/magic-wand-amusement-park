@@ -18,8 +18,14 @@ def audit(path, expected, out):
     ids = set()
     with ZipFile(path) as z:
         index = json.loads(z.read("index.json"))
+        active = set(index["counts"])
+        require(active in (set(NAMES), set(NAMES) - {"lighter"}), active)
+        require({r["profile"] for r in index["records"]} == active, "profile mismatch")
+        require({p.split("/")[0] for p in z.namelist() if p.endswith("/data.yaml")} == active,
+                "unexpected profile metadata")
         for r in index["records"]:
             profile, split = r["profile"], r["split"]
+            require(split in ("train", "valid", "test"), split)
             key = (profile, split)
             require((profile, r["id"]) not in ids, r["id"])
             ids.add((profile, r["id"]))
@@ -43,6 +49,8 @@ def audit(path, expected, out):
     writer.writerow(["profile","split","class","images_with_class","boxes","area_lt_32sq",
                      "images_lt_32sq","area_32sq_to_lt_96sq","area_ge_96sq","short_side_lt_16","min_sqrt_area_px","min_id"])
     for profile, names in NAMES.items():
+        if profile not in active:
+            continue
         for split in ("train","valid","test"):
             key = (profile, split)
             ref = index["counts"][profile][split]
