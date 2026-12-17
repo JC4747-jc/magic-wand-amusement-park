@@ -12,7 +12,7 @@ namespace MagicMR
         static Mesh WrappedCandy()
         {
             // Twist the pleated ends around the long axis. Share the seam vertices.
-            const int sides=12;
+            const int sides=8; // 11 rings + two end caps = 90 vertices, under the park's 100-vertex limit.
             float[] x={-.5f,-.39f,-.29f,-.23f,-.13f,0,.13f,.23f,.29f,.39f,.5f};
             float[] radius={.18f,.13f,.056f,.145f,.208f,.223f,.208f,.145f,.056f,.13f,.18f};
             int end=x.Length*sides;
