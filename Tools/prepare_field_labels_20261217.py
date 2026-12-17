@@ -59,7 +59,8 @@ def decode(labels, row, profile, size):
     return classes
 
 
-def audit(include_willow=False, joint_review=False, include_vase=False, plant_test=False, lighter=False):
+def audit(include_willow=False, joint_review=False, include_vase=False, plant_test=False, lighter=False, desk=False):
+    lighter = lighter or desk
     plant_test = plant_test or lighter
     include_vase = include_vase or plant_test
     joint_review = joint_review or include_vase
@@ -85,6 +86,10 @@ def audit(include_willow=False, joint_review=False, include_vase=False, plant_te
         batches['lighter-field'] = ('lighter', 'lighter-field.zip',
             '8f23b4af170deeecc5e6723b2a66331a85a76ae9fe8147e4b0e60268c9598e77')
         parent, expected = '895e0b8a6e9396fa39f4ab85fb7f005f25478a68', (107,3,279)
+    if desk:
+        batches['lighter-desk'] = ('lighter', 'lighter-desk.zip',
+            'eb5621ef75eae5b09e0e41c0d27e55d03a88d75cd5ea88e47aa7a2c603838171')
+        parent, expected = 'e568127de10a236ba03aadc8a27bd79bb3a4abbd', (119,3,301)
     inputs, pairs, files, raw, held, pixels, hashes, repeats = {}, {}, {}, {}, {}, {}, {}, []
     groups = defaultdict(set)
     padded_matches = []
@@ -112,7 +117,7 @@ def audit(include_willow=False, joint_review=False, include_vase=False, plant_te
                 key, split = r.get('image_id', r.get('key')), r['split']
                 if batch == 'plant-solo':
                     require(split == 'test' and r['source_group'] not in groups, key)
-                if batch == 'lighter-field':
+                if batch in ('lighter-field', 'lighter-desk'):
                     require(r['source_group'] not in groups and r['class_name']=='lighter', key)
                 require(split in ('train','valid','test'), split)
                 jpg, txt = f'{split}/images/{key}.jpg', f'{split}/labels/{key}.txt'
@@ -199,8 +204,9 @@ def main():
     parser.add_argument('--include-vase', action='store_true', help='Include joint review and indoor plant/background batch')
     parser.add_argument('--plant-test', action='store_true', help='Include ten batches and held-out PottedPlant photos')
     parser.add_argument('--lighter', action='store_true', help='Include eleven batches and separate lighter detection data')
+    parser.add_argument('--desk', action='store_true', help='Include twelve batches and lighter context/negative pairs')
     args = parser.parse_args()
-    result, files = audit(args.include_willow, args.joint_review, args.include_vase, args.plant_test, args.lighter)
+    result, files = audit(args.include_willow, args.joint_review, args.include_vase, args.plant_test, args.lighter, args.desk)
     index = (json.dumps(result, indent=2, ensure_ascii=False)+'\n').encode()
     print(json.dumps({k:v for k,v in result.items() if k not in ('records','inputs')}))
     print('index SHA256', digest(index))
