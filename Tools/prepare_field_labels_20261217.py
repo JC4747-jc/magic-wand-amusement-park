@@ -1,4 +1,4 @@
-"""Rebuild four class-scoped review datasets from pinned archives, without training."""
+"""Rebuild class-scoped review datasets from pinned archives, without training."""
 import argparse
 from collections import Counter, defaultdict
 from hashlib import sha256
@@ -12,7 +12,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 PARENT = 'b5360833be06ea8934c47ae9750e5592b3243648'
 NAMES = {'bugs': ['Cockroach', 'Spider'], 'plant': ['PottedPlant'],
-         'tree': ['Tree'], 'statue': ['Statue', 'BronzeBeast']}
+         'tree': ['Tree'], 'statue': ['Statue', 'BronzeBeast'], 'lighter': ['lighter']}
 BATCHES = {
     'bugs-context': ('bugs', 'reviewed-increment.zip', '4085def5f26c736590116ce588fb7f6be2b141e215157d97e9d5ea95613bce95'),
     'potted-context': ('plant', 'reviewed-potted-increment.zip', '837f4dd418956ecdef400bf124f7a2f8706592d6045d46b517b3debba55965c8'),
@@ -59,7 +59,8 @@ def decode(labels, row, profile, size):
     return classes
 
 
-def audit(include_willow=False, joint_review=False, include_vase=False, plant_test=False):
+def audit(include_willow=False, joint_review=False, include_vase=False, plant_test=False, lighter=False):
+    plant_test = plant_test or lighter
     include_vase = include_vase or plant_test
     joint_review = joint_review or include_vase
     batches = dict(BATCHES)
@@ -80,6 +81,10 @@ def audit(include_willow=False, joint_review=False, include_vase=False, plant_te
         batches['plant-solo'] = ('plant', 'plant-solo.zip',
             '9ae0feb7bab7c3edd2b02bbe5d44c15f476d03e19f90d31b85d4bf2f6b805634')
         parent, expected = '6626a07dc5a69b651e1703d3c29cef93b7129272', (87,3,251)
+    if lighter:
+        batches['lighter-field'] = ('lighter', 'lighter-field.zip',
+            '8f23b4af170deeecc5e6723b2a66331a85a76ae9fe8147e4b0e60268c9598e77')
+        parent, expected = '895e0b8a6e9396fa39f4ab85fb7f005f25478a68', (107,3,279)
     inputs, pairs, files, raw, held, pixels, hashes, repeats = {}, {}, {}, {}, {}, {}, {}, []
     groups = defaultdict(set)
     padded_matches = []
@@ -107,6 +112,8 @@ def audit(include_willow=False, joint_review=False, include_vase=False, plant_te
                 key, split = r.get('image_id', r.get('key')), r['split']
                 if batch == 'plant-solo':
                     require(split == 'test' and r['source_group'] not in groups, key)
+                if batch == 'lighter-field':
+                    require(r['source_group'] not in groups and r['class_name']=='lighter', key)
                 require(split in ('train','valid','test'), split)
                 jpg, txt = f'{split}/images/{key}.jpg', f'{split}/labels/{key}.txt'
                 members.update([jpg, txt])
@@ -169,6 +176,8 @@ def audit(include_willow=False, joint_review=False, include_vase=False, plant_te
                      similarity_scope=f'{expected[0]} pairs before exclusion')
     counts = {}
     for profile in NAMES:
+        if profile == 'lighter' and not lighter:
+            continue
         counts[profile] = {}
         for split in ('train','valid','test'):
             rows = [r for r in pairs.values() if r['profile']==profile and r['split']==split]
@@ -189,13 +198,15 @@ def main():
     parser.add_argument('--joint-review', action='store_true', help='Combine nine batches with cross-task exclusions')
     parser.add_argument('--include-vase', action='store_true', help='Include joint review and indoor plant/background batch')
     parser.add_argument('--plant-test', action='store_true', help='Include ten batches and held-out PottedPlant photos')
+    parser.add_argument('--lighter', action='store_true', help='Include eleven batches and separate lighter detection data')
     args = parser.parse_args()
-    result, files = audit(args.include_willow, args.joint_review, args.include_vase, args.plant_test)
+    result, files = audit(args.include_willow, args.joint_review, args.include_vase, args.plant_test, args.lighter)
     index = (json.dumps(result, indent=2, ensure_ascii=False)+'\n').encode()
     print(json.dumps({k:v for k,v in result.items() if k not in ('records','inputs')}))
     print('index SHA256', digest(index))
     files['index.json'] = index
-    for profile, classes in NAMES.items():
+    for profile in result['counts']:
+        classes = NAMES[profile]
         config = 'train: train/images\nval: valid/images\ntest: test/images\nnames: '+json.dumps(classes)+'\n'
         files[f'{profile}/data.yaml'] = config.encode()
     if args.portable:
@@ -211,7 +222,7 @@ def main():
         return
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
-    for profile in NAMES:
+    for profile in result['counts']:
         header = 'path: '+json.dumps((out/profile).as_posix(),ensure_ascii=False)+'\n'
         files[f'{profile}/data.yaml'] = header.encode()+files[f'{profile}/data.yaml']
     for name, payload in files.items():
