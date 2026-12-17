@@ -12,6 +12,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 PARENT = 'b5360833be06ea8934c47ae9750e5592b3243648'
 NAMES = {'bugs': ['Cockroach', 'Spider'], 'plant': ['PottedPlant'],
+         'room': ['chair', 'couch', 'bed', 'dining table'],
          'tree': ['Tree'], 'statue': ['Statue', 'BronzeBeast'], 'lighter': ['lighter']}
 BATCHES = {
     'bugs-context': ('bugs', 'reviewed-increment.zip', '4085def5f26c736590116ce588fb7f6be2b141e215157d97e9d5ea95613bce95'),
@@ -45,11 +46,13 @@ def decode(labels, row, profile, size):
         expected = [row.get('box_normalized') or row.get('box')] if row.get('class_name') != 'Other' else []
     lines = labels.decode('ascii').splitlines()
     require(len(lines) == len(expected), row.get('image_id', row.get('key')))
+    if profile == 'room':
+        require(len(row['box_classes']) == len(lines), row['image_id'])
     classes = []
     for line, box in zip(lines, expected):
         idx, *fields = line.split()
         x, y, w, h = map(float, fields)
-        cls = row.get('class_name', 'PottedPlant')
+        cls = row['box_classes'][len(classes)] if profile == 'room' else row.get('class_name', 'PottedPlant')
         require(idx == str(NAMES[profile].index(cls)), line)
         coords = (x-w/2, y-h/2, x+w/2, y+h/2)
         require(w > 0 and h > 0 and all(-1e-8 <= t <= 1+1e-8 for t in coords), line)
@@ -59,7 +62,8 @@ def decode(labels, row, profile, size):
     return classes
 
 
-def audit(include_willow=False, joint_review=False, include_vase=False, plant_test=False, lighter=False, desk=False, places=False):
+def audit(include_willow=False, joint_review=False, include_vase=False, plant_test=False, lighter=False, desk=False, places=False, room=False):
+    places = places or room
     desk = desk or places
     lighter = lighter or desk
     plant_test = plant_test or lighter
@@ -95,6 +99,10 @@ def audit(include_willow=False, joint_review=False, include_vase=False, plant_te
         batches['statue-places'] = ('statue', 'statue-places.zip',
             'd557c8f7355decf302ab465d9c8ceb960783c7f59dc8ac88488f6dff5d278ad5')
         parent, expected = '578783b8f26b56ef596b9dd07fed394b833a4d74', (123,3,327)
+    if room:
+        batches['room-places'] = ('room', 'room-places.zip',
+            '8a5000dd7eb67ed2dccb53602feea5146afbafa7b68722eef1afb7a4c072e7ae')
+        parent, expected = '8d591d575a1fbcfca67d7f8325f43e06a45a9f64', (132,3,364)
     inputs, pairs, files, raw, held, pixels, hashes, repeats = {}, {}, {}, {}, {}, {}, {}, []
     groups = defaultdict(set)
     padded_matches = []
@@ -120,6 +128,8 @@ def audit(include_willow=False, joint_review=False, include_vase=False, plant_te
             members = set()
             for r in data['records']:
                 key, split = r.get('image_id', r.get('key')), r['split']
+                if profile == 'room':
+                    require(r['source_group'] not in groups and r['box_classes'], key)
                 if batch == 'statue-places':
                     require(split in ('valid','test') and r['source_group'] not in groups, key)
                 if batch == 'plant-solo':
@@ -188,12 +198,16 @@ def audit(include_willow=False, joint_review=False, include_vase=False, plant_te
                      similarity_scope=f'{expected[0]} pairs before exclusion')
     counts = {}
     for profile in NAMES:
+        if profile == 'room' and not room:
+            continue
         if profile == 'lighter' and not lighter:
             continue
         counts[profile] = {}
         for split in ('train','valid','test'):
             rows = [r for r in pairs.values() if r['profile']==profile and r['split']==split]
             require(rows, (profile, split))
+            if profile == 'room':
+                require({c for r in rows for c in r['classes']} == set(NAMES[profile]), split)
             counts[profile][split] = dict(images=len(rows), backgrounds=sum(not r['classes'] for r in rows),
                                           boxes=Counter(c for r in rows for c in r['classes']))
     return dict(parent=parent, inputs=inputs, counts=counts, omitted_repeats=repeats,
@@ -213,8 +227,9 @@ def main():
     parser.add_argument('--lighter', action='store_true', help='Include eleven batches and separate lighter detection data')
     parser.add_argument('--desk', action='store_true', help='Include twelve batches and lighter context/negative pairs')
     parser.add_argument('--places', action='store_true', help='Include thirteen batches and four sculpture evaluation pairs')
+    parser.add_argument('--room', action='store_true', help='Include fourteen batches and multi-class room labels')
     args = parser.parse_args()
-    result, files = audit(args.include_willow, args.joint_review, args.include_vase, args.plant_test, args.lighter, args.desk, args.places)
+    result, files = audit(args.include_willow, args.joint_review, args.include_vase, args.plant_test, args.lighter, args.desk, args.places, args.room)
     index = (json.dumps(result, indent=2, ensure_ascii=False)+'\n').encode()
     print(json.dumps({k:v for k,v in result.items() if k not in ('records','inputs')}))
     print('index SHA256', digest(index))
