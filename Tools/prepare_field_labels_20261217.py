@@ -76,7 +76,8 @@ def decode(labels, row, profile, size):
     return classes
 
 
-def audit(include_willow=False, joint_review=False, include_vase=False, plant_test=False, lighter=False, desk=False, places=False, room=False, context=False, pet=False, outdoor=False, plant_background=False, room_more=False, figures=False, beasts=False):
+def audit(include_willow=False, joint_review=False, include_vase=False, plant_test=False, lighter=False, desk=False, places=False, room=False, context=False, pet=False, outdoor=False, plant_background=False, room_more=False, figures=False, beasts=False, room_test=False):
+    beasts = beasts or room_test
     figures = figures or beasts
     room_more = room_more or figures
     plant_background = plant_background or room_more
@@ -154,6 +155,10 @@ def audit(include_willow=False, joint_review=False, include_vase=False, plant_te
         batches['statue-beast'] = ('statue', 'statue-beast.zip',
             'd4b5a2cdde6753bdd5ea6ef19281264164e3ef9207a1802a9239185fa25eeef6')
         parent, expected = 'a9645fc31ef35ba26d3c177961416a920af35f00', (230,3,530)
+    if room_test:
+        batches['room-test'] = ('room', 'room-test.zip',
+            '08199798503d30cf15913879cf690ebe58ca71353696328b2311d23405dce1b1')
+        parent, expected = '72e288551778e37d33be64ee157d43b97728ad97', (239,3,567)
     inputs, pairs, files, raw, held, pixels, hashes, repeats = {}, {}, {}, {}, {}, {}, {}, []
     groups = defaultdict(set)
     padded_matches = []
@@ -200,6 +205,9 @@ def audit(include_willow=False, joint_review=False, include_vase=False, plant_te
                 if batch == 'statue-beast':
                     require(r['source_group'] not in groups and r['class_name'] == 'BronzeBeast'
                             and r['boxes_xyxy'] and r['category'].startswith('Bronze statues of ') and r['review'], key)
+                if batch == 'room-test':
+                    require(r['source_group'] not in groups and split == 'test'
+                            and r['boxes_xyxy'] and set(r['box_classes']).intersection(('couch','dining table')) and r['review'], key)
                 if batch == 'statue-places':
                     require(split in ('valid','test') and r['source_group'] not in groups, key)
                 if batch == 'plant-solo':
@@ -308,9 +316,10 @@ def main():
     parser.add_argument('--room-more', action='store_true', help='Include the additional multi-object furniture photos')
     parser.add_argument('--figures', action='store_true', help='Include additional stone figure annotations')
     parser.add_argument('--beasts', action='store_true', help='Include additional bronze animal annotations')
+    parser.add_argument('--room-test', action='store_true', help='Include additional held-out couch and dining table annotations')
     parser.add_argument('--outdoor', action='store_true', help='Include seventeen batches and outdoor negatives for tree and statue')
     args = parser.parse_args()
-    result, files = audit(args.include_willow, args.joint_review, args.include_vase, args.plant_test, args.lighter, args.desk, args.places, args.room, args.context, args.pet, args.outdoor, args.plant_background, args.room_more, args.figures, args.beasts)
+    result, files = audit(args.include_willow, args.joint_review, args.include_vase, args.plant_test, args.lighter, args.desk, args.places, args.room, args.context, args.pet, args.outdoor, args.plant_background, args.room_more, args.figures, args.beasts, args.room_test)
     index = (json.dumps(result, indent=2, ensure_ascii=False)+'\n').encode()
     print(json.dumps({k:v for k,v in result.items() if k not in ('records','inputs')}))
     print('index SHA256', digest(index))
