@@ -1,0 +1,53 @@
+--- a/Assets/Editor/CalibratedRoomMagicChainChecks.cs
++++ b/Assets/Editor/CalibratedRoomMagicChainChecks.cs
+@@ -567,6 +567,15 @@
+         if(FromBridge && !Live){
+             CheckLampStroke(jelly);
+             CheckLakeMotion(room.LandscapeRenderer);
++            // Additional isolated sampling after the original gesture-driven landing.
++            var wall = room.LandscapeRenderer.transform;
++            room.BeginPhotoScene(wall.TransformPoint(new Vector3(-.31f,.085f,-.18f)));
++            for(int i=1;i<=48;i++){
++                room.Step(.05f,true);
++                if(i>=16)Capture($"flight-{i:D2}.png");
++                if(i<=29)Require(room.WindowProgress==0,"Lake revealed before arrival.");
++            }
++            Require(!room.PhotoTransfer.Running && room.WindowProgress==1 && room.PhotoTransfer.LiveParticles==0,"Unfinished landing.");
+         }
+         CheckPassthroughRoom();
+         Require(target.RoomWindowWallPlaced && room.Window.position==wallWindowPosition &&
+@@ -801,6 +810,16 @@
+         bool ripple=filename!=null && filename.StartsWith("ripple-");
+         bool lakeDetail=filename=="swan-lake-wall.png" || ripple;
+         var landscape=(lakeDetail || particlesOnly)?target.GetComponent<RoomMagicVisual>().LandscapeRenderer:null;
++        bool flight=filename!=null && filename.StartsWith("flight-");
++        if(flight){
++            landscape=target.GetComponent<RoomMagicVisual>().LandscapeRenderer;
++            var wall=landscape.transform;
++            camera.transform.position=wall.TransformPoint(new Vector3(-.1f,.26f,-.94f));
++            camera.transform.LookAt(wall.TransformPoint(new Vector3(-.1f,.26f,0)),wall.up);
++            camera.cullingMask=1<<30;
++            cloud=target.GetComponentsInChildren<ParticleSystem>(true).Single(p=>p.name=="Room photo particles - bounded").gameObject;
++            cloudLayer=cloud.layer;
++        }
+         int priorLayer=landscape?landscape.gameObject.layer:0;
+         if(lakeDetail){
+             var wall=landscape.transform;
+@@ -822,7 +841,7 @@
+         camera.nearClipPlane = .01f;
+         camera.clearFlags = CameraClearFlags.SolidColor;
+         camera.backgroundColor = passthroughReview ? Color.clear : new Color(.14f,.16f,.18f);
+-        int width=ripple && filename.StartsWith("ripple-clip-")?480:960;
++        int width=flight?720:ripple && filename.StartsWith("ripple-clip-")?480:960;
+         int height=width*5/6;
+         var surface = RenderTexture.GetTemporary(width,height,24);
+         var pixels = new Texture2D(width,height,passthroughReview ? TextureFormat.RGBA32 : TextureFormat.RGB24,false);
+@@ -839,7 +858,7 @@
+             pixels.Apply();
+             if(lakeDetail)Require(pixels.GetPixel(width/2,height/2).a>.98f && pixels.GetPixel(8,8).a<.02f,
+                 "The placed lake lost its solid center or clear exterior.");
+-            if(ripple || lamp || particlesOnly || (Live && Plant && filename!=null))
++            if(flight || ripple || lamp || particlesOnly || (Live && Plant && filename!=null))
+             {
+                 // Compress after replay so PNG encoding cannot starve the tracked samples.
+                 stagedPhotoCaptures.Add(filename,pixels);
