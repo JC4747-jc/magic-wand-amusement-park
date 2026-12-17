@@ -1,0 +1,65 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>魔法乐园 · 采集标注</title>
+<style>
+body{background:#101821;color:#eef4fa;font:16px/1.6 system-ui;margin:2vh auto;width:min(96%,1200px)}
+header,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+strong{font-size:21px}small{color:#ffca85}button,select{color:inherit;background:#233445;border:1px solid #45576b;border-radius:7px;padding:8px 13px;font:inherit}
+button:enabled{cursor:pointer}button:hover{border-color:#70ebc7}button:disabled{opacity:.4}
+#save{margin-left:auto;background:#93efcf;color:#122421}#stage{display:grid;place-content:center;background:#080e16;height:61vh}
+canvas{display:block;touch-action:none;cursor:crosshair}#msg{color:#93efcf}p{font-size:14px;color:#a6b8c9}
+</style>
+<header><strong>实拍标注</strong><span id="meta"></span><small id="origin"></small><button id="save">导出记录</button></header>
+<nav><button id="prev">上一张</button><span id="counter"></span><button id="next">下一张</button><select id="kind" aria-label="类别"></select><button id="undo">撤销一框</button><button id="negative">确认无目标</button><button id="hold">存疑暂缓</button></nav>
+<div id="stage"><canvas id="c"></canvas></div>
+<nav><span id="msg"></span><span id="progress"></span></nav>
+<p>选择类别后拖框，框住所有可辨认的目标。撤销至空后可选无目标或暂缓。暂缓帧不生成标签。记录保存在本浏览器，离开前请导出。全部逐图处理后再转换为 YOLO 标签。</p>
+<script>
+const d=/*DATA*/, $=id=>document.getElementById(id), c=$('c'),ctx=c.getContext('2d')
+const key='picf:'+d.session+':'+d.group, states={positive:'有目标',negative:'无目标',hold:'暂缓','':'待标注'}
+let i=0,img,start,ready=false,rows=d.frames.map(f=>({sha:f.sha,state:'',boxes:[]}))
+try{const saved=JSON.parse(localStorage.getItem(key));if(saved?.length===rows.length&&saved.every((a,j)=>a.sha===rows[j].sha))rows=saved}catch{}
+$('meta').textContent=[d.scene,d.group,d.id].join(' / ')
+$('origin').textContent=d.source==='editor_synthetic'?'模拟输入 · 禁止入库':'来源未核验 · 待复核'
+d.names.forEach(n=>$('kind').add(new Option(n)))
+function draw(temp){
+ if(!ready)return
+ const f=d.frames[i],r=rows[i],s=Math.min($('stage').clientWidth/f.w,$('stage').clientHeight/f.h)
+ c.width=Math.floor(s*f.w);c.height=Math.floor(s*f.h)
+ ctx.drawImage(img,0,0,c.width,c.height)
+ ctx.font='bold 14px system-ui';ctx.lineWidth=2
+ for(const [k,x,y,X,Y] of temp?[...r.boxes,temp]:r.boxes){
+ const a=x*c.width/f.w,b=y*c.height/f.h
+ ctx.strokeStyle=ctx.fillStyle=['#65ffd3','#ffcb63','#ff94c6','#96cfff'][k]
+ ctx.strokeRect(a,b,(X-x)*c.width/f.w,(Y-y)*c.height/f.h)
+ const top=Math.max(0,b-21)
+ ctx.fillRect(a,top,ctx.measureText(d.names[k]).width+10,21);ctx.fillStyle='#08101a';ctx.fillText(d.names[k],a+5,top+16)
+ }
+ $('msg').textContent=states[r.state]+' · '+r.boxes.length+' 框 · '+(f.wire?'协议场景一致':'仅操作员指定场景')
+ $('progress').textContent='已处理 '+rows.filter(a=>a.state).length+' / '+rows.length
+ $('undo').disabled=!r.boxes.length
+ $('negative').disabled=$('hold').disabled=!!r.boxes.length
+}
+function load(){
+ const index=i,pic=new Image();img=pic;start=null;ready=false;c.width=1
+ $('msg').textContent='正在解码';$('counter').textContent=(i+1)+' / '+rows.length
+ $('prev').disabled=!i;$('next').disabled=i===rows.length-1
+ pic.onload=()=>{if(img!==pic)return;ready=pic.naturalWidth===d.frames[index].w&&pic.naturalHeight===d.frames[index].h;if(ready)draw();else pic.onerror()}
+ pic.onerror=()=>{if(img===pic)$('msg').textContent='无法读取原图，请检查采集目录'}
+ pic.src=d.frames[i].url
+}
+function commit(){draw();try{localStorage.setItem(key,JSON.stringify(rows))}catch{$('msg').textContent='本地暂存失败，请导出记录'}}
+function point(e){const rect=c.getBoundingClientRect(),f=d.frames[i]
+ return [[e.clientX-rect.left,rect.width,f.w],[e.clientY-rect.top,rect.height,f.h]].map(([p,s,m])=>Math.round(Math.min(1,Math.max(0,p/s))*m))}
+function box(e){const [a,b]=start,[x,y]=point(e);return [$('kind').selectedIndex,Math.min(a,x),Math.min(b,y),Math.max(a,x),Math.max(b,y)]}
+c.onpointerdown=e=>{if(ready&&e.isPrimary&&e.button===0){start=point(e);c.setPointerCapture(e.pointerId)}}
+c.onpointermove=e=>{if(start&&e.isPrimary)draw(box(e))}
+c.onpointercancel=()=>{start=null;draw()}
+c.onpointerup=e=>{if(!start||!e.isPrimary)return
+ const v=box(e),r=rows[i];start=null
+ if(v[3]>v[1]&&v[4]>v[2]&&r.boxes.length<200&&!r.boxes.some(b=>String(b)===String(v))){r.boxes.push(v);r.state='positive'}commit()}
+$('undo').onclick=()=>{if(ready){rows[i].boxes.pop();if(!rows[i].boxes.length)rows[i].state='';commit()}}
+for(const k of ['negative','hold'])$(k).onclick=()=>{if(ready&&!rows[i].boxes.length){rows[i].state=k;commit()}}
+$('prev').onclick=()=>{i--;load()};$('next').onclick=()=>{i++;load()}
+$('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({session:d.session,names:d.names,group:d.group,rows})],{type:'application/json'}));a.download=d.id+'-labels.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+window.onresize=()=>draw();load()
+</script></html>
