@@ -65,8 +65,20 @@ def main():
         weights = {}
         report.update(evidence=digest(evidence),inputs={p.name:digest(p) for p in
             [prod,*[service/(m+'.py') for m in ('tcp_server','scene_router','scene_protocol','discovery','model_artifact','detector_config')]]})
+        mosaic=args.run_id.startswith('six-win-scale-mosaic-')
         for scene in ('statue',):
             fit = prior['fits'][scene]
+            if mosaic:
+                record=workspace.parent/'statue-win-mosaic-20261218/report.json'
+                changed=json.loads(record.read_bytes())
+                assert changed['runner']==digest(ROOT/'Tools/train_statue_mosaic.py')
+                assert changed['status']=='CANDIDATE_TRAINED_DEVELOPMENT_ONLY'
+                assert changed['run_id']==record.parent.name and changed['experiment']==scene
+                assert all(fit[k]==changed[k] for k in ('dev','source','splits','names','policy'))
+                assert changed['options']==dict(fit['options'],mosaic=.75,close_mosaic=4)
+                assert len(changed['metrics'])==20 and changed['observed']['images']==1580
+                report['mosaic_fit']=digest(record)
+                fit=changed
             path = workspace.parent/fit['run_id']/'best.pt'
             assert digest(path)==fit['best']
             weights[scene]=fit['best']
@@ -91,20 +103,22 @@ def main():
         cases={**{key:'train' for key in ref['multi_train']},
                **{key:'valid' for key in ref['valid']['statue']['frames']}}
         diagnostic=args.run_id.startswith('six-win-scale-overlap-')
-        if diagnostic:
+        if diagnostic or mosaic:
             from statue_overlap_cases import prepare_cases
             files=prepare_cases(workspace,names,report)
-            cases={key:'diagnostic' for key in files}
-            folders['statue']=workspace
+            if diagnostic:
+                cases={}
+            assert not set(cases).intersection(files)
+            cases.update({key:'diagnostic' for key in files})
         report.update(previous=digest(old),weight=weights['statue'],probes={})
         serial=0
-        for size in (640,960,1280):
-            for threshold in (.399,.15,.01):
+        for size in ((640,) if mosaic else (640,960,1280)):
+            for threshold in ((.399,) if mosaic else (.399,.15,.01)):
                 router.config=replace(cfg,imgsz=size,conf=threshold)
                 trial=report['probes'][f'{size}-{threshold}']={}
                 for key,split in cases.items():
-                    folder=folders['statue']/split
-                    file=files[key] if diagnostic else folder/'images'/(key+'.jpg')
+                    folder=(workspace if split=='diagnostic' else folders['statue'])/split
+                    file=files[key] if split=='diagnostic' else folder/'images'/(key+'.jpg')
                     image=cv2.imread(str(file))
                     h,w=image.shape[:2]
                     gt=[]
@@ -121,7 +135,7 @@ def main():
                     elapsed=(time.perf_counter()-start)*1000
                     assert all(c>=threshold for _,c,_ in preds)
                     counts=score(names,gt,preds)
-                    if not diagnostic and size==640 and threshold==.399:
+                    if not (diagnostic or mosaic) and size==640 and threshold==.399:
                         before=ref['multi_train'] if split=='train' else ref['valid']['statue']['frames']
                         assert counts==before[key]['counts']
                     candidates=server.detections_from_result(raw)
@@ -132,11 +146,11 @@ def main():
                         details.append(dict(label=label,best_iou=max(overlaps,default=(0,0)),
                             best_matching_confidence=max((c for ov,c in overlaps if ov>=.5),default=0)))
                     trial[key]=dict(split=split,counts=counts,targets=details,raw=len(candidates),ms=elapsed)
-                    if diagnostic and threshold==.399:
+                    if (diagnostic or mosaic) and threshold==.399:
                         trial[key]['predictions']=preds
                     guard.check()
                 guard.check(force=True)
-        assert loads==[weights['statue']] and serial==(27 if diagnostic else 207)
+        assert loads==[weights['statue']] and serial==(26 if mosaic else 27 if diagnostic else 207)
         report.update(status='SCALE_DEVELOPMENT_ONLY',samples=list(guard.samples))
     finally:
         (workspace/'report.json').write_text(json.dumps(report,indent=2),encoding='utf8')

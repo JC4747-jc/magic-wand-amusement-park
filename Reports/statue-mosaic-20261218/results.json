@@ -1,0 +1,2483 @@
+{
+  "smoke": {
+    "status": "CANDIDATE_TRAINED_DEVELOPMENT_ONLY",
+    "accepted_for_deployment": false,
+    "experiment": "statue-smoke",
+    "run_id": "statue-win-mosaic-smoke-20261218",
+    "runner": "d0786e77dc6a585255a7eda379cda812f05592bd15d62a6030966688e0acf209",
+    "policy": "a3b06d96751d7d67b0cabfd0aff141afbc215198fad6b6624fd93cf2150514a0",
+    "source": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+    "dev": "7aaffa9e2d80b43926dea3e2dce4c82fb723a2075805c1199bb61c1dedd3acaa",
+    "names": [
+      "Statue",
+      "BronzeBeast"
+    ],
+    "splits": {
+      "train": {
+        "images": 79,
+        "negative": 21,
+        "boxes": {
+          "BronzeBeast": 27,
+          "Statue": 36
+        },
+        "alias_count": 124
+      },
+      "valid": {
+        "images": 20,
+        "negative": 2,
+        "boxes": {
+          "Statue": 12,
+          "BronzeBeast": 6
+        },
+        "alias_count": 59
+      }
+    },
+    "stats": {
+      "batches": 20,
+      "optimizer_steps": 20,
+      "parameter_changed": true,
+      "epochs": [
+        {
+          "epoch": 1,
+          "losses": {
+            "box_loss": 1.3009248971939087,
+            "cls_loss": 3.4185307025909424,
+            "dfl_loss": 1.6258758306503296
+          }
+        }
+      ]
+    },
+    "options": {
+      "epochs": 1,
+      "patience": 1,
+      "batch": 4,
+      "workers": 0,
+      "device": 0,
+      "cache": false,
+      "name": "train",
+      "exist_ok": false,
+      "save": true,
+      "save_period": -1,
+      "plots": false,
+      "amp": false,
+      "optimizer": "AdamW",
+      "nbs": 4,
+      "seed": 42,
+      "deterministic": true,
+      "mosaic": 0.75,
+      "mixup": 0,
+      "copy_paste": 0,
+      "close_mosaic": 0,
+      "compile": false,
+      "verbose": false,
+      "imgsz": 640,
+      "freeze": 10,
+      "lr0": 0.0005,
+      "warmup_epochs": 1
+    },
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "torch": "2.14.1+cu126",
+    "ultralytics": "8.4.212",
+    "observed": {
+      "images": 79,
+      "multi": 44,
+      "max_instances": 6
+    },
+    "best": "38603c04024d3d5cceefa5599389eafda077ddaa7d38f8f6a363d332bc2f0e9b",
+    "metrics": [
+      {
+        "epoch": "1",
+        "time": "2.25006",
+        "train/box_loss": "1.30092",
+        "train/cls_loss": "3.41853",
+        "train/dfl_loss": "1.62588",
+        "metrics/precision(B)": "0.2907",
+        "metrics/recall(B)": "0.375",
+        "metrics/mAP50(B)": "0.31198",
+        "metrics/mAP50-95(B)": "0.13501",
+        "val/box_loss": "1.96858",
+        "val/cls_loss": "10.3315",
+        "val/dfl_loss": "2.84745",
+        "lr/pg0": "0.0005",
+        "lr/pg1": "0.0005",
+        "lr/pg2": "0.0005"
+      }
+    ],
+    "peak_allocated": 461215232,
+    "samples": [
+      {
+        "elapsed_s": 0.0,
+        "host_free_bytes": 7096582144,
+        "process_rss_bytes": 653275136,
+        "gpu_free_bytes": 5326766080,
+        "run_bytes": 594,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 0,
+        "torch_reserved_bytes": 0
+      },
+      {
+        "elapsed_s": 1.359,
+        "host_free_bytes": 6894841856,
+        "process_rss_bytes": 824020992,
+        "gpu_free_bytes": 5280628736,
+        "run_bytes": 2611,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 25349120,
+        "torch_reserved_bytes": 46137344
+      },
+      {
+        "elapsed_s": 3.422,
+        "host_free_bytes": 5875032064,
+        "process_rss_bytes": 1891676160,
+        "gpu_free_bytes": 4747952128,
+        "run_bytes": 2611,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 108321280,
+        "torch_reserved_bytes": 522190848
+      },
+      {
+        "elapsed_s": 3.969,
+        "host_free_bytes": 5777977344,
+        "process_rss_bytes": 1943056384,
+        "gpu_free_bytes": 4531945472,
+        "run_bytes": 43049979,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 108407808,
+        "torch_reserved_bytes": 738197504
+      },
+      {
+        "elapsed_s": 4.438,
+        "host_free_bytes": 5745344512,
+        "process_rss_bytes": 2011447296,
+        "gpu_free_bytes": 5131730944,
+        "run_bytes": 12980533,
+        "artifact_bytes": 6488810,
+        "torch_allocated_bytes": 73997824,
+        "torch_reserved_bytes": 138412032
+      }
+    ],
+    "receipt": {
+      "start": "2026-12-17T18:51:43.6382873Z",
+      "seconds": 6.81,
+      "min_free_ram_gib": 5.483,
+      "max_tree_mib": 1797.86,
+      "hashes": {
+        "report.json": "ab3164dbbbf8bdc83198151684699ff6a658f05608e71c80f7ff765a221127a4",
+        "stdout.txt": "da95be2eb7db93e863beca20ed99e32802a86a00d272c619b0f457a6ebd74d33",
+        "stderr.txt": "a17620a2f0549498d639dd763ea16349e7eec09af1e1fa5735d70f7821028243",
+        "resources.json": "6c435f4df1410149df972c9de4e391b32be99040476a20534492ad7459721168"
+      }
+    }
+  },
+  "fit": {
+    "status": "CANDIDATE_TRAINED_DEVELOPMENT_ONLY",
+    "accepted_for_deployment": false,
+    "experiment": "statue",
+    "run_id": "statue-win-mosaic-20261218",
+    "runner": "d0786e77dc6a585255a7eda379cda812f05592bd15d62a6030966688e0acf209",
+    "policy": "a3b06d96751d7d67b0cabfd0aff141afbc215198fad6b6624fd93cf2150514a0",
+    "source": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+    "dev": "7aaffa9e2d80b43926dea3e2dce4c82fb723a2075805c1199bb61c1dedd3acaa",
+    "names": [
+      "Statue",
+      "BronzeBeast"
+    ],
+    "splits": {
+      "train": {
+        "images": 79,
+        "negative": 21,
+        "boxes": {
+          "BronzeBeast": 27,
+          "Statue": 36
+        },
+        "alias_count": 124
+      },
+      "valid": {
+        "images": 20,
+        "negative": 2,
+        "boxes": {
+          "Statue": 12,
+          "BronzeBeast": 6
+        },
+        "alias_count": 59
+      }
+    },
+    "stats": {
+      "batches": 400,
+      "optimizer_steps": 400,
+      "parameter_changed": true,
+      "epochs": [
+        {
+          "epoch": 1,
+          "losses": {
+            "box_loss": 1.1092530488967896,
+            "cls_loss": 2.7185332775115967,
+            "dfl_loss": 1.4736328125
+          }
+        },
+        {
+          "epoch": 2,
+          "losses": {
+            "box_loss": 1.1657568216323853,
+            "cls_loss": 2.193068504333496,
+            "dfl_loss": 1.4795061349868774
+          }
+        },
+        {
+          "epoch": 3,
+          "losses": {
+            "box_loss": 1.2414448261260986,
+            "cls_loss": 1.8117496967315674,
+            "dfl_loss": 1.5913232564926147
+          }
+        },
+        {
+          "epoch": 4,
+          "losses": {
+            "box_loss": 1.3252122402191162,
+            "cls_loss": 1.8783941268920898,
+            "dfl_loss": 1.4826312065124512
+          }
+        },
+        {
+          "epoch": 5,
+          "losses": {
+            "box_loss": 1.1720738410949707,
+            "cls_loss": 1.552278995513916,
+            "dfl_loss": 1.4475972652435303
+          }
+        },
+        {
+          "epoch": 6,
+          "losses": {
+            "box_loss": 1.1948388814926147,
+            "cls_loss": 1.5733834505081177,
+            "dfl_loss": 1.509192943572998
+          }
+        },
+        {
+          "epoch": 7,
+          "losses": {
+            "box_loss": 1.1685688495635986,
+            "cls_loss": 1.4391392469406128,
+            "dfl_loss": 1.4804877042770386
+          }
+        },
+        {
+          "epoch": 8,
+          "losses": {
+            "box_loss": 1.1031873226165771,
+            "cls_loss": 1.386978030204773,
+            "dfl_loss": 1.3894027471542358
+          }
+        },
+        {
+          "epoch": 9,
+          "losses": {
+            "box_loss": 1.074975848197937,
+            "cls_loss": 1.2702373266220093,
+            "dfl_loss": 1.4309834241867065
+          }
+        },
+        {
+          "epoch": 10,
+          "losses": {
+            "box_loss": 1.1562460660934448,
+            "cls_loss": 1.481472373008728,
+            "dfl_loss": 1.4052324295043945
+          }
+        },
+        {
+          "epoch": 11,
+          "losses": {
+            "box_loss": 0.9944565892219543,
+            "cls_loss": 1.1532379388809204,
+            "dfl_loss": 1.277411937713623
+          }
+        },
+        {
+          "epoch": 12,
+          "losses": {
+            "box_loss": 1.0657070875167847,
+            "cls_loss": 1.049972414970398,
+            "dfl_loss": 1.398661732673645
+          }
+        },
+        {
+          "epoch": 13,
+          "losses": {
+            "box_loss": 1.1364636421203613,
+            "cls_loss": 1.3158425092697144,
+            "dfl_loss": 1.421626091003418
+          }
+        },
+        {
+          "epoch": 14,
+          "losses": {
+            "box_loss": 0.890781044960022,
+            "cls_loss": 0.8999937176704407,
+            "dfl_loss": 1.2321349382400513
+          }
+        },
+        {
+          "epoch": 15,
+          "losses": {
+            "box_loss": 0.7983206510543823,
+            "cls_loss": 0.9336733222007751,
+            "dfl_loss": 1.1589796543121338
+          }
+        },
+        {
+          "epoch": 16,
+          "losses": {
+            "box_loss": 0.8014914393424988,
+            "cls_loss": 0.9127132296562195,
+            "dfl_loss": 1.2072356939315796
+          }
+        },
+        {
+          "epoch": 17,
+          "losses": {
+            "box_loss": 0.7150775790214539,
+            "cls_loss": 0.81975919008255,
+            "dfl_loss": 1.2117209434509277
+          }
+        },
+        {
+          "epoch": 18,
+          "losses": {
+            "box_loss": 0.6344306468963623,
+            "cls_loss": 0.8123944401741028,
+            "dfl_loss": 1.0441950559616089
+          }
+        },
+        {
+          "epoch": 19,
+          "losses": {
+            "box_loss": 0.6122141480445862,
+            "cls_loss": 0.6195515394210815,
+            "dfl_loss": 1.0559018850326538
+          }
+        },
+        {
+          "epoch": 20,
+          "losses": {
+            "box_loss": 0.6271990537643433,
+            "cls_loss": 0.6013545393943787,
+            "dfl_loss": 1.0580347776412964
+          }
+        }
+      ]
+    },
+    "options": {
+      "epochs": 20,
+      "patience": 20,
+      "batch": 4,
+      "workers": 0,
+      "device": 0,
+      "cache": false,
+      "name": "train",
+      "exist_ok": false,
+      "save": true,
+      "save_period": -1,
+      "plots": false,
+      "amp": false,
+      "optimizer": "AdamW",
+      "nbs": 4,
+      "seed": 42,
+      "deterministic": true,
+      "mosaic": 0.75,
+      "mixup": 0,
+      "copy_paste": 0,
+      "close_mosaic": 4,
+      "compile": false,
+      "verbose": false,
+      "imgsz": 640,
+      "freeze": 10,
+      "lr0": 0.0005,
+      "warmup_epochs": 1
+    },
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "torch": "2.14.1+cu126",
+    "ultralytics": "8.4.212",
+    "observed": {
+      "images": 1580,
+      "multi": 580,
+      "max_instances": 10
+    },
+    "best": "87925f29f968148f87aecf794cda30382137f467fcc23f10e4e94cb792f4fe17",
+    "metrics": [
+      {
+        "epoch": "1",
+        "time": "2.25636",
+        "train/box_loss": "1.10925",
+        "train/cls_loss": "2.71853",
+        "train/dfl_loss": "1.47363",
+        "metrics/precision(B)": "0.25189",
+        "metrics/recall(B)": "0.35171",
+        "metrics/mAP50(B)": "0.32109",
+        "metrics/mAP50-95(B)": "0.22499",
+        "val/box_loss": "1.22983",
+        "val/cls_loss": "10.4977",
+        "val/dfl_loss": "1.52997",
+        "lr/pg0": "0.000475",
+        "lr/pg1": "0.000475",
+        "lr/pg2": "0.005475"
+      },
+      {
+        "epoch": "2",
+        "time": "4.28779",
+        "train/box_loss": "1.16576",
+        "train/cls_loss": "2.19307",
+        "train/dfl_loss": "1.47951",
+        "metrics/precision(B)": "0.34112",
+        "metrics/recall(B)": "0.51652",
+        "metrics/mAP50(B)": "0.39612",
+        "metrics/mAP50-95(B)": "0.19588",
+        "val/box_loss": "1.54285",
+        "val/cls_loss": "4.90447",
+        "val/dfl_loss": "2.76979",
+        "lr/pg0": "0.00047525",
+        "lr/pg1": "0.00047525",
+        "lr/pg2": "0.00047525"
+      },
+      {
+        "epoch": "3",
+        "time": "6.08773",
+        "train/box_loss": "1.24144",
+        "train/cls_loss": "1.81175",
+        "train/dfl_loss": "1.59132",
+        "metrics/precision(B)": "0.44463",
+        "metrics/recall(B)": "0.7631",
+        "metrics/mAP50(B)": "0.69603",
+        "metrics/mAP50-95(B)": "0.43765",
+        "val/box_loss": "1.57811",
+        "val/cls_loss": "4.71693",
+        "val/dfl_loss": "2.53194",
+        "lr/pg0": "0.0004505",
+        "lr/pg1": "0.0004505",
+        "lr/pg2": "0.0004505"
+      },
+      {
+        "epoch": "4",
+        "time": "7.87607",
+        "train/box_loss": "1.32521",
+        "train/cls_loss": "1.87839",
+        "train/dfl_loss": "1.48263",
+        "metrics/precision(B)": "0.64959",
+        "metrics/recall(B)": "0.58333",
+        "metrics/mAP50(B)": "0.62423",
+        "metrics/mAP50-95(B)": "0.36862",
+        "val/box_loss": "1.40934",
+        "val/cls_loss": "3.12584",
+        "val/dfl_loss": "2.04498",
+        "lr/pg0": "0.00042575",
+        "lr/pg1": "0.00042575",
+        "lr/pg2": "0.00042575"
+      },
+      {
+        "epoch": "5",
+        "time": "9.72737",
+        "train/box_loss": "1.17207",
+        "train/cls_loss": "1.55228",
+        "train/dfl_loss": "1.4476",
+        "metrics/precision(B)": "0.48654",
+        "metrics/recall(B)": "0.75",
+        "metrics/mAP50(B)": "0.55508",
+        "metrics/mAP50-95(B)": "0.20887",
+        "val/box_loss": "1.92204",
+        "val/cls_loss": "2.17583",
+        "val/dfl_loss": "2.62868",
+        "lr/pg0": "0.000401",
+        "lr/pg1": "0.000401",
+        "lr/pg2": "0.000401"
+      },
+      {
+        "epoch": "6",
+        "time": "11.4983",
+        "train/box_loss": "1.19484",
+        "train/cls_loss": "1.57338",
+        "train/dfl_loss": "1.50919",
+        "metrics/precision(B)": "0.65832",
+        "metrics/recall(B)": "0.6502",
+        "metrics/mAP50(B)": "0.69795",
+        "metrics/mAP50-95(B)": "0.46077",
+        "val/box_loss": "1.8126",
+        "val/cls_loss": "1.68069",
+        "val/dfl_loss": "2.48794",
+        "lr/pg0": "0.00037625",
+        "lr/pg1": "0.00037625",
+        "lr/pg2": "0.00037625"
+      },
+      {
+        "epoch": "7",
+        "time": "13.2755",
+        "train/box_loss": "1.16857",
+        "train/cls_loss": "1.43914",
+        "train/dfl_loss": "1.48049",
+        "metrics/precision(B)": "0.81437",
+        "metrics/recall(B)": "0.75",
+        "metrics/mAP50(B)": "0.81996",
+        "metrics/mAP50-95(B)": "0.43716",
+        "val/box_loss": "1.57525",
+        "val/cls_loss": "1.5137",
+        "val/dfl_loss": "2.01881",
+        "lr/pg0": "0.0003515",
+        "lr/pg1": "0.0003515",
+        "lr/pg2": "0.0003515"
+      },
+      {
+        "epoch": "8",
+        "time": "15.0637",
+        "train/box_loss": "1.10319",
+        "train/cls_loss": "1.38698",
+        "train/dfl_loss": "1.3894",
+        "metrics/precision(B)": "0.64436",
+        "metrics/recall(B)": "0.78382",
+        "metrics/mAP50(B)": "0.693",
+        "metrics/mAP50-95(B)": "0.39549",
+        "val/box_loss": "1.79838",
+        "val/cls_loss": "1.92114",
+        "val/dfl_loss": "2.29151",
+        "lr/pg0": "0.00032675",
+        "lr/pg1": "0.00032675",
+        "lr/pg2": "0.00032675"
+      },
+      {
+        "epoch": "9",
+        "time": "16.8536",
+        "train/box_loss": "1.07498",
+        "train/cls_loss": "1.27024",
+        "train/dfl_loss": "1.43098",
+        "metrics/precision(B)": "0.8895",
+        "metrics/recall(B)": "0.6167",
+        "metrics/mAP50(B)": "0.71132",
+        "metrics/mAP50-95(B)": "0.45412",
+        "val/box_loss": "1.55338",
+        "val/cls_loss": "1.47615",
+        "val/dfl_loss": "1.95857",
+        "lr/pg0": "0.000302",
+        "lr/pg1": "0.000302",
+        "lr/pg2": "0.000302"
+      },
+      {
+        "epoch": "10",
+        "time": "18.6276",
+        "train/box_loss": "1.15625",
+        "train/cls_loss": "1.48147",
+        "train/dfl_loss": "1.40523",
+        "metrics/precision(B)": "0.49092",
+        "metrics/recall(B)": "0.87044",
+        "metrics/mAP50(B)": "0.70234",
+        "metrics/mAP50-95(B)": "0.39068",
+        "val/box_loss": "1.59069",
+        "val/cls_loss": "1.89228",
+        "val/dfl_loss": "2.01495",
+        "lr/pg0": "0.00027725",
+        "lr/pg1": "0.00027725",
+        "lr/pg2": "0.00027725"
+      },
+      {
+        "epoch": "11",
+        "time": "20.4266",
+        "train/box_loss": "0.99446",
+        "train/cls_loss": "1.15324",
+        "train/dfl_loss": "1.27741",
+        "metrics/precision(B)": "0.55353",
+        "metrics/recall(B)": "0.90089",
+        "metrics/mAP50(B)": "0.81437",
+        "metrics/mAP50-95(B)": "0.47267",
+        "val/box_loss": "1.42783",
+        "val/cls_loss": "1.51654",
+        "val/dfl_loss": "2.04706",
+        "lr/pg0": "0.0002525",
+        "lr/pg1": "0.0002525",
+        "lr/pg2": "0.0002525"
+      },
+      {
+        "epoch": "12",
+        "time": "22.254",
+        "train/box_loss": "1.06571",
+        "train/cls_loss": "1.04997",
+        "train/dfl_loss": "1.39866",
+        "metrics/precision(B)": "0.63901",
+        "metrics/recall(B)": "0.91667",
+        "metrics/mAP50(B)": "0.79356",
+        "metrics/mAP50-95(B)": "0.42505",
+        "val/box_loss": "1.49571",
+        "val/cls_loss": "1.48029",
+        "val/dfl_loss": "1.97995",
+        "lr/pg0": "0.00022775",
+        "lr/pg1": "0.00022775",
+        "lr/pg2": "0.00022775"
+      },
+      {
+        "epoch": "13",
+        "time": "24.0612",
+        "train/box_loss": "1.13646",
+        "train/cls_loss": "1.31584",
+        "train/dfl_loss": "1.42163",
+        "metrics/precision(B)": "0.82562",
+        "metrics/recall(B)": "0.79167",
+        "metrics/mAP50(B)": "0.8329",
+        "metrics/mAP50-95(B)": "0.48982",
+        "val/box_loss": "1.28067",
+        "val/cls_loss": "1.39817",
+        "val/dfl_loss": "1.69581",
+        "lr/pg0": "0.000203",
+        "lr/pg1": "0.000203",
+        "lr/pg2": "0.000203"
+      },
+      {
+        "epoch": "14",
+        "time": "25.9571",
+        "train/box_loss": "0.89078",
+        "train/cls_loss": "0.89999",
+        "train/dfl_loss": "1.23213",
+        "metrics/precision(B)": "0.86568",
+        "metrics/recall(B)": "0.83333",
+        "metrics/mAP50(B)": "0.87947",
+        "metrics/mAP50-95(B)": "0.52867",
+        "val/box_loss": "1.41374",
+        "val/cls_loss": "1.2409",
+        "val/dfl_loss": "1.84854",
+        "lr/pg0": "0.00017825",
+        "lr/pg1": "0.00017825",
+        "lr/pg2": "0.00017825"
+      },
+      {
+        "epoch": "15",
+        "time": "27.8215",
+        "train/box_loss": "0.79832",
+        "train/cls_loss": "0.93367",
+        "train/dfl_loss": "1.15898",
+        "metrics/precision(B)": "0.78086",
+        "metrics/recall(B)": "0.84165",
+        "metrics/mAP50(B)": "0.84964",
+        "metrics/mAP50-95(B)": "0.56036",
+        "val/box_loss": "1.2704",
+        "val/cls_loss": "1.25977",
+        "val/dfl_loss": "1.86092",
+        "lr/pg0": "0.0001535",
+        "lr/pg1": "0.0001535",
+        "lr/pg2": "0.0001535"
+      },
+      {
+        "epoch": "16",
+        "time": "29.6375",
+        "train/box_loss": "0.80149",
+        "train/cls_loss": "0.91271",
+        "train/dfl_loss": "1.20724",
+        "metrics/precision(B)": "0.72606",
+        "metrics/recall(B)": "0.89224",
+        "metrics/mAP50(B)": "0.86158",
+        "metrics/mAP50-95(B)": "0.54246",
+        "val/box_loss": "1.34019",
+        "val/cls_loss": "1.22229",
+        "val/dfl_loss": "1.86906",
+        "lr/pg0": "0.00012875",
+        "lr/pg1": "0.00012875",
+        "lr/pg2": "0.00012875"
+      },
+      {
+        "epoch": "17",
+        "time": "31.3012",
+        "train/box_loss": "0.71508",
+        "train/cls_loss": "0.81976",
+        "train/dfl_loss": "1.21172",
+        "metrics/precision(B)": "0.85471",
+        "metrics/recall(B)": "0.75799",
+        "metrics/mAP50(B)": "0.87158",
+        "metrics/mAP50-95(B)": "0.56675",
+        "val/box_loss": "1.34593",
+        "val/cls_loss": "1.22846",
+        "val/dfl_loss": "1.79257",
+        "lr/pg0": "0.000104",
+        "lr/pg1": "0.000104",
+        "lr/pg2": "0.000104"
+      },
+      {
+        "epoch": "18",
+        "time": "32.958",
+        "train/box_loss": "0.63443",
+        "train/cls_loss": "0.81239",
+        "train/dfl_loss": "1.0442",
+        "metrics/precision(B)": "0.90398",
+        "metrics/recall(B)": "0.77798",
+        "metrics/mAP50(B)": "0.86911",
+        "metrics/mAP50-95(B)": "0.564",
+        "val/box_loss": "1.173",
+        "val/cls_loss": "1.06614",
+        "val/dfl_loss": "1.6397",
+        "lr/pg0": "7.925e-05",
+        "lr/pg1": "7.925e-05",
+        "lr/pg2": "7.925e-05"
+      },
+      {
+        "epoch": "19",
+        "time": "34.6434",
+        "train/box_loss": "0.61221",
+        "train/cls_loss": "0.61955",
+        "train/dfl_loss": "1.0559",
+        "metrics/precision(B)": "0.91388",
+        "metrics/recall(B)": "0.7147",
+        "metrics/mAP50(B)": "0.87668",
+        "metrics/mAP50-95(B)": "0.55583",
+        "val/box_loss": "1.23386",
+        "val/cls_loss": "1.19429",
+        "val/dfl_loss": "1.69445",
+        "lr/pg0": "5.45e-05",
+        "lr/pg1": "5.45e-05",
+        "lr/pg2": "5.45e-05"
+      },
+      {
+        "epoch": "20",
+        "time": "36.3281",
+        "train/box_loss": "0.6272",
+        "train/cls_loss": "0.60135",
+        "train/dfl_loss": "1.05803",
+        "metrics/precision(B)": "0.9148",
+        "metrics/recall(B)": "0.7202",
+        "metrics/mAP50(B)": "0.87881",
+        "metrics/mAP50-95(B)": "0.57051",
+        "val/box_loss": "1.22661",
+        "val/cls_loss": "1.20525",
+        "val/dfl_loss": "1.68539",
+        "lr/pg0": "2.975e-05",
+        "lr/pg1": "2.975e-05",
+        "lr/pg2": "2.975e-05"
+      }
+    ],
+    "peak_allocated": 461215232,
+    "samples": [
+      {
+        "elapsed_s": 0.0,
+        "host_free_bytes": 7105003520,
+        "process_rss_bytes": 652894208,
+        "gpu_free_bytes": 5326766080,
+        "run_bytes": 594,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 0,
+        "torch_reserved_bytes": 0
+      },
+      {
+        "elapsed_s": 1.39,
+        "host_free_bytes": 6929985536,
+        "process_rss_bytes": 824938496,
+        "gpu_free_bytes": 5280628736,
+        "run_bytes": 2601,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 25349120,
+        "torch_reserved_bytes": 46137344
+      },
+      {
+        "elapsed_s": 3.453,
+        "host_free_bytes": 5792231424,
+        "process_rss_bytes": 1877532672,
+        "gpu_free_bytes": 4747952128,
+        "run_bytes": 2601,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 108321280,
+        "torch_reserved_bytes": 522190848
+      },
+      {
+        "elapsed_s": 4.0,
+        "host_free_bytes": 5779873792,
+        "process_rss_bytes": 1933357056,
+        "gpu_free_bytes": 4531945472,
+        "run_bytes": 43049978,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 108407808,
+        "torch_reserved_bytes": 738197504
+      },
+      {
+        "elapsed_s": 5.5,
+        "host_free_bytes": 5773164544,
+        "process_rss_bytes": 1946517504,
+        "gpu_free_bytes": 4531945472,
+        "run_bytes": 43049978,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 108407808,
+        "torch_reserved_bytes": 738197504
+      },
+      {
+        "elapsed_s": 5.843,
+        "host_free_bytes": 5750640640,
+        "process_rss_bytes": 1962106880,
+        "gpu_free_bytes": 4531945472,
+        "run_bytes": 43050230,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 108407808,
+        "torch_reserved_bytes": 738197504
+      },
+      {
+        "elapsed_s": 7.312,
+        "host_free_bytes": 5747965952,
+        "process_rss_bytes": 1964625920,
+        "gpu_free_bytes": 4531945472,
+        "run_bytes": 43050230,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 108407808,
+        "torch_reserved_bytes": 738197504
+      },
+      {
+        "elapsed_s": 7.656,
+        "host_free_bytes": 5749415936,
+        "process_rss_bytes": 1961070592,
+        "gpu_free_bytes": 4531945472,
+        "run_bytes": 43050734,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 108407808,
+        "torch_reserved_bytes": 738197504
+      },
+      {
+        "elapsed_s": 9.093,
+        "host_free_bytes": 5742989312,
+        "process_rss_bytes": 1966313472,
+        "gpu_free_bytes": 4531945472,
+        "run_bytes": 43050734,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 108407808,
+        "torch_reserved_bytes": 738197504
+      },
+      {
+        "elapsed_s": 9.453,
+        "host_free_bytes": 5695090688,
+        "process_rss_bytes": 1966448640,
+        "gpu_free_bytes": 4531945472,
+        "run_bytes": 43050986,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 108407808,
+        "torch_reserved_bytes": 738197504
+      },
+      {
+        "elapsed_s": 10.953,
+        "host_free_bytes": 5740421120,
+        "process_rss_bytes": 1964363776,
+        "gpu_free_bytes": 4531945472,
+        "run_bytes": 43050986,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 108407808,
+        "torch_reserved_bytes": 738197504
+      },
+      {
+        "elapsed_s": 11.281,
+        "host_free_bytes": 5745664000,
+        "process_rss_bytes": 1964544000,
+        "gpu_free_bytes": 4531945472,
+        "run_bytes": 43051228,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 108407808,
+        "torch_reserved_bytes": 738197504
+      },
+      {
+        "elapsed_s": 12.734,
+        "host_free_bytes": 5748310016,
+        "process_rss_bytes": 1965670400,
+        "gpu_free_bytes": 4531945472,
+        "run_bytes": 43051228,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 108407808,
+        "torch_reserved_bytes": 738197504
+      },
+      {
+        "elapsed_s": 13.062,
+        "host_free_bytes": 5744021504,
+        "process_rss_bytes": 1965846528,
+        "gpu_free_bytes": 4531945472,
+        "run_bytes": 43051862,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 108407808,
+        "torch_reserved_bytes": 738197504
+      },
+      {
+        "elapsed_s": 14.515,
+        "host_free_bytes": 5741944832,
+        "process_rss_bytes": 1964400640,
+        "gpu_free_bytes": 4531945472,
+        "run_bytes": 43051862,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 108407808,
+        "torch_reserved_bytes": 738197504
+      },
+      {
+        "elapsed_s": 14.828,
+        "host_free_bytes": 5741842432,
+        "process_rss_bytes": 1964662784,
+        "gpu_free_bytes": 4531945472,
+        "run_bytes": 43052107,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 108407808,
+        "torch_reserved_bytes": 738197504
+      },
+      {
+        "elapsed_s": 16.296,
+        "host_free_bytes": 5743104000,
+        "process_rss_bytes": 1966166016,
+        "gpu_free_bytes": 4531945472,
+        "run_bytes": 43052107,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 108407808,
+        "torch_reserved_bytes": 738197504
+      },
+      {
+        "elapsed_s": 16.625,
+        "host_free_bytes": 5750906880,
+        "process_rss_bytes": 1966252032,
+        "gpu_free_bytes": 4531945472,
+        "run_bytes": 43052356,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 108407808,
+        "torch_reserved_bytes": 738197504
+      },
+      {
+        "elapsed_s": 18.093,
+        "host_free_bytes": 5752369152,
+        "process_rss_bytes": 1963646976,
+        "gpu_free_bytes": 4531945472,
+        "run_bytes": 43052356,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 108407808,
+        "torch_reserved_bytes": 738197504
+      },
+      {
+        "elapsed_s": 18.406,
+        "host_free_bytes": 5755838464,
+        "process_rss_bytes": 1963753472,
+        "gpu_free_bytes": 4531945472,
+        "run_bytes": 43052600,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 108407808,
+        "torch_reserved_bytes": 738197504
+      },
+      {
+        "elapsed_s": 19.859,
+        "host_free_bytes": 5750747136,
+        "process_rss_bytes": 1963786240,
+        "gpu_free_bytes": 4531945472,
+        "run_bytes": 43052600,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 108407808,
+        "torch_reserved_bytes": 738197504
+      },
+      {
+        "elapsed_s": 20.187,
+        "host_free_bytes": 5754474496,
+        "process_rss_bytes": 1964941312,
+        "gpu_free_bytes": 4531945472,
+        "run_bytes": 43052853,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 108407808,
+        "torch_reserved_bytes": 738197504
+      },
+      {
+        "elapsed_s": 21.64,
+        "host_free_bytes": 5747527680,
+        "process_rss_bytes": 1966063616,
+        "gpu_free_bytes": 4531945472,
+        "run_bytes": 43052853,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 108407808,
+        "torch_reserved_bytes": 738197504
+      },
+      {
+        "elapsed_s": 22.0,
+        "host_free_bytes": 5747728384,
+        "process_rss_bytes": 1966215168,
+        "gpu_free_bytes": 4531945472,
+        "run_bytes": 43053743,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 108407808,
+        "torch_reserved_bytes": 738197504
+      },
+      {
+        "elapsed_s": 23.484,
+        "host_free_bytes": 5744398336,
+        "process_rss_bytes": 1966280704,
+        "gpu_free_bytes": 4531945472,
+        "run_bytes": 43053743,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 108407808,
+        "torch_reserved_bytes": 738197504
+      },
+      {
+        "elapsed_s": 23.812,
+        "host_free_bytes": 5755240448,
+        "process_rss_bytes": 1967300608,
+        "gpu_free_bytes": 4531945472,
+        "run_bytes": 43053995,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 108407808,
+        "torch_reserved_bytes": 738197504
+      },
+      {
+        "elapsed_s": 25.281,
+        "host_free_bytes": 5758128128,
+        "process_rss_bytes": 1965228032,
+        "gpu_free_bytes": 4531945472,
+        "run_bytes": 43053995,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 108407808,
+        "torch_reserved_bytes": 738197504
+      },
+      {
+        "elapsed_s": 25.64,
+        "host_free_bytes": 5746950144,
+        "process_rss_bytes": 1965309952,
+        "gpu_free_bytes": 4531945472,
+        "run_bytes": 43054497,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 108407808,
+        "torch_reserved_bytes": 738197504
+      },
+      {
+        "elapsed_s": 27.187,
+        "host_free_bytes": 5759176704,
+        "process_rss_bytes": 1966272512,
+        "gpu_free_bytes": 4531945472,
+        "run_bytes": 43054497,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 108407808,
+        "torch_reserved_bytes": 738197504
+      },
+      {
+        "elapsed_s": 27.531,
+        "host_free_bytes": 5765787648,
+        "process_rss_bytes": 1966305280,
+        "gpu_free_bytes": 4531945472,
+        "run_bytes": 43054877,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 108407808,
+        "torch_reserved_bytes": 738197504
+      },
+      {
+        "elapsed_s": 29.046,
+        "host_free_bytes": 5774589952,
+        "process_rss_bytes": 1967595520,
+        "gpu_free_bytes": 4531945472,
+        "run_bytes": 43054877,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 108407808,
+        "torch_reserved_bytes": 738197504
+      },
+      {
+        "elapsed_s": 29.39,
+        "host_free_bytes": 5764898816,
+        "process_rss_bytes": 1967652864,
+        "gpu_free_bytes": 4531945472,
+        "run_bytes": 43055254,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 108407808,
+        "torch_reserved_bytes": 738197504
+      },
+      {
+        "elapsed_s": 30.859,
+        "host_free_bytes": 5763551232,
+        "process_rss_bytes": 1967497216,
+        "gpu_free_bytes": 4531945472,
+        "run_bytes": 43055254,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 108407808,
+        "torch_reserved_bytes": 738197504
+      },
+      {
+        "elapsed_s": 31.203,
+        "host_free_bytes": 5760315392,
+        "process_rss_bytes": 1967501312,
+        "gpu_free_bytes": 4531945472,
+        "run_bytes": 43055507,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 108407808,
+        "torch_reserved_bytes": 738197504
+      },
+      {
+        "elapsed_s": 32.531,
+        "host_free_bytes": 5762191360,
+        "process_rss_bytes": 1966456832,
+        "gpu_free_bytes": 4531945472,
+        "run_bytes": 43055507,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 108407808,
+        "torch_reserved_bytes": 738197504
+      },
+      {
+        "elapsed_s": 32.859,
+        "host_free_bytes": 5778280448,
+        "process_rss_bytes": 1966465024,
+        "gpu_free_bytes": 4531945472,
+        "run_bytes": 43056010,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 108407808,
+        "torch_reserved_bytes": 738197504
+      },
+      {
+        "elapsed_s": 34.187,
+        "host_free_bytes": 5776523264,
+        "process_rss_bytes": 1963089920,
+        "gpu_free_bytes": 4531945472,
+        "run_bytes": 43056010,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 108407808,
+        "torch_reserved_bytes": 738197504
+      },
+      {
+        "elapsed_s": 34.515,
+        "host_free_bytes": 5776465920,
+        "process_rss_bytes": 1964138496,
+        "gpu_free_bytes": 4531945472,
+        "run_bytes": 43056253,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 108407808,
+        "torch_reserved_bytes": 738197504
+      },
+      {
+        "elapsed_s": 35.859,
+        "host_free_bytes": 5772214272,
+        "process_rss_bytes": 1967476736,
+        "gpu_free_bytes": 4531945472,
+        "run_bytes": 43056253,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 108407808,
+        "torch_reserved_bytes": 738197504
+      },
+      {
+        "elapsed_s": 36.203,
+        "host_free_bytes": 5774880768,
+        "process_rss_bytes": 1967505408,
+        "gpu_free_bytes": 4531945472,
+        "run_bytes": 43056498,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 108407808,
+        "torch_reserved_bytes": 738197504
+      },
+      {
+        "elapsed_s": 37.546,
+        "host_free_bytes": 5765353472,
+        "process_rss_bytes": 1972039680,
+        "gpu_free_bytes": 4531945472,
+        "run_bytes": 43056498,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 108407808,
+        "torch_reserved_bytes": 738197504
+      },
+      {
+        "elapsed_s": 37.89,
+        "host_free_bytes": 5767880704,
+        "process_rss_bytes": 1972137984,
+        "gpu_free_bytes": 4531945472,
+        "run_bytes": 43057129,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 108407808,
+        "torch_reserved_bytes": 738197504
+      },
+      {
+        "elapsed_s": 38.328,
+        "host_free_bytes": 5777719296,
+        "process_rss_bytes": 2008543232,
+        "gpu_free_bytes": 5131730944,
+        "run_bytes": 12987683,
+        "artifact_bytes": 6491242,
+        "torch_allocated_bytes": 73997824,
+        "torch_reserved_bytes": 138412032
+      }
+    ],
+    "receipt": {
+      "start": "2026-12-17T18:51:51.0738666Z",
+      "seconds": 42.7,
+      "min_free_ram_gib": 5.292,
+      "max_tree_mib": 1886.9,
+      "hashes": {
+        "report.json": "c90695606a331e8049aaa85da71da382142b77ab26a50d8cc05973c474416970",
+        "stdout.txt": "13c7d9ff44b16e3852b503928a1526d2106de67b8bd2ab7c53a17e79d1b927ef",
+        "stderr.txt": "a17620a2f0549498d639dd763ea16349e7eec09af1e1fa5735d70f7821028243",
+        "resources.json": "bd044d7f3a87cf68d4ce7b1bb99f4aed4781f3232aa2829a0d0e40828b2f9114"
+      }
+    }
+  },
+  "replay": {
+    "status": "SCALE_DEVELOPMENT_ONLY",
+    "accepted_for_deployment": false,
+    "experiment": "six-scale",
+    "run_id": "six-win-scale-mosaic-20261218-1",
+    "runner": "9700cdcca8d362e5ee904dba414b09556ee1503e51474773b7665ae24cf90f91",
+    "policy": "a3b06d96751d7d67b0cabfd0aff141afbc215198fad6b6624fd93cf2150514a0",
+    "evidence": "5c86ab99a4d68ad4fbe7a45de7e21d4094e6bacb253aea69ff6ec23496ce9ae4",
+    "inputs": {
+      "scene_profiles.json": "4c3a776c4133c60ff9be810630c1aa7002775230f98a03bb3fdfa020d78f8781",
+      "tcp_server.py": "10607c9a6a03bfb4e8875b3107f85608e382b90415e232dace093b2bf678acdd",
+      "scene_router.py": "40cd347bdf06a58266be18b7d0a1915554137c3412e4215c4675a16040737743",
+      "scene_protocol.py": "34470897e578a1caa9a63541cf2ed6e895416da94e520a4cc2d45dbaafab9ee6",
+      "discovery.py": "5b3eca0f82f5f728286538a1306a0cbc8cd0aa809c931bc9a51dad467a8aa679",
+      "model_artifact.py": "521b330e8b38ee6a93fe6475e168d8dc90aa9a6bcad035db8d17e07ee1060cab",
+      "detector_config.py": "b047405f41cd10523d6e51ab25ee8a1673a8219de8ce4ece7a684277b2f5640b"
+    },
+    "mosaic_fit": "c90695606a331e8049aaa85da71da382142b77ab26a50d8cc05973c474416970",
+    "annotations": "e0e1cfb0f1865afdacdaa402d57d20032a0e215d451e6cfd6ad197d9e26d1b39",
+    "adapter": "4a0e3a18bde258f3d115431a31345abf639b6d59e2e88c78cea6f92a1a520657",
+    "sources": {
+      "4281594": {
+        "source": {
+          "id": 4281594,
+          "source_page": "https://commons.wikimedia.org/wiki/File:Diana-mit-springender-Antilope.JPG",
+          "title": "File:Diana-mit-springender-Antilope.JPG",
+          "author": "Horsch, Willy - HOWI",
+          "license": "https://creativecommons.org/licenses/by/3.0",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Diana-mit-springender-Antilope.JPG/500px-Diana-mit-springender-Antilope.JPG",
+          "sha256": "60c46e2bccc1bdcf57d2e0316556830eedeb9f27a3242f2fd8afef6c918044f8",
+          "size": [
+            500,
+            375
+          ],
+          "path": ".codex-tmp/yolo-training/statue-beast-20261217/wiki-4281594.jpg",
+          "status": "HOLD_NOT_NEGATIVE",
+          "reason": "Human overlap"
+        },
+        "label_sha256": "a8182203c756b0540856e1fb00612a0c8ea9d4a265199eabc2b788464fcab1d2",
+        "yolo": [
+          "0 0.436000000 0.436000000 0.276000000 0.466666667",
+          "1 0.442000000 0.489333333 0.404000000 0.376000000"
+        ]
+      },
+      "37505350": {
+        "source": {
+          "id": 37505350,
+          "source_page": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B5%D0%BD%D0%B3%D1%80%D0%B8%D1%8F_(Magyarorszag),_%D0%91%D1%83%D0%B4%D0%B0%D0%BF%D0%B5%D1%88%D1%82_(Budapest),_I._ker%C3%BClet,_%D0%91%D1%83%D0%B4%D0%B0%D0%B9%D1%81%D0%BA%D0%B8%D0%B9_%D0%B4%D0%B2%D0%BE%D1%80%D0%B5%D1%86_(Budai_V%C3%A1r),_%D1%84%D0%BE%D0%BD%D1%82%D0%B0%D0%BD_%D0%9C%D0%B0%D1%82%D1%8C%D1%8F%D1%88%D0%B0_%D0%9A%D0%BE%D1%80%D0%B2%D0%B8%D0%BD%D0%B0,_12-56_06.01.2006_-_panoramio.jpg",
+          "title": "File:\u0412\u0435\u043d\u0433\u0440\u0438\u044f (Magyarorszag), \u0411\u0443\u0434\u0430\u043f\u0435\u0448\u0442 (Budapest), I. ker\u00fclet, \u0411\u0443\u0434\u0430\u0439\u0441\u043a\u0438\u0439 \u0434\u0432\u043e\u0440\u0435\u0446 (Budai V\u00e1r), \u0444\u043e\u043d\u0442\u0430\u043d \u041c\u0430\u0442\u044c\u044f\u0448\u0430 \u041a\u043e\u0440\u0432\u0438\u043d\u0430, 12-56 06.01.2006 - panoramio.jpg",
+          "author": "Vadim Zhivotovsky",
+          "license": "https://creativecommons.org/licenses/by/3.0",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/%D0%92%D0%B5%D0%BD%D0%B3%D1%80%D0%B8%D1%8F_%28Magyarorszag%29%2C_%D0%91%D1%83%D0%B4%D0%B0%D0%BF%D0%B5%D1%88%D1%82_%28Budapest%29%2C_I._ker%C3%BClet%2C_%D0%91%D1%83%D0%B4%D0%B0%D0%B9%D1%81%D0%BA%D0%B8%D0%B9_%D0%B4%D0%B2%D0%BE%D1%80%D0%B5%D1%86_%28Budai_V%C3%A1r%29%2C_%D1%84%D0%BE%D0%BD%D1%82%D0%B0%D0%BD_%D0%9C%D0%B0%D1%82%D1%8C%D1%8F%D1%88%D0%B0_%D0%9A%D0%BE%D1%80%D0%B2%D0%B8%D0%BD%D0%B0%2C_12-56_06.01.2006_-_panoramio.jpg/500px-thumbnail.jpg",
+          "sha256": "ae6e052491f08973cd9d500be4fcd84ee0a90cabfdc14b0a2509f226954c7e42",
+          "size": [
+            500,
+            375
+          ],
+          "path": ".codex-tmp/yolo-training/statue-beast-20261217/wiki-37505350.jpg",
+          "status": "HOLD_NOT_NEGATIVE",
+          "reason": "Overlapping dogs"
+        },
+        "label_sha256": "5893b0aee001a8919c0c78d62082d42f50d8432a61f9baa9c24e3233ee6d8ce1",
+        "yolo": [
+          "1 0.307000000 0.650666667 0.330000000 0.634666667",
+          "1 0.459000000 0.480000000 0.502000000 0.597333333",
+          "1 0.786000000 0.528000000 0.312000000 0.602666667"
+        ]
+      },
+      "147255994": {
+        "source": {
+          "id": 147255994,
+          "source_page": "https://commons.wikimedia.org/wiki/File:Chiswick,_Statue_of_William_Hogarth_with_Trump.jpg",
+          "title": "File:Chiswick, Statue of William Hogarth with Trump.jpg",
+          "author": "AndyScott",
+          "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Chiswick%2C_Statue_of_William_Hogarth_with_Trump.jpg/500px-Chiswick%2C_Statue_of_William_Hogarth_with_Trump.jpg",
+          "sha256": "d7563993904ae1daba5e9ec0775baf55849a5033a39e41eb5187b7e0bbeb6c1b",
+          "size": [
+            500,
+            751
+          ],
+          "path": ".codex-tmp/yolo-training/statue-beast-20261217/wiki-147255994.jpg",
+          "status": "HOLD_NOT_NEGATIVE",
+          "reason": "Human sculpture overlap"
+        },
+        "label_sha256": "4cd07edef2cd17fb86941f7ad70f3d10ba6e860dcf972da1f8da3a02d8f07de6",
+        "yolo": [
+          "0 0.456000000 0.523302264 0.644000000 0.852197071",
+          "1 0.608000000 0.740346205 0.236000000 0.402130493"
+        ]
+      }
+    },
+    "previous": "cce64689c6d72ede2ef9501e00d44a059327f63dcb7f0d25b411c262843aa96f",
+    "weight": "87925f29f968148f87aecf794cda30382137f467fcc23f10e4e94cb792f4fe17",
+    "probes": {
+      "640-0.399": {
+        "commons-7381214": {
+          "split": "train",
+          "counts": {
+            "Statue": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "BronzeBeast": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "targets": [
+            {
+              "label": "Statue",
+              "best_iou": [
+                0.9343839572148017,
+                0.8924732804298401
+              ],
+              "best_matching_confidence": 0.8924732804298401
+            },
+            {
+              "label": "Statue",
+              "best_iou": [
+                0.806448062635666,
+                0.786209762096405
+              ],
+              "best_matching_confidence": 0.786209762096405
+            }
+          ],
+          "raw": 3,
+          "ms": 1316.0722000029637,
+          "predictions": [
+            [
+              "Statue",
+              0.8924732804298401,
+              [
+                230.46624755859375,
+                85.58595275878906,
+                367.3079528808594,
+                431.5301208496094
+              ]
+            ],
+            [
+              "Statue",
+              0.786209762096405,
+              [
+                120.33061218261719,
+                322.4407958984375,
+                137.32749938964844,
+                366.359619140625
+              ]
+            ]
+          ]
+        },
+        "commons-2131824": {
+          "split": "train",
+          "counts": {
+            "Statue": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "BronzeBeast": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "targets": [
+            {
+              "label": "BronzeBeast",
+              "best_iou": [
+                0.959813154675332,
+                0.9842961430549622
+              ],
+              "best_matching_confidence": 0.9842961430549622
+            },
+            {
+              "label": "BronzeBeast",
+              "best_iou": [
+                0.9211742497205093,
+                0.9372645616531372
+              ],
+              "best_matching_confidence": 0.9372645616531372
+            }
+          ],
+          "raw": 2,
+          "ms": 19.748200000321958,
+          "predictions": [
+            [
+              "BronzeBeast",
+              0.9842961430549622,
+              [
+                94.53682708740234,
+                31.27581787109375,
+                408.37908935546875,
+                296.8271179199219
+              ]
+            ],
+            [
+              "BronzeBeast",
+              0.9372645616531372,
+              [
+                98.38676452636719,
+                180.76119995117188,
+                188.65904235839844,
+                274.804931640625
+              ]
+            ]
+          ]
+        },
+        "2ccf2343d8d6b899": {
+          "split": "train",
+          "counts": {
+            "Statue": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            },
+            "BronzeBeast": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "targets": [
+            {
+              "label": "Statue",
+              "best_iou": [
+                0.7065211564631453,
+                0.8042027950286865
+              ],
+              "best_matching_confidence": 0.8042027950286865
+            },
+            {
+              "label": "Statue",
+              "best_iou": [
+                0.8627587137551428,
+                0.8619963526725769
+              ],
+              "best_matching_confidence": 0.8619963526725769
+            },
+            {
+              "label": "Statue",
+              "best_iou": [
+                0.9502061980132595,
+                0.9092456698417664
+              ],
+              "best_matching_confidence": 0.9092456698417664
+            },
+            {
+              "label": "Statue",
+              "best_iou": [
+                0.8933997965272482,
+                0.8132715225219727
+              ],
+              "best_matching_confidence": 0.8132715225219727
+            }
+          ],
+          "raw": 6,
+          "ms": 15.949800006637815,
+          "predictions": [
+            [
+              "Statue",
+              0.9092456698417664,
+              [
+                197.9313201904297,
+                216.6179962158203,
+                249.45388793945312,
+                718.1224975585938
+              ]
+            ],
+            [
+              "Statue",
+              0.8619963526725769,
+              [
+                23.873193740844727,
+                321.7653503417969,
+                256.75518798828125,
+                754.5763549804688
+              ]
+            ],
+            [
+              "Statue",
+              0.8132715225219727,
+              [
+                453.16796875,
+                91.81230926513672,
+                576.0,
+                741.16357421875
+              ]
+            ],
+            [
+              "Statue",
+              0.8042027950286865,
+              [
+                13.518933296203613,
+                380.25128173828125,
+                69.88916015625,
+                663.1642456054688
+              ]
+            ]
+          ]
+        },
+        "commons-122142852": {
+          "split": "valid",
+          "counts": {
+            "Statue": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0
+            },
+            "BronzeBeast": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "targets": [],
+          "raw": 1,
+          "ms": 9.647600003518164,
+          "predictions": [
+            [
+              "Statue",
+              0.580599844455719,
+              [
+                190.36666870117188,
+                82.65966796875,
+                314.5713806152344,
+                286.0380859375
+              ]
+            ]
+          ]
+        },
+        "commons-131966660": {
+          "split": "valid",
+          "counts": {
+            "Statue": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "BronzeBeast": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "targets": [
+            {
+              "label": "Statue",
+              "best_iou": [
+                0.8787089143841876,
+                0.8116803765296936
+              ],
+              "best_matching_confidence": 0.8116803765296936
+            }
+          ],
+          "raw": 1,
+          "ms": 8.950100003858097,
+          "predictions": [
+            [
+              "Statue",
+              0.8116803765296936,
+              [
+                275.663818359375,
+                74.1088638305664,
+                290.5628662109375,
+                108.60576629638672
+              ]
+            ]
+          ]
+        },
+        "commons-13999583": {
+          "split": "valid",
+          "counts": {
+            "Statue": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "BronzeBeast": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "targets": [
+            {
+              "label": "Statue",
+              "best_iou": [
+                0.9466905169986553,
+                0.9015849828720093
+              ],
+              "best_matching_confidence": 0.9015849828720093
+            }
+          ],
+          "raw": 1,
+          "ms": 8.441300000413321,
+          "predictions": [
+            [
+              "Statue",
+              0.9015849828720093,
+              [
+                230.9523468017578,
+                73.82571411132812,
+                246.7356719970703,
+                115.66065979003906
+              ]
+            ]
+          ]
+        },
+        "commons-159596910": {
+          "split": "valid",
+          "counts": {
+            "Statue": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "BronzeBeast": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "targets": [
+            {
+              "label": "Statue",
+              "best_iou": [
+                0.6015640321657844,
+                0.6303421258926392
+              ],
+              "best_matching_confidence": 0.6303421258926392
+            }
+          ],
+          "raw": 1,
+          "ms": 8.773800000199117,
+          "predictions": [
+            [
+              "Statue",
+              0.6303421258926392,
+              [
+                270.8611755371094,
+                366.09918212890625,
+                383.97991943359375,
+                657.0784301757812
+              ]
+            ]
+          ]
+        },
+        "commons-16506855": {
+          "split": "valid",
+          "counts": {
+            "Statue": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "BronzeBeast": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "targets": [
+            {
+              "label": "Statue",
+              "best_iou": [
+                0.5936621016658673,
+                0.8395716547966003
+              ],
+              "best_matching_confidence": 0.8395716547966003
+            }
+          ],
+          "raw": 1,
+          "ms": 15.630399997462519,
+          "predictions": [
+            [
+              "Statue",
+              0.8395716547966003,
+              [
+                169.73019409179688,
+                164.78001403808594,
+                337.1692810058594,
+                478.77764892578125
+              ]
+            ]
+          ]
+        },
+        "commons-173390117": {
+          "split": "valid",
+          "counts": {
+            "Statue": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "BronzeBeast": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "targets": [
+            {
+              "label": "Statue",
+              "best_iou": [
+                0.9104801775923735,
+                0.9222084283828735
+              ],
+              "best_matching_confidence": 0.9222084283828735
+            }
+          ],
+          "raw": 1,
+          "ms": 8.747599997150246,
+          "predictions": [
+            [
+              "Statue",
+              0.9222084283828735,
+              [
+                133.0353546142578,
+                168.856689453125,
+                402.0016784667969,
+                706.1297607421875
+              ]
+            ]
+          ]
+        },
+        "commons-17617129": {
+          "split": "valid",
+          "counts": {
+            "Statue": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "BronzeBeast": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            }
+          },
+          "targets": [
+            {
+              "label": "BronzeBeast",
+              "best_iou": [
+                0,
+                0
+              ],
+              "best_matching_confidence": 0
+            }
+          ],
+          "raw": 0,
+          "ms": 8.163799997419119,
+          "predictions": []
+        },
+        "commons-183985": {
+          "split": "valid",
+          "counts": {
+            "Statue": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "BronzeBeast": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "targets": [
+            {
+              "label": "Statue",
+              "best_iou": [
+                0.9373291245422795,
+                0.9214807748794556
+              ],
+              "best_matching_confidence": 0.9214807748794556
+            }
+          ],
+          "raw": 1,
+          "ms": 8.355600002687424,
+          "predictions": [
+            [
+              "Statue",
+              0.9214807748794556,
+              [
+                150.59686279296875,
+                41.345943450927734,
+                278.88360595703125,
+                362.53509521484375
+              ]
+            ]
+          ]
+        },
+        "commons-184171911": {
+          "split": "valid",
+          "counts": {
+            "Statue": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "BronzeBeast": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "targets": [
+            {
+              "label": "BronzeBeast",
+              "best_iou": [
+                0.9659970262293655,
+                0.7504690289497375
+              ],
+              "best_matching_confidence": 0.7504690289497375
+            }
+          ],
+          "raw": 1,
+          "ms": 8.07869999698596,
+          "predictions": [
+            [
+              "BronzeBeast",
+              0.7504690289497375,
+              [
+                67.90736389160156,
+                31.278980255126953,
+                385.2044982910156,
+                404.065673828125
+              ]
+            ]
+          ]
+        },
+        "commons-18799247": {
+          "split": "valid",
+          "counts": {
+            "Statue": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "BronzeBeast": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "targets": [
+            {
+              "label": "Statue",
+              "best_iou": [
+                0,
+                0
+              ],
+              "best_matching_confidence": 0
+            }
+          ],
+          "raw": 0,
+          "ms": 12.97540000086883,
+          "predictions": []
+        },
+        "commons-2168443": {
+          "split": "valid",
+          "counts": {
+            "Statue": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "BronzeBeast": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "targets": [
+            {
+              "label": "BronzeBeast",
+              "best_iou": [
+                0.8771892251577056,
+                0.9319953918457031
+              ],
+              "best_matching_confidence": 0.9319953918457031
+            }
+          ],
+          "raw": 1,
+          "ms": 8.677500001795124,
+          "predictions": [
+            [
+              "BronzeBeast",
+              0.9319953918457031,
+              [
+                159.04954528808594,
+                9.38265323638916,
+                333.64605712890625,
+                226.76187133789062
+              ]
+            ]
+          ]
+        },
+        "commons-26435610": {
+          "split": "valid",
+          "counts": {
+            "Statue": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "BronzeBeast": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "targets": [
+            {
+              "label": "Statue",
+              "best_iou": [
+                0.7713158135282433,
+                0.577316403388977
+              ],
+              "best_matching_confidence": 0.577316403388977
+            }
+          ],
+          "raw": 1,
+          "ms": 9.168500000669155,
+          "predictions": [
+            [
+              "Statue",
+              0.577316403388977,
+              [
+                136.65188598632812,
+                58.2172737121582,
+                416.03192138671875,
+                667.0
+              ]
+            ]
+          ]
+        },
+        "commons-33248743": {
+          "split": "valid",
+          "counts": {
+            "Statue": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "BronzeBeast": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "targets": [
+            {
+              "label": "BronzeBeast",
+              "best_iou": [
+                0.9319988244576995,
+                0.7002983689308167
+              ],
+              "best_matching_confidence": 0.7002983689308167
+            }
+          ],
+          "raw": 1,
+          "ms": 14.324399999168236,
+          "predictions": [
+            [
+              "BronzeBeast",
+              0.7002983689308167,
+              [
+                115.52915954589844,
+                34.8424186706543,
+                354.9086608886719,
+                298.6499328613281
+              ]
+            ]
+          ]
+        },
+        "commons-38053624": {
+          "split": "valid",
+          "counts": {
+            "Statue": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "BronzeBeast": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0
+            }
+          },
+          "targets": [
+            {
+              "label": "Statue",
+              "best_iou": [
+                0,
+                0
+              ],
+              "best_matching_confidence": 0
+            }
+          ],
+          "raw": 1,
+          "ms": 8.89669999742182,
+          "predictions": [
+            [
+              "BronzeBeast",
+              0.7040194869041443,
+              [
+                86.30614471435547,
+                112.9760971069336,
+                499.9748229980469,
+                356.49798583984375
+              ]
+            ]
+          ]
+        },
+        "commons-50353448": {
+          "split": "valid",
+          "counts": {
+            "Statue": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "BronzeBeast": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "targets": [
+            {
+              "label": "Statue",
+              "best_iou": [
+                0.8997836660514239,
+                0.5562852025032043
+              ],
+              "best_matching_confidence": 0.5562852025032043
+            }
+          ],
+          "raw": 1,
+          "ms": 8.78299999749288,
+          "predictions": [
+            [
+              "Statue",
+              0.5562852025032043,
+              [
+                162.56471252441406,
+                51.39286804199219,
+                270.9709777832031,
+                341.3854675292969
+              ]
+            ]
+          ]
+        },
+        "commons-50402235": {
+          "split": "valid",
+          "counts": {
+            "Statue": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "BronzeBeast": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "targets": [
+            {
+              "label": "Statue",
+              "best_iou": [
+                0.7828042259292322,
+                0.9276728630065918
+              ],
+              "best_matching_confidence": 0.9276728630065918
+            }
+          ],
+          "raw": 1,
+          "ms": 8.462999998300802,
+          "predictions": [
+            [
+              "Statue",
+              0.9276728630065918,
+              [
+                126.25016784667969,
+                35.936767578125,
+                343.1548156738281,
+                664.7057495117188
+              ]
+            ]
+          ]
+        },
+        "commons-61603995": {
+          "split": "valid",
+          "counts": {
+            "Statue": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "BronzeBeast": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "targets": [],
+          "raw": 0,
+          "ms": 12.778200005413964,
+          "predictions": []
+        },
+        "commons-83297914": {
+          "split": "valid",
+          "counts": {
+            "Statue": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "BronzeBeast": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "targets": [
+            {
+              "label": "BronzeBeast",
+              "best_iou": [
+                0.7157306827658455,
+                0.966965913772583
+              ],
+              "best_matching_confidence": 0.966965913772583
+            }
+          ],
+          "raw": 1,
+          "ms": 8.57469999755267,
+          "predictions": [
+            [
+              "BronzeBeast",
+              0.966965913772583,
+              [
+                56.4747314453125,
+                30.21869659423828,
+                498.5958557128906,
+                356.34722900390625
+              ]
+            ]
+          ]
+        },
+        "geo-3047168": {
+          "split": "valid",
+          "counts": {
+            "Statue": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "BronzeBeast": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "targets": [
+            {
+              "label": "Statue",
+              "best_iou": [
+                0.8923160218039095,
+                0.43794652819633484
+              ],
+              "best_matching_confidence": 0.43794652819633484
+            }
+          ],
+          "raw": 1,
+          "ms": 7.961600000271574,
+          "predictions": [
+            [
+              "Statue",
+              0.43794652819633484,
+              [
+                274.6873779296875,
+                54.00007629394531,
+                311.81915283203125,
+                143.97842407226562
+              ]
+            ]
+          ]
+        },
+        "geo-8018627": {
+          "split": "valid",
+          "counts": {
+            "Statue": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "BronzeBeast": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "targets": [
+            {
+              "label": "BronzeBeast",
+              "best_iou": [
+                0.7907118931704495,
+                0.3994438350200653
+              ],
+              "best_matching_confidence": 0.7239366769790649
+            }
+          ],
+          "raw": 2,
+          "ms": 8.304599999974016,
+          "predictions": [
+            [
+              "BronzeBeast",
+              0.7239366769790649,
+              [
+                61.03582763671875,
+                79.5927734375,
+                607.2296142578125,
+                427.0
+              ]
+            ]
+          ]
+        },
+        "4281594": {
+          "split": "diagnostic",
+          "counts": {
+            "Statue": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "BronzeBeast": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "targets": [
+            {
+              "label": "Statue",
+              "best_iou": [
+                0,
+                0
+              ],
+              "best_matching_confidence": 0
+            },
+            {
+              "label": "BronzeBeast",
+              "best_iou": [
+                0.7125952618896942,
+                0.741101086139679
+              ],
+              "best_matching_confidence": 0.741101086139679
+            }
+          ],
+          "raw": 1,
+          "ms": 9.090400002605747,
+          "predictions": [
+            [
+              "BronzeBeast",
+              0.741101086139679,
+              [
+                120.46875,
+                73.3114013671875,
+                301.6733703613281,
+                254.99826049804688
+              ]
+            ]
+          ]
+        },
+        "37505350": {
+          "split": "diagnostic",
+          "counts": {
+            "Statue": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "BronzeBeast": {
+              "tp": 2,
+              "fp": 1,
+              "fn": 1
+            }
+          },
+          "targets": [
+            {
+              "label": "BronzeBeast",
+              "best_iou": [
+                0.4896436530250796,
+                0.6505874991416931
+              ],
+              "best_matching_confidence": 0
+            },
+            {
+              "label": "BronzeBeast",
+              "best_iou": [
+                0.6532802930579523,
+                0.8305262923240662
+              ],
+              "best_matching_confidence": 0.8305262923240662
+            },
+            {
+              "label": "BronzeBeast",
+              "best_iou": [
+                0.9172552584739045,
+                0.43247857689857483
+              ],
+              "best_matching_confidence": 0.43247857689857483
+            }
+          ],
+          "raw": 3,
+          "ms": 8.093100004771259,
+          "predictions": [
+            [
+              "BronzeBeast",
+              0.8305262923240662,
+              [
+                33.03329849243164,
+                69.53091430664062,
+                373.629150390625,
+                319.3627014160156
+              ]
+            ],
+            [
+              "BronzeBeast",
+              0.6505874991416931,
+              [
+                13.360762596130371,
+                7.028722763061523,
+                238.13412475585938,
+                363.83782958984375
+              ]
+            ],
+            [
+              "BronzeBeast",
+              0.43247857689857483,
+              [
+                309.6410217285156,
+                82.40907287597656,
+                476.198486328125,
+                313.1787414550781
+              ]
+            ]
+          ]
+        },
+        "147255994": {
+          "split": "diagnostic",
+          "counts": {
+            "Statue": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "BronzeBeast": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 1
+            }
+          },
+          "targets": [
+            {
+              "label": "Statue",
+              "best_iou": [
+                0.9384808758701332,
+                0.8728870749473572
+              ],
+              "best_matching_confidence": 0.8728870749473572
+            },
+            {
+              "label": "BronzeBeast",
+              "best_iou": [
+                0.4376510327972534,
+                0.8610560894012451
+              ],
+              "best_matching_confidence": 0
+            }
+          ],
+          "raw": 2,
+          "ms": 10.179600001720246,
+          "predictions": [
+            [
+              "Statue",
+              0.8728870749473572,
+              [
+                61.356380462646484,
+                79.86930847167969,
+                396.9209899902344,
+                705.2200317382812
+              ]
+            ],
+            [
+              "BronzeBeast",
+              0.8610560894012451,
+              [
+                115.89096069335938,
+                389.0268249511719,
+                368.52313232421875,
+                711.3357543945312
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    "samples": [
+      {
+        "elapsed_s": 0.0,
+        "host_free_bytes": 7125856256,
+        "process_rss_bytes": 653967360,
+        "gpu_free_bytes": 5326766080,
+        "run_bytes": 594,
+        "artifact_bytes": 0,
+        "torch_allocated_bytes": 0,
+        "torch_reserved_bytes": 0
+      },
+      {
+        "elapsed_s": 1.781,
+        "host_free_bytes": 6463397888,
+        "process_rss_bytes": 1332908032,
+        "gpu_free_bytes": 5249171456,
+        "run_bytes": 924,
+        "artifact_bytes": 357,
+        "torch_allocated_bytes": 12618752,
+        "torch_reserved_bytes": 62914560
+      }
+    ],
+    "receipt": {
+      "start": "2026-12-17T18:52:39.6099405Z",
+      "seconds": 4.67,
+      "min_free_ram_gib": 6.473,
+      "max_tree_mib": 806.07,
+      "hashes": {
+        "report.json": "4bcf554654a7397dfabd022bc7e80c9f8cabbd4fd0c61751bf0d8f39b2692be6",
+        "stdout.txt": "e33d8ea7e13b52772f6c9929db29013be8854494410d942484255bc2fd7354b9",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "resources.json": "4075b962a3638860a908b06b34aa195dfd0132963997e99844095eb8733572aa"
+      }
+    }
+  },
+  "counts": {
+    "train": {
+      "original": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 5
+      },
+      "mosaic": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0
+      }
+    },
+    "valid": {
+      "original": {
+        "tp": 15,
+        "fp": 3,
+        "fn": 3
+      },
+      "mosaic": {
+        "tp": 15,
+        "fp": 2,
+        "fn": 3
+      }
+    },
+    "diagnostic": {
+      "original": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 4
+      },
+      "mosaic": {
+        "tp": 4,
+        "fp": 2,
+        "fn": 3
+      }
+    }
+  }
+}
