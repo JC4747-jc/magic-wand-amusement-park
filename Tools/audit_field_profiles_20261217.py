@@ -1,0 +1,66 @@
+"""Check field annotations against the pinned Bridge protocol, without running a model."""
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+from prepare_field_labels_20261217 import ROOT, NAMES, audit, digest, require
+
+CASES = {
+    'lighter': ['LighterDemon'], 'tree': ['WhompingWillow', 'SeasonTree'],
+    'bugs': ['PixelCritter'], 'statue': ['HistoricStatue'], 'room': ['Bedroom'],
+    'plant': ['DeskPlant'], 'pet': ['MangaPet']
+}
+
+
+def check():
+    index, files = audit(outdoor=True)
+    ref = index['parent']
+    inputs = {}
+
+    def source(path):
+        blob = subprocess.check_output(['git', 'show', ref + ':' + path], cwd=ROOT)
+        inputs[path] = digest(blob)
+        return blob
+
+    demo = ROOT / 'object-detection-demo'
+    protocol = source('object-detection-demo/scene_protocol.py')
+    require(protocol.replace(b'\r\n', b'\n') == (demo/'scene_protocol.py').read_bytes().replace(b'\r\n', b'\n'),
+            'Run against the pinned protocol version')
+    sys.path.insert(0, str(demo))
+    import scene_protocol as policy
+    config = source('object-detection-demo/scene_profiles.json')
+    profiles = json.loads(config)
+    for path in ['Assets/Scenes/BridgeStereoFusion.unity', 'Assets/Scripts/MagicMR/ParkActor.cs',
+                 'object-detection-demo/tcp_server.py']:
+        source(path)
+    require(set(profiles) == set(CASES) == set(index['counts']) == set(policy.SCENES)-{'discovery'}, 'routes')
+    result = {}
+    with tempfile.TemporaryDirectory() as folder:
+        path = Path(folder)/'profiles.json'
+        path.write_bytes(config)
+        for key, p in profiles.items():
+            names = NAMES[key]
+            require(policy.native_class_filter(names, p) is None, key)
+            canonical = [p['aliases'].get(n.lower(), n) for n in names]
+            require(canonical == p['allowed'], key)
+            try:
+                status = policy.load_profile(key, path)['validation']
+            except ValueError as exc:
+                require(p['weights'] is None and str(exc).startswith('SCENE_NOT_CONFIGURED:'), key)
+                status = str(exc)
+            if p['weights']:
+                source('object-detection-demo/' + p['weights'])
+            splits = index['counts'][key]
+            for split, counts in splits.items():
+                require(set(counts['boxes']) == set(names), (key, split))
+            result[key] = dict(cases=CASES[key], label_order=names, allowed=canonical,
+                               profile_status=status, weights=p['weights'], splits=splits,
+                               missing_background=[k for k,v in splits.items() if not v['backgrounds']])
+    return dict(source=ref, hashes=inputs, profiles=result, model_inference=False,
+                index_sha256=digest((json.dumps(index, indent=2, ensure_ascii=False)+'\n').encode()))
+
+
+if __name__ == '__main__':
+    print(json.dumps(check(), indent=2, sort_keys=True))
+

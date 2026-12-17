@@ -47,6 +47,8 @@ def decode(labels, row, profile, size):
         expected = [row.get('box_normalized') or row.get('box')] if row.get('class_name') != 'Other' else []
     lines = labels.decode('ascii').splitlines()
     require(len(lines) == len(expected), row.get('image_id', row.get('key')))
+    if profile in ('tree', 'statue') and not lines:
+        require(row.get('absent_classes') == NAMES[profile] and not labels, row['image_id'])
     if profile in ('room','pet'):
         require(len(row['box_classes']) == len(lines), row['image_id'])
         if not lines:
@@ -74,7 +76,8 @@ def decode(labels, row, profile, size):
     return classes
 
 
-def audit(include_willow=False, joint_review=False, include_vase=False, plant_test=False, lighter=False, desk=False, places=False, room=False, context=False, pet=False):
+def audit(include_willow=False, joint_review=False, include_vase=False, plant_test=False, lighter=False, desk=False, places=False, room=False, context=False, pet=False, outdoor=False):
+    pet = pet or outdoor
     context = context or pet
     room = room or context
     places = places or room
@@ -125,6 +128,12 @@ def audit(include_willow=False, joint_review=False, include_vase=False, plant_te
         batches['pet-context'] = ('pet', 'pet-context.zip',
             '2e9f2d8c1cf583f503165b4c5a61b1e26ba3a227e08a6004b17a548c3bfd6839')
         parent, expected = 'b9e5ff0ff6cebe4a27375772bcad3e124ce878c6', (173,3,417)
+    if outdoor:
+        batches['tree-negative'] = ('tree', 'tree-negative.zip',
+            '339ebf9cce2b58ef5775c69f9b49172da03e1054e7b21d54c319aeab6bc24194')
+        batches['statue-negative'] = ('statue', 'statue-negative.zip',
+            'fa161120b6a47ab4edc27180a72480c51e637981c82da46f9fe69b97c35ad9d4')
+        parent, expected = '0c77a924f68197dfc77f17b69e5400b8dd1b60f1', (186,3,448)
     inputs, pairs, files, raw, held, pixels, hashes, repeats = {}, {}, {}, {}, {}, {}, {}, []
     groups = defaultdict(set)
     padded_matches = []
@@ -156,6 +165,9 @@ def audit(include_willow=False, joint_review=False, include_vase=False, plant_te
             members = set()
             for r in data['records']:
                 key, split = r.get('image_id', r.get('key')), r['split']
+                if batch in ('tree-negative', 'statue-negative'):
+                    require(r['source_group'] not in groups and r['boxes_xyxy'] == []
+                            and r['class_name'] == 'Other', key)
                 if profile == 'pet':
                     require(r['source_group'] not in groups, key)
                 if profile == 'room':
@@ -238,7 +250,7 @@ def audit(include_willow=False, joint_review=False, include_vase=False, plant_te
         for split in ('train','valid','test'):
             rows = [r for r in pairs.values() if r['profile']==profile and r['split']==split]
             require(rows, (profile, split))
-            if profile in ('room','pet'):
+            if profile in ('room','pet') or (outdoor and profile in ('tree','statue')):
                 require({c for r in rows for c in r['classes']} == set(NAMES[profile]), split)
                 if context:
                     require(any(not r['classes'] for r in rows), ('missing background', profile, split))
@@ -264,8 +276,9 @@ def main():
     parser.add_argument('--room', action='store_true', help='Include fourteen batches and multi-class room labels')
     parser.add_argument('--context', action='store_true', help='Include fifteen batches and room positives and negatives')
     parser.add_argument('--pet', action='store_true', help='Include sixteen batches and pet context with monocular references')
+    parser.add_argument('--outdoor', action='store_true', help='Include seventeen batches and outdoor negatives for tree and statue')
     args = parser.parse_args()
-    result, files = audit(args.include_willow, args.joint_review, args.include_vase, args.plant_test, args.lighter, args.desk, args.places, args.room, args.context, args.pet)
+    result, files = audit(args.include_willow, args.joint_review, args.include_vase, args.plant_test, args.lighter, args.desk, args.places, args.room, args.context, args.pet, args.outdoor)
     index = (json.dumps(result, indent=2, ensure_ascii=False)+'\n').encode()
     print(json.dumps({k:v for k,v in result.items() if k not in ('records','inputs')}))
     print('index SHA256', digest(index))
