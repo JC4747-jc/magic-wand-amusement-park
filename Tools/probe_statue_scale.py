@@ -90,6 +90,12 @@ def main():
         assert report['inputs']==ref['inputs']
         cases={**{key:'train' for key in ref['multi_train']},
                **{key:'valid' for key in ref['valid']['statue']['frames']}}
+        diagnostic=args.run_id.startswith('six-win-scale-overlap-')
+        if diagnostic:
+            from statue_overlap_cases import prepare_cases
+            files=prepare_cases(workspace,names,report)
+            cases={key:'diagnostic' for key in files}
+            folders['statue']=workspace
         report.update(previous=digest(old),weight=weights['statue'],probes={})
         serial=0
         for size in (640,960,1280):
@@ -98,7 +104,7 @@ def main():
                 trial=report['probes'][f'{size}-{threshold}']={}
                 for key,split in cases.items():
                     folder=folders['statue']/split
-                    file=folder/'images'/(key+'.jpg')
+                    file=files[key] if diagnostic else folder/'images'/(key+'.jpg')
                     image=cv2.imread(str(file))
                     h,w=image.shape[:2]
                     gt=[]
@@ -115,7 +121,7 @@ def main():
                     elapsed=(time.perf_counter()-start)*1000
                     assert all(c>=threshold for _,c,_ in preds)
                     counts=score(names,gt,preds)
-                    if size==640 and threshold==.399:
+                    if not diagnostic and size==640 and threshold==.399:
                         before=ref['multi_train'] if split=='train' else ref['valid']['statue']['frames']
                         assert counts==before[key]['counts']
                     candidates=server.detections_from_result(raw)
@@ -126,9 +132,11 @@ def main():
                         details.append(dict(label=label,best_iou=max(overlaps,default=(0,0)),
                             best_matching_confidence=max((c for ov,c in overlaps if ov>=.5),default=0)))
                     trial[key]=dict(split=split,counts=counts,targets=details,raw=len(candidates),ms=elapsed)
+                    if diagnostic and threshold==.399:
+                        trial[key]['predictions']=preds
                     guard.check()
                 guard.check(force=True)
-        assert loads==[weights['statue']] and serial==207
+        assert loads==[weights['statue']] and serial==(27 if diagnostic else 207)
         report.update(status='SCALE_DEVELOPMENT_ONLY',samples=list(guard.samples))
     finally:
         (workspace/'report.json').write_text(json.dumps(report,indent=2),encoding='utf8')
