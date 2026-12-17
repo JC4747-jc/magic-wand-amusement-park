@@ -1,0 +1,27 @@
+--- a/Assets/Editor/HciSeasonTreeChecks.cs
++++ b/Assets/Editor/HciSeasonTreeChecks.cs
+@@ -362,13 +362,13 @@
+         if(!EditorApplication.isPlaying){if(SessionState.GetBool(Key+".Done",false)&&!EditorApplication.isPlayingOrWillChangePlaymode){SessionState.SetBool(Key,false);EditorApplication.Exit(0);}return;}
+         try{
+             if(phase==0){started=EditorApplication.timeSinceStartup;Later(100,1);return;}
+-            if(phase==100&&EditorApplication.timeSinceStartup>=next){
++            if(phase==100){if(EditorApplication.timeSinceStartup<next)return;
+                 Require(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name=="BridgeStereoFusion"&&UnityEngine.Object.FindFirstObjectByType<Perception.StereoYoloLocator>(),"Bridge production receiver missing");
+                 var tree=TreeButton("Tree");
+                 Require(tree.isActiveAndEnabled&&tree.interactable,"Tree button unavailable");
+                 tree.onClick.Invoke();Later(101,1);return;
+             }
+-            if(phase==101&&EditorApplication.timeSinceStartup>=next){
++            if(phase==101){if(EditorApplication.timeSinceStartup<next)return;
+                 Require(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name=="ParkTree","Tree route failed");
+                 File.WriteAllText(Output+"/route.txt","BridgeStereoFusion > Tree button > ParkTree\n");
+                 new GameObject("Synthetic hand frame driver").AddComponent<HciSeasonTreeHandPump>().sample=Pump;Later(1);return;}
+@@ -434,7 +434,7 @@
+     }
+     static void TickWillow(){
+         var chest=actor.visual.Find("Reward chest");var block=new MaterialPropertyBlock();leaves.GetPropertyBlock(block);
+-        if(phase==2){InspectView("selected");SaveWillowCoinRest(chest);Require(!controller.DispatchDimension(EditDimension.Deconstruction,anchor,true),"D accepted before scar reveal");Capture("00-natural");Cast(EditDimension.Appearance);Later(3);}
++        if(phase==2){var finish=Resources.Load<Material>("MagicMR/WillowTreasure");Require(finish&&finish.shader.isSupported&&!ShaderUtil.ShaderHasError(finish.shader)&&chest.GetComponentsInChildren<Renderer>(true).All(r=>r.sharedMaterial==finish),"Treasure shader missing");InspectView("selected");SaveWillowCoinRest(chest);Require(!controller.DispatchDimension(EditDimension.Deconstruction,anchor,true),"D accepted before scar reveal");Capture("00-natural");Cast(EditDimension.Appearance);Later(3);}
+         else if(phase==3){Require(block.GetColor("_BaseColor").r<.6f&&actor.seasonTime==0,"A did not darken or changed season");Capture("01-dark");Cast(EditDimension.Agency);Later(4,.75);}
+         else if(phase==4){Require(branches.Where((t,i)=>Quaternion.Angle(t.localRotation,rest[i])>2).Any(),"B did not lash branches");Require(!scarRenderer.gameObject.activeInHierarchy&&!face.gameObject.activeInHierarchy,"B showed C scar or natural-tree face");Capture("02-lash");willowLashRotations=branches.Select(t=>t.localRotation).ToArray();willowLashTime=Time.unscaledTime;Later(41,.22);}
+         else if(phase==41){

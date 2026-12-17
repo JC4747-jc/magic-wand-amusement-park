@@ -34,8 +34,20 @@ Shader "MagicMR/NaturalBarkMark"
                 half grain=sin(input.uv.x*76+sin(input.uv.y*11)*.7)*.035;
                 half3 albedo=input.colour.rgb*_BaseColor.rgb*(1+grain);
                 half3 ambient=max(SampleSH(normal),half3(.18,.19,.20));
-                half center=1-smoothstep(.12,.46,length(input.uv-.5));
-                return half4(albedo*(ambient+light.color*saturate(dot(normal,light.direction))*.8*light.shadowAttenuation)+half3(.36,.10,.025)*center*_Breath,1);
+                // A luminous seed with a split amber vein, confined to the fitted surface.
+                float2 p=2*input.uv-1;
+                float radius=length(p);
+                float pulse=saturate(_Breath);
+                float aa=clamp(fwidth(radius),.018,.23);
+                float vein=abs(p.x+.09*sin(5*p.y));
+                float fork=abs(abs(p.x)-.72*(p.y+.27));
+                vein=min(vein,fork+max(0.,p.y-.32));
+                float core=(1-smoothstep(.035,.05+aa,vein))*(1-smoothstep(.55,.79,radius));
+                float ring=1-smoothstep(.028,.042+aa,abs(radius-.72-.05*pulse));
+                float halo=1-smoothstep(.12,.98,radius);
+                half3 emission=half3(1,.29,.035)*(halo*(.28+.52*pulse)+ring*(.4+.45*pulse));
+                emission+=half3(1,.84,.38)*core*(.65+.65*pulse);
+                return half4(albedo*(ambient+light.color*saturate(dot(normal,light.direction))*.8*light.shadowAttenuation)+emission,1);
             }
             ENDHLSL
         }

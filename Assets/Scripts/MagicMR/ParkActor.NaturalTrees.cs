@@ -36,6 +36,20 @@ namespace MagicMR
                 Part(treeChestLid,"Lid strap",PrimitiveType.Cube,new Vector3(x,.009f,-.05f),new Vector3(.009f,.019f,.108f),brass,false);
             }
             Part(chest,"Clasp",PrimitiveType.Cube,new Vector3(0,.037f,-.052f),new Vector3(.018f,.025f,.006f),brass,false);
+            // Share the authored finish without instantiating materials per coin.
+            var treasure = Resources.Load<Material>("MagicMR/WillowTreasure");
+            if (treasure && treasure.shader.isSupported)
+            {
+                var finish = new MaterialPropertyBlock();
+                foreach (var part in chest.GetComponentsInChildren<Renderer>(true))
+                {
+                    bool metal = part.name == "Brass strap" || part.name == "Lid strap" || part.name == "Clasp";
+                    part.sharedMaterial = treasure;
+                    part.GetPropertyBlock(finish);
+                    finish.SetFloat("_Finish",part.name == "Treasure coin" ? 2 : metal ? 1 : 0);
+                    part.SetPropertyBlock(finish);
+                }
+            }
             return chest;
         }
         void StepWillowEffects(float dt,float now){
@@ -45,7 +59,8 @@ namespace MagicMR
             treeChestLid.localRotation=Quaternion.Euler(Mathf.SmoothStep(0,1,treeChestOpen)*105,0,0);
             // Wait for the lid to clear before lifting the existing coins above the rim.
             float reveal=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.5f,1,treeChestOpen));
-            var coinRotation=Quaternion.Euler(68*reveal,0,0);
+            // The lid hinges at +Z. Tilt the stamped faces toward the open front (-Z).
+            var coinRotation=Quaternion.Euler(-68*reveal,0,0);
             for(int i=0;i<treeChestCoins.Length;i++)
             {
                 var display=i<4?new Vector3((i-1.5f)*.028f,.071f,-.014f):new Vector3((i-5)*.028f,.101f,.003f);
