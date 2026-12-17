@@ -1,0 +1,50 @@
+"""Recheck a previously accepted APK, with its Unity source checkout and local receipts."""
+from pathlib import Path
+import argparse, hashlib, json, re, zipfile
+
+def sha(file):
+    with file.open('rb') as f:
+        return hashlib.file_digest(f, 'sha256').hexdigest()
+
+def require(ok, detail):
+    if not ok:
+        raise ValueError(detail)
+
+def inspect(apk, root):
+    folder=Path(__file__).resolve().parent
+    proof=json.loads((folder/'acceptance.json').read_bytes())
+    require(sha(apk)==proof['sha256'], 'APK digest mismatch')
+    manifest=folder/'candidate-input.json'
+    require(sha(manifest)==proof['paths'][manifest.name], 'manifest changed')
+    frozen=json.loads(manifest.read_bytes())
+    require(frozen['gitHead']==proof['sourceCommit'], 'commit')
+    inputs={f['path']:f['sha256'] for f in frozen['payloadFiles']}
+    require(len(inputs)==proof['verifiedInputs'], 'input count')
+    entries={}
+    with zipfile.ZipFile(apk) as z:
+        require(len(set(z.namelist()))==len(z.namelist()), 'duplicate zip entries')
+        require(z.testzip() is None,'CRC')
+        names=re.findall(rb'Assets/Scenes/[A-Za-z0-9_]+\.unity',z.read('assets/bin/Data/globalgamemanagers'))
+        order=[s.decode() for s in names]
+        require(order[0]=='Assets/Scenes/BridgeStereoFusion.unity' and sorted(order)==sorted(proof['scenes']), 'scene order or membership')
+        for i in range(len(order)):
+            require(z.getinfo(f'assets/bin/Data/level{i}').file_size>0,i)
+        for path in proof['assets']:
+            meta=path+'.meta'
+            require(sha(root/meta)==inputs[meta],meta)
+            guid=re.search(rb'(?m)^guid: ([0-9a-f]{32})\s*$',(root/meta).read_bytes())[1].decode()
+            data=z.read('assets/bin/Data/'+guid)
+            require(data and guid not in entries, path)
+            entries[guid]=dict(source=path,bytes=len(data),packedSha256=hashlib.sha256(data).hexdigest())
+        data=z.read('assets/bin/Data/Managed/Metadata/global-metadata.dat')
+        for marker in proof['metadataMarkers']:
+            require(marker.encode()+b'\0' in data,marker)
+    return dict(apk=proof['sha256'],order=order,entries=entries)
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser()
+    p.add_argument('apk',type=Path)
+    p.add_argument('root',type=Path)
+    opts=p.parse_args()
+    print(json.dumps(inspect(opts.apk,opts.root),indent=2))
+
