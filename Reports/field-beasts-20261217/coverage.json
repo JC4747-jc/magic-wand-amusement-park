@@ -1,0 +1,557 @@
+{
+  "hashes": {
+    "Assets/Scenes/BridgeStereoFusion.unity": "7b5225e4d20ae51a04917c44186fc02e346b1492da461a517bfefad96a5c8581",
+    "Assets/Scripts/MagicMR/ParkActor.cs": "3b1e47162943a517ae2aa8a53481c799f97ee19945f8b9794eaa3dc5e3795ffd",
+    "object-detection-demo/scene_profiles.json": "4c3a776c4133c60ff9be810630c1aa7002775230f98a03bb3fdfa020d78f8781",
+    "object-detection-demo/scene_protocol.py": "c8a2efe2a94cb5ec47874a8d6157c22de74ec7dcc4302e662e1943a8414f8038",
+    "object-detection-demo/tcp_server.py": "10607c9a6a03bfb4e8875b3107f85608e382b90415e232dace093b2bf678acdd",
+    "object-detection-demo/weights/best_yolo26n_assgn2_v6_50e.pt": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+    "object-detection-demo/yolov8n.pt": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36"
+  },
+  "index_sha256": "b391bab249c55663afeecdebdb6137fb979b87300ca4ca9cdbef644d6c0c8a32",
+  "model_inference": false,
+  "profiles": {
+    "bugs": {
+      "allowed": [
+        "Cockroach",
+        "Spider"
+      ],
+      "cases": [
+        "PixelCritter"
+      ],
+      "class_support": {
+        "test": {
+          "Cockroach": {
+            "boxes": 3,
+            "images": 3,
+            "source_groups": 3
+          },
+          "Spider": {
+            "boxes": 3,
+            "images": 3,
+            "source_groups": 3
+          }
+        },
+        "train": {
+          "Cockroach": {
+            "boxes": 7,
+            "images": 7,
+            "source_groups": 7
+          },
+          "Spider": {
+            "boxes": 6,
+            "images": 6,
+            "source_groups": 6
+          }
+        },
+        "valid": {
+          "Cockroach": {
+            "boxes": 3,
+            "images": 3,
+            "source_groups": 3
+          },
+          "Spider": {
+            "boxes": 3,
+            "images": 3,
+            "source_groups": 3
+          }
+        }
+      },
+      "label_order": [
+        "Cockroach",
+        "Spider"
+      ],
+      "missing_background": [],
+      "profile_status": "SCENE_NOT_CONFIGURED: validated weights required for bugs",
+      "splits": {
+        "test": {
+          "backgrounds": 1,
+          "boxes": {
+            "Cockroach": 3,
+            "Spider": 3
+          },
+          "images": 7
+        },
+        "train": {
+          "backgrounds": 1,
+          "boxes": {
+            "Cockroach": 7,
+            "Spider": 6
+          },
+          "images": 14
+        },
+        "valid": {
+          "backgrounds": 1,
+          "boxes": {
+            "Cockroach": 3,
+            "Spider": 3
+          },
+          "images": 7
+        }
+      },
+      "weights": null
+    },
+    "lighter": {
+      "allowed": [
+        "Lighter"
+      ],
+      "cases": [
+        "LighterDemon"
+      ],
+      "class_support": {
+        "test": {
+          "lighter": {
+            "boxes": 7,
+            "images": 7,
+            "source_groups": 7
+          }
+        },
+        "train": {
+          "lighter": {
+            "boxes": 26,
+            "images": 14,
+            "source_groups": 14
+          }
+        },
+        "valid": {
+          "lighter": {
+            "boxes": 5,
+            "images": 5,
+            "source_groups": 5
+          }
+        }
+      },
+      "label_order": [
+        "lighter"
+      ],
+      "missing_background": [],
+      "profile_status": "MAIN_BASELINE",
+      "splits": {
+        "test": {
+          "backgrounds": 2,
+          "boxes": {
+            "lighter": 7
+          },
+          "images": 9
+        },
+        "train": {
+          "backgrounds": 3,
+          "boxes": {
+            "lighter": 26
+          },
+          "images": 17
+        },
+        "valid": {
+          "backgrounds": 1,
+          "boxes": {
+            "lighter": 5
+          },
+          "images": 6
+        }
+      },
+      "weights": "weights/best_yolo26n_assgn2_v6_50e.pt"
+    },
+    "pet": {
+      "allowed": [
+        "Cat",
+        "Dog"
+      ],
+      "cases": [
+        "MangaPet"
+      ],
+      "class_support": {
+        "test": {
+          "Cat": {
+            "boxes": 3,
+            "images": 3,
+            "source_groups": 3
+          },
+          "Dog": {
+            "boxes": 4,
+            "images": 3,
+            "source_groups": 3
+          }
+        },
+        "train": {
+          "Cat": {
+            "boxes": 5,
+            "images": 4,
+            "source_groups": 4
+          },
+          "Dog": {
+            "boxes": 4,
+            "images": 4,
+            "source_groups": 4
+          }
+        },
+        "valid": {
+          "Cat": {
+            "boxes": 3,
+            "images": 3,
+            "source_groups": 3
+          },
+          "Dog": {
+            "boxes": 3,
+            "images": 3,
+            "source_groups": 3
+          }
+        }
+      },
+      "label_order": [
+        "Cat",
+        "Dog"
+      ],
+      "missing_background": [],
+      "profile_status": "PUBLIC_BASELINE_ONLY_PICO_PENDING",
+      "splits": {
+        "test": {
+          "backgrounds": 2,
+          "boxes": {
+            "Cat": 3,
+            "Dog": 4
+          },
+          "images": 8
+        },
+        "train": {
+          "backgrounds": 2,
+          "boxes": {
+            "Cat": 5,
+            "Dog": 4
+          },
+          "images": 10
+        },
+        "valid": {
+          "backgrounds": 2,
+          "boxes": {
+            "Cat": 3,
+            "Dog": 3
+          },
+          "images": 8
+        }
+      },
+      "weights": "yolov8n.pt"
+    },
+    "plant": {
+      "allowed": [
+        "PottedPlant"
+      ],
+      "cases": [
+        "DeskPlant"
+      ],
+      "class_support": {
+        "test": {
+          "PottedPlant": {
+            "boxes": 18,
+            "images": 8,
+            "source_groups": 8
+          }
+        },
+        "train": {
+          "PottedPlant": {
+            "boxes": 14,
+            "images": 9,
+            "source_groups": 9
+          }
+        },
+        "valid": {
+          "PottedPlant": {
+            "boxes": 5,
+            "images": 4,
+            "source_groups": 4
+          }
+        }
+      },
+      "label_order": [
+        "PottedPlant"
+      ],
+      "missing_background": [],
+      "profile_status": "PUBLIC_BASELINE_ONLY_PICO_PENDING",
+      "splits": {
+        "test": {
+          "backgrounds": 3,
+          "boxes": {
+            "PottedPlant": 18
+          },
+          "images": 11
+        },
+        "train": {
+          "backgrounds": 1,
+          "boxes": {
+            "PottedPlant": 14
+          },
+          "images": 10
+        },
+        "valid": {
+          "backgrounds": 1,
+          "boxes": {
+            "PottedPlant": 5
+          },
+          "images": 5
+        }
+      },
+      "weights": "yolov8n.pt"
+    },
+    "room": {
+      "allowed": [
+        "chair",
+        "couch",
+        "bed",
+        "dining table"
+      ],
+      "cases": [
+        "Bedroom"
+      ],
+      "class_support": {
+        "test": {
+          "bed": {
+            "boxes": 3,
+            "images": 3,
+            "source_groups": 3
+          },
+          "chair": {
+            "boxes": 11,
+            "images": 5,
+            "source_groups": 5
+          },
+          "couch": {
+            "boxes": 2,
+            "images": 2,
+            "source_groups": 2
+          },
+          "dining table": {
+            "boxes": 2,
+            "images": 2,
+            "source_groups": 2
+          }
+        },
+        "train": {
+          "bed": {
+            "boxes": 10,
+            "images": 9,
+            "source_groups": 9
+          },
+          "chair": {
+            "boxes": 24,
+            "images": 7,
+            "source_groups": 7
+          },
+          "couch": {
+            "boxes": 4,
+            "images": 4,
+            "source_groups": 4
+          },
+          "dining table": {
+            "boxes": 4,
+            "images": 4,
+            "source_groups": 4
+          }
+        },
+        "valid": {
+          "bed": {
+            "boxes": 3,
+            "images": 3,
+            "source_groups": 3
+          },
+          "chair": {
+            "boxes": 6,
+            "images": 3,
+            "source_groups": 3
+          },
+          "couch": {
+            "boxes": 3,
+            "images": 3,
+            "source_groups": 3
+          },
+          "dining table": {
+            "boxes": 3,
+            "images": 3,
+            "source_groups": 3
+          }
+        }
+      },
+      "label_order": [
+        "chair",
+        "couch",
+        "bed",
+        "dining table"
+      ],
+      "missing_background": [],
+      "profile_status": "PUBLIC_BASELINE_ONLY_PICO_PENDING",
+      "splits": {
+        "test": {
+          "backgrounds": 1,
+          "boxes": {
+            "bed": 3,
+            "chair": 11,
+            "couch": 2,
+            "dining table": 2
+          },
+          "images": 8
+        },
+        "train": {
+          "backgrounds": 2,
+          "boxes": {
+            "bed": 10,
+            "chair": 24,
+            "couch": 4,
+            "dining table": 4
+          },
+          "images": 19
+        },
+        "valid": {
+          "backgrounds": 2,
+          "boxes": {
+            "bed": 3,
+            "chair": 6,
+            "couch": 3,
+            "dining table": 3
+          },
+          "images": 11
+        }
+      },
+      "weights": "yolov8n.pt"
+    },
+    "statue": {
+      "allowed": [
+        "Statue",
+        "BronzeBeast"
+      ],
+      "cases": [
+        "HistoricStatue"
+      ],
+      "class_support": {
+        "test": {
+          "BronzeBeast": {
+            "boxes": 7,
+            "images": 6,
+            "source_groups": 6
+          },
+          "Statue": {
+            "boxes": 4,
+            "images": 4,
+            "source_groups": 4
+          }
+        },
+        "train": {
+          "BronzeBeast": {
+            "boxes": 16,
+            "images": 15,
+            "source_groups": 15
+          },
+          "Statue": {
+            "boxes": 12,
+            "images": 11,
+            "source_groups": 10
+          }
+        },
+        "valid": {
+          "BronzeBeast": {
+            "boxes": 6,
+            "images": 6,
+            "source_groups": 6
+          },
+          "Statue": {
+            "boxes": 4,
+            "images": 4,
+            "source_groups": 4
+          }
+        }
+      },
+      "label_order": [
+        "Statue",
+        "BronzeBeast"
+      ],
+      "missing_background": [],
+      "profile_status": "SCENE_NOT_CONFIGURED: validated weights required for statue",
+      "splits": {
+        "test": {
+          "backgrounds": 2,
+          "boxes": {
+            "BronzeBeast": 7,
+            "Statue": 4
+          },
+          "images": 12
+        },
+        "train": {
+          "backgrounds": 2,
+          "boxes": {
+            "BronzeBeast": 16,
+            "Statue": 12
+          },
+          "images": 28
+        },
+        "valid": {
+          "backgrounds": 2,
+          "boxes": {
+            "BronzeBeast": 6,
+            "Statue": 4
+          },
+          "images": 12
+        }
+      },
+      "weights": null
+    },
+    "tree": {
+      "allowed": [
+        "Tree"
+      ],
+      "cases": [
+        "WhompingWillow",
+        "SeasonTree"
+      ],
+      "class_support": {
+        "test": {
+          "Tree": {
+            "boxes": 6,
+            "images": 6,
+            "source_groups": 6
+          }
+        },
+        "train": {
+          "Tree": {
+            "boxes": 9,
+            "images": 9,
+            "source_groups": 9
+          }
+        },
+        "valid": {
+          "Tree": {
+            "boxes": 5,
+            "images": 5,
+            "source_groups": 5
+          }
+        }
+      },
+      "label_order": [
+        "Tree"
+      ],
+      "missing_background": [],
+      "profile_status": "SCENE_NOT_CONFIGURED: validated weights required for tree",
+      "splits": {
+        "test": {
+          "backgrounds": 2,
+          "boxes": {
+            "Tree": 6
+          },
+          "images": 8
+        },
+        "train": {
+          "backgrounds": 3,
+          "boxes": {
+            "Tree": 9
+          },
+          "images": 12
+        },
+        "valid": {
+          "backgrounds": 2,
+          "boxes": {
+            "Tree": 5
+          },
+          "images": 7
+        }
+      },
+      "weights": null
+    }
+  },
+  "source": "a9645fc31ef35ba26d3c177961416a920af35f00"
+}
