@@ -1,0 +1,4425 @@
+{
+  "archive": "3b291be6fb6e5715ada012730489b624e9f19b65de6df24a61645a2c8dfcac31",
+  "inputs": {
+    "TrainingData/pet-room-occlusion-20261218.json": "5cfd7ca63d8fe21f08e3685631b86643093832ceab1e3ee374cfe3a3c3975978",
+    "TrainingData/room-context-20261217.json": "73578000160ba5f3af7b00f43825844eeb4acb21cba13315b5ae7456e6e33cf6",
+    "TrainingData/room-eval-20261218.json": "aab6aa2fe0c87a7eeb4bba5707d569a801510a7c90c81908e40d4cad10dd103a",
+    "TrainingData/room-furniture-coco-development-split-20261122.json": "acc1d8a5f6fa9bc2c48e139d6b31e4dae2941ca2f177a39131526c60cc449c97",
+    "TrainingData/room-home-20261218.json": "c58fb5ad72aa7218501dba680ae1acfdfa42ee5afe89eedb4b8c5a90fef0f2d0",
+    "TrainingData/room-more-20261217.json": "7e4d56791f76e729086260d43d89bcd14f956de0db8c0994c9eeaf1cfc6f17da",
+    "TrainingData/room-places-20261217.json": "8a5000dd7eb67ed2dccb53602feea5146afbafa7b68722eef1afb7a4c072e7ae"
+  },
+  "overlap": [
+    1,
+    4,
+    5,
+    44,
+    45,
+    48,
+    66,
+    79,
+    81,
+    87
+  ],
+  "records": [
+    {
+      "boxes": [
+        [
+          "couch",
+          216,
+          360,
+          1024,
+          768
+        ]
+      ],
+      "image": "c1dcd6878ef9599bf30d2367c283a24414809447eb56992f148ce710bbac69dc",
+      "index": 0,
+      "key": "1050b3c3f36090a3",
+      "label": "433f4617ddc08b0e61c55c9df158c9b265cb8ccd212f3548f7e0fabb69965862",
+      "pairs": [],
+      "size": [
+        1024,
+        768
+      ],
+      "source": "TrainingData/room-furniture-coco-development-split-20261122.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "chair",
+          90,
+          247,
+          227,
+          433
+        ],
+        [
+          "chair",
+          221,
+          250,
+          367,
+          440
+        ],
+        [
+          "chair",
+          309,
+          223,
+          392,
+          378
+        ],
+        [
+          "chair",
+          797,
+          253,
+          1024,
+          510
+        ],
+        [
+          "couch",
+          509,
+          219,
+          833,
+          437
+        ],
+        [
+          "chair",
+          797,
+          250,
+          1024,
+          507
+        ],
+        [
+          "dining table",
+          104,
+          249,
+          373,
+          434
+        ]
+      ],
+      "image": "95253178726acc96ae4c5c72c52283ad72fb78dc404718bc26fc8b49f2cf951e",
+      "index": 1,
+      "key": "2b2c4fe6d63a13e4",
+      "label": "297b220858e3d1c033741e6605007170757d0f3c0e279d4037e05caf2ba4dcc7",
+      "pairs": [
+        {
+          "fraction": 0.0431,
+          "indices": [
+            0,
+            1
+          ],
+          "iou": 0.0211,
+          "same": true
+        },
+        {
+          "fraction": 0.5771,
+          "indices": [
+            1,
+            2
+          ],
+          "iou": 0.2237,
+          "same": true
+        },
+        {
+          "fraction": 0.1135,
+          "indices": [
+            3,
+            4
+          ],
+          "iou": 0.0541,
+          "same": false
+        },
+        {
+          "fraction": 0.9883,
+          "indices": [
+            3,
+            5
+          ],
+          "iou": 0.9769,
+          "same": true
+        },
+        {
+          "fraction": 0.1154,
+          "indices": [
+            4,
+            5
+          ],
+          "iou": 0.0551,
+          "same": false
+        },
+        {
+          "fraction": 0.8882,
+          "indices": [
+            0,
+            6
+          ],
+          "iou": 0.4301,
+          "same": false
+        },
+        {
+          "fraction": 0.9684,
+          "indices": [
+            1,
+            6
+          ],
+          "iou": 0.5305,
+          "same": false
+        },
+        {
+          "fraction": 0.6417,
+          "indices": [
+            2,
+            6
+          ],
+          "iou": 0.1518,
+          "same": false
+        }
+      ],
+      "proposal": {
+        "gt": [
+          [
+            "chair",
+            [
+              90,
+              247,
+              227,
+              433
+            ]
+          ],
+          [
+            "chair",
+            [
+              221,
+              250,
+              367,
+              440
+            ]
+          ],
+          [
+            "chair",
+            [
+              309,
+              223,
+              392,
+              378
+            ]
+          ],
+          [
+            "chair",
+            [
+              797,
+              253,
+              1024,
+              510
+            ]
+          ],
+          [
+            "couch",
+            [
+              509,
+              219,
+              833,
+              437
+            ]
+          ],
+          [
+            "dining table",
+            [
+              104,
+              249,
+              373,
+              434
+            ]
+          ]
+        ],
+        "path": "room/train/labels/2b2c4fe6d63a13e4.txt",
+        "sha256": "26c24a52b53a7a6b3797b4774b08d654a79df6fecafb94cf96c2a2072e05403a",
+        "yolo": [
+          "0 0.155147060 0.499999985 0.133823520 0.272727230",
+          "0 0.287500005 0.507760530 0.142647070 0.279379140",
+          "0 0.341911765 0.442350330 0.080882370 0.228381340",
+          "0 0.888970585 0.560975625 0.222058830 0.376940150",
+          "1 0.655147050 0.482261625 0.316176500 0.321507750",
+          "3 0.233000000 0.502000000 0.262000000 0.272000000"
+        ]
+      },
+      "size": [
+        1024,
+        680
+      ],
+      "source": "TrainingData/room-furniture-coco-development-split-20261122.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "chair",
+          840,
+          478,
+          1024,
+          741
+        ],
+        [
+          "bed",
+          158,
+          477,
+          745,
+          776
+        ]
+      ],
+      "image": "a5286b1c4d21104df8de6a3fd6440ea3c6978dc1ebf9ddf62cc5cfdcb2aabdc0",
+      "index": 2,
+      "key": "408bfc9875660552",
+      "label": "0646c62a0d8e682e627053733b4e22455d30c0a02a817b1df261dbc1985b265b",
+      "pairs": [],
+      "size": [
+        1024,
+        776
+      ],
+      "source": "TrainingData/room-furniture-coco-development-split-20261122.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "chair",
+          683,
+          374,
+          923,
+          768
+        ]
+      ],
+      "image": "2d6ea2e641d01a116dac7da77d954a66ecc30af9b1bce5c87c5b81ea05cced41",
+      "index": 3,
+      "key": "4afc9fce9b1398c0",
+      "label": "da306abdb84fe817d12ec5575d8d950f7ba54be5e14e7170d49372e97d5c547d",
+      "pairs": [],
+      "size": [
+        1024,
+        768
+      ],
+      "source": "TrainingData/room-furniture-coco-development-split-20261122.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "chair",
+          0,
+          378,
+          48,
+          554
+        ],
+        [
+          "chair",
+          54,
+          283,
+          290,
+          576
+        ],
+        [
+          "chair",
+          276,
+          283,
+          596,
+          576
+        ],
+        [
+          "chair",
+          481,
+          298,
+          693,
+          576
+        ],
+        [
+          "chair",
+          685,
+          300,
+          737,
+          408
+        ],
+        [
+          "dining table",
+          0,
+          326,
+          60,
+          544
+        ],
+        [
+          "dining table",
+          61,
+          336,
+          697,
+          576
+        ],
+        [
+          "dining table",
+          682,
+          310,
+          729,
+          405
+        ]
+      ],
+      "image": "9ff8f2c3e38ffc3858bdda287dd65bdf10add8f8d700be8cd12adcd70a0431cb",
+      "index": 4,
+      "key": "601f47f5b112ecf9",
+      "label": "35d65a690622d00b9359660bf4511d88c69e3f837a44ce5b61d754bad306abd7",
+      "pairs": [
+        {
+          "fraction": 0.0593,
+          "indices": [
+            1,
+            2
+          ],
+          "iou": 0.0258,
+          "same": true
+        },
+        {
+          "fraction": 0.5425,
+          "indices": [
+            2,
+            3
+          ],
+          "iou": 0.2648,
+          "same": true
+        },
+        {
+          "fraction": 0.1538,
+          "indices": [
+            3,
+            4
+          ],
+          "iou": 0.0136,
+          "same": true
+        },
+        {
+          "fraction": 0.9432,
+          "indices": [
+            0,
+            5
+          ],
+          "iou": 0.5876,
+          "same": false
+        },
+        {
+          "fraction": 0.1,
+          "indices": [
+            1,
+            5
+          ],
+          "iou": 0.0162,
+          "same": false
+        },
+        {
+          "fraction": 0.7948,
+          "indices": [
+            1,
+            6
+          ],
+          "iou": 0.3294,
+          "same": false
+        },
+        {
+          "fraction": 0.8191,
+          "indices": [
+            2,
+            6
+          ],
+          "iou": 0.4528,
+          "same": false
+        },
+        {
+          "fraction": 0.8633,
+          "indices": [
+            3,
+            6
+          ],
+          "iou": 0.3166,
+          "same": false
+        },
+        {
+          "fraction": 0.1538,
+          "indices": [
+            4,
+            6
+          ],
+          "iou": 0.0055,
+          "same": false
+        },
+        {
+          "fraction": 0.234,
+          "indices": [
+            3,
+            7
+          ],
+          "iou": 0.0168,
+          "same": false
+        },
+        {
+          "fraction": 0.9362,
+          "indices": [
+            4,
+            7
+          ],
+          "iou": 0.7084,
+          "same": false
+        },
+        {
+          "fraction": 0.2318,
+          "indices": [
+            6,
+            7
+          ],
+          "iou": 0.0066,
+          "same": true
+        }
+      ],
+      "size": [
+        1024,
+        576
+      ],
+      "source": "TrainingData/room-furniture-coco-development-split-20261122.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "bed",
+          29,
+          242,
+          797,
+          768
+        ],
+        [
+          "bed",
+          307,
+          214,
+          974,
+          730
+        ]
+      ],
+      "image": "2b8c729b768c1db7cccac847d67dd5de7b01c127cbd27c8ae5597a7768cdfd15",
+      "index": 5,
+      "key": "608fda8c976e0ac5",
+      "label": "4aa307fece2a7a34ad923623bb07b1f8ae4e63600be17cfe0939d2a8f0a24527",
+      "pairs": [
+        {
+          "fraction": 0.6948,
+          "indices": [
+            0,
+            1
+          ],
+          "iou": 0.4698,
+          "same": true
+        }
+      ],
+      "size": [
+        1024,
+        768
+      ],
+      "source": "TrainingData/room-furniture-coco-development-split-20261122.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "chair",
+          90,
+          5,
+          540,
+          1012
+        ]
+      ],
+      "image": "e8978ba60a485b740acabf038d7367a91abbac083c4af2235b1de8ea5fd21e65",
+      "index": 6,
+      "key": "6f03523065fa0ea5",
+      "label": "9f7edd2a87f3c3abfb8daa6dd0581f0d07b0e82d7999a6d10423d0bfc2eb845a",
+      "pairs": [],
+      "size": [
+        865,
+        1024
+      ],
+      "source": "TrainingData/room-furniture-coco-development-split-20261122.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "bed",
+          0,
+          240,
+          681,
+          1024
+        ]
+      ],
+      "image": "c326f416270864226e399f554db1b4b3137aa76b28210b0ff67f2c08a57359dd",
+      "index": 7,
+      "key": "711f4bda960e3983",
+      "label": "c9fea478863cbb70641c97fe5c271d528f5b1ce65e90a32451364190b7cfd176",
+      "pairs": [],
+      "size": [
+        683,
+        1024
+      ],
+      "source": "TrainingData/room-furniture-coco-development-split-20261122.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "bed",
+          566,
+          45,
+          1024,
+          518
+        ],
+        [
+          "couch",
+          0,
+          215,
+          860,
+          768
+        ]
+      ],
+      "image": "4cb0dea97e9ccada420c278e09bf5fcf8e3baf5aef68c09d051d5c62e6e84c07",
+      "index": 8,
+      "key": "8afd2f0e67254343",
+      "label": "65b21559de2d71326588ec2aefe5a14862934c9477b65758b236d15a347d8d60",
+      "pairs": [
+        {
+          "fraction": 0.4112,
+          "indices": [
+            0,
+            1
+          ],
+          "iou": 0.1477,
+          "same": false
+        }
+      ],
+      "size": [
+        1024,
+        768
+      ],
+      "source": "TrainingData/room-furniture-coco-development-split-20261122.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "chair",
+          0,
+          161,
+          380,
+          507
+        ],
+        [
+          "chair",
+          636,
+          157,
+          960,
+          523
+        ]
+      ],
+      "image": "57494e5c19a48877e44f68ce949bef3b69be62a94a9e3af255bc66b318ffa99b",
+      "index": 9,
+      "key": "99deb1955879caac",
+      "label": "01d8b82cdfac16341bbe878f0946ed458fe64240b077a4b180ce7c833c8001cd",
+      "pairs": [],
+      "size": [
+        960,
+        768
+      ],
+      "source": "TrainingData/room-furniture-coco-development-split-20261122.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "bed",
+          0,
+          286,
+          880,
+          1018
+        ]
+      ],
+      "image": "3a2b5ee946c961d667b9440d760fb380c865cb51f5cd7859fb7e2cd07efb8951",
+      "index": 10,
+      "key": "b5f7b2aa13abe836",
+      "label": "c439efdb0cea9ea63ca63b07c326482c08c4f2b06556738c4bd722c1f1dbda6e",
+      "pairs": [],
+      "size": [
+        1024,
+        1024
+      ],
+      "source": "TrainingData/room-furniture-coco-development-split-20261122.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "bed",
+          0,
+          158,
+          1024,
+          768
+        ]
+      ],
+      "image": "be5b878bef650f53f23d9d41740e4755b096e04fa3be4f5a686a9aa04b772c0d",
+      "index": 11,
+      "key": "b6f26c9d7c6667c5",
+      "label": "3a6ada9b95910826b8a8d49ef7751238072549b648d21480722fba23f3222328",
+      "pairs": [],
+      "size": [
+        1024,
+        768
+      ],
+      "source": "TrainingData/room-furniture-coco-development-split-20261122.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "couch",
+          270,
+          327,
+          568,
+          575
+        ],
+        [
+          "couch",
+          698,
+          340,
+          997,
+          577
+        ]
+      ],
+      "image": "04d6699369398425abfe10d81f69c308204a3ab39079973c06aff91b9ce72327",
+      "index": 12,
+      "key": "ceb70e14842006be",
+      "label": "5ed72580945036bd587022f7433ec103392ec11ae039f488b8eb85d73c366bf7",
+      "pairs": [],
+      "size": [
+        1024,
+        660
+      ],
+      "source": "TrainingData/room-furniture-coco-development-split-20261122.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "bed",
+          53,
+          394,
+          331,
+          630
+        ]
+      ],
+      "image": "c9d680186b8f2f0ae3982e23d3447d34a75e80b6d286bfcb8e648fef469fe369",
+      "index": 13,
+      "key": "coco-116479",
+      "label": "7b4999a19e0296158ee9b8b798168ae2f140355d9d2fcc8ae2e8c2c0e7da7ce2",
+      "pairs": [],
+      "size": [
+        411,
+        640
+      ],
+      "source": "TrainingData/room-furniture-coco-development-split-20261122.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "bed",
+          27,
+          348,
+          617,
+          621
+        ]
+      ],
+      "image": "0bff383ce81064d8cb4fa1d7a5ace7ba2febef77904a5b2bd227ffdbd2895b70",
+      "index": 14,
+      "key": "coco-134882",
+      "label": "07382395c503554af0565c87e7e0cba0c9e8b25a07d58337c51917d431ffefd0",
+      "pairs": [],
+      "size": [
+        640,
+        639
+      ],
+      "source": "TrainingData/room-furniture-coco-development-split-20261122.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "bed",
+          259,
+          195,
+          615,
+          414
+        ],
+        [
+          "chair",
+          109,
+          250,
+          228,
+          409
+        ],
+        [
+          "chair",
+          0,
+          299,
+          35,
+          408
+        ],
+        [
+          "dining table",
+          0,
+          251,
+          154,
+          419
+        ]
+      ],
+      "image": "c7bb758ecaf2f158a508035696dc21b88c6ace709bdce56381e2ed6d899dd2c6",
+      "index": 15,
+      "key": "coco-1993",
+      "label": "12b7da749f1d7e6774eeb6d4fd4c65696f7e64d20cad3e0f2841b0f41e0d6949",
+      "pairs": [
+        {
+          "fraction": 0.3758,
+          "indices": [
+            1,
+            3
+          ],
+          "iou": 0.1887,
+          "same": false
+        },
+        {
+          "fraction": 1.0,
+          "indices": [
+            2,
+            3
+          ],
+          "iou": 0.1475,
+          "same": false
+        }
+      ],
+      "size": [
+        640,
+        419
+      ],
+      "source": "TrainingData/room-furniture-coco-development-split-20261122.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "bed",
+          1,
+          280,
+          473,
+          637
+        ]
+      ],
+      "image": "78838bbc987640b9b308a37631c050c608601c35637e67d2f03242bf2f3a4015",
+      "index": 16,
+      "key": "coco-263644",
+      "label": "64dcc06734a8b27da09d1ef977b4648768694f6965f76e304380b1040bc78102",
+      "pairs": [],
+      "size": [
+        473,
+        640
+      ],
+      "source": "TrainingData/room-furniture-coco-development-split-20261122.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "couch",
+          0,
+          89,
+          333,
+          422
+        ]
+      ],
+      "image": "c2579263372f504b8500fc93166e8a9e2a27e652bbe33ca43b0a619d7df3b222",
+      "index": 17,
+      "key": "coco-271728",
+      "label": "280601a04414370d0e2baa2a8b7fc90d7e2b94d30c963951190a96f714982e04",
+      "pairs": [],
+      "size": [
+        640,
+        427
+      ],
+      "source": "TrainingData/room-furniture-coco-development-split-20261122.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "dining table",
+          0,
+          330,
+          441,
+          480
+        ]
+      ],
+      "image": "e6c52f17237d2d854ea1cbc23a7083a125e8e9f37099c8e422d0412cc16f6bb9",
+      "index": 18,
+      "key": "coco-286553",
+      "label": "29deaa2a4e0f0a391af047f9aa0aa606ede185b20127046199d6ff78e565b9e7",
+      "pairs": [],
+      "size": [
+        640,
+        480
+      ],
+      "source": "TrainingData/room-furniture-coco-development-split-20261122.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "chair",
+          305,
+          333,
+          570,
+          444
+        ],
+        [
+          "dining table",
+          161,
+          218,
+          411,
+          449
+        ]
+      ],
+      "image": "d1cd0a2f54dcee22a17c9b3b7c0c2415b20c60e96902f94dca8cf1ba3c067c19",
+      "index": 19,
+      "key": "coco-30213",
+      "label": "7d62e6f6829f826ef9c47577a6ad96a5ad450336ecc376f339c2b20df8cad68a",
+      "pairs": [
+        {
+          "fraction": 0.4,
+          "indices": [
+            0,
+            1
+          ],
+          "iou": 0.156,
+          "same": false
+        }
+      ],
+      "size": [
+        640,
+        449
+      ],
+      "source": "TrainingData/room-furniture-coco-development-split-20261122.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "couch",
+          139,
+          190,
+          515,
+          395
+        ],
+        [
+          "couch",
+          545,
+          204,
+          640,
+          361
+        ]
+      ],
+      "image": "a1d5b0dad47a61636ba64ee6e243e96ea93d72603ddbf1e5915921129f4aaf66",
+      "index": 20,
+      "key": "coco-356432",
+      "label": "d33ab8d0f5ae56fc6291b9b0a04c26f7df5edbbdd0dbbf75713d04bcc1d8e533",
+      "pairs": [],
+      "size": [
+        640,
+        416
+      ],
+      "source": "TrainingData/room-furniture-coco-development-split-20261122.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "bed",
+          179,
+          340,
+          488,
+          472
+        ]
+      ],
+      "image": "621fd48c511de507b46c3b455ad4e47c8917f61426d009a6ac0366174065ad0e",
+      "index": 21,
+      "key": "coco-366884",
+      "label": "932ce38fb6515e166c93a5603449270e0913cc570dcdb541cacf7651778dd265",
+      "pairs": [],
+      "size": [
+        640,
+        480
+      ],
+      "source": "TrainingData/room-furniture-coco-development-split-20261122.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "couch",
+          0,
+          489,
+          249,
+          640
+        ]
+      ],
+      "image": "fcf2d71bc4fa7cd7fe5c7d14242ffb0247b75c18daf0b1896805d8ad8aa04a55",
+      "index": 22,
+      "key": "coco-367569",
+      "label": "244399300175949e970f28fa54530dcef0cfad2b06d289436850ffe86e4e71e0",
+      "pairs": [],
+      "size": [
+        469,
+        640
+      ],
+      "source": "TrainingData/room-furniture-coco-development-split-20261122.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "bed",
+          1,
+          262,
+          423,
+          634
+        ]
+      ],
+      "image": "5b19deee3d777d0742f75a5f23a13a6dce60d6623eff36c5ed358a4b7096ace8",
+      "index": 23,
+      "key": "coco-40757",
+      "label": "7a1c9902f2d36e877d3158e30fd484e45a86632a50c3d68973b7fb0470adde67",
+      "pairs": [],
+      "size": [
+        425,
+        640
+      ],
+      "source": "TrainingData/room-furniture-coco-development-split-20261122.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "chair",
+          85,
+          224,
+          389,
+          632
+        ]
+      ],
+      "image": "3f84b87fc4724c51f7cfabf63c3959455c07f34a74c3034cf00a74208734e59b",
+      "index": 24,
+      "key": "coco-446522",
+      "label": "c96a4c472ec58f4991f2cf218707619b09b2110a96cc35194c967e10810b33d3",
+      "pairs": [],
+      "size": [
+        480,
+        640
+      ],
+      "source": "TrainingData/room-furniture-coco-development-split-20261122.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "dining table",
+          3,
+          451,
+          640,
+          596
+        ]
+      ],
+      "image": "fe091fa0cebec8bd033b9098e07a0bb1521182ac007071a7ac197d78eca2bd0d",
+      "index": 25,
+      "key": "coco-50811",
+      "label": "cd423a10343480d6726b591057586f774aad6426b955415cf60ca918d58af13a",
+      "pairs": [],
+      "size": [
+        640,
+        605
+      ],
+      "source": "TrainingData/room-furniture-coco-development-split-20261122.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "dining table",
+          1,
+          270,
+          640,
+          480
+        ]
+      ],
+      "image": "a581beabd8ef16e592a2c9597d88f820a8cd9d1dd50c86b5709dfebbb60485fb",
+      "index": 26,
+      "key": "coco-529762",
+      "label": "7bb169d0969ef55489e8d8469aa33a2198740d8cb78913e4eba6b103d82d88e8",
+      "pairs": [],
+      "size": [
+        640,
+        480
+      ],
+      "source": "TrainingData/room-furniture-coco-development-split-20261122.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "bed",
+          61,
+          51,
+          394,
+          365
+        ],
+        [
+          "chair",
+          224,
+          255,
+          500,
+          375
+        ]
+      ],
+      "image": "36847efc326b3e8389655f1e301c6a075f0602e7cb0161f8fdf7e9d2bd166bd8",
+      "index": 27,
+      "key": "commons-104842292",
+      "label": "de6b0d529fbe52b2ef94266a879cb696a0a3b9048221af357f425b335d247bf9",
+      "pairs": [
+        {
+          "fraction": 0.5646,
+          "indices": [
+            0,
+            1
+          ],
+          "iou": 0.1572,
+          "same": false
+        }
+      ],
+      "size": [
+        500,
+        375
+      ],
+      "source": "TrainingData/room-more-20261217.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "couch",
+          130,
+          153,
+          406,
+          315
+        ]
+      ],
+      "image": "d40bb0cabc8de24aeaa1be36a1b6c625f3c93dfa8827f877477d452b81392d14",
+      "index": 28,
+      "key": "commons-107844343",
+      "label": "586bbc771840e7b6fe4534a65610998d3f7502edb600453acbf3700f0445aae2",
+      "pairs": [],
+      "size": [
+        500,
+        375
+      ],
+      "source": "TrainingData/room-home-20261218.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "couch",
+          68,
+          114,
+          468,
+          333
+        ]
+      ],
+      "image": "05d4dcd7185f7041817350b702771646cf6971c68ecd40d794955fc63aac84bc",
+      "index": 29,
+      "key": "commons-109492440",
+      "label": "9689da461b4225d4ed8befc59d46877fbdc285d6b0ec0192f405efc63f308813",
+      "pairs": [],
+      "size": [
+        500,
+        333
+      ],
+      "source": "TrainingData/room-home-20261218.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "bed",
+          0,
+          358,
+          472,
+          667
+        ]
+      ],
+      "image": "34f5fdeafe6f376c45f84a3a9e3b260a9f0046a0315a450e3e4086d638c07b0d",
+      "index": 30,
+      "key": "commons-115089787",
+      "label": "7db115de2548477f66d4e7c73bdb56b02a49f3d3dfc1e87cde905e4ff58cacab",
+      "pairs": [],
+      "size": [
+        500,
+        667
+      ],
+      "source": "TrainingData/room-more-20261217.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "couch",
+          0,
+          158,
+          186,
+          281
+        ],
+        [
+          "couch",
+          305,
+          155,
+          500,
+          281
+        ]
+      ],
+      "image": "80ac11c0fbbb746b2b09797c3dbf1821a98119878649e9624b1fe5c9832bd1db",
+      "index": 31,
+      "key": "commons-118542433",
+      "label": "4d2ed2df297420ece148b9931f60f9ff394c2347f96253b97d5ec127957a72c6",
+      "pairs": [],
+      "size": [
+        500,
+        281
+      ],
+      "source": "TrainingData/room-home-20261218.json",
+      "split": "train"
+    },
+    {
+      "boxes": [],
+      "image": "228d604154cf305ad0fa33f508c2f35bec7f10b59ca05af573d8f54f05de726d",
+      "index": 32,
+      "key": "commons-12798051",
+      "label": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pairs": [],
+      "size": [
+        500,
+        335
+      ],
+      "source": "TrainingData/room-context-20261217.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "dining table",
+          255,
+          173,
+          457,
+          359
+        ],
+        [
+          "chair",
+          225,
+          168,
+          287,
+          308
+        ],
+        [
+          "chair",
+          274,
+          157,
+          325,
+          176
+        ],
+        [
+          "chair",
+          386,
+          170,
+          425,
+          204
+        ],
+        [
+          "chair",
+          305,
+          207,
+          428,
+          375
+        ]
+      ],
+      "image": "cc70602655e0e972aaa3eb111581220df1bf4d2f2ef5fb712d4e6ff88f6e74bd",
+      "index": 33,
+      "key": "commons-134298657",
+      "label": "77f33cb76c39f1a8f366c63e35792812266111a7ee51ee724aa69c3a3e9f34f2",
+      "pairs": [
+        {
+          "fraction": 0.4977,
+          "indices": [
+            0,
+            1
+          ],
+          "iou": 0.103,
+          "same": false
+        },
+        {
+          "fraction": 0.1579,
+          "indices": [
+            0,
+            2
+          ],
+          "iou": 0.004,
+          "same": false
+        },
+        {
+          "fraction": 0.1073,
+          "indices": [
+            1,
+            2
+          ],
+          "iou": 0.0109,
+          "same": true
+        },
+        {
+          "fraction": 0.9118,
+          "indices": [
+            0,
+            3
+          ],
+          "iou": 0.0321,
+          "same": false
+        },
+        {
+          "fraction": 0.9048,
+          "indices": [
+            0,
+            4
+          ],
+          "iou": 0.4728,
+          "same": false
+        }
+      ],
+      "size": [
+        500,
+        375
+      ],
+      "source": "TrainingData/room-home-20261218.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "couch",
+          4,
+          6,
+          495,
+          330
+        ]
+      ],
+      "image": "e358f2de19462673ef2e4bcdb50bf4c7b0782a5fd30877b5e8b26772f6a46942",
+      "index": 34,
+      "key": "commons-157696261",
+      "label": "7b37646496f2c4012c7523de6a6697bd5f54f39fae9d07837c194353b66530c0",
+      "pairs": [],
+      "size": [
+        500,
+        332
+      ],
+      "source": "TrainingData/room-home-20261218.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "couch",
+          49,
+          38,
+          483,
+          375
+        ]
+      ],
+      "image": "716eed7e59d9de8350463dce90e2fee73ee999e76fa498a1b96e40e3d5d494d6",
+      "index": 35,
+      "key": "commons-168748723",
+      "label": "c8b96f555382b740c6388769d621e638583eae9cff8b7ed39322ad10e010b88a",
+      "pairs": [],
+      "size": [
+        500,
+        375
+      ],
+      "source": "TrainingData/room-home-20261218.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "bed",
+          216,
+          147,
+          477,
+          331
+        ]
+      ],
+      "image": "bdae4ef0ac2524e6412845181b38e8b089656a7298cc5ab99bd7e1ac6247cfbf",
+      "index": 36,
+      "key": "commons-169492852",
+      "label": "8453299453540566647c96687af5d3cb11dd80dce169b963300dd9c54ba2ec90",
+      "pairs": [],
+      "size": [
+        500,
+        375
+      ],
+      "source": "TrainingData/room-more-20261217.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "couch",
+          4,
+          70,
+          500,
+          375
+        ]
+      ],
+      "image": "b32974d19270d6e76f3352de77ecfe71222d7e5d9684186543c24180337d3bb2",
+      "index": 37,
+      "key": "commons-17492973",
+      "label": "04b8954a028ea5ba652184d9b23da6de31b5902f52a14aeb720362557f0656af",
+      "pairs": [],
+      "size": [
+        500,
+        375
+      ],
+      "source": "TrainingData/room-home-20261218.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "dining table",
+          77,
+          67,
+          457,
+          266
+        ],
+        [
+          "chair",
+          5,
+          81,
+          172,
+          281
+        ],
+        [
+          "chair",
+          190,
+          90,
+          330,
+          280
+        ],
+        [
+          "chair",
+          337,
+          78,
+          497,
+          280
+        ],
+        [
+          "chair",
+          160,
+          24,
+          237,
+          76
+        ],
+        [
+          "chair",
+          237,
+          23,
+          313,
+          74
+        ],
+        [
+          "chair",
+          358,
+          25,
+          438,
+          90
+        ]
+      ],
+      "image": "74038f17949f645a07eb239820c59d3eca5965f325627e287c25a3e868df47fc",
+      "index": 38,
+      "key": "commons-17664280",
+      "label": "f1f480ad422636994666a7a2118c22241e30ac9460282702526a270ff73fd0c7",
+      "pairs": [
+        {
+          "fraction": 0.5262,
+          "indices": [
+            0,
+            1
+          ],
+          "iou": 0.1922,
+          "same": false
+        },
+        {
+          "fraction": 0.9263,
+          "indices": [
+            0,
+            2
+          ],
+          "iou": 0.3176,
+          "same": false
+        },
+        {
+          "fraction": 0.698,
+          "indices": [
+            0,
+            3
+          ],
+          "iou": 0.2642,
+          "same": false
+        },
+        {
+          "fraction": 0.1731,
+          "indices": [
+            0,
+            4
+          ],
+          "iou": 0.0088,
+          "same": false
+        },
+        {
+          "fraction": 0.1373,
+          "indices": [
+            0,
+            5
+          ],
+          "iou": 0.0067,
+          "same": false
+        },
+        {
+          "fraction": 0.3538,
+          "indices": [
+            0,
+            6
+          ],
+          "iou": 0.0233,
+          "same": false
+        },
+        {
+          "fraction": 0.1846,
+          "indices": [
+            3,
+            6
+          ],
+          "iou": 0.0263,
+          "same": true
+        }
+      ],
+      "size": [
+        500,
+        284
+      ],
+      "source": "TrainingData/room-context-20261217.json",
+      "split": "train"
+    },
+    {
+      "boxes": [],
+      "image": "4cde85341f0bb7def7a4f08a42087e021e65d5b40171dfe4bfe7f3ede3e075be",
+      "index": 39,
+      "key": "commons-19777103",
+      "label": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pairs": [],
+      "size": [
+        500,
+        362
+      ],
+      "source": "TrainingData/room-context-20261217.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "couch",
+          135,
+          129,
+          367,
+          234
+        ],
+        [
+          "chair",
+          19,
+          142,
+          135,
+          244
+        ],
+        [
+          "chair",
+          362,
+          161,
+          494,
+          293
+        ]
+      ],
+      "image": "95454f983293543c48a99d82919e2f579a01779f90e1f8563f7bae35904f25fa",
+      "index": 40,
+      "key": "commons-202854020",
+      "label": "96cb88a30d860f904ebc402d3184eebd95a7692216b471e1cd3c02e6e6288403",
+      "pairs": [
+        {
+          "fraction": 0.0209,
+          "indices": [
+            0,
+            2
+          ],
+          "iou": 0.0088,
+          "same": false
+        }
+      ],
+      "size": [
+        500,
+        375
+      ],
+      "source": "TrainingData/room-home-20261218.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "chair",
+          70,
+          31,
+          305,
+          363
+        ],
+        [
+          "couch",
+          215,
+          61,
+          474,
+          304
+        ]
+      ],
+      "image": "eca010eb50f8e4d961c2e4d648e985215ba77469a4a6b22edbc1b6372c0ff2bf",
+      "index": 41,
+      "key": "commons-202991525",
+      "label": "eaa82c9f7683e3ec130f9530fb1ced1270a1319203f23879ff87b87f62597e2e",
+      "pairs": [
+        {
+          "fraction": 0.3475,
+          "indices": [
+            0,
+            1
+          ],
+          "iou": 0.1836,
+          "same": false
+        }
+      ],
+      "size": [
+        500,
+        376
+      ],
+      "source": "TrainingData/room-context-20261217.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "bed",
+          0,
+          49,
+          274,
+          238
+        ]
+      ],
+      "image": "df08cba3f774ae4ad5afb0639709a234d979f1a9d051b3fd86888b969361af22",
+      "index": 42,
+      "key": "commons-23356582",
+      "label": "26f02baf153dfdb9e1fd79a75b7b216a32c1df99be406a272de61ee40d5eded3",
+      "pairs": [],
+      "size": [
+        500,
+        281
+      ],
+      "source": "TrainingData/room-context-20261217.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "couch",
+          89,
+          202,
+          232,
+          314
+        ],
+        [
+          "chair",
+          181,
+          248,
+          279,
+          358
+        ],
+        [
+          "chair",
+          267,
+          196,
+          322,
+          272
+        ]
+      ],
+      "image": "2d2fd18c6d3304b589232828cb5f19a8d2cd2f1e978f4bdc302a0699ddf8190d",
+      "index": 43,
+      "key": "commons-25650175",
+      "label": "2104ad6616fe84a89320cecdf58281c966768723606c39e443576fe710620fd6",
+      "pairs": [
+        {
+          "fraction": 0.3122,
+          "indices": [
+            0,
+            1
+          ],
+          "iou": 0.1437,
+          "same": false
+        },
+        {
+          "fraction": 0.0689,
+          "indices": [
+            1,
+            2
+          ],
+          "iou": 0.0196,
+          "same": true
+        }
+      ],
+      "size": [
+        500,
+        375
+      ],
+      "source": "TrainingData/room-home-20261218.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "dining table",
+          78,
+          233,
+          265,
+          375
+        ],
+        [
+          "chair",
+          26,
+          236,
+          126,
+          363
+        ],
+        [
+          "chair",
+          52,
+          252,
+          165,
+          375
+        ],
+        [
+          "chair",
+          80,
+          214,
+          129,
+          250
+        ],
+        [
+          "chair",
+          205,
+          217,
+          242,
+          254
+        ],
+        [
+          "chair",
+          251,
+          229,
+          296,
+          280
+        ],
+        [
+          "chair",
+          200,
+          265,
+          310,
+          375
+        ]
+      ],
+      "image": "3b515893b71fa44ff1450c37e62348aa52903faf7b88c1ea43b0884425f3520e",
+      "index": 44,
+      "key": "commons-25977877",
+      "label": "6da9d4d6f9bfccb1bd5d0ed65ffced802fb56a22b57e8f371fc0d135d652fe1d",
+      "pairs": [
+        {
+          "fraction": 0.48,
+          "indices": [
+            0,
+            1
+          ],
+          "iou": 0.1838,
+          "same": false
+        },
+        {
+          "fraction": 0.7699,
+          "indices": [
+            0,
+            2
+          ],
+          "iou": 0.3597,
+          "same": false
+        },
+        {
+          "fraction": 0.6468,
+          "indices": [
+            1,
+            2
+          ],
+          "iou": 0.4468,
+          "same": true
+        },
+        {
+          "fraction": 0.4722,
+          "indices": [
+            0,
+            3
+          ],
+          "iou": 0.0303,
+          "same": false
+        },
+        {
+          "fraction": 0.3651,
+          "indices": [
+            1,
+            3
+          ],
+          "iou": 0.0466,
+          "same": true
+        },
+        {
+          "fraction": 0.5676,
+          "indices": [
+            0,
+            4
+          ],
+          "iou": 0.0286,
+          "same": false
+        },
+        {
+          "fraction": 0.2867,
+          "indices": [
+            0,
+            5
+          ],
+          "iou": 0.0233,
+          "same": false
+        },
+        {
+          "fraction": 0.5909,
+          "indices": [
+            0,
+            6
+          ],
+          "iou": 0.227,
+          "same": false
+        },
+        {
+          "fraction": 0.2941,
+          "indices": [
+            5,
+            6
+          ],
+          "iou": 0.0492,
+          "same": true
+        }
+      ],
+      "size": [
+        500,
+        375
+      ],
+      "source": "TrainingData/room-places-20261217.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "dining table",
+          65,
+          209,
+          458,
+          375
+        ],
+        [
+          "chair",
+          18,
+          199,
+          169,
+          375
+        ],
+        [
+          "chair",
+          134,
+          174,
+          197,
+          238
+        ],
+        [
+          "chair",
+          242,
+          164,
+          306,
+          211
+        ],
+        [
+          "chair",
+          363,
+          171,
+          426,
+          236
+        ],
+        [
+          "chair",
+          450,
+          192,
+          500,
+          264
+        ],
+        [
+          "chair",
+          412,
+          258,
+          500,
+          375
+        ],
+        [
+          "chair",
+          169,
+          303,
+          315,
+          375
+        ]
+      ],
+      "image": "c54b4c1f3aa79ad6da2e0acfc3bd0145f4d4074517a312129f2c4d8057a3704b",
+      "index": 45,
+      "key": "commons-28289869",
+      "label": "d7faf1fc11ed7bb55037d383b0287036ba595547d465aaf8b4778e21ecb102d8",
+      "pairs": [
+        {
+          "fraction": 0.6496,
+          "indices": [
+            0,
+            1
+          ],
+          "iou": 0.2316,
+          "same": false
+        },
+        {
+          "fraction": 0.4531,
+          "indices": [
+            0,
+            2
+          ],
+          "iou": 0.0271,
+          "same": false
+        },
+        {
+          "fraction": 0.3385,
+          "indices": [
+            1,
+            2
+          ],
+          "iou": 0.0467,
+          "same": true
+        },
+        {
+          "fraction": 0.0426,
+          "indices": [
+            0,
+            3
+          ],
+          "iou": 0.0019,
+          "same": false
+        },
+        {
+          "fraction": 0.4154,
+          "indices": [
+            0,
+            4
+          ],
+          "iou": 0.0252,
+          "same": false
+        },
+        {
+          "fraction": 0.1222,
+          "indices": [
+            0,
+            5
+          ],
+          "iou": 0.0064,
+          "same": false
+        },
+        {
+          "fraction": 0.5227,
+          "indices": [
+            0,
+            6
+          ],
+          "iou": 0.0767,
+          "same": false
+        },
+        {
+          "fraction": 0.0833,
+          "indices": [
+            5,
+            6
+          ],
+          "iou": 0.0221,
+          "same": true
+        },
+        {
+          "fraction": 1.0,
+          "indices": [
+            0,
+            7
+          ],
+          "iou": 0.1611,
+          "same": false
+        }
+      ],
+      "proposal": {
+        "gt": [
+          [
+            "dining table",
+            [
+              65,
+              209,
+              458,
+              375
+            ]
+          ],
+          [
+            "chair",
+            [
+              18,
+              198,
+              70,
+              375
+            ]
+          ],
+          [
+            "chair",
+            [
+              26,
+              244,
+              170,
+              375
+            ]
+          ],
+          [
+            "chair",
+            [
+              134,
+              174,
+              197,
+              238
+            ]
+          ],
+          [
+            "chair",
+            [
+              242,
+              164,
+              306,
+              211
+            ]
+          ],
+          [
+            "chair",
+            [
+              363,
+              171,
+              426,
+              236
+            ]
+          ],
+          [
+            "chair",
+            [
+              450,
+              192,
+              500,
+              264
+            ]
+          ],
+          [
+            "chair",
+            [
+              412,
+              258,
+              500,
+              375
+            ]
+          ],
+          [
+            "chair",
+            [
+              169,
+              303,
+              315,
+              375
+            ]
+          ]
+        ],
+        "path": "room/train/labels/commons-28289869.txt",
+        "sha256": "cc38cd977f1be3bc32e2221da0e9ba9ce5097db201bef25f50257b18f3ab3f41",
+        "yolo": [
+          "3 0.523000000 0.778666667 0.786000000 0.442666667",
+          "0 0.088000000 0.764000000 0.104000000 0.472000000",
+          "0 0.196000000 0.825333333 0.288000000 0.349333333",
+          "0 0.331000000 0.549333333 0.126000000 0.170666667",
+          "0 0.548000000 0.500000000 0.128000000 0.125333333",
+          "0 0.789000000 0.542666667 0.126000000 0.173333333",
+          "0 0.950000000 0.608000000 0.100000000 0.192000000",
+          "0 0.912000000 0.844000000 0.176000000 0.312000000",
+          "0 0.484000000 0.904000000 0.292000000 0.192000000"
+        ]
+      },
+      "size": [
+        500,
+        375
+      ],
+      "source": "TrainingData/room-more-20261217.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "dining table",
+          0,
+          68,
+          500,
+          272
+        ],
+        [
+          "chair",
+          98,
+          7,
+          221,
+          74
+        ],
+        [
+          "chair",
+          269,
+          6,
+          393,
+          75
+        ]
+      ],
+      "image": "24b355ce2e843f727b54c3e3fb6bb078373e6d6f017dcd254df78b579346c67e",
+      "index": 46,
+      "key": "commons-33194779",
+      "label": "3554e5c7d3af2644c259345c1bcb00893f062896aeb9ec6d7ab3e65237ead54b",
+      "pairs": [
+        {
+          "fraction": 0.0896,
+          "indices": [
+            0,
+            1
+          ],
+          "iou": 0.0067,
+          "same": false
+        },
+        {
+          "fraction": 0.1014,
+          "indices": [
+            0,
+            2
+          ],
+          "iou": 0.0079,
+          "same": false
+        }
+      ],
+      "size": [
+        500,
+        272
+      ],
+      "source": "TrainingData/room-more-20261217.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "dining table",
+          7,
+          3,
+          493,
+          259
+        ]
+      ],
+      "image": "b9204f18d9ff79cea2f026763f4b05ed9c82e2782cad58900b422bb9a1ba6319",
+      "index": 47,
+      "key": "commons-35310025",
+      "label": "51eef5ef93535019b9ec72fa8280126d5eecf0222d4e4554c22dd2ca5e13b3ce",
+      "pairs": [],
+      "size": [
+        500,
+        263
+      ],
+      "source": "TrainingData/room-home-20261218.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "dining table",
+          122,
+          102,
+          373,
+          328
+        ],
+        [
+          "chair",
+          10,
+          152,
+          199,
+          375
+        ],
+        [
+          "chair",
+          123,
+          67,
+          189,
+          130
+        ],
+        [
+          "chair",
+          293,
+          55,
+          349,
+          121
+        ],
+        [
+          "chair",
+          365,
+          81,
+          480,
+          249
+        ],
+        [
+          "chair",
+          275,
+          171,
+          485,
+          375
+        ]
+      ],
+      "image": "afcb18ef15f5bba5cbc36afc2369b113a1f17cbecff13d723ccdd9049aef3eec",
+      "index": 48,
+      "key": "commons-39382482",
+      "label": "8c8f0f9c6a8b895455469c1264a850fbd8c5fbb22b68f250142debf1bbefc51d",
+      "pairs": [
+        {
+          "fraction": 0.3215,
+          "indices": [
+            0,
+            1
+          ],
+          "iou": 0.1588,
+          "same": false
+        },
+        {
+          "fraction": 0.4444,
+          "indices": [
+            0,
+            2
+          ],
+          "iou": 0.0313,
+          "same": false
+        },
+        {
+          "fraction": 0.2879,
+          "indices": [
+            0,
+            3
+          ],
+          "iou": 0.0179,
+          "same": false
+        },
+        {
+          "fraction": 0.0609,
+          "indices": [
+            0,
+            4
+          ],
+          "iou": 0.0157,
+          "same": false
+        },
+        {
+          "fraction": 0.3592,
+          "indices": [
+            0,
+            5
+          ],
+          "iou": 0.1828,
+          "same": false
+        },
+        {
+          "fraction": 0.4643,
+          "indices": [
+            4,
+            5
+          ],
+          "iou": 0.1686,
+          "same": true
+        }
+      ],
+      "size": [
+        500,
+        375
+      ],
+      "source": "TrainingData/room-home-20261218.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "couch",
+          0,
+          5,
+          441,
+          352
+        ]
+      ],
+      "image": "c55c110a7a47685fc0014c36220a0962084c54e51c9957e44036597553646bbf",
+      "index": 49,
+      "key": "commons-40929480",
+      "label": "6974908f3319bdece8e036fd20467e99300cdc2c0cbca7e1c74d573f26f5661c",
+      "pairs": [],
+      "size": [
+        500,
+        375
+      ],
+      "source": "TrainingData/room-more-20261217.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "bed",
+          14,
+          9,
+          447,
+          324
+        ]
+      ],
+      "image": "ba1776025466552008f6af84286a3757bedc5be9a5aa930c135e56b2ccb9e279",
+      "index": 50,
+      "key": "commons-45067592",
+      "label": "c7f1ccc191bc018de0e7e61667a29010cf29d54960617fc6bce7d6b920e4530b",
+      "pairs": [],
+      "size": [
+        500,
+        333
+      ],
+      "source": "TrainingData/room-context-20261217.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "bed",
+          110,
+          111,
+          500,
+          375
+        ]
+      ],
+      "image": "b61d63540a0ecee650622aa4e622d9755a478217135222af6c2feebe759204b8",
+      "index": 51,
+      "key": "commons-49976877",
+      "label": "7a6a901958dfc304e6051f1e1d94b05e5a428f65141754e5cd47a18ad36ba17d",
+      "pairs": [],
+      "size": [
+        500,
+        375
+      ],
+      "source": "TrainingData/room-places-20261217.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "bed",
+          0,
+          83,
+          157,
+          375
+        ],
+        [
+          "bed",
+          316,
+          77,
+          500,
+          375
+        ]
+      ],
+      "image": "5ec299fa798a55ea6838f46f31252e79d27093b05139fe755cc1603166b79913",
+      "index": 52,
+      "key": "commons-53191848",
+      "label": "93575341653d45a892cfb55bd18fce469aea565a895717dea041383b9919bbbc",
+      "pairs": [],
+      "size": [
+        500,
+        375
+      ],
+      "source": "TrainingData/room-more-20261217.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "couch",
+          0,
+          53,
+          458,
+          265
+        ]
+      ],
+      "image": "6954ba08b6fe6d03465454761f9d71754eb5e791da07ca9d57cea51eedf85410",
+      "index": 53,
+      "key": "commons-62789935",
+      "label": "696dde209cc55edc72d6960fcc6f1f27d478e3de60ad382e72d28925fa9b2deb",
+      "pairs": [],
+      "size": [
+        500,
+        281
+      ],
+      "source": "TrainingData/room-home-20261218.json",
+      "split": "train"
+    },
+    {
+      "boxes": [],
+      "image": "38b8bb6997807ea92066ee67f1ca53136bbc2ea7a17855c9f8865b49d13388d9",
+      "index": 54,
+      "key": "commons-70186892",
+      "label": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pairs": [],
+      "size": [
+        500,
+        333
+      ],
+      "source": "TrainingData/room-home-20261218.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "chair",
+          187,
+          119,
+          370,
+          358
+        ],
+        [
+          "couch",
+          94,
+          120,
+          305,
+          234
+        ]
+      ],
+      "image": "1373075a192a1c4c2ea91db4cfa4a852ffb45c01b89ec24a6c3a0dfa7bac0b47",
+      "index": 55,
+      "key": "commons-7181850",
+      "label": "36cbd9500cd346080baefbef6ce675c5632ec4c87a3fd3c32c1250f9b6c02b90",
+      "pairs": [
+        {
+          "fraction": 0.5592,
+          "indices": [
+            0,
+            1
+          ],
+          "iou": 0.2476,
+          "same": false
+        }
+      ],
+      "size": [
+        500,
+        375
+      ],
+      "source": "TrainingData/room-places-20261217.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "bed",
+          142,
+          189,
+          500,
+          333
+        ]
+      ],
+      "image": "a11ebffdc16427952b165d2148a5084e114f260d508a89b3ebaf51c6fecc3641",
+      "index": 56,
+      "key": "commons-72936759",
+      "label": "31fce13e4efd579c4bacad89771bee5aca216b6dc9338c30e737c4be765e3ed5",
+      "pairs": [],
+      "size": [
+        500,
+        333
+      ],
+      "source": "TrainingData/room-more-20261217.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "dining table",
+          109,
+          455,
+          378,
+          645
+        ],
+        [
+          "chair",
+          65,
+          444,
+          134,
+          627
+        ],
+        [
+          "chair",
+          214,
+          417,
+          281,
+          462
+        ],
+        [
+          "chair",
+          353,
+          452,
+          430,
+          631
+        ],
+        [
+          "chair",
+          186,
+          539,
+          333,
+          718
+        ]
+      ],
+      "image": "2931a27f0db018d177f5a254d26f7f61bd9a39ffd7eb52dc88bcf314741b03b3",
+      "index": 57,
+      "key": "commons-75463999",
+      "label": "70ede4985620128b338d9a6cadc156c109edf205ee61151d1748f615cecd0d6c",
+      "pairs": [
+        {
+          "fraction": 0.3405,
+          "indices": [
+            0,
+            1
+          ],
+          "iou": 0.0723,
+          "same": false
+        },
+        {
+          "fraction": 0.1556,
+          "indices": [
+            0,
+            2
+          ],
+          "iou": 0.0087,
+          "same": false
+        },
+        {
+          "fraction": 0.3192,
+          "indices": [
+            0,
+            3
+          ],
+          "iou": 0.0727,
+          "same": false
+        },
+        {
+          "fraction": 0.5922,
+          "indices": [
+            0,
+            4
+          ],
+          "iou": 0.252,
+          "same": false
+        }
+      ],
+      "size": [
+        500,
+        718
+      ],
+      "source": "TrainingData/room-home-20261218.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "couch",
+          48,
+          27,
+          468,
+          326
+        ]
+      ],
+      "image": "ab9894a57dc94ec4740f091973469c23a0f2c11b72474a8e4e69b0e860eda7ea",
+      "index": 58,
+      "key": "commons-80649791",
+      "label": "8de0d79ccdcc59420711a57b5487c46bcef71cfbf9b8d54c70263e7fe9b92392",
+      "pairs": [],
+      "size": [
+        500,
+        332
+      ],
+      "source": "TrainingData/room-more-20261217.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "dining table",
+          222,
+          208,
+          500,
+          333
+        ],
+        [
+          "chair",
+          0,
+          275,
+          87,
+          333
+        ],
+        [
+          "chair",
+          69,
+          221,
+          217,
+          333
+        ],
+        [
+          "chair",
+          389,
+          210,
+          457,
+          275
+        ],
+        [
+          "chair",
+          429,
+          245,
+          500,
+          328
+        ]
+      ],
+      "image": "508611d0218dbbef620e7e87e10e3add13eef5648400a3d44f86110ba5bf261b",
+      "index": 59,
+      "key": "commons-8393466",
+      "label": "24dd6b93de6e884e6494e38c0b6da024730392f8bf72cf61d65bdfaadc1524c7",
+      "pairs": [
+        {
+          "fraction": 0.2069,
+          "indices": [
+            1,
+            2
+          ],
+          "iou": 0.0507,
+          "same": true
+        },
+        {
+          "fraction": 1.0,
+          "indices": [
+            0,
+            3
+          ],
+          "iou": 0.1272,
+          "same": false
+        },
+        {
+          "fraction": 1.0,
+          "indices": [
+            0,
+            4
+          ],
+          "iou": 0.1696,
+          "same": false
+        },
+        {
+          "fraction": 0.19,
+          "indices": [
+            3,
+            4
+          ],
+          "iou": 0.0887,
+          "same": true
+        }
+      ],
+      "size": [
+        500,
+        333
+      ],
+      "source": "TrainingData/room-home-20261218.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "couch",
+          58,
+          422,
+          348,
+          533
+        ]
+      ],
+      "image": "472c62de7da53867d00e1febe9f60033b9eb16126f1ca220f8e792cb3e0d44c7",
+      "index": 60,
+      "key": "commons-87205206",
+      "label": "0eaf1bdfa203620f00c3b338457b5a033d41f4173e43f3eb7d78d8c2bb74c454",
+      "pairs": [],
+      "size": [
+        500,
+        644
+      ],
+      "source": "TrainingData/room-home-20261218.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "bed",
+          175,
+          11,
+          500,
+          375
+        ]
+      ],
+      "image": "ecfbd63569193c88d69c714713c7ce208dad984dd3cc185b5bf4d31c060a2912",
+      "index": 61,
+      "key": "commons-90051028",
+      "label": "857dcdd21a769a21630d1622a3aebb1c1b0d3d4ddb097dd9917472a36fcabfe9",
+      "pairs": [],
+      "size": [
+        500,
+        375
+      ],
+      "source": "TrainingData/room-more-20261217.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "bed",
+          255,
+          345,
+          773,
+          687
+        ]
+      ],
+      "image": "2ab8791abb85aeabffcf7d73df560dd69e1f8afd55f4ab5ac310b649109fc267",
+      "index": 62,
+      "key": "eb959eb331e1d4ca",
+      "label": "2834b8bc430de24ee36753f37f1129cab68e569a51768cbaaa08dc735fd79e45",
+      "pairs": [],
+      "size": [
+        1024,
+        687
+      ],
+      "source": "TrainingData/room-furniture-coco-development-split-20261122.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "dining table",
+          0,
+          230,
+          500,
+          375
+        ],
+        [
+          "chair",
+          0,
+          195,
+          24,
+          287
+        ],
+        [
+          "chair",
+          80,
+          172,
+          166,
+          271
+        ],
+        [
+          "chair",
+          101,
+          290,
+          278,
+          375
+        ],
+        [
+          "chair",
+          381,
+          228,
+          481,
+          375
+        ]
+      ],
+      "image": "6031ce51427545ca297d2c5e93a2e636c8d2e69eb4f8ded39ea0e50d9f117e4e",
+      "index": 63,
+      "key": "occlusion-10192288",
+      "label": "5c0dca29cc9818c64019c432a7f0e95252d8cb6250dce16f9833395f2860ac92",
+      "pairs": [
+        {
+          "fraction": 0.6196,
+          "indices": [
+            0,
+            1
+          ],
+          "iou": 0.0187,
+          "same": false
+        },
+        {
+          "fraction": 0.4141,
+          "indices": [
+            0,
+            2
+          ],
+          "iou": 0.0455,
+          "same": false
+        },
+        {
+          "fraction": 1.0,
+          "indices": [
+            0,
+            3
+          ],
+          "iou": 0.2075,
+          "same": false
+        },
+        {
+          "fraction": 0.9864,
+          "indices": [
+            0,
+            4
+          ],
+          "iou": 0.1994,
+          "same": false
+        }
+      ],
+      "size": [
+        500,
+        375
+      ],
+      "source": "TrainingData/pet-room-occlusion-20261218.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "dining table",
+          30,
+          139,
+          344,
+          366
+        ],
+        [
+          "chair",
+          89,
+          153,
+          131,
+          190
+        ],
+        [
+          "chair",
+          145,
+          137,
+          185,
+          170
+        ],
+        [
+          "chair",
+          189,
+          128,
+          216,
+          158
+        ],
+        [
+          "chair",
+          165,
+          172,
+          269,
+          338
+        ],
+        [
+          "chair",
+          263,
+          153,
+          307,
+          286
+        ],
+        [
+          "chair",
+          301,
+          136,
+          336,
+          243
+        ]
+      ],
+      "image": "291d3066fd0a178b5afc626d6450e904433c924d519aabb88541e77432acd437",
+      "index": 64,
+      "key": "occlusion-52275574",
+      "label": "d697147668165c6feb37d7eb31604922ccd24a0710b2fedeb19d96bb36d8d58b",
+      "pairs": [
+        {
+          "fraction": 1.0,
+          "indices": [
+            0,
+            1
+          ],
+          "iou": 0.0218,
+          "same": false
+        },
+        {
+          "fraction": 0.9394,
+          "indices": [
+            0,
+            2
+          ],
+          "iou": 0.0174,
+          "same": false
+        },
+        {
+          "fraction": 0.6333,
+          "indices": [
+            0,
+            3
+          ],
+          "iou": 0.0072,
+          "same": false
+        },
+        {
+          "fraction": 1.0,
+          "indices": [
+            0,
+            4
+          ],
+          "iou": 0.2422,
+          "same": false
+        },
+        {
+          "fraction": 1.0,
+          "indices": [
+            0,
+            5
+          ],
+          "iou": 0.0821,
+          "same": false
+        },
+        {
+          "fraction": 0.1169,
+          "indices": [
+            4,
+            5
+          ],
+          "iou": 0.0305,
+          "same": true
+        },
+        {
+          "fraction": 0.972,
+          "indices": [
+            0,
+            6
+          ],
+          "iou": 0.051,
+          "same": false
+        },
+        {
+          "fraction": 0.1442,
+          "indices": [
+            5,
+            6
+          ],
+          "iou": 0.0596,
+          "same": true
+        }
+      ],
+      "size": [
+        500,
+        375
+      ],
+      "source": "TrainingData/pet-room-occlusion-20261218.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "dining table",
+          133,
+          186,
+          500,
+          375
+        ],
+        [
+          "chair",
+          0,
+          251,
+          197,
+          375
+        ],
+        [
+          "chair",
+          238,
+          118,
+          308,
+          205
+        ]
+      ],
+      "image": "32e82af99b5ac6579bb82bd3907c17937dbe1b85e2cc372401165305c42b6635",
+      "index": 65,
+      "key": "occlusion-64672660",
+      "label": "6e76c9e83bd3879bf1f16dbd795b92e4a0a992a9c1d16131f6cd9e849d02ddef",
+      "pairs": [
+        {
+          "fraction": 0.3249,
+          "indices": [
+            0,
+            1
+          ],
+          "iou": 0.0924,
+          "same": false
+        },
+        {
+          "fraction": 0.2184,
+          "indices": [
+            0,
+            2
+          ],
+          "iou": 0.0179,
+          "same": false
+        }
+      ],
+      "size": [
+        500,
+        375
+      ],
+      "source": "TrainingData/pet-room-occlusion-20261218.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "dining table",
+          78,
+          167,
+          412,
+          313
+        ],
+        [
+          "chair",
+          0,
+          162,
+          68,
+          332
+        ],
+        [
+          "chair",
+          61,
+          138,
+          125,
+          241
+        ],
+        [
+          "chair",
+          197,
+          129,
+          257,
+          175
+        ],
+        [
+          "chair",
+          290,
+          128,
+          348,
+          188
+        ],
+        [
+          "chair",
+          396,
+          152,
+          474,
+          294
+        ],
+        [
+          "chair",
+          380,
+          192,
+          495,
+          332
+        ],
+        [
+          "chair",
+          231,
+          264,
+          396,
+          332
+        ],
+        [
+          "chair",
+          7,
+          233,
+          210,
+          332
+        ]
+      ],
+      "image": "2d6f089a2e51fea97f87db9603debbc6397bab96a9b02d453525bc719373167e",
+      "index": 66,
+      "key": "occlusion-8059435",
+      "label": "b766ca88b10e3dfbc9c5ae4cdd23c20f1b1b068f44c58f6b2cbbbc2b926be2a6",
+      "pairs": [
+        {
+          "fraction": 0.5276,
+          "indices": [
+            0,
+            2
+          ],
+          "iou": 0.067,
+          "same": false
+        },
+        {
+          "fraction": 0.0839,
+          "indices": [
+            1,
+            2
+          ],
+          "iou": 0.0314,
+          "same": true
+        },
+        {
+          "fraction": 0.1739,
+          "indices": [
+            0,
+            3
+          ],
+          "iou": 0.0094,
+          "same": false
+        },
+        {
+          "fraction": 0.35,
+          "indices": [
+            0,
+            4
+          ],
+          "iou": 0.0239,
+          "same": false
+        },
+        {
+          "fraction": 0.1835,
+          "indices": [
+            0,
+            5
+          ],
+          "iou": 0.0352,
+          "same": false
+        },
+        {
+          "fraction": 0.2405,
+          "indices": [
+            0,
+            6
+          ],
+          "iou": 0.0635,
+          "same": false
+        },
+        {
+          "fraction": 0.7183,
+          "indices": [
+            5,
+            6
+          ],
+          "iou": 0.4139,
+          "same": true
+        },
+        {
+          "fraction": 0.7206,
+          "indices": [
+            0,
+            7
+          ],
+          "iou": 0.1558,
+          "same": false
+        },
+        {
+          "fraction": 0.097,
+          "indices": [
+            6,
+            7
+          ],
+          "iou": 0.0415,
+          "same": true
+        },
+        {
+          "fraction": 0.5255,
+          "indices": [
+            0,
+            8
+          ],
+          "iou": 0.1811,
+          "same": false
+        },
+        {
+          "fraction": 0.5224,
+          "indices": [
+            1,
+            8
+          ],
+          "iou": 0.2357,
+          "same": true
+        },
+        {
+          "fraction": 0.0777,
+          "indices": [
+            2,
+            8
+          ],
+          "iou": 0.0196,
+          "same": true
+        }
+      ],
+      "size": [
+        500,
+        332
+      ],
+      "source": "TrainingData/pet-room-occlusion-20261218.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "dining table",
+          138,
+          128,
+          446,
+          319
+        ],
+        [
+          "chair",
+          170,
+          99,
+          227,
+          141
+        ],
+        [
+          "chair",
+          259,
+          96,
+          315,
+          133
+        ],
+        [
+          "chair",
+          192,
+          145,
+          318,
+          361
+        ],
+        [
+          "chair",
+          306,
+          135,
+          457,
+          337
+        ]
+      ],
+      "image": "c496ba8f900069dd247fe21c8ef43a9b247034e92a79d47e539e162951bbc30f",
+      "index": 67,
+      "key": "occlusion-97286217",
+      "label": "f381e851d642578d4087b8ce67635fd29d66480557c132710f912ed97a14ae35",
+      "pairs": [
+        {
+          "fraction": 0.3095,
+          "indices": [
+            0,
+            1
+          ],
+          "iou": 0.0123,
+          "same": false
+        },
+        {
+          "fraction": 0.1351,
+          "indices": [
+            0,
+            2
+          ],
+          "iou": 0.0046,
+          "same": false
+        },
+        {
+          "fraction": 0.8056,
+          "indices": [
+            0,
+            3
+          ],
+          "iou": 0.3419,
+          "same": false
+        },
+        {
+          "fraction": 0.8445,
+          "indices": [
+            0,
+            4
+          ],
+          "iou": 0.4052,
+          "same": false
+        },
+        {
+          "fraction": 0.0847,
+          "indices": [
+            3,
+            4
+          ],
+          "iou": 0.0416,
+          "same": true
+        }
+      ],
+      "size": [
+        500,
+        375
+      ],
+      "source": "TrainingData/pet-room-occlusion-20261218.json",
+      "split": "train"
+    },
+    {
+      "boxes": [
+        [
+          "dining table",
+          96,
+          232,
+          265,
+          372
+        ],
+        [
+          "chair",
+          54,
+          237,
+          139,
+          375
+        ],
+        [
+          "chair",
+          173,
+          243,
+          260,
+          375
+        ]
+      ],
+      "image": "45f5c57a1a4658666dc83558535dac4bf9dd5a17b2f388f0f5f6727b33eb2f8d",
+      "index": 68,
+      "key": "commons-115691381",
+      "label": "5bc784a58f18088586b60c6c54a2c677ab17e040a585dcc18bf97d02da2d4c3b",
+      "pairs": [
+        {
+          "fraction": 0.4949,
+          "indices": [
+            0,
+            1
+          ],
+          "iou": 0.1962,
+          "same": false
+        },
+        {
+          "fraction": 0.9773,
+          "indices": [
+            0,
+            2
+          ],
+          "iou": 0.4692,
+          "same": false
+        }
+      ],
+      "size": [
+        500,
+        375
+      ],
+      "source": "TrainingData/room-places-20261217.json",
+      "split": "valid"
+    },
+    {
+      "boxes": [
+        [
+          "bed",
+          19,
+          298,
+          304,
+          541
+        ]
+      ],
+      "image": "5dddb0eb686a412e7b4582e93db55b4ba8c2afddd3732b903c1c553b3c32e5b5",
+      "index": 69,
+      "key": "commons-125466241",
+      "label": "1168b4d0a2793adb3942eb1bdd9237075d8319ad01bee03d028677d1635d554d",
+      "pairs": [],
+      "size": [
+        500,
+        617
+      ],
+      "source": "TrainingData/room-places-20261217.json",
+      "split": "valid"
+    },
+    {
+      "boxes": [
+        [
+          "couch",
+          214,
+          283,
+          389,
+          371
+        ]
+      ],
+      "image": "fad6d22eec732a20866ae32a2f1d79180685524a8fb01403e550531e47ddac12",
+      "index": 70,
+      "key": "commons-136250135",
+      "label": "7f522e392bffc148a1f7c8ffa8be2da5b8c1041bfdc63980e5260f16ed26d269",
+      "pairs": [],
+      "size": [
+        500,
+        375
+      ],
+      "source": "TrainingData/room-more-20261217.json",
+      "split": "valid"
+    },
+    {
+      "boxes": [
+        [
+          "bed",
+          41,
+          65,
+          215,
+          250
+        ],
+        [
+          "couch",
+          230,
+          156,
+          392,
+          353
+        ]
+      ],
+      "image": "0765f51f027be3e6e56331f9f4a80557d84947fa2cb2e32b1c3eaccdbc1e52f3",
+      "index": 71,
+      "key": "commons-13736393",
+      "label": "82f1a3858bd32adfdc82879700d6845b90387ba2decffa85b420683c19423430",
+      "pairs": [],
+      "size": [
+        500,
+        375
+      ],
+      "source": "TrainingData/room-eval-20261218.json",
+      "split": "valid"
+    },
+    {
+      "boxes": [
+        [
+          "couch",
+          40,
+          10,
+          435,
+          277
+        ]
+      ],
+      "image": "d387d35ed35a02ec1564915b478f7bb4a863e19299fe4959f0f4635c7bb98a92",
+      "index": 72,
+      "key": "commons-140116167",
+      "label": "ff5c98e98075cc0a8cd324d77da7433a1d77cffee8303294095eadb22173a17f",
+      "pairs": [],
+      "size": [
+        500,
+        281
+      ],
+      "source": "TrainingData/room-eval-20261218.json",
+      "split": "valid"
+    },
+    {
+      "boxes": [
+        [
+          "couch",
+          22,
+          17,
+          483,
+          306
+        ]
+      ],
+      "image": "a8fc13cefadff5cf07089658d6c78a79ed8eda8b18108243e4bd04648192aaf4",
+      "index": 73,
+      "key": "commons-154730118",
+      "label": "70833e42c6c7cf867425d3f12e8544d4b5d7debaa9e4b470f594eee9bf14f77d",
+      "pairs": [],
+      "size": [
+        500,
+        313
+      ],
+      "source": "TrainingData/room-context-20261217.json",
+      "split": "valid"
+    },
+    {
+      "boxes": [
+        [
+          "bed",
+          0,
+          185,
+          375,
+          376
+        ]
+      ],
+      "image": "baa627634f59e8c2492dadeffd594a301745bf5c5c3edd527847c170d1de4f7b",
+      "index": 74,
+      "key": "commons-155128707",
+      "label": "845f14da4ddf2c240baae61e4e25be59024e3119f1ce3b4bc775d79e52eeaf4e",
+      "pairs": [],
+      "size": [
+        500,
+        376
+      ],
+      "source": "TrainingData/room-context-20261217.json",
+      "split": "valid"
+    },
+    {
+      "boxes": [
+        [
+          "couch",
+          208,
+          119,
+          500,
+          350
+        ]
+      ],
+      "image": "4bcdce260dc6c328641f6bcf3d7c29a6de116b668ffc61a23249fbbc99af2c80",
+      "index": 75,
+      "key": "commons-157378488",
+      "label": "5935a819e0e893f69a3ee6db0d9d25cd0f94b1f5bc22c294a3a0145e130c6698",
+      "pairs": [],
+      "size": [
+        500,
+        374
+      ],
+      "source": "TrainingData/room-places-20261217.json",
+      "split": "valid"
+    },
+    {
+      "boxes": [
+        [
+          "bed",
+          164,
+          162,
+          460,
+          333
+        ],
+        [
+          "chair",
+          201,
+          187,
+          246,
+          219
+        ]
+      ],
+      "image": "99d1f5e8f367c5d61317f8afc25e05db8b95aa2e5d6493b3a92b75cd01d077fe",
+      "index": 76,
+      "key": "commons-17860363",
+      "label": "9bd89541139c59f27b5bfdc2cbff206eaad99b49995ae36b6b35fb14c61fecdc",
+      "pairs": [
+        {
+          "fraction": 1.0,
+          "indices": [
+            0,
+            1
+          ],
+          "iou": 0.0284,
+          "same": false
+        }
+      ],
+      "size": [
+        500,
+        333
+      ],
+      "source": "TrainingData/room-eval-20261218.json",
+      "split": "valid"
+    },
+    {
+      "boxes": [
+        [
+          "bed",
+          50,
+          144,
+          444,
+          312
+        ],
+        [
+          "chair",
+          85,
+          94,
+          169,
+          209
+        ],
+        [
+          "chair",
+          356,
+          92,
+          447,
+          216
+        ]
+      ],
+      "image": "8c2c05bbc456e03e95ccbb165b962ac759fb4e36dcdf809819437147ac1d6f5a",
+      "index": 77,
+      "key": "commons-18028072",
+      "label": "8870adc4dcf456af0f770044df2c604d59aba73ab39d05e87a9869ba0e14da6d",
+      "pairs": [
+        {
+          "fraction": 0.5652,
+          "indices": [
+            0,
+            1
+          ],
+          "iou": 0.0776,
+          "same": false
+        },
+        {
+          "fraction": 0.5615,
+          "indices": [
+            0,
+            2
+          ],
+          "iou": 0.0891,
+          "same": false
+        }
+      ],
+      "size": [
+        500,
+        312
+      ],
+      "source": "TrainingData/room-eval-20261218.json",
+      "split": "valid"
+    },
+    {
+      "boxes": [
+        [
+          "couch",
+          121,
+          32,
+          468,
+          319
+        ]
+      ],
+      "image": "78cc0655c07c4b4ef8339162e61ebb2cced5b539bb2836bc28e620633d4b0df1",
+      "index": 78,
+      "key": "commons-20062642",
+      "label": "1e6b163c9eed5889aa76d3db85ce56f8163f14ac2ef60e250d6590d49808f357",
+      "pairs": [],
+      "size": [
+        500,
+        333
+      ],
+      "source": "TrainingData/room-eval-20261218.json",
+      "split": "valid"
+    },
+    {
+      "boxes": [
+        [
+          "dining table",
+          110,
+          85,
+          419,
+          332
+        ],
+        [
+          "chair",
+          0,
+          103,
+          207,
+          332
+        ],
+        [
+          "chair",
+          57,
+          83,
+          145,
+          230
+        ],
+        [
+          "chair",
+          100,
+          61,
+          184,
+          185
+        ],
+        [
+          "chair",
+          305,
+          107,
+          500,
+          332
+        ],
+        [
+          "chair",
+          375,
+          81,
+          452,
+          221
+        ],
+        [
+          "chair",
+          354,
+          60,
+          410,
+          174
+        ]
+      ],
+      "image": "857ea3931167e24efaf8ff4c0b7b1d54a8351c14ae215e62f23c1681d177dc49",
+      "index": 79,
+      "key": "commons-20066529",
+      "label": "daade03157484a472e25a6233dd186013ad70c83e564a90c8712d21644c1ebe1",
+      "pairs": [
+        {
+          "fraction": 0.4686,
+          "indices": [
+            0,
+            1
+          ],
+          "iou": 0.2188,
+          "same": false
+        },
+        {
+          "fraction": 0.3923,
+          "indices": [
+            0,
+            2
+          ],
+          "iou": 0.0603,
+          "same": false
+        },
+        {
+          "fraction": 0.8639,
+          "indices": [
+            1,
+            2
+          ],
+          "iou": 0.2273,
+          "same": true
+        },
+        {
+          "fraction": 0.7104,
+          "indices": [
+            0,
+            3
+          ],
+          "iou": 0.0933,
+          "same": false
+        },
+        {
+          "fraction": 0.6613,
+          "indices": [
+            1,
+            3
+          ],
+          "iou": 0.1352,
+          "same": true
+        },
+        {
+          "fraction": 0.4407,
+          "indices": [
+            2,
+            3
+          ],
+          "iou": 0.2446,
+          "same": true
+        },
+        {
+          "fraction": 0.5846,
+          "indices": [
+            0,
+            4
+          ],
+          "iou": 0.2713,
+          "same": false
+        },
+        {
+          "fraction": 0.5551,
+          "indices": [
+            0,
+            5
+          ],
+          "iou": 0.0738,
+          "same": false
+        },
+        {
+          "fraction": 0.8143,
+          "indices": [
+            4,
+            5
+          ],
+          "iou": 0.1913,
+          "same": true
+        },
+        {
+          "fraction": 0.7807,
+          "indices": [
+            0,
+            6
+          ],
+          "iou": 0.0641,
+          "same": false
+        },
+        {
+          "fraction": 0.5877,
+          "indices": [
+            4,
+            6
+          ],
+          "iou": 0.0807,
+          "same": true
+        },
+        {
+          "fraction": 0.5099,
+          "indices": [
+            5,
+            6
+          ],
+          "iou": 0.234,
+          "same": true
+        }
+      ],
+      "size": [
+        500,
+        332
+      ],
+      "source": "TrainingData/room-eval-20261218.json",
+      "split": "valid"
+    },
+    {
+      "boxes": [],
+      "image": "4f6889d3761064e2e01f4c2fbe6d6640768122d18d101af2d1cdd2f5871ae432",
+      "index": 80,
+      "key": "commons-21385309",
+      "label": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pairs": [],
+      "size": [
+        500,
+        667
+      ],
+      "source": "TrainingData/room-context-20261217.json",
+      "split": "valid"
+    },
+    {
+      "boxes": [
+        [
+          "dining table",
+          85,
+          383,
+          444,
+          664
+        ],
+        [
+          "chair",
+          119,
+          395,
+          252,
+          569
+        ],
+        [
+          "chair",
+          222,
+          378,
+          268,
+          405
+        ],
+        [
+          "chair",
+          311,
+          411,
+          449,
+          609
+        ],
+        [
+          "chair",
+          183,
+          448,
+          345,
+          667
+        ]
+      ],
+      "image": "9f30328dd5adcc4ad7c0ba1438e44a71b09587353020e08e9ff24347cb82e064",
+      "index": 81,
+      "key": "commons-23228287",
+      "label": "c06aaf1ff21dfb40f45db4f4fc223f6f280e85f3380b835484f1f7055d83b7f2",
+      "pairs": [
+        {
+          "fraction": 1.0,
+          "indices": [
+            0,
+            1
+          ],
+          "iou": 0.2294,
+          "same": false
+        },
+        {
+          "fraction": 0.8148,
+          "indices": [
+            0,
+            2
+          ],
+          "iou": 0.01,
+          "same": false
+        },
+        {
+          "fraction": 0.2415,
+          "indices": [
+            1,
+            2
+          ],
+          "iou": 0.0125,
+          "same": true
+        },
+        {
+          "fraction": 0.9638,
+          "indices": [
+            0,
+            3
+          ],
+          "iou": 0.2585,
+          "same": false
+        },
+        {
+          "fraction": 0.9863,
+          "indices": [
+            0,
+            4
+          ],
+          "iou": 0.3452,
+          "same": false
+        },
+        {
+          "fraction": 0.3608,
+          "indices": [
+            1,
+            4
+          ],
+          "iou": 0.1661,
+          "same": true
+        },
+        {
+          "fraction": 0.2003,
+          "indices": [
+            3,
+            4
+          ],
+          "iou": 0.0955,
+          "same": true
+        }
+      ],
+      "size": [
+        500,
+        667
+      ],
+      "source": "TrainingData/room-eval-20261218.json",
+      "split": "valid"
+    },
+    {
+      "boxes": [],
+      "image": "3bf4272929785b5d750874cc41b3c20e14e5ccfb0078f4f4c069dd2b00c21fbb",
+      "index": 82,
+      "key": "commons-23608619",
+      "label": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pairs": [],
+      "size": [
+        500,
+        375
+      ],
+      "source": "TrainingData/room-context-20261217.json",
+      "split": "valid"
+    },
+    {
+      "boxes": [
+        [
+          "bed",
+          0,
+          106,
+          432,
+          375
+        ]
+      ],
+      "image": "b373feaa6dfe13e1f144b181f64a175d3ec9db60eae5c62dbb290b245aa5c0ec",
+      "index": 83,
+      "key": "commons-24548836",
+      "label": "43f655256bd4f1a5f5b994616060b9d779d8f69d68867f3c8a733fcddb6bd224",
+      "pairs": [],
+      "size": [
+        500,
+        375
+      ],
+      "source": "TrainingData/room-more-20261217.json",
+      "split": "valid"
+    },
+    {
+      "boxes": [
+        [
+          "couch",
+          0,
+          289,
+          421,
+          505
+        ]
+      ],
+      "image": "7e8f5cac54e05ebb7d4623bb07310c909040438da50d82f95257baefc68c31b9",
+      "index": 84,
+      "key": "commons-32191483",
+      "label": "1a3656ce9fc6b2f4a6d4527565e16437f1d131b0fe027e36e893f3990deb2950",
+      "pairs": [],
+      "size": [
+        500,
+        667
+      ],
+      "source": "TrainingData/room-eval-20261218.json",
+      "split": "valid"
+    },
+    {
+      "boxes": [
+        [
+          "bed",
+          0,
+          127,
+          429,
+          375
+        ]
+      ],
+      "image": "34507365e2f6d4b4c821a9bc7cd4038ad2961400740ff44eaa65f2073cb24c69",
+      "index": 85,
+      "key": "commons-40161940",
+      "label": "b9e46c71a46452bad6eb6e68031bec6f6f2a88d39797f7d49757669e5a7ec5bd",
+      "pairs": [],
+      "size": [
+        500,
+        375
+      ],
+      "source": "TrainingData/room-eval-20261218.json",
+      "split": "valid"
+    },
+    {
+      "boxes": [
+        [
+          "dining table",
+          151,
+          246,
+          303,
+          327
+        ],
+        [
+          "chair",
+          0,
+          238,
+          50,
+          327
+        ],
+        [
+          "chair",
+          196,
+          219,
+          224,
+          251
+        ]
+      ],
+      "image": "1d6a6e9cf3dafe6b7e8fdc5698ba827b7db847805f93fba26e77357fac9dd552",
+      "index": 86,
+      "key": "commons-458854",
+      "label": "7d18d853d6acfe5334d127f33f5f22a0c09d9a96004f558b845e548fb1af2160",
+      "pairs": [
+        {
+          "fraction": 0.1562,
+          "indices": [
+            0,
+            2
+          ],
+          "iou": 0.0107,
+          "same": false
+        }
+      ],
+      "size": [
+        500,
+        327
+      ],
+      "source": "TrainingData/room-more-20261217.json",
+      "split": "valid"
+    },
+    {
+      "boxes": [
+        [
+          "dining table",
+          14,
+          95,
+          416,
+          375
+        ],
+        [
+          "chair",
+          26,
+          53,
+          127,
+          169
+        ],
+        [
+          "chair",
+          156,
+          40,
+          231,
+          121
+        ],
+        [
+          "chair",
+          339,
+          40,
+          425,
+          116
+        ],
+        [
+          "chair",
+          426,
+          104,
+          500,
+          339
+        ],
+        [
+          "chair",
+          273,
+          89,
+          473,
+          375
+        ],
+        [
+          "chair",
+          39,
+          100,
+          252,
+          375
+        ]
+      ],
+      "image": "1defc4cb4bd8be74fdde90c858012311dc72c680ca88ede9f1c8cd95a2d0ee70",
+      "index": 87,
+      "key": "commons-5563574",
+      "label": "1f81110d6feb139438411bb57b8c5aaee0de038949ee55560509a799985a99b8",
+      "pairs": [
+        {
+          "fraction": 0.6379,
+          "indices": [
+            0,
+            1
+          ],
+          "iou": 0.064,
+          "same": false
+        },
+        {
+          "fraction": 0.321,
+          "indices": [
+            0,
+            2
+          ],
+          "iou": 0.0167,
+          "same": false
+        },
+        {
+          "fraction": 0.2474,
+          "indices": [
+            0,
+            3
+          ],
+          "iou": 0.0138,
+          "same": false
+        },
+        {
+          "fraction": 0.7,
+          "indices": [
+            0,
+            5
+          ],
+          "iou": 0.3087,
+          "same": false
+        },
+        {
+          "fraction": 0.3553,
+          "indices": [
+            3,
+            5
+          ],
+          "iou": 0.0378,
+          "same": true
+        },
+        {
+          "fraction": 0.6351,
+          "indices": [
+            4,
+            5
+          ],
+          "iou": 0.1738,
+          "same": true
+        },
+        {
+          "fraction": 1.0,
+          "indices": [
+            0,
+            6
+          ],
+          "iou": 0.5204,
+          "same": false
+        },
+        {
+          "fraction": 0.5183,
+          "indices": [
+            1,
+            6
+          ],
+          "iou": 0.0946,
+          "same": true
+        },
+        {
+          "fraction": 0.2593,
+          "indices": [
+            2,
+            6
+          ],
+          "iou": 0.025,
+          "same": true
+        }
+      ],
+      "size": [
+        500,
+        375
+      ],
+      "source": "TrainingData/room-eval-20261218.json",
+      "split": "valid"
+    },
+    {
+      "boxes": [
+        [
+          "couch",
+          107,
+          322,
+          414,
+          467
+        ]
+      ],
+      "image": "cea5183e2277fd69bc48d5e69f4661567f78869d0e1e1e5cb720078806acab9b",
+      "index": 88,
+      "key": "commons-69532953",
+      "label": "01000429d9f2241cea35732a2635c9c634046146d6fb41d0b8d6431032147d5f",
+      "pairs": [],
+      "size": [
+        500,
+        500
+      ],
+      "source": "TrainingData/room-eval-20261218.json",
+      "split": "valid"
+    },
+    {
+      "boxes": [
+        [
+          "bed",
+          0,
+          106,
+          303,
+          323
+        ]
+      ],
+      "image": "74c2f5c4e8f08e87b786d604b9b4baf65633fab280e9fbcb9b3161e6aa29fd2f",
+      "index": 89,
+      "key": "commons-69692905",
+      "label": "65ddcdb439a740b5fcef5a791feca80ed58969e95e47f183eecee681fdd6f782",
+      "pairs": [],
+      "size": [
+        500,
+        332
+      ],
+      "source": "TrainingData/room-eval-20261218.json",
+      "split": "valid"
+    },
+    {
+      "boxes": [
+        [
+          "dining table",
+          0,
+          204,
+          500,
+          375
+        ],
+        [
+          "chair",
+          162,
+          174,
+          234,
+          212
+        ],
+        [
+          "chair",
+          292,
+          173,
+          367,
+          212
+        ]
+      ],
+      "image": "fa939de1e67226ec8ae02e5ee41dde48917da25968cbefd69d8d86290807c9c6",
+      "index": 90,
+      "key": "commons-76375327",
+      "label": "124bb9cc642b98cca1d70a2354715331f94c577d28d24fabc1ad4edc62274b8e",
+      "pairs": [
+        {
+          "fraction": 0.2105,
+          "indices": [
+            0,
+            1
+          ],
+          "iou": 0.0066,
+          "same": false
+        },
+        {
+          "fraction": 0.2051,
+          "indices": [
+            0,
+            2
+          ],
+          "iou": 0.0068,
+          "same": false
+        }
+      ],
+      "size": [
+        500,
+        375
+      ],
+      "source": "TrainingData/room-eval-20261218.json",
+      "split": "valid"
+    },
+    {
+      "boxes": [
+        [
+          "chair",
+          58,
+          199,
+          198,
+          358
+        ],
+        [
+          "couch",
+          341,
+          225,
+          500,
+          333
+        ]
+      ],
+      "image": "35110ff6d1ab9572c88d41585ad0b31fa90cbcda4cc90e67c2462da1cfc91ca0",
+      "index": 91,
+      "key": "commons-79056416",
+      "label": "f3ae772de4b348bb8b2f9ee5932802f236f37e3a9feecfba8d461b5a9544bb46",
+      "pairs": [],
+      "size": [
+        500,
+        375
+      ],
+      "source": "TrainingData/room-eval-20261218.json",
+      "split": "valid"
+    },
+    {
+      "boxes": [
+        [
+          "dining table",
+          5,
+          284,
+          259,
+          465
+        ],
+        [
+          "chair",
+          34,
+          269,
+          135,
+          488
+        ],
+        [
+          "chair",
+          129,
+          268,
+          246,
+          478
+        ]
+      ],
+      "image": "5a34b2bc389d672efca440a738364998f6757cfb27d64ab9a7828ded36f130f8",
+      "index": 92,
+      "key": "commons-8783028",
+      "label": "3c50a48bb5623916210fd37ae72b7be81526b36088911e35f7c24664dd55ccd0",
+      "pairs": [
+        {
+          "fraction": 0.8265,
+          "indices": [
+            0,
+            1
+          ],
+          "iou": 0.367,
+          "same": false
+        },
+        {
+          "fraction": 0.8619,
+          "indices": [
+            0,
+            2
+          ],
+          "iou": 0.429,
+          "same": false
+        },
+        {
+          "fraction": 0.0567,
+          "indices": [
+            1,
+            2
+          ],
+          "iou": 0.0276,
+          "same": true
+        }
+      ],
+      "size": [
+        500,
+        500
+      ],
+      "source": "TrainingData/room-context-20261217.json",
+      "split": "valid"
+    }
+  ],
+  "same_class_iou_ge_090_after": [],
+  "same_class_iou_ge_090_before": [
+    [
+      "room/train/labels/2b2c4fe6d63a13e4.txt",
+      3,
+      5,
+      0.97674
+    ]
+  ],
+  "training_approved": false
+}
