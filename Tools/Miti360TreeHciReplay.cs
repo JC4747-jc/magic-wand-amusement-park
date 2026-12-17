@@ -51,8 +51,10 @@ public static class Miti360TreeHciReplay
         Set("intrinsics", new Vector4(k[0], k[1], k[2], k[3]));
         Set("baseline", setup.baselineMetres);
         var camera = Camera.main.transform;
-        Set("capturePose", new Pose(camera.position, camera.rotation * Quaternion.Euler(0, 180, 0)));
-        Set("cameraPose", Pose.identity);
+        Set("capturePose", new Pose(camera.position, camera.rotation));
+        // Same synthetic optical reflection as StereoIntegrationChecks. Camera
+        // pixels run right/down while the Unity head axes run right/up.
+        Set("cameraPose", new Pose(Vector3.zero, Quaternion.Euler(180, 0, 0)));
         Set("capturePoseValid", true);
         Set("headTracked", true);
         ConfigureImages(false);
@@ -67,6 +69,15 @@ public static class Miti360TreeHciReplay
         Require(actor && actor.tracked && !actor.virtualTarget && !controller.selected
             && Mathf.Abs(axialDepth - setup.referenceDepthMetres) < .08f, "Real target did not confirm at the tested depth");
         Trace.Add(FormattableString.Invariant($"initialTrack={actor.instanceId} axialMetres={axialDepth:F3} beforeSelection=True"));
+        var detection = JsonUtility.FromJson<DetectionFrameMessage>(replies[next-1]).detections
+            .Single(d => d.instance_id == setup.instanceId);
+        var pixel = new Vector2((detection.x1+detection.x2)*.5f, (detection.y1+detection.y2)*.5f);
+        var relative = actor.transform.position - camera.position;
+        var projected = new Vector2(k[2] + k[0]*Vector3.Dot(relative,camera.right)/axialDepth,
+                                    k[3] - k[1]*Vector3.Dot(relative,camera.up)/axialDepth);
+        float error = Vector2.Distance(projected,pixel);
+        Trace.Add(FormattableString.Invariant($"source=({pixel.x:F3},{pixel.y:F3}) projected=({projected.x:F3},{projected.y:F3}) errorPixels={error:F3} syntheticCamera=True"));
+        Require(error < .72f, "Tree anchor fails camera projection (nearest pixel tolerance)");
         return actor.transform.position;
     }
 

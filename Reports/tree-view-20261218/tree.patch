@@ -1,0 +1,240 @@
+--- a/Assets/Editor/HciSeasonTreeChecks.cs
++++ b/Assets/Editor/HciSeasonTreeChecks.cs
+@@ -14,7 +14,7 @@
+     const string Key="MagicMR.HciSeasonTree";
+     static bool Willow=>SessionState.GetBool(Key+".Willow",false);
+     static bool Live=>SessionState.GetBool(Key+".Live",false);
+-    static string Output=>Path.GetFullPath(Live?(Willow?".codex-tmp/hci-live-willow":".codex-tmp/hci-live-season-tree"):(Willow?".codex-tmp/hci-willow":".codex-tmp/hci-season-tree"));
++    static string Output=>Path.GetFullPath(Live?(Willow?".codex-tmp/miti360-hci-willow":".codex-tmp/miti360-hci-season"):(Willow?".codex-tmp/hci-willow":".codex-tmp/hci-season-tree"));
+     static ParkSharedInterface shared;static DataLogger logger;static bool menuCaptured;
+     static Renderer scarRenderer,trunkRenderer;static Matrix4x4 trunkMatrix;static float minBreath=1,maxBreath;
+     static ParkController controller;static ParkActor actor;static Renderer leaves;static Transform face,fit;
+@@ -30,33 +30,119 @@
+     static Vector3[] willowCoinRestPositions;
+     static Quaternion[] willowCoinRestRotations;
+     static bool gustSampled;static float gustSampleTime;static Quaternion[] gustBranchRotations;
++    static float lastLeafFrame=-1;
++    static int leafFrame;
++    static void InspectView(string name)
++    {
++        var cam=Camera.main;
++        Canvas.ForceUpdateCanvases();
++        var corners=new Vector3[4];
++        var previous=cam.targetTexture;
++        var active=RenderTexture.active;
++        var aspect=cam.aspect;
++        var rt=new RenderTexture(1024,1024,24);
++        var image=new Texture2D(1024,1024,TextureFormat.RGB24,false);
++        try {
++            cam.targetTexture=rt;
++            cam.aspect=1;
++            cam.Render();
++            RenderTexture.active=rt;
++            image.ReadPixels(new Rect(0,0,1024,1024),0,0);
++            image.Apply();
++            File.WriteAllBytes(Output+"/"+name+".png",image.EncodeToPNG());
++            foreach(float ratio in new[]{1f,16f/9f}) {
++                cam.aspect=ratio;
++                var vAnchor=cam.WorldToViewportPoint(actor.transform.position);
++                var vTop=cam.WorldToViewportPoint(leaves.bounds.center);
++                Require(vAnchor.z>0&&vAnchor.x>.5f&&vAnchor.y>.5f,"Tree must be above-right of the fixture principal point");
++                Require(vTop.z>0&&vTop.x>.35f&&vTop.x<.99f&&vTop.y>.01f&&vTop.y<.99f,"Crown outside view");
++                var activeLeaves=gustPool==null?new Transform[0]:gustPool.Where(p=>p.gameObject.activeInHierarchy).ToArray();
++                foreach(var leaf in activeLeaves) {
++                    var v=cam.WorldToViewportPoint(leaf.position);
++                    Require(v.z>0&&v.x>.35f&&v.x<.99f&&v.y>.01f&&v.y<.99f,"Leaf center clipped or under menu");
++                }
++                File.AppendAllText(Output+"/projection.txt",FormattableString.Invariant($"{name} aspect={ratio:F4} anchor={vAnchor} crown={vTop} leaves={activeLeaves.Length}\n"));
++                foreach(var panel in cam.GetComponentsInChildren<Canvas>().Where(c=>c.name=="Shared status"||c.name=="Shared scene menu"||c.name=="Choose recognized target")) {
++                    float left=1,right=0,bottom=1,top=0;
++                    int count=0;
++                    foreach(var rect in panel.GetComponentsInChildren<RectTransform>()) {
++                        rect.GetWorldCorners(corners);
++                        foreach(var point in corners){
++                            var v=cam.WorldToViewportPoint(point);
++                            Require(v.z>0,"Panel behind camera");
++                            left=Mathf.Min(left,v.x);right=Mathf.Max(right,v.x);
++                            bottom=Mathf.Min(bottom,v.y);top=Mathf.Max(top,v.y);count++;
++                        }
++                    }
++                    Require(count>0&&left>.01f&&right<.99f&&bottom>.01f&&top<.99f,"Panel out of view "+panel.name);
++                    foreach(var button in panel.GetComponentsInChildren<Button>()){
++                        var rect=(RectTransform)button.transform;
++                        var center=cam.WorldToScreenPoint(rect.position);
++                        Require(RectTransformUtility.RectangleContainsScreenPoint(rect,center,cam),"Missed "+button.name);
++                    }
++                    File.AppendAllText(Output+"/bounds.txt",FormattableString.Invariant($"{name} {panel.name} {cam.fieldOfView} {ratio} {count} {left} {right} {bottom} {top}\n"));
++                }
++            }
++        } finally {
++            cam.targetTexture=previous;cam.aspect=aspect;RenderTexture.active=active;
++            UnityEngine.Object.DestroyImmediate(image);UnityEngine.Object.DestroyImmediate(rt);
++        }
++    }
++
++    static void CheckFarHand(){
++        controller.ProcessHandSample(default,false);
++        var check=new TabletopGestureRules();
++        int accepted=0;
++        for(int i=0;i<6;i++){
++            bool closed=i>=2&&i<=4;
++            var sample=Frame(Time.unscaledTime-.25f+i*.05f,closed?"fist":"open",closed?.02f:.08f,Vector3.right*.48f);
++            float distance=Vector3.Distance(actor.InteractionCenter,sample.ClosestTo(actor.InteractionCenter));
++            Require(distance>GestureReachWindow.ExitMeters,"Far sample too close");
++            if(i>0&&check.Step(sample.gesture)==EditDimension.Deconstruction)accepted++;
++            Require(controller.ProcessHandSample(sample,true)==EditDimension.None&&!controller.LastMagicAccepted,"Far D cast");
++        }
++        Require(accepted==1&&controller.InteractionStatus.Contains("20 cm"),"Far D did not reach distance gate: "+controller.InteractionStatus);
++        File.AppendAllText(Output+"/route.txt","D valid in recognizer, >32 cm from center rejected by ParkController\n");
++    }
++    static void RecordGust(){
++        if(actor==null||Willow||phase<7||phase>8||leafFrame>=32)return;
++        var flags=System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance;
++        if((ParkAction)typeof(ParkActor).GetField("particleKind",flags).GetValue(actor)!=ParkAction.Wind)return;
++        float age=Time.unscaledTime-(float)typeof(ParkActor).GetField("particleStart",flags).GetValue(actor);
++        if(age>2.55f||age-lastLeafFrame<.077f)return;
++        var leaves=((List<Transform>)typeof(ParkActor).GetField("pool",flags).GetValue(actor)).Where(p=>p.gameObject.activeInHierarchy).ToArray();
++        if(leaves.Length==0)return;
++        var pivot=actor.ConfirmedBottomWorld;
++        float avg=leaves.Average(p=>p.position.y-pivot.y);
++        float spread=leaves.Max(p=>p.position.x)-leaves.Min(p=>p.position.x);
++        File.AppendAllText(Output+"/fall.txt",leafFrame+" "+R(age)+" "+leaves.Length+" "+R(avg)+" "+R(spread)+"\n");
++        lastLeafFrame=age;
++        Capture("fall-"+leafFrame.ToString("D2"));
++        leafFrame++;
++    }
+     static List<Transform> gustPool;static Vector3[] gustPositions;static bool[] gustActive;
+     static float minimumEyeHeight=float.PositiveInfinity,maximumEyeHeight;
+     static HciSeasonTreeChecks(){EditorApplication.update+=Tick;Application.logMessageReceived+=(m,s,t)=>{if(SessionState.GetBool(Key,false)&&(t==LogType.Error||t==LogType.Exception||t==LogType.Assert))errors++;};}
+-    static void Pump(){try{if(Live&&controller&&actor)controller.Observe(actor.instanceId,"Tree",anchor);if(controller)FeedTimedHand();if(Willow&&scarRenderer&&scarRenderer.gameObject.activeInHierarchy){var b=new MaterialPropertyBlock();scarRenderer.GetPropertyBlock(b);minBreath=Mathf.Min(minBreath,b.GetFloat("_Breath"));maxBreath=Mathf.Max(maxBreath,b.GetFloat("_Breath"));}if(face&&face.gameObject.activeInHierarchy){float h=face.GetChild(0).localScale.y;minimumEyeHeight=Mathf.Min(minimumEyeHeight,h);maximumEyeHeight=Mathf.Max(maximumEyeHeight,h);}}catch(Exception e){Fail(e);}}
+-    static void Fail(Exception e){File.WriteAllText(Output+"/result.txt","FAIL: "+e);SessionState.SetBool(Key,false);Debug.LogException(e);EditorApplication.Exit(2);}
++    static void Pump(){try{if(Live&&controller&&actor)Miti360TreeHciReplay.Pump(actor);if(controller)FeedTimedHand();if(Willow&&scarRenderer&&scarRenderer.gameObject.activeInHierarchy){var b=new MaterialPropertyBlock();scarRenderer.GetPropertyBlock(b);minBreath=Mathf.Min(minBreath,b.GetFloat("_Breath"));maxBreath=Mathf.Max(maxBreath,b.GetFloat("_Breath"));}if(face&&face.gameObject.activeInHierarchy){float h=face.GetChild(0).localScale.y;minimumEyeHeight=Mathf.Min(minimumEyeHeight,h);maximumEyeHeight=Mathf.Max(maximumEyeHeight,h);}}catch(Exception e){Fail(e);}}
++    static void Fail(Exception e){if(Live)Miti360TreeHciReplay.SaveFailure(Output);File.WriteAllText(Output+"/result.txt","FAIL: "+e);SessionState.SetBool(Key,false);Debug.LogException(e);EditorApplication.Exit(2);}
+     static void Require(bool ok,string why){if(!ok)throw new Exception(why);}
+     public static void Run(){SessionState.SetBool(Key+".Live",false);SessionState.SetBool(Key+".Willow",false);Begin();}
+     public static void RunWillow(){SessionState.SetBool(Key+".Live",false);SessionState.SetBool(Key+".Willow",true);Begin();}
+     public static void RunLive(){SessionState.SetBool(Key+".Live",true);SessionState.SetBool(Key+".Willow",false);Begin();}
+     public static void RunLiveWillow(){SessionState.SetBool(Key+".Live",true);SessionState.SetBool(Key+".Willow",true);Begin();}
+-    static void Begin(){Directory.CreateDirectory(Output);File.WriteAllText(Output+"/result.txt","RUNNING\n");SessionState.SetBool(Key,true);SessionState.SetBool(Key+".Done",false);EditorSceneManager.OpenScene("Assets/Scenes/ParkTree.unity");EditorApplication.EnterPlaymode();}
++    static void Begin(){Directory.CreateDirectory(Output);File.WriteAllText(Output+"/result.txt","RUNNING\n");SessionState.SetBool(Key,true);SessionState.SetBool(Key+".Done",false);EditorSceneManager.OpenScene("Assets/Scenes/BridgeStereoFusion.unity");EditorApplication.EnterPlaymode();}
+     static void Later(int value,double seconds=1.6){phase=value;settleSeconds=seconds;next=EditorApplication.timeSinceStartup+seconds;}
+     static Button TreeButton(string name)=>UnityEngine.Object.FindObjectsByType<Button>(FindObjectsInactive.Include,FindObjectsSortMode.None).Single(b=>b.name==name);
+     static void Choose(bool fantasy){TreeButton(fantasy?"Fantasy tree":"Natural tree").onClick.Invoke();Require(controller.selected==actor&&actor.magicTree==fantasy&&!actor.virtualTarget,"UI tree choice replaced/relabelled target or failed: "+shared.Feedback);}
+     static void ValidateLiveSelection(){
+-        // Synthetic Observe coordinates exercise the production physical-target branch, not YOLO/depth/device accuracy.
+-        // The disconnected hardware receiver expires targets every frame; isolate only that source in this fixture.
+-        foreach(var input in UnityEngine.Object.FindObjectsByType<Perception.ParkStereoReceiver>(FindObjectsSortMode.None))input.enabled=false;
+-        controller.simulation=false;anchor=Camera.main.transform.position+Camera.main.transform.forward*1.35f+Vector3.right*.5f;
+-        for(int i=0;i<3;i++)controller.Observe("SYNTHETIC_OBSERVE_TREE","Tree",anchor);
++        anchor=Miti360TreeHciReplay.Begin(controller);
+         var index=anchor-Vector3.forward*.08f;
+         var select=TabletopHandSample.Create(Time.unscaledTime,index-Vector3.up*.04f,index,index+Vector3.right*.02f,index-Vector3.forward*.04f,Vector4.one*.95f,Vector3.right,.02f);
+-        controller.ProcessHandSample(select,true);actor=controller.selected;Require(actor&&!actor.virtualTarget&&actor.tracked,"Production point/pinch did not select synthetic physical Tree");
++        controller.ProcessHandSample(select,true);actor=controller.selected;Require(actor&&!actor.virtualTarget&&actor.tracked,"Production point/pinch did not select the real PICF Tree");Miti360TreeHciReplay.Selected(actor);
+         controller.ProcessHandSample(default,false);shared=UnityEngine.Object.FindFirstObjectByType<ParkSharedInterface>();Require(shared,"Shared UI absent");
+         logger=DataLogger.Instance;if(!logger)logger=new GameObject("Synthetic tree study logger").AddComponent<DataLogger>();
+-        Require(!logger.SessionActive,"Refuse to reuse an existing study session");logger.ConfigureLogging(false,.1f);logger.StartSession("SYNTHETIC_OBSERVE_TREE_"+(Willow?"WILLOW":"SEASON"),"C4");
+-        logger.LogEvent("synthetic_fixture",EditDimension.None,-1,-1,-1,notes:"Synthetic recognition coordinates and joint samples; hardware receiver disabled in fixture; no camera, YOLO, depth or PICO measurements");
++        Require(!logger.SessionActive,"Refuse to reuse an existing study session");logger.ConfigureLogging(false,.1f);logger.StartSession("PUBLIC_MITI360_PICF_TREE_"+(Willow?"WILLOW":"SEASON"),"C4");
++        logger.LogEvent("public_picf_fixture",EditDimension.None,-1,-1,-1,notes:"Public calibrated stereo, original YOLO PICF replies, production stereo receiver and synthetic capture pose and hand samples; no PICO measurements");
+         Require(actor.ConfirmOrientation(23)&&actor.FitRepresentation(anchor,anchor+Vector3.up*.6f,true),"Initial fit failed");
+         var fitNode=actor.transform.Find("Manual fit - separate from tracking and animation");var fp=fitNode.localPosition;var fs=fitNode.localScale;var rotation=actor.transform.rotation;string identity=actor.instanceId;
+         Choose(true);Choose(false);
+@@ -69,9 +155,9 @@
+         Require(controller.RequestFit()&&!controller.SetTreeExperience(true),"Fit guard failed");controller.Dispatch(ParkAction.Reset,anchor,true);
+         Require(controller.RequestManualPlane()&&!controller.SetTreeExperience(true),"Plane guard failed");controller.Dispatch(ParkAction.Reset,anchor,true);
+         var seen=(Dictionary<string,float>)typeof(ParkController).GetField("seen",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).GetValue(controller);
+-        seen[identity]=Time.unscaledTime-controller.lostAfter-1;Require(!controller.SetTreeExperience(true),"Stale target accepted before Update expiry");controller.Observe(identity,"Tree",anchor);
++        seen[identity]=Time.unscaledTime-controller.lostAfter-1;Require(!controller.SetTreeExperience(true),"Stale target accepted before Update expiry");Miti360TreeHciReplay.Refresh();
+         var foreign=UnityEngine.Object.Instantiate(actor);foreign.instanceId=identity;controller.selected=foreign;Require(!controller.SetTreeExperience(true),"Foreign instance accepted");controller.selected=actor;UnityEngine.Object.DestroyImmediate(foreign.gameObject);
+-        actor.SetTracked(false);Require(!controller.SetTreeExperience(true),"Lost target accepted");for(int i=0;i<3;i++)controller.Observe(identity,"Tree",anchor);Require(actor.tracked,"Target did not recover");
++        Miti360TreeHciReplay.Lose();Require(!controller.SetTreeExperience(true),"Lost target accepted");for(int i=0;i<3;i++)Miti360TreeHciReplay.Refresh();Require(actor.tracked,"Target did not recover");
+         actor.gameObject.SetActive(false);Require(!controller.SetTreeExperience(true),"Disabled target accepted");actor.gameObject.SetActive(true);
+         controller.selected=null;Require(!controller.SetTreeExperience(true),"Missing target accepted");controller.selected=actor;
+         var scenario=controller.scenario;controller.scenario=ParkScenario.Pet;Require(!controller.SetTreeExperience(true),"Wrong scenario accepted");controller.scenario=scenario;
+@@ -80,9 +166,9 @@
+         controller.SetRightHandUiCapture(true);Require(controller.ProcessHandSample(Frame(Time.unscaledTime,"open",.02f),true)==EditDimension.None,"UI pinch leaked");
+         controller.SetRightHandUiCapture(false);Require(controller.ProcessHandSample(Frame(Time.unscaledTime+.02f,"open",.02f),true)==EditDimension.None,"Held UI pinch leaked");
+         Require(controller.ProcessHandSample(Frame(Time.unscaledTime+.04f,"open"),true)==EditDimension.None&&actor.Revision==revision,"UI release became magic");controller.ProcessHandSample(default,false);
+-        File.WriteAllText(Output+"/selection-checks.txt","PASS: production point/pinch selected SYNTHETIC Observe target; UI both modes preserve identity/placement; idempotent choice; virtual-only awaken and replay denied; simulation/physical mismatch, Busy, Fit, Plane, stale, foreign, lost, disabled, missing, wrong scenario rejected; UI pinch/release does not cast. Synthetic fixture, no YOLO/PICO claim.\n");
+-    }
+-    static void FinishLiveEvidence(){if(!Live)return;logger.EndSession();File.Copy(logger.EventFilePath,Output+"/synthetic-events.csv",true);File.AppendAllText(Output+"/result.txt","Physical-target branch used synthetic Observe coordinates, same selected instance and shared UI experience selector; full effects driven by timed synthetic production hand samples. Not real YOLO/PICO validation.\n");}
++        File.WriteAllText(Output+"/selection-checks.txt","PASS: production point/pinch selected the real Miti360 PICF target; UI both modes preserve identity/placement; idempotent choice; virtual-only awaken and replay denied; simulation/physical mismatch, Busy, Fit, Plane, stale, foreign, lost, disabled, missing, wrong scenario rejected; UI pinch/release does not cast. Original PICF and Unity stereo; synthetic gestures and pose; no PICO claim.\n");
++    }
++    static void FinishLiveEvidence(){if(!Live)return;Miti360TreeHciReplay.Finish(Output,actor);logger.EndSession();File.Copy(logger.EventFilePath,Output+"/synthetic-events.csv",true);File.AppendAllText(Output+"/result.txt","Original public Miti360 stereo and YOLO PICF replies maintained the same selected instance and shared UI experience selector. Effects driven by timed synthetic hand samples. No PICO or real hand claim.\n");}
+     static void CaptureMenu(){
+         var panel=TreeButton("Natural tree").transform.parent;var camera=new GameObject("Synthetic tree menu review camera").AddComponent<Camera>();
+         camera.orthographic=true;camera.aspect=1;camera.nearClipPlane=.01f;camera.farClipPlane=2;camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=new Color(.16f,.18f,.2f);
+@@ -155,6 +241,8 @@
+             if(Time.unscaledTime<nextSampleAt)return true;
+             var f=trace[traceIndex++];f.gesture.time=Time.unscaledTime;nextSampleAt=Time.unscaledTime+SampleCadenceSeconds;
+             if(expectedDimension==EditDimension.Deconstruction&&f.gesture.fist&&fistBeganAt<0)fistBeganAt=f.gesture.time;
++            var distance=Vector3.Distance(actor.InteractionCenter,f.ClosestTo(actor.InteractionCenter));
++            File.AppendAllText(Output+"/reach.txt",expectedDimension+" "+R(distance)+" "+R(f.gesture.time)+"\n");
+             var expected=traceIndex==1?EditDimension.None:lighter.Step(f.gesture);var actual=controller.ProcessHandSample(f,true);
+             Require(expected==actual,"Recognition diverged from lighter: sample="+traceIndex+" expected="+expected+" actual="+actual+" time="+f.gesture.time+" status="+controller.InteractionStatus);
+             if(actual!=EditDimension.None){eventCount++;Require(actual==expectedDimension&&controller.LastMagicAccepted,"Wrong/rejected gesture: "+controller.InteractionStatus);}
+@@ -273,8 +361,18 @@
+         if(!SessionState.GetBool(Key,false))return;
+         if(!EditorApplication.isPlaying){if(SessionState.GetBool(Key+".Done",false)&&!EditorApplication.isPlayingOrWillChangePlaymode){SessionState.SetBool(Key,false);EditorApplication.Exit(0);}return;}
+         try{
+-            if(phase==0){started=EditorApplication.timeSinceStartup;new GameObject("Synthetic hand frame driver").AddComponent<HciSeasonTreeHandPump>().sample=Pump;Later(1);return;}
+-            Require(errors==0,"Runtime error");Require(EditorApplication.timeSinceStartup-started<100,"Timeout");if(trace!=null)return;if(EditorApplication.timeSinceStartup<next)return;
++            if(phase==0){started=EditorApplication.timeSinceStartup;Later(100,1);return;}
++            if(phase==100&&EditorApplication.timeSinceStartup>=next){
++                Require(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name=="BridgeStereoFusion"&&UnityEngine.Object.FindFirstObjectByType<Perception.StereoYoloLocator>(),"Bridge production receiver missing");
++                var tree=TreeButton("Tree");
++                Require(tree.isActiveAndEnabled&&tree.interactable,"Tree button unavailable");
++                tree.onClick.Invoke();Later(101,1);return;
++            }
++            if(phase==101&&EditorApplication.timeSinceStartup>=next){
++                Require(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name=="ParkTree","Tree route failed");
++                File.WriteAllText(Output+"/route.txt","BridgeStereoFusion > Tree button > ParkTree\n");
++                new GameObject("Synthetic hand frame driver").AddComponent<HciSeasonTreeHandPump>().sample=Pump;Later(1);return;}
++            Require(errors==0,"Runtime error");Require(EditorApplication.timeSinceStartup-started<100,"Timeout");if(trace!=null)return;RecordGust();if(EditorApplication.timeSinceStartup<next)return;
+             if(phase==1){
+                 controller=UnityEngine.Object.FindFirstObjectByType<ParkController>();Require(controller,"Saved ParkTree absent");
+                 if(Live)ValidateLiveSelection();else{controller.simulation=true;controller.SpawnVirtual();Require(controller.SetVirtualTreeMode(Willow),"Tree mode unavailable");actor=controller.selected;}
+@@ -290,7 +388,7 @@
+             }
+             if(Live&&!menuCaptured){Require(TreeButton("Natural tree").gameObject.activeInHierarchy&&TreeButton("Fantasy tree").gameObject.activeInHierarchy&&TreeButton("Natural tree").interactable&&TreeButton("Fantasy tree").interactable&&!TreeButton("Test awaken").gameObject.activeInHierarchy,"Live shared mode buttons hidden or virtual test exposed");Require(TreeButton(Willow?"Fantasy tree":"Natural tree").GetComponentInChildren<Text>().color==Color.cyan,"Chosen experience not highlighted");CaptureMenu();menuCaptured=true;}
+             if(Willow){TickWillow();return;}
+-            if(phase==2){springCoverage=Property("_LeafCoverage");springTint=ColourProperty("_SeasonTint");springMaskBins=LeafMaskBins();allMaskBins=LeafMaskBins(false);Require(springCoverage>.3f&&springCoverage<.6f&&springMaskBins>=allMaskBins*.25f&&springMaskBins<=allMaskBins*.7f,"Spring is not a sparse whole-leaf canopy");Capture("00-natural-spring");Cast(EditDimension.Appearance);Later(3);}
++            if(phase==2){InspectView("selected");CheckFarHand();springCoverage=Property("_LeafCoverage");springTint=ColourProperty("_SeasonTint");springMaskBins=LeafMaskBins();allMaskBins=LeafMaskBins(false);Require(springCoverage>.3f&&springCoverage<.6f&&springMaskBins>=allMaskBins*.25f&&springMaskBins<=allMaskBins*.7f,"Spring is not a sparse whole-leaf canopy");Capture("00-natural-spring");Cast(EditDimension.Appearance);Later(3);}
+             else if(phase==3){Capture("01-anime-spring");Require(Property("_ToonMix")>.99f&&Mathf.Abs(actor.seasonTime)<.001f,"A changed season or lacks anime shading: toon="+Property("_ToonMix")+" season="+actor.seasonTime+" fantasy="+actor.magicTree+" feedback="+actor.Feedback+" busy="+actor.Busy);Cast(EditDimension.Agency);Later(4);}
+             else if(phase==4){Require(face.gameObject.activeInHierarchy&&face.GetComponentsInChildren<Renderer>().Length==5,"B face incomplete");Capture("02-awake");Capture("08-face-detail",true);Cast(EditDimension.Rule);Later(5,2);}
+             else if(phase==5){Require(Mathf.Abs(actor.seasonTime-.25f)<.001f,"C did not select summer");Require(Property("_LeafCoverage")>.99f&&Property("_SeasonMix")<.001f&&LeafMaskBins()==allMaskBins&&LeafMaskBins()>springMaskBins,"Summer did not restore complete original foliage");Capture("03-summer");Cast(EditDimension.Rule);Later(6,2);}
+@@ -303,17 +401,28 @@
+                     var flags=System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance;
+                     gustPool=(List<Transform>)typeof(ParkActor).GetField("pool",flags).GetValue(actor);
+                     Require(gustPool.Count==32,"Wind pool size is not bounded");gustPositions=gustPool.Select(p=>p.position).ToArray();gustActive=gustPool.Select(p=>p.gameObject.activeSelf).ToArray();
+-                    Require(gustActive.Any(a=>a),"Wind has no visible leaf particles");Capture("05-autumn-gust");Later(7,.2);return;
++                    Require(gustActive.Any(a=>a),"Wind has no visible leaf particles");InspectView("wind");Capture("05-autumn-gust");Later(7,.2);return;
+                 }
+                 int movingBranches=0,movingLeaves=0;float maxAngle=0,maxDistance=0;
+                 for(int i=0;i<branches.Length;i++){float angle=Quaternion.Angle(gustBranchRotations[i],branches[i].localRotation);if(angle>.01f)movingBranches++;maxAngle=Mathf.Max(maxAngle,angle);}
+                 for(int i=0;i<gustPool.Count;i++)if(gustActive[i]&&gustPool[i].gameObject.activeSelf){float distance=Vector3.Distance(gustPositions[i],gustPool[i].position);if(distance>.0001f)movingLeaves++;maxDistance=Mathf.Max(maxDistance,distance);}
+                 Require(movingBranches>0&&movingLeaves>0,"Gust flags changed but branches/leaves did not move between samples");
+                 File.AppendAllText(Output+"/gust-motion.txt","time0="+R(gustSampleTime)+" time1="+R(Time.unscaledTime)+" moving_branches="+movingBranches+" sampled_branches="+branches.Length+" max_angle="+R(maxAngle)+" moving_leaves="+movingLeaves+" active_before="+gustActive.Count(a=>a)+" active_after="+gustPool.Count(p=>p.gameObject.activeSelf)+" pool="+gustPool.Count+" max_distance="+R(maxDistance)+"\n");
+-                Capture("05-autumn-gust-motion");Later(8,3);
+-            }
+-            else if(phase==8){Require(branches.Select((t,i)=>Quaternion.Angle(t.localRotation,rest[i])).Max()<.01f,"Bounded gust did not settle");Require(controller.Dispatch(ParkAction.Undo,anchor,true),"Undo D failed");Cast(EditDimension.Rule);Later(9,2);}
+-            else if(phase==9){Require(Mathf.Abs(actor.seasonTime-.75f)<.001f&&Property("_LeafCoverage")<.03f,"Winter canopy did not shed");Capture("06-winter");Cast(EditDimension.Rule);Later(10,2);}
++                InspectView("fall");Capture("05-autumn-gust-motion");Later(8,3);
++            }
++            else if(phase==8){Require(gustPool.All(p=>!p.gameObject.activeSelf),"Leaves did not expire");Require(branches.Select((t,i)=>Quaternion.Angle(t.localRotation,rest[i])).Max()<.01f,"Bounded gust did not settle");Require(controller.Dispatch(ParkAction.Undo,anchor,true),"Undo D failed");Cast(EditDimension.Rule);Later(9,2);}
++            else if(phase==9){Require(Mathf.Abs(actor.seasonTime-.75f)<.001f&&Property("_LeafCoverage")<.03f,"Winter canopy did not shed");InspectView("winter");Capture("06-winter");Cast(EditDimension.Deconstruction);Later(90,.75);}
++            else if(phase==90){
++                Require(gustPool.All(p=>!p.gameObject.activeSelf),"Winter gust emitted leaves");
++                Require(branches.Where((b,i)=>Quaternion.Angle(b.localRotation,rest[i])>.01f).Any(),"No winter branch motion");
++                File.WriteAllText(Output+"/winter-gust.txt","Winter D: branch motion, zero active leaves, 32 pool entries.\n");
++                Capture("winter-gust");Later(91,2.5);
++            }
++            else if(phase==91){
++                Require(gustPool.All(p=>!p.gameObject.activeSelf)&&branches.Select((b,i)=>Quaternion.Angle(b.localRotation,rest[i])).Max()<.01f,"Winter gust failed to settle");
++                Require(controller.Dispatch(ParkAction.Undo,anchor,true),"Undo winter D failed");
++                Cast(EditDimension.Rule);Later(10,2);
++            }
+             else if(phase==10){Require(Mathf.Abs(actor.seasonTime-1)<.001f&&Mathf.Abs(Property("_LeafCoverage")-springCoverage)<.001f&&LeafMaskBins()==springMaskBins&&Vector4.Distance(ColourProperty("_SeasonTint"),springTint)<.001f,"Spring recovery failed");CheckSpringWrap();Capture("07-return-spring");Cast(EditDimension.Appearance);Later(11);}
+             else if(phase==11){Require(Property("_ToonMix")<.001f&&actor.seasonTime==1,"A toggle changed season");Require(actor.transform.position==anchor&&fit.localPosition==fitPosition&&fit.localScale==fitScale&&actor.sizeConfirmed,"Effects changed placement");Require(controller.DispatchDimension(EditDimension.Agency,anchor,true),"Interruption setup failed");controller.Dispatch(ParkAction.Reset,anchor,true);holdValid=false;Later(12);}
+             else if(phase==12){
