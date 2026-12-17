@@ -58,21 +58,29 @@ Shader "MagicMR/NaturalJellyfish"
                 Light light=GetMainLight();half diffuse=abs(dot(normal,light.direction));
                 half3 colour=input.colour.rgb*_BaseColor.rgb*(.55+diffuse*.25)+half3(.45,.52,.55)*rim*.35;
                 half pulse=.5+.5*cos(_Phase-input.uv.y*4);
-                half3 glow=lerp(half3(.22,.54,.72),half3(.83,.28,.52),pulse);
+                half3 glow=lerp(half3(.08,.74,1),half3(1,.18,.55),pulse);
                 colour+=(vein*.6+rim*.28)*glow;
                 if(input.role>0.5 && input.role<2.5)
                     colour+=glow*.18*pow(pulse,3);
                 half alpha=saturate(input.colour.a*(.55+rim*.8)+vein*.075)*saturate(_Opacity);
                 // Keep the inner membrane visible from below, with less
                 // accumulation where front/back bell triangles overlap.
-                if(input.role<.5)alpha*=IS_FRONT_VFACE(front,1,.35);
+                if(input.role<.5){
+                    // A travelling ring follows the radial UVs from crown to margin.
+                    half band=pulse*pulse;
+                    band*=band;
+                    half margin=smoothstep(.82,1,input.uv.y);
+                    colour+=glow*(.38+band*.95+margin*.65);
+                    alpha=saturate(alpha*(1.35+band*.8+margin*.7))*IS_FRONT_VFACE(front,1,.35);
+                }
                 if(input.role>1.5&&input.role<2.5)
                 {
                     // A soft folded membrane, without high-frequency alpha
                     // patterns that reveal triangles as a wire-like lattice.
                     alpha=input.colour.a*.55*saturate(_Opacity);
-                    colour=input.colour.rgb*_BaseColor.rgb*(.76+diffuse*.08);
+                    colour=input.colour.rgb*_BaseColor.rgb*(.55+diffuse*.08)+glow*(.28+.55*pulse);
                 }
+                if(input.role>2.5)colour+=glow*(.46+.65*pulse);
                 return half4(colour*alpha,alpha);
             }
             ENDHLSL

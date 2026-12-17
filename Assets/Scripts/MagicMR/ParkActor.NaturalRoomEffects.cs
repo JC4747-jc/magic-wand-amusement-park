@@ -20,10 +20,22 @@ namespace MagicMR
         void StepRoomJellyfish(float dt,float time)
         {
             if(!naturalJellyfish)return;naturalJellyfish.Step(dt,time,state.bubble);
-            float visibility=naturalJellyfish.Visibility;
-            jellyfish.localPosition=new Vector3(.07f*Mathf.Sin(time*.48f)*visibility,
-                .6f+Mathf.Sin(time*.8f)*.018f,.035f*Mathf.Sin(time*.96f)*visibility);
-            jellyfish.localRotation=Quaternion.Euler(0,0,-6*Mathf.Cos(time*.48f)*visibility);
+            float fade=Mathf.SmoothStep(0,1,naturalJellyfish.Visibility);
+            if(fade<=0){
+                jellyfish.localPosition=Vector3.up*.6f;
+                jellyfish.localRotation=Quaternion.identity;
+                return;
+            }
+            // The shader narrows the bell at sin(phase)=1. Lag the lift
+            // slightly, with a fast power stroke and longer recovery.
+            float stroke=naturalJellyfish.Phase-.38f;
+            float lift=.029f*Mathf.Sin(stroke)+.006f*Mathf.Sin(2*stroke);
+            float drift=time*.48f;
+            float forward=Mathf.Cos(2*drift),right=Mathf.Cos(drift);
+            jellyfish.localPosition=Vector3.up*.6f+fade*new Vector3(
+                .07f*Mathf.Sin(drift),lift+.009f*Mathf.Sin(time*.8f),.035f*Mathf.Sin(2*drift));
+            float lean=fade*(5f+1.5f*Mathf.Cos(stroke));
+            jellyfish.localRotation=Quaternion.Euler(lean*forward,0,-lean*right);
         }
     }
 }

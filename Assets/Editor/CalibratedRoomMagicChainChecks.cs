@@ -564,6 +564,7 @@ public static partial class CalibratedRoomMagicChainChecks
             "The photo particles and placed lake must use the same artwork.");
         if(FromBridge)Require(capturedPalm && capturedRelease,"Missing intermediate lake particles.");
         Capture("swan-lake-wall.png");
+        if(FromBridge && !Live) CheckLampStroke(jelly);
         CheckPassthroughRoom();
         Require(target.RoomWindowWallPlaced && room.Window.position==wallWindowPosition &&
                 room.Window.rotation==wallWindowRotation,
@@ -716,6 +717,30 @@ public static partial class CalibratedRoomMagicChainChecks
             "The recognized Room added a virtual room shell or furnishings over passthrough.");
     }
 
+    static void CheckLampStroke(NaturalJellyfish jelly)
+    {
+        var step=typeof(ParkActor).GetMethod("StepRoomJellyfish",
+            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+        var mount=jelly.transform.parent;
+        Require(step!=null && jelly.Surface.enabled && jelly.Surface.gameObject.activeInHierarchy,"Missing active jellyfish");
+        float low=1,high=0;
+        try {
+            for(int n=0;n<4;n++){
+                step.Invoke(target,new object[]{0f,n*.7f});
+                var p=mount.localPosition;
+                Require(Mathf.Abs(p.x)<=.0701f && Mathf.Abs(p.z)<=.0351f &&
+                    Mathf.Abs(p.y-.6f)<.045f && Quaternion.Angle(Quaternion.identity,mount.localRotation)<10,
+                    "Jellyfish escaped its anchor");
+                if(n==1)high=p.y;
+                if(n==3)low=p.y;
+                transitions.Add(FormattableString.Invariant($"Lamp {n}: y={p.y:R}, phase={jelly.Phase:R}"));
+                Capture($"lamp-{n}.png");
+            }
+            Require(high-low>.045f,"No upward stroke on contraction");
+        }
+        finally { step.Invoke(target,new object[]{0f,Time.unscaledTime}); }
+    }
+
     static void Capture(string filename = null)
     {
         var go = new GameObject("Room chain test camera");
@@ -754,6 +779,16 @@ public static partial class CalibratedRoomMagicChainChecks
             camera.cullingMask=1<<30;
             landscape.gameObject.layer=30;
         }
+        var lamp=filename!=null && filename.StartsWith("lamp-") ?
+            target.GetComponentInChildren<NaturalJellyfish>(true).Surface : null;
+        if(lamp){
+            var basis=lamp.transform.parent.parent;
+            camera.transform.position=basis.TransformPoint(new Vector3(.2f,.62f,-.74f));
+            camera.transform.LookAt(basis.TransformPoint(new Vector3(0,.52f,0)),basis.up);
+            priorLayer=lamp.gameObject.layer;
+            camera.cullingMask=1<<30;
+            lamp.gameObject.layer=30;
+        }
         camera.nearClipPlane = .01f;
         camera.clearFlags = CameraClearFlags.SolidColor;
         camera.backgroundColor = passthroughReview ? Color.clear : new Color(.14f,.16f,.18f);
@@ -767,7 +802,7 @@ public static partial class CalibratedRoomMagicChainChecks
             RenderTexture.active = surface;
             pixels.ReadPixels(new Rect(0,0,960,800),0,0);
             pixels.Apply();
-            if(particlesOnly || (Live && Plant && filename!=null))
+            if(lamp || particlesOnly || (Live && Plant && filename!=null))
             {
                 // Compress after replay so PNG encoding cannot starve the tracked samples.
                 stagedPhotoCaptures.Add(filename,pixels);
@@ -784,6 +819,7 @@ public static partial class CalibratedRoomMagicChainChecks
         finally
         {
             if(lakeDetail)landscape.gameObject.layer=priorLayer;
+            if(lamp)lamp.gameObject.layer=priorLayer;
             camera.targetTexture = null;
             RenderTexture.active = old;
             RenderTexture.ReleaseTemporary(surface);
