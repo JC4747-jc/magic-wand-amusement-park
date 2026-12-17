@@ -9,14 +9,43 @@ namespace MagicMR
     public static class ParkFeedbackMeshes
     {
         static readonly Dictionary<ParkFeedbackShape,Mesh> cache=new Dictionary<ParkFeedbackShape,Mesh>();
+        static Mesh WrappedCandy()
+        {
+            // Twist the pleated ends around the long axis. Share the seam vertices.
+            const int sides=12;
+            float[] x={-.5f,-.39f,-.29f,-.23f,-.13f,0,.13f,.23f,.29f,.39f,.5f};
+            float[] radius={.18f,.13f,.056f,.145f,.208f,.223f,.208f,.145f,.056f,.13f,.18f};
+            int end=x.Length*sides;
+            var vertices=new Vector3[end+2];
+            var triangles=new List<int>(end*6);
+            for(int k=0;k<x.Length;k++)
+            for(int j=0;j<sides;j++)
+            {
+                float twist=Mathf.Sign(x[k])*Mathf.Max(0,Mathf.Abs(x[k])-.29f)*3;
+                float angle=j*2*Mathf.PI/sides+twist;
+                float r=radius[k]*(j%2==0?1:1-.58f*Mathf.Abs(twist));
+                int a=k*sides+j,b=k*sides+(j+1)%sides;
+                vertices[a]=new Vector3(x[k],r*Mathf.Cos(angle),r*Mathf.Sin(angle));
+                if(k==0)triangles.AddRange(new[]{end,b,a});
+                else triangles.AddRange(new[]{a-sides,b-sides,a,a,b-sides,b});
+                if(k==x.Length-1)triangles.AddRange(new[]{end+1,a,b});
+            }
+            vertices[end]=Vector3.left*.5f;
+            vertices[end+1]=Vector3.right*.5f;
+            var result=new Mesh{name="ParkFeedback_Candy",vertices=vertices,triangles=triangles.ToArray()};
+            result.RecalculateNormals();
+            result.RecalculateBounds();
+            return result;
+        }
+
         public static Mesh Get(ParkFeedbackShape shape)
         {
             if(cache.TryGetValue(shape,out var mesh) && mesh)return mesh;
+            if(shape==ParkFeedbackShape.Candy)return cache[shape]=WrappedCandy();
             var outline=new List<Vector2>();
             if(shape==ParkFeedbackShape.Petal)outline.AddRange(new[]{new Vector2(0,-.5f),new Vector2(-.25f,-.1f),new Vector2(-.35f,.25f),new Vector2(-.2f,.5f),new Vector2(0,.38f),new Vector2(.2f,.5f),new Vector2(.35f,.25f),new Vector2(.25f,-.1f)});
             else if(shape==ParkFeedbackShape.Fish)outline.AddRange(new[]{new Vector2(-.5f,.22f),new Vector2(-.2f,.08f),new Vector2(0,.28f),new Vector2(.32f,.18f),new Vector2(.5f,0),new Vector2(.32f,-.18f),new Vector2(0,-.28f),new Vector2(-.2f,-.08f),new Vector2(-.5f,-.22f)});
             else if(shape==ParkFeedbackShape.Bone)outline.AddRange(new[]{new Vector2(-.5f,-.12f),new Vector2(-.42f,-.25f),new Vector2(-.27f,-.25f),new Vector2(-.2f,-.1f),new Vector2(.2f,-.1f),new Vector2(.27f,-.25f),new Vector2(.42f,-.25f),new Vector2(.5f,-.12f),new Vector2(.43f,0),new Vector2(.5f,.12f),new Vector2(.42f,.25f),new Vector2(.27f,.25f),new Vector2(.2f,.1f),new Vector2(-.2f,.1f),new Vector2(-.27f,.25f),new Vector2(-.42f,.25f),new Vector2(-.5f,.12f),new Vector2(-.43f,0)});
-            else if(shape==ParkFeedbackShape.Candy)outline.AddRange(new[]{new Vector2(-.5f,-.22f),new Vector2(-.28f,-.10f),new Vector2(-.20f,-.25f),new Vector2(.20f,-.25f),new Vector2(.28f,-.10f),new Vector2(.5f,-.22f),new Vector2(.5f,.22f),new Vector2(.28f,.10f),new Vector2(.20f,.25f),new Vector2(-.20f,.25f),new Vector2(-.28f,.10f),new Vector2(-.5f,.22f)});
             else {
                 int count=shape==ParkFeedbackShape.Star?10:shape==ParkFeedbackShape.Mote?12:40;
                 for(int i=0;i<count;i++) {

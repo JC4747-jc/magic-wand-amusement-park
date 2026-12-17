@@ -1,0 +1,37 @@
+--- a/Assets/Editor/CalibratedRoomMagicChainChecks.cs
++++ b/Assets/Editor/CalibratedRoomMagicChainChecks.cs
+@@ -581,6 +581,29 @@
+             System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(target);
+         Require(pool.Count == 32 && pool.Count(x => x.gameObject.activeSelf) == 24 && target.confirmedPlane,
+             "Ceiling-gated reward pool was not active.");
++        var pose=typeof(ParkActor).GetMethod("PoseCandy",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance);
++        var saved=pool.Select(p=>(p.localPosition,p.localRotation,p.localScale)).ToArray();
++        var basis=Vector3.ProjectOnPlane(target.transform.right,Vector3.up).normalized;
++        var previous=new float[24];
++        try {
++            for(int frame=0;frame<=24;frame++) {
++                for(int i=0;i<24;i++) {
++                    var p=pool[i];
++                    pose.Invoke(target,new object[]{p,i,frame*1.6f/24});
++                    var offset=p.position-target.environmentAnchor.position;
++                    Require(Mathf.Abs(Vector3.Dot(offset,basis))>.148f && offset.y<-.019f && offset.y>-.311f,"Candy clearance");
++                    if(frame>0 && Mathf.Abs(frame-(24-i*7%24))>1)Require(offset.y<previous[i],"Candy fall");
++                    previous[i]=offset.y;
++                }
++                if(frame<24)Capture($"candy-{frame:D2}.png");
++            }
++        } finally {
++            for(int i=0;i<24;i++){
++                pool[i].localPosition=saved[i].localPosition;
++                pool[i].localRotation=saved[i].localRotation;
++                pool[i].localScale=saved[i].localScale;
++            }
++        }
+     }
+ 
+     static void CheckPlantBeforeNextSpell()
+@@ -1015,3 +1038,4 @@
+         }
+     }
+ }
++

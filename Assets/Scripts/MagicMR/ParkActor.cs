@@ -497,7 +497,10 @@ namespace MagicMR
                 if(scenario==ParkScenario.Statue && kind==ParkAction.Awaken){shape=ParkFeedbackShape.Mote;color=new Color(.62f,.53f,.37f);}
                 if(scenario==ParkScenario.Bugs && kind==ParkAction.Reward)shape=ParkFeedbackShape.Coin;
                 if(scenario==ParkScenario.Pet && (kind==ParkAction.Feed || kind==ParkAction.Reward)) { shape=ParkFeedbackShape.Heart;color=new Color(1,.2f,.45f); }
-                if(scenario==ParkScenario.Room && kind==ParkAction.Reward) { shape=ParkFeedbackShape.Candy;color=i%2==0?new Color(1,.3f,.65f):Color.cyan; }
+                if(scenario==ParkScenario.Room && kind==ParkAction.Reward) {
+                    shape=ParkFeedbackShape.Candy;
+                    color=i%3==0?new Color(1,.56f,.72f):i%3==1?new Color(.45f,.94f,1):new Color(1,.81f,.42f);
+                }
                 if(scenario==ParkScenario.Tree && kind==ParkAction.Wind) { shape=magicTree&&windSeason==0?ParkFeedbackShape.Petal:ParkFeedbackShape.Leaf;color=SeasonColors[windSeason]; }
                 bool fragment=scenario==ParkScenario.Bugs && kind==ParkAction.Reward && i<8;
                 pool[i].GetComponent<MeshFilter>().sharedMesh=fragment?fragmentMesh:ParkFeedbackMeshes.Get(shape);
@@ -703,17 +706,38 @@ namespace MagicMR
             for(int i=0;i<pool.Count;i++) {
                 // Reuse the existing bounded pool for sustained candy rain. No per-frame spawning.
                 bool candyRain=scenario==ParkScenario.Room && state.rewarded && particleKind==ParkAction.Reward && confirmedPlane && environmentAnchor;
-                float particleAge=candyRain?Mathf.Repeat(age+i*.065f,1.6f):age;
-                bool on=i<particleCount && particleAge<1.6f; var p=pool[i]; p.gameObject.SetActive(on); if(!on)continue;
+                float particleAge=age;
+                bool on=i<particleCount && (candyRain || age<1.6f); var p=pool[i]; p.gameObject.SetActive(on); if(!on)continue;
+                if(candyRain) {
+                    PoseCandy(p,i,age);
+                    continue;
+                }
                 float angle=i*2.39996f; Vector3 direction=new Vector3(Mathf.Cos(angle),.5f,Mathf.Sin(angle));
                 p.localPosition=particleKind==ParkAction.Wind?Vector3.up*.4f+windDirection*age*.25f+direction*.05f:new Vector3(0,.2f,0)+direction*age*.15f+Vector3.down*age*age*.07f;
-                if(scenario==ParkScenario.Room && particleKind==ParkAction.Reward && confirmedPlane && environmentAnchor)p.position=environmentAnchor.position+new Vector3(direction.x,0,direction.z)*.25f+Vector3.down*(.02f+particleAge*.18f);
                 p.localRotation=Quaternion.Euler(particleAge*80,i*30,particleAge*100); p.localScale=Vector3.one*.045f*Mathf.Clamp01((1.6f-particleAge)/.3f);
                 if(scenario==ParkScenario.Room && particleKind==ParkAction.Wind){p.localPosition=Vector3.up*(.6f+age*.025f)+direction*age*.035f;p.localScale=Vector3.one*.009f*Mathf.Clamp01((1.6f-particleAge)/.3f);}
                 if(scenario==ParkScenario.Tree && particleKind!=ParkAction.Wind){p.position=TreeScarWorldPosition+visual.TransformVector(direction*age*.025f+Vector3.up*age*.02f);p.localScale=Vector3.one*.009f*Mathf.Clamp01((1.6f-particleAge)/.3f);}
             }
             ApplyVisibility();
             if(label) { label.text=scenario+" / "+(virtualTarget?"VIRTUAL TEST":"STEREO TRANSLATION")+"\n"+(StatueNarrativeVisible?"Story scroll open; swipe to replay":Feedback)+"\n"+(scenario==ParkScenario.Plant?"Moisture: DEMO 55% | no sensor":scenario==ParkScenario.Pet?"Affection (virtual): "+state.affection+" | head "+(reliableHeadPose?"tracked":"approximate"):"Local effects")+"\nOrientation: "+(orientationConfirmed?"manually confirmed":"UNCONFIRMED")+" | "+(sizeConfirmed?"MANUAL nominal height/bottom":"virtual size; bottom uncalibrated"); if(Camera.main)label.transform.rotation=Quaternion.LookRotation(label.transform.position-Camera.main.transform.position); }
+        }
+
+        void PoseCandy(Transform p,int i,float age)
+        {
+            // Keep a clear central lane above the jellyfish, independent of head movement.
+            float side=i%2==0?-1:1;
+            float phase=i*2.39996f;
+            float t=Mathf.Repeat(age/1.6f+i*7f/24f,1);
+            float drift=Mathf.Sin(phase+5*t);
+            float x=side*(.212f+.05f*Mathf.Sin(phase)+.013f*drift);
+            float z=.064f*Mathf.Cos(phase)+.012f*Mathf.Sin(phase-4*t);
+            var right=Vector3.ProjectOnPlane(transform.right,Vector3.up).normalized;
+            if(right.sqrMagnitude<.5f)right=Vector3.right;
+            var forward=Vector3.Cross(right,Vector3.up);
+            p.position=environmentAnchor.position+right*x+forward*z-Vector3.up*(.02f+t*(.11f+.18f*t));
+            p.rotation=Quaternion.LookRotation(forward)*Quaternion.Euler(i*31+side*t*230,28*drift,55*Mathf.Sin(phase+t*3));
+            float envelope=Mathf.SmoothStep(0,1,t/.12f)*Mathf.SmoothStep(0,1,(1-t)/.18f);
+            p.localScale=Vector3.one*((.038f+.005f*Mathf.Cos(phase))*envelope);
         }
     }
 }
