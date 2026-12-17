@@ -3,6 +3,7 @@
 <title>魔法乐园 · 标注复核</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#10161c;color:#eef4fc;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1350px;margin:auto;padding:22px}header,nav,footer{display:flex;flex-wrap:wrap;align-items:center;gap:10px}h1{font-size:22px;margin:0 auto 0 0}nav{margin:18px 0}section{display:grid;grid-template-columns:minmax(0,1fr) 325px;gap:18px}article,aside{background:#1a232d;border-radius:14px;padding:16px}article{display:grid;align-content:center;min-height:400px}svg{width:100%;max-height:68vh;display:block}input,textarea,select,button{font:inherit;background:#273545;color:white;border:1px solid #405363;border-radius:8px;padding:7px 11px}button{cursor:pointer}button:hover{border-color:#80dccc}button:disabled{opacity:.4}textarea{width:100%;resize:vertical}small,footer{color:#aac0d0}aside{overflow-wrap:anywhere}aside div{margin:12px 0}footer{margin-top:14px}#save{background:#75e6ca;color:#08282b;font-weight:bold}.gt{color:#60f5d4}.pred{color:#ffb559}#status{margin-right:auto}#key{font:600 16px monospace}#msg{color:#ffc68c}#jump{max-width:290px}@media(max-width:850px){section{grid-template-columns:1fr}main{padding:12px}article{min-height:240px}}
+#boxes{display:flex;flex-wrap:wrap;gap:5px}#boxes button{padding:3px 7px;font-size:14px}#boxes button[aria-pressed=true]{background:#102025;border-color:currentColor}
 </style>
 <main><header><h1>魔法乐园　标注复核</h1><small id="progress"></small><button id="save">导出复核记录</button><button id="load">导入记录</button><input type="file" id="file" hidden accept=".json"></header>
 <nav><select id="profile" aria-label="场景"><option value="">全部场景</option></select>
@@ -21,12 +22,14 @@ const data=/*DATA*/, el=id=>document.getElementById(id), storeKey='review-'+data
 const titles={room:'家具',plant:'盆栽',bugs:'虫类',tree:'整树',pet:'宠物',statue:'雕像'};
 for(const [k,v] of Object.entries(titles)) el('profile').add(new Option(v,k));
 el('mode').add(new Option('初查有疑问','check'));
+if(data.previous)el('mode').add(new Option('宠物与餐厅遮挡','occlusion',true,true));
 let entries={},list=[],idx=0;
 try{entries=JSON.parse(localStorage.getItem(storeKey)||'{}')}catch{}
 function filter(){
  const m=el('mode').value,n=el('profile').value;
  list=data.rows.filter(r=>(!n||r.profile===n)&&(m==='all'||m===r.split||m==='errors'&&r.fp+r.fn>0||m==='fn'&&r.fn||m==='fp'&&r.fp||m==='pending'&&!entries[r.key]?.decision||m==='fix'&&entries[r.key]?.decision==='fix'));
  if(m==='check')list=data.rows.filter(r=>(!n||r.profile===n)&&data.notes[r.key]?.check);
+ if(m==='occlusion')list=data.rows.filter(r=>(!n||r.profile===n)&&r.batch==='occlusion');
  el('jump').replaceChildren(...list.map((r,i)=>new Option(r.key,i)));idx=0;draw()
 }
 function progress(){el('progress').textContent='已记录 '+Object.values(entries).filter(v=>v.decision).length+' / '+data.rows.length}
@@ -51,7 +54,15 @@ function draw(){
    const [x,y,X,Y]=d.at(-1),name=(type==='gt'?'A':'P')+(i+1);
    add('rect',{x,y,width:X-x,height:Y-y,fill:'none',stroke:color,'stroke-width':2,'vector-effect':'non-scaling-stroke','stroke-dasharray':type==='gt'?'none':'6 3'});
    add('text',{x:Math.min(w-2*sz,x+2),y:Math.max(sz,Math.min(h-2,type==='gt'?y+sz:Y-3)),fill:color,stroke:'#061016','stroke-width':sz*.22,'paint-order':'stroke','font-size':sz,'font-weight':800}).textContent=name;
-   const line=document.createElement('div');line.className=type;line.textContent=name+' · '+d[0]+(type==='gt'?'':' '+Math.round(100*d[1])+'%');line.title=d.at(-1).map(Math.round).join(', ');el('boxes').append(line)
+   const line=document.createElement('button');line.className=type;line.textContent=name+' · '+d[0]+(type==='gt'?'':' '+Math.round(100*d[1])+'%');line.title='单独查看，再点恢复全部 · '+d.at(-1).map(Math.round).join(', ');
+   const pair=[view.lastElementChild.previousElementSibling,view.lastElementChild];
+   line.setAttribute('aria-pressed','false');
+   line.onclick=()=>{
+    const only=line.getAttribute('aria-pressed')!=='true';
+    for(const b of el('boxes').children)b.setAttribute('aria-pressed',String(only&&b===line));
+    for(const node of view.querySelectorAll('rect,text'))node.style.display=only&&!pair.includes(node)?'none':''
+   };
+   el('boxes').append(line)
   })
  }
 }
@@ -66,9 +77,12 @@ el('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObj
 el('load').onclick=()=>el('file').click();
 el('file').onchange=async e=>{try{
  const f=e.target.files[0];if(!f)return;if(f.size>8000000)throw Error();
- const v=JSON.parse(await f.text());if(v.pin!==data.pin||!v.entries||typeof v.entries!=='object'||Array.isArray(v.entries))throw Error();
+ const v=JSON.parse(await f.text());
+ const old=!!data.previous&&v.pin===data.previous;
+ if((v.pin!==data.pin&&!old)||!v.entries||typeof v.entries!=='object'||Array.isArray(v.entries))throw Error();
  for(const [k,t] of Object.entries(v.entries)){
   const r=data.rows.find(x=>x.key===k);
+  if(old&&r?.batch==='occlusion')throw Error();
   if(!r||r.image!==t.image||r.label!==t.label||!['','ok','fix','unsure'].includes(t.decision)||typeof t.note!=='string')throw Error();
   if(entries[k]&&(entries[k].decision!==t.decision||entries[k].note!==t.note))throw Error()
  }
