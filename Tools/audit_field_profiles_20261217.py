@@ -13,8 +13,8 @@ CASES = {
 }
 
 
-def check(plant_background=False):
-    index, files = audit(outdoor=True, plant_background=plant_background)
+def check(plant_background=False, room_more=False):
+    index, files = audit(outdoor=True, plant_background=plant_background, room_more=room_more)
     ref = index['parent']
     inputs = {}
 
@@ -57,6 +57,19 @@ def check(plant_background=False):
             result[key] = dict(cases=CASES[key], label_order=names, allowed=canonical,
                                profile_status=status, weights=p['weights'], splits=splits,
                                missing_background=[k for k,v in splits.items() if not v['backgrounds']])
+            if room_more:
+                support = {}
+                for split, counts in splits.items():
+                    rows = [r for r in index['records'] if r['profile'] == key and r['split'] == split]
+                    support[split] = {}
+                    for name in names:
+                        positive = [r for r in rows if name in r['classes']]
+                        groups = {r['source_group'] for r in positive}
+                        boxes = sum(r['classes'].count(name) for r in positive)
+                        require(0 < len(groups) <= len(positive) <= boxes == counts['boxes'][name],
+                                (key, split, name))
+                        support[split][name] = dict(images=len(positive), source_groups=len(groups), boxes=boxes)
+                result[key]['class_support'] = support
     return dict(source=ref, hashes=inputs, profiles=result, model_inference=False,
                 index_sha256=digest((json.dumps(index, indent=2, ensure_ascii=False)+'\n').encode()))
 
@@ -65,5 +78,7 @@ if __name__ == '__main__':
     import argparse
     parser = argparse.ArgumentParser()
     parser.add_argument('--plant-background', action='store_true')
-    print(json.dumps(check(parser.parse_args().plant_background), indent=2, sort_keys=True))
+    parser.add_argument('--room-more', action='store_true')
+    args = parser.parse_args()
+    print(json.dumps(check(args.plant_background, args.room_more), indent=2, sort_keys=True))
 

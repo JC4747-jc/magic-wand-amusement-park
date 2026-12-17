@@ -76,7 +76,8 @@ def decode(labels, row, profile, size):
     return classes
 
 
-def audit(include_willow=False, joint_review=False, include_vase=False, plant_test=False, lighter=False, desk=False, places=False, room=False, context=False, pet=False, outdoor=False, plant_background=False):
+def audit(include_willow=False, joint_review=False, include_vase=False, plant_test=False, lighter=False, desk=False, places=False, room=False, context=False, pet=False, outdoor=False, plant_background=False, room_more=False):
+    plant_background = plant_background or room_more
     outdoor = outdoor or plant_background
     pet = pet or outdoor
     context = context or pet
@@ -139,6 +140,10 @@ def audit(include_willow=False, joint_review=False, include_vase=False, plant_te
         batches['plant-negative'] = ('plant', 'plant-negative.zip',
             'f54257affb8a7b74d1f194e97f919c90df759ba3ec9d1f010b315ab2388dd75a')
         parent, expected = '2bcff24fcb2540b63109ba842bfd2cdc7d0e3e76', (189,3,451)
+    if room_more:
+        batches['room-more'] = ('room', 'room-more.zip',
+            '7e4d56791f76e729086260d43d89bcd14f956de0db8c0994c9eeaf1cfc6f17da')
+        parent, expected = 'd0d982b658e5c232e84e8bd86ed6bdfc20b01d43', (203,3,474)
     inputs, pairs, files, raw, held, pixels, hashes, repeats = {}, {}, {}, {}, {}, {}, {}, []
     groups = defaultdict(set)
     padded_matches = []
@@ -284,9 +289,10 @@ def main():
     parser.add_argument('--context', action='store_true', help='Include fifteen batches and room positives and negatives')
     parser.add_argument('--pet', action='store_true', help='Include sixteen batches and pet context with monocular references')
     parser.add_argument('--plant-background', action='store_true', help='Include held-out cut flowers and require background coverage for every split')
+    parser.add_argument('--room-more', action='store_true', help='Include the additional multi-object furniture photos')
     parser.add_argument('--outdoor', action='store_true', help='Include seventeen batches and outdoor negatives for tree and statue')
     args = parser.parse_args()
-    result, files = audit(args.include_willow, args.joint_review, args.include_vase, args.plant_test, args.lighter, args.desk, args.places, args.room, args.context, args.pet, args.outdoor, args.plant_background)
+    result, files = audit(args.include_willow, args.joint_review, args.include_vase, args.plant_test, args.lighter, args.desk, args.places, args.room, args.context, args.pet, args.outdoor, args.plant_background, args.room_more)
     index = (json.dumps(result, indent=2, ensure_ascii=False)+'\n').encode()
     print(json.dumps({k:v for k,v in result.items() if k not in ('records','inputs')}))
     print('index SHA256', digest(index))
