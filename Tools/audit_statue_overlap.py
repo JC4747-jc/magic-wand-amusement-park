@@ -13,7 +13,7 @@ def signature(raw,meta):
     return hashes,(perceptual(im),perceptual(ImageOps.mirror(im)))
 
 
-def audit():
+def audit(extra=None):
     with BASE.open('rb') as f:
         check(hashlib.file_digest(f,'sha256').hexdigest()==PIN,'active archive')
     lock=sha(LOCK.read_bytes())
@@ -24,6 +24,11 @@ def audit():
     catalog=Path(doc['source']).read_bytes()
     check(sha(catalog)==doc['source_sha256'],'provenance')
     held={str(r['id']):r for r in json.loads(catalog)['held']}
+    if extra:
+        for key,(row,boxes) in extra.items():
+            check(key not in doc['instances'],key)
+            held[key]=row
+            doc['instances'][key]=boxes
     candidates={}
     details={}
     conflicts=[]
@@ -40,8 +45,9 @@ def audit():
                 if distance<=7: conflicts.append([k,key,'similar',distance])
     for key,boxes in doc['instances'].items():
         m=held[key]
-        image=Path(m['path']).read_bytes()
-        check(sha(image)==m['sha256'] and m['status']=='HOLD_NOT_NEGATIVE',key)
+        image=Path(m.get('path') or m['image_path']).read_bytes()
+        check(sha(image)==m['sha256'] and (m.get('status')=='HOLD_NOT_NEGATIVE' or
+              (key.startswith('geo-') and m.get('image_id')==key and m.get('reason'))),key)
         hashes,sig=signature(image,m)
         tokens=aliases({},m)|hashes|{'commons-'+key,key}
         compare(key,tokens,sig)
@@ -70,7 +76,8 @@ def audit():
             compare(key,hashes|aliases(row,meta)|{key,row.get('source_sha256')},sig)
         for row in idx['legacy_not_exported']:
             compare(row['id'],aliases(row,{})|{row['id'],row['image_sha256']},None)
-    check(comparisons==2001 and len(idx['legacy_not_exported'])==94,'coverage')
+    n=len(candidates)
+    check(comparisons==666*n+n*(n-1)//2 and len(idx['legacy_not_exported'])==94,'coverage')
     return dict(archive=PIN,lock=lock,comparisons=comparisons,legacy_metadata_only=94,
                 photos=details,conflicts=conflicts,training_approved=False,independent_review=False)
 

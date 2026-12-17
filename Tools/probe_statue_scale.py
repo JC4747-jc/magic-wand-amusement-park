@@ -65,7 +65,8 @@ def main():
         weights = {}
         report.update(evidence=digest(evidence),inputs={p.name:digest(p) for p in
             [prod,*[service/(m+'.py') for m in ('tcp_server','scene_router','scene_protocol','discovery','model_artifact','detector_config')]]})
-        mosaic=args.run_id.startswith('six-win-scale-mosaic-')
+        groups=args.run_id.startswith('six-win-scale-groups-')
+        mosaic=args.run_id.startswith(('six-win-scale-mosaic-','six-win-scale-groups-mosaic-'))
         for scene in ('statue',):
             fit = prior['fits'][scene]
             if mosaic:
@@ -103,7 +104,17 @@ def main():
         cases={**{key:'train' for key in ref['multi_train']},
                **{key:'valid' for key in ref['valid']['statue']['frames']}}
         diagnostic=args.run_id.startswith('six-win-scale-overlap-')
-        if diagnostic or mosaic:
+        if groups:
+            from statue_groups import prepare_cases
+            audit=ROOT/'Reports/statue-groups-20261218/audit.json'
+            checked=json.loads(audit.read_bytes())
+            assert checked['comparisons']==8058 and checked['conflicts']==[['geo-5453542','geo-7189737','identity or source']]
+            files=prepare_cases(workspace,names,report)
+            for key,file in files.items():
+                assert digest(file)==checked['photos'][key]['image']
+            report.update(audit=digest(audit),excluded=['geo-5453542'])
+            cases={key:'diagnostic' for key in files if key not in report['excluded']}
+        elif diagnostic or mosaic:
             from statue_overlap_cases import prepare_cases
             files=prepare_cases(workspace,names,report)
             if diagnostic:
@@ -112,8 +123,8 @@ def main():
             cases.update({key:'diagnostic' for key in files})
         report.update(previous=digest(old),weight=weights['statue'],probes={})
         serial=0
-        for size in ((640,) if mosaic else (640,960,1280)):
-            for threshold in ((.399,) if mosaic else (.399,.15,.01)):
+        for size in ((640,) if mosaic or groups else (640,960,1280)):
+            for threshold in ((.399,) if mosaic or groups else (.399,.15,.01)):
                 router.config=replace(cfg,imgsz=size,conf=threshold)
                 trial=report['probes'][f'{size}-{threshold}']={}
                 for key,split in cases.items():
@@ -135,7 +146,7 @@ def main():
                     elapsed=(time.perf_counter()-start)*1000
                     assert all(c>=threshold for _,c,_ in preds)
                     counts=score(names,gt,preds)
-                    if not (diagnostic or mosaic) and size==640 and threshold==.399:
+                    if not (diagnostic or mosaic or groups) and size==640 and threshold==.399:
                         before=ref['multi_train'] if split=='train' else ref['valid']['statue']['frames']
                         assert counts==before[key]['counts']
                     candidates=server.detections_from_result(raw)
@@ -146,11 +157,14 @@ def main():
                         details.append(dict(label=label,best_iou=max(overlaps,default=(0,0)),
                             best_matching_confidence=max((c for ov,c in overlaps if ov>=.5),default=0)))
                     trial[key]=dict(split=split,counts=counts,targets=details,raw=len(candidates),ms=elapsed)
-                    if (diagnostic or mosaic) and threshold==.399:
+                    if groups:
+                        trial[key]['before_filter']=[(d['class'],d['confidence'],
+                            [d[t] for t in ('x1','y1','x2','y2')]) for d in candidates]
+                    if (diagnostic or mosaic or groups) and threshold==.399:
                         trial[key]['predictions']=preds
                     guard.check()
                 guard.check(force=True)
-        assert loads==[weights['statue']] and serial==(26 if mosaic else 27 if diagnostic else 207)
+        assert loads==[weights['statue']] and serial==(8 if groups else 26 if mosaic else 27 if diagnostic else 207)
         report.update(status='SCALE_DEVELOPMENT_ONLY',samples=list(guard.samples))
     finally:
         (workspace/'report.json').write_text(json.dumps(report,indent=2),encoding='utf8')

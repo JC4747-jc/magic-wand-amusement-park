@@ -1,0 +1,1397 @@
+{
+  "models": {
+    "transfer": {
+      "status": "SCALE_DEVELOPMENT_ONLY",
+      "accepted_for_deployment": false,
+      "experiment": "six-scale",
+      "run_id": "six-win-scale-groups-transfer-20261218-v2",
+      "runner": "f6a9a4dd5a6463c2ed92e6340e40d4451122b059a3e6ec2f290911ab16694d4d",
+      "policy": "a3b06d96751d7d67b0cabfd0aff141afbc215198fad6b6624fd93cf2150514a0",
+      "evidence": "5c86ab99a4d68ad4fbe7a45de7e21d4094e6bacb253aea69ff6ec23496ce9ae4",
+      "inputs": {
+        "scene_profiles.json": "4c3a776c4133c60ff9be810630c1aa7002775230f98a03bb3fdfa020d78f8781",
+        "tcp_server.py": "10607c9a6a03bfb4e8875b3107f85608e382b90415e232dace093b2bf678acdd",
+        "scene_router.py": "40cd347bdf06a58266be18b7d0a1915554137c3412e4215c4675a16040737743",
+        "scene_protocol.py": "34470897e578a1caa9a63541cf2ed6e895416da94e520a4cc2d45dbaafab9ee6",
+        "discovery.py": "5b3eca0f82f5f728286538a1306a0cbc8cd0aa809c931bc9a51dad467a8aa679",
+        "model_artifact.py": "521b330e8b38ee6a93fe6475e168d8dc90aa9a6bcad035db8d17e07ee1060cab",
+        "detector_config.py": "b047405f41cd10523d6e51ab25ee8a1673a8219de8ce4ece7a684277b2f5640b"
+      },
+      "annotations": "9b565cc6fa51d89af1cfba660e05222d93e8249528b7707ea3594992745167a4",
+      "adapter": "dff1882e0f9e5150b7a7f62ae00f670a144ad4ae3e59108740539315fb4773c6",
+      "sources": {
+        "2077751": {
+          "source": {
+            "id": 2077751,
+            "source_page": "https://commons.wikimedia.org/wiki/File:Rostock_Schwanenteich2.jpg",
+            "title": "File:Rostock Schwanenteich2.jpg",
+            "author": "Schiwago",
+            "license": "https://creativecommons.org/licenses/by-sa/3.0",
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Rostock_Schwanenteich2.jpg/500px-Rostock_Schwanenteich2.jpg",
+            "sha256": "06ce16763c89a806dd606bd5b2bfc790d5209e13cb72612ac8c86d7f56671b53",
+            "size": [
+              500,
+              375
+            ],
+            "path": ".codex-tmp/yolo-training/statue-beast-20261217/wiki-2077751.jpg",
+            "status": "HOLD_NOT_NEGATIVE",
+            "reason": "Rider"
+          },
+          "label_sha256": "d4c6883c2a135677e071bdc72b5851e57ecf232f54ba48a5e274105630e9ef37",
+          "yolo": [
+            "0 0.570000000 0.378666667 0.220000000 0.602666667",
+            "1 0.587000000 0.432000000 0.438000000 0.725333333"
+          ]
+        },
+        "12978279": {
+          "source": {
+            "id": 12978279,
+            "source_page": "https://commons.wikimedia.org/wiki/File:The_Chinese_philosopher_Lao-tse_-_geograph.org.uk_-_453856.jpg",
+            "title": "File:The Chinese philosopher Lao-tse - geograph.org.uk - 453856.jpg",
+            "author": "Hywel Jenkins",
+            "license": "https://creativecommons.org/licenses/by-sa/2.0",
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/The_Chinese_philosopher_Lao-tse_-_geograph.org.uk_-_453856.jpg/500px-The_Chinese_philosopher_Lao-tse_-_geograph.org.uk_-_453856.jpg",
+            "sha256": "f2f437f9526862afb1ef8814dc893e9ac66aa908354b811c43eaf5e8291ee534",
+            "size": [
+              500,
+              375
+            ],
+            "path": ".codex-tmp/yolo-training/statue-places-20261217/wiki-12978279.jpg",
+            "status": "HOLD_NOT_NEGATIVE",
+            "reason": "Rider and ox merged"
+          },
+          "label_sha256": "535ea6d566f06aba7c6b657f0b806ab50f9f0bd958446755f3543f089a75819b",
+          "yolo": [
+            "0 0.493000000 0.390666667 0.170000000 0.429333333",
+            "1 0.443000000 0.589333333 0.530000000 0.362666667"
+          ]
+        },
+        "geo-788804": {
+          "source": {
+            "image_id": "geo-788804",
+            "caption": "Bronze horse sculpture at The Furlong in...",
+            "author": "DHL",
+            "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+            "page": "https://www.geograph.org.uk/photo/788804",
+            "page_path": ".codex-tmp/yolo-training/field-art-20261217/geo-788804.html",
+            "page_sha256": "53fb4345b029a9ecfde378a9afbbe88bcf3c2f504acbdeab69817f4edb53f6c8",
+            "photo": "https://s0.geograph.org.uk/photos/78/88/788804_a99f5901.jpg",
+            "image_path": ".codex-tmp/yolo-training/field-art-20261217/geo-788804.jpg",
+            "sha256": "1dcf1d569b6f1c18f3ddceb4fd0c7e2db0413759ee9604b9b7234f6c73b71432",
+            "size": [
+              640,
+              474
+            ],
+            "canonical_rgb_sha256": "d0f10c9b69059edbaa9a65a943f554583fa1ecdaa725ab3d1dd65cad99fbdc47",
+            "bytes": 108101,
+            "reason": "overlapping mare and foal with sign"
+          },
+          "label_sha256": "58737feb03f2c2a23f2a6de956bb6815d250926dfb0a1812ad088074e5d31ae4",
+          "yolo": [
+            "1 0.500781250 0.417721519 0.876562500 0.810126582",
+            "1 0.255468750 0.679324895 0.392187500 0.582278481"
+          ]
+        },
+        "geo-5453542": {
+          "source": {
+            "image_id": "geo-5453542",
+            "caption": "Archimedes under the arches",
+            "author": "Gerald England",
+            "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+            "page": "https://www.geograph.org.uk/photo/5453542",
+            "page_path": ".codex-tmp/yolo-training/field-art-20261217/geo-5453542.html",
+            "page_sha256": "cc8026079d6b8dba3045172183f7687c6f296fa19030c4a34cbe2a6d890a7a18",
+            "photo": "https://s0.geograph.org.uk/geophotos/05/45/35/5453542_a6820032.jpg",
+            "image_path": ".codex-tmp/yolo-training/field-art-20261217/geo-5453542.jpg",
+            "sha256": "9397175bcfe9706f8eec1ac531f59dc14e817649c267628895c49884b4c2731c",
+            "size": [
+              640,
+              480
+            ],
+            "canonical_rgb_sha256": "53e6a32dd7e675dd82c7d004bb8faabd92df7d632595b024b87086672046f0ff",
+            "bytes": 92278,
+            "reason": "distant figure behind railing"
+          },
+          "label_sha256": "4a47326d41fcad8a6a1167f0cbc747c1470ae5e60891e8ada6eb174e9f01b87f",
+          "yolo": [
+            "0 0.438281250 0.458333333 0.039062500 0.062500000"
+          ]
+        },
+        "94348361": {
+          "source": {
+            "id": 94348361,
+            "source_page": "https://commons.wikimedia.org/wiki/File:Standing_stones_and_recumbant_stone_circle.jpg",
+            "title": "File:Standing stones and recumbant stone circle.jpg",
+            "author": "Boghopper31",
+            "license": "https://creativecommons.org/licenses/by-sa/4.0",
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Standing_stones_and_recumbant_stone_circle.jpg/500px-Standing_stones_and_recumbant_stone_circle.jpg",
+            "sha256": "67b1e19acce18a6de457a62e215d0dfc9816338af80e3cc1057dbc2234879d7d",
+            "size": [
+              500,
+              375
+            ],
+            "path": ".codex-tmp/yolo-training/outdoor-negatives-20261217/wiki-94348361.jpg",
+            "status": "HOLD_NOT_NEGATIVE",
+            "reason": "Deep shadow"
+          },
+          "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "yolo": []
+        },
+        "27936543": {
+          "source": {
+            "id": 27936543,
+            "source_page": "https://commons.wikimedia.org/wiki/File:Park_dedication_stone.jpg",
+            "title": "File:Park dedication stone.jpg",
+            "author": "Jmettlen",
+            "license": "https://creativecommons.org/licenses/by-sa/3.0",
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Park_dedication_stone.jpg/500px-Park_dedication_stone.jpg",
+            "sha256": "c456471e5021da65b53374bb9364e2b08667782339a1e380f3cb6ac91b70daa9",
+            "size": [
+              500,
+              404
+            ],
+            "path": ".codex-tmp/yolo-training/outdoor-negatives-20261217/wiki-27936543.jpg",
+            "status": "HOLD_NOT_NEGATIVE",
+            "reason": "Monument detail"
+          },
+          "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "yolo": []
+        },
+        "109532712": {
+          "source": {
+            "id": 109532712,
+            "source_page": "https://commons.wikimedia.org/wiki/File:Balkhash_obelisk.jpg",
+            "title": "File:Balkhash obelisk.jpg",
+            "author": "\u0415\u0440\u0434\u0435\u043d \u041a\u0430\u0440\u0441\u044b\u0431\u0435\u043a\u043e\u0432",
+            "license": "https://creativecommons.org/licenses/by-sa/4.0",
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Balkhash_obelisk.jpg/500px-Balkhash_obelisk.jpg",
+            "sha256": "f5f5b44c6ec405275055b05826310161d98009cbf3fbc45a0c86c7761c9d0936",
+            "size": [
+              500,
+              667
+            ],
+            "path": ".codex-tmp/yolo-training/outdoor-negatives-20261217/wiki-109532712.jpg",
+            "status": "HOLD_NOT_NEGATIVE",
+            "reason": "Base unclear"
+          },
+          "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "yolo": []
+        },
+        "106822479": {
+          "source": {
+            "id": 106822479,
+            "source_page": "https://commons.wikimedia.org/wiki/File:Kreuz_im_Hohberg.jpg",
+            "title": "File:Kreuz im Hohberg.jpg",
+            "author": "Wolf.Beck",
+            "license": "https://creativecommons.org/licenses/by-sa/4.0",
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Kreuz_im_Hohberg.jpg/500px-Kreuz_im_Hohberg.jpg",
+            "sha256": "d703934a70b74c81e80a98f822ae16f4f02d48336ebaecf79f178e3501d4c40c",
+            "size": [
+              500,
+              333
+            ],
+            "path": ".codex-tmp/yolo-training/outdoor-negatives-20261217/wiki-106822479.jpg",
+            "status": "HOLD_NOT_NEGATIVE",
+            "reason": "Inscription unclear"
+          },
+          "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "yolo": []
+        },
+        "20228171": {
+          "source": {
+            "id": 20228171,
+            "source_page": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%B5%D0%BB%D1%8B%D0%B9_%D0%BA%D0%B0%D0%BC%D0%B5%D0%BD%D1%8C,_%D0%B4%D0%BE%D0%B1%D1%8B%D1%82%D1%8B%D0%B9_%D0%B2_%D0%BA%D0%B0%D0%BC%D0%B5%D0%BD%D0%BE%D0%BB%D0%BE%D0%BC%D0%BD%D0%B5_%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BD%D0%B8_%D0%9D%D0%B8%D0%B6%D0%BD%D0%B5%D0%B5_%D0%9A%D0%B0%D0%BB%D0%BE%D1%88%D0%B8%D0%BD%D0%BE.jpg",
+            "title": "File:\u0411\u0435\u043b\u044b\u0439 \u043a\u0430\u043c\u0435\u043d\u044c, \u0434\u043e\u0431\u044b\u0442\u044b\u0439 \u0432 \u043a\u0430\u043c\u0435\u043d\u043e\u043b\u043e\u043c\u043d\u0435 \u0434\u0435\u0440\u0435\u0432\u043d\u0438 \u041d\u0438\u0436\u043d\u0435\u0435 \u041a\u0430\u043b\u043e\u0448\u0438\u043d\u043e.jpg",
+            "author": "Vadim i z",
+            "license": "https://creativecommons.org/licenses/by-sa/3.0",
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/%D0%91%D0%B5%D0%BB%D1%8B%D0%B9_%D0%BA%D0%B0%D0%BC%D0%B5%D0%BD%D1%8C%2C_%D0%B4%D0%BE%D0%B1%D1%8B%D1%82%D1%8B%D0%B9_%D0%B2_%D0%BA%D0%B0%D0%BC%D0%B5%D0%BD%D0%BE%D0%BB%D0%BE%D0%BC%D0%BD%D0%B5_%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BD%D0%B8_%D0%9D%D0%B8%D0%B6%D0%BD%D0%B5%D0%B5_%D0%9A%D0%B0%D0%BB%D0%BE%D1%88%D0%B8%D0%BD%D0%BE.jpg/500px-%D0%91%D0%B5%D0%BB%D1%8B%D0%B9_%D0%BA%D0%B0%D0%BC%D0%B5%D0%BD%D1%8C%2C_%D0%B4%D0%BE%D0%B1%D1%8B%D1%82%D1%8B%D0%B9_%D0%B2_%D0%BA%D0%B0%D0%BC%D0%B5%D0%BD%D0%BE%D0%BB%D0%BE%D0%BC%D0%BD%D0%B5_%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BD%D0%B8_%D0%9D%D0%B8%D0%B6%D0%BD%D0%B5%D0%B5_%D0%9A%D0%B0%D0%BB%D0%BE%D1%88%D0%B8%D0%BD%D0%BE.jpg",
+            "sha256": "05d0f8058565a90ac4cffcbac9efa5402392b03e320000b9199d14813b398e91",
+            "size": [
+              500,
+              492
+            ],
+            "path": ".codex-tmp/yolo-training/outdoor-negatives-20261217/wiki-20228171.jpg",
+            "status": "HOLD_NOT_NEGATIVE",
+            "reason": "Crop lacks context"
+          },
+          "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "yolo": []
+        }
+      },
+      "audit": "f0b1d57650020f13635caa0be16d21833150e13bf0a60dbef9edea0941ffa3fa",
+      "excluded": [
+        "geo-5453542"
+      ],
+      "previous": "cce64689c6d72ede2ef9501e00d44a059327f63dcb7f0d25b411c262843aa96f",
+      "weight": "a5e5a027f8927c381f485deab20b34825e94386746b883063a07c80ce2a295b2",
+      "probes": {
+        "640-0.399": {
+          "2077751": {
+            "split": "diagnostic",
+            "counts": {
+              "Statue": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1
+              },
+              "BronzeBeast": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "targets": [
+              {
+                "label": "Statue",
+                "best_iou": [
+                  0,
+                  0
+                ],
+                "best_matching_confidence": 0
+              },
+              {
+                "label": "BronzeBeast",
+                "best_iou": [
+                  0.8598271841325391,
+                  0.9418699145317078
+                ],
+                "best_matching_confidence": 0.9418699145317078
+              }
+            ],
+            "raw": 2,
+            "ms": 1290.3584000014234,
+            "before_filter": [
+              [
+                "BronzeBeast",
+                0.9418699145317078,
+                [
+                  163.9332733154297,
+                  14.464068412780762,
+                  405.6951599121094,
+                  301.0230407714844
+                ]
+              ],
+              [
+                "BronzeBeast",
+                0.49751439690589905,
+                [
+                  49.967430114746094,
+                  15.830802917480469,
+                  413.91864013671875,
+                  299.3647155761719
+                ]
+              ]
+            ],
+            "predictions": [
+              [
+                "BronzeBeast",
+                0.9418699145317078,
+                [
+                  163.9332733154297,
+                  14.464068412780762,
+                  405.6951599121094,
+                  301.0230407714844
+                ]
+              ]
+            ],
+            "raw_counts": {
+              "Statue": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1
+              },
+              "BronzeBeast": {
+                "tp": 1,
+                "fp": 1,
+                "fn": 0
+              }
+            },
+            "best_same_class_iou": [
+              0,
+              0.8598271845276808
+            ]
+          },
+          "12978279": {
+            "split": "diagnostic",
+            "counts": {
+              "Statue": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 1
+              },
+              "BronzeBeast": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "targets": [
+              {
+                "label": "Statue",
+                "best_iou": [
+                  0.19636664582161847,
+                  0.7392736077308655
+                ],
+                "best_matching_confidence": 0
+              },
+              {
+                "label": "BronzeBeast",
+                "best_iou": [
+                  0.5702813113085684,
+                  0.9041587710380554
+                ],
+                "best_matching_confidence": 0.9041587710380554
+              }
+            ],
+            "raw": 2,
+            "ms": 9.785299997020047,
+            "before_filter": [
+              [
+                "BronzeBeast",
+                0.9041587710380554,
+                [
+                  85.69893646240234,
+                  64.00575256347656,
+                  356.7214050292969,
+                  297.18524169921875
+                ]
+              ],
+              [
+                "Statue",
+                0.7392736077308655,
+                [
+                  70.90034484863281,
+                  64.16387939453125,
+                  362.70440673828125,
+                  302.9921569824219
+                ]
+              ]
+            ],
+            "predictions": [
+              [
+                "BronzeBeast",
+                0.9041587710380554,
+                [
+                  85.69893646240234,
+                  64.00575256347656,
+                  356.7214050292969,
+                  297.18524169921875
+                ]
+              ],
+              [
+                "Statue",
+                0.7392736077308655,
+                [
+                  70.90034484863281,
+                  64.16387939453125,
+                  362.70440673828125,
+                  302.9921569824219
+                ]
+              ]
+            ],
+            "raw_counts": {
+              "Statue": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 1
+              },
+              "BronzeBeast": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "best_same_class_iou": [
+              0.19636664597407705,
+              0.5702813107844126
+            ]
+          },
+          "geo-788804": {
+            "split": "diagnostic",
+            "counts": {
+              "Statue": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "BronzeBeast": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "targets": [
+              {
+                "label": "BronzeBeast",
+                "best_iou": [
+                  0.7190967317564647,
+                  0.5036942362785339
+                ],
+                "best_matching_confidence": 0.5036942362785339
+              },
+              {
+                "label": "BronzeBeast",
+                "best_iou": [
+                  0.6012429070807538,
+                  0.4685913920402527
+                ],
+                "best_matching_confidence": 0.4685913920402527
+              }
+            ],
+            "raw": 2,
+            "ms": 8.144999999785796,
+            "before_filter": [
+              [
+                "BronzeBeast",
+                0.5036942362785339,
+                [
+                  137.0196990966797,
+                  3.57122802734375,
+                  567.2246704101562,
+                  367.8323059082031
+                ]
+              ],
+              [
+                "BronzeBeast",
+                0.4685913920402527,
+                [
+                  30.986572265625,
+                  73.64154052734375,
+                  295.1134033203125,
+                  427.41943359375
+                ]
+              ]
+            ],
+            "predictions": [
+              [
+                "BronzeBeast",
+                0.5036942362785339,
+                [
+                  137.0196990966797,
+                  3.57122802734375,
+                  567.2246704101562,
+                  367.8323059082031
+                ]
+              ],
+              [
+                "BronzeBeast",
+                0.4685913920402527,
+                [
+                  30.986572265625,
+                  73.64154052734375,
+                  295.1134033203125,
+                  427.41943359375
+                ]
+              ]
+            ],
+            "raw_counts": {
+              "Statue": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "BronzeBeast": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "best_same_class_iou": [
+              0.7190967317564556,
+              0.6012429079933702
+            ]
+          },
+          "94348361": {
+            "split": "diagnostic",
+            "counts": {
+              "Statue": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "BronzeBeast": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "targets": [],
+            "raw": 0,
+            "ms": 6.92469999921741,
+            "before_filter": [],
+            "predictions": [],
+            "raw_counts": {
+              "Statue": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "BronzeBeast": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "best_same_class_iou": []
+          },
+          "27936543": {
+            "split": "diagnostic",
+            "counts": {
+              "Statue": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "BronzeBeast": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "targets": [],
+            "raw": 0,
+            "ms": 17.251400000532158,
+            "before_filter": [],
+            "predictions": [],
+            "raw_counts": {
+              "Statue": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "BronzeBeast": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "best_same_class_iou": []
+          },
+          "109532712": {
+            "split": "diagnostic",
+            "counts": {
+              "Statue": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "BronzeBeast": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "targets": [],
+            "raw": 0,
+            "ms": 13.683800003491342,
+            "before_filter": [],
+            "predictions": [],
+            "raw_counts": {
+              "Statue": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "BronzeBeast": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "best_same_class_iou": []
+          },
+          "106822479": {
+            "split": "diagnostic",
+            "counts": {
+              "Statue": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "BronzeBeast": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "targets": [],
+            "raw": 0,
+            "ms": 13.823100001900457,
+            "before_filter": [],
+            "predictions": [],
+            "raw_counts": {
+              "Statue": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "BronzeBeast": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "best_same_class_iou": []
+          },
+          "20228171": {
+            "split": "diagnostic",
+            "counts": {
+              "Statue": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "BronzeBeast": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "targets": [],
+            "raw": 0,
+            "ms": 18.999400002940092,
+            "before_filter": [],
+            "predictions": [],
+            "raw_counts": {
+              "Statue": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "BronzeBeast": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "best_same_class_iou": []
+          }
+        }
+      },
+      "samples": [
+        {
+          "elapsed_s": 0.0,
+          "host_free_bytes": 7042392064,
+          "process_rss_bytes": 653557760,
+          "gpu_free_bytes": 5326766080,
+          "run_bytes": 594,
+          "artifact_bytes": 0,
+          "torch_allocated_bytes": 0,
+          "torch_reserved_bytes": 0
+        },
+        {
+          "elapsed_s": 1.547,
+          "host_free_bytes": 6334574592,
+          "process_rss_bytes": 1312256000,
+          "gpu_free_bytes": 5249171456,
+          "run_bytes": 926,
+          "artifact_bytes": 350,
+          "torch_allocated_bytes": 12648960,
+          "torch_reserved_bytes": 62914560
+        }
+      ],
+      "counts": {
+        "Statue": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 2
+        },
+        "BronzeBeast": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "original_report": "089d5109b8cb19d0bfd89dcc8bb6a2c10c8873ae35ea2a90ef9d041933616307",
+      "resources": "bb0e3110000ddde3cfa468360b6b0198e00ed4041df9cfe35e7051f9867a6b05"
+    },
+    "mosaic": {
+      "status": "SCALE_DEVELOPMENT_ONLY",
+      "accepted_for_deployment": false,
+      "experiment": "six-scale",
+      "run_id": "six-win-scale-groups-mosaic-20261218-v2",
+      "runner": "f6a9a4dd5a6463c2ed92e6340e40d4451122b059a3e6ec2f290911ab16694d4d",
+      "policy": "a3b06d96751d7d67b0cabfd0aff141afbc215198fad6b6624fd93cf2150514a0",
+      "evidence": "5c86ab99a4d68ad4fbe7a45de7e21d4094e6bacb253aea69ff6ec23496ce9ae4",
+      "inputs": {
+        "scene_profiles.json": "4c3a776c4133c60ff9be810630c1aa7002775230f98a03bb3fdfa020d78f8781",
+        "tcp_server.py": "10607c9a6a03bfb4e8875b3107f85608e382b90415e232dace093b2bf678acdd",
+        "scene_router.py": "40cd347bdf06a58266be18b7d0a1915554137c3412e4215c4675a16040737743",
+        "scene_protocol.py": "34470897e578a1caa9a63541cf2ed6e895416da94e520a4cc2d45dbaafab9ee6",
+        "discovery.py": "5b3eca0f82f5f728286538a1306a0cbc8cd0aa809c931bc9a51dad467a8aa679",
+        "model_artifact.py": "521b330e8b38ee6a93fe6475e168d8dc90aa9a6bcad035db8d17e07ee1060cab",
+        "detector_config.py": "b047405f41cd10523d6e51ab25ee8a1673a8219de8ce4ece7a684277b2f5640b"
+      },
+      "mosaic_fit": "c90695606a331e8049aaa85da71da382142b77ab26a50d8cc05973c474416970",
+      "annotations": "9b565cc6fa51d89af1cfba660e05222d93e8249528b7707ea3594992745167a4",
+      "adapter": "dff1882e0f9e5150b7a7f62ae00f670a144ad4ae3e59108740539315fb4773c6",
+      "sources": {
+        "2077751": {
+          "source": {
+            "id": 2077751,
+            "source_page": "https://commons.wikimedia.org/wiki/File:Rostock_Schwanenteich2.jpg",
+            "title": "File:Rostock Schwanenteich2.jpg",
+            "author": "Schiwago",
+            "license": "https://creativecommons.org/licenses/by-sa/3.0",
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Rostock_Schwanenteich2.jpg/500px-Rostock_Schwanenteich2.jpg",
+            "sha256": "06ce16763c89a806dd606bd5b2bfc790d5209e13cb72612ac8c86d7f56671b53",
+            "size": [
+              500,
+              375
+            ],
+            "path": ".codex-tmp/yolo-training/statue-beast-20261217/wiki-2077751.jpg",
+            "status": "HOLD_NOT_NEGATIVE",
+            "reason": "Rider"
+          },
+          "label_sha256": "d4c6883c2a135677e071bdc72b5851e57ecf232f54ba48a5e274105630e9ef37",
+          "yolo": [
+            "0 0.570000000 0.378666667 0.220000000 0.602666667",
+            "1 0.587000000 0.432000000 0.438000000 0.725333333"
+          ]
+        },
+        "12978279": {
+          "source": {
+            "id": 12978279,
+            "source_page": "https://commons.wikimedia.org/wiki/File:The_Chinese_philosopher_Lao-tse_-_geograph.org.uk_-_453856.jpg",
+            "title": "File:The Chinese philosopher Lao-tse - geograph.org.uk - 453856.jpg",
+            "author": "Hywel Jenkins",
+            "license": "https://creativecommons.org/licenses/by-sa/2.0",
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/The_Chinese_philosopher_Lao-tse_-_geograph.org.uk_-_453856.jpg/500px-The_Chinese_philosopher_Lao-tse_-_geograph.org.uk_-_453856.jpg",
+            "sha256": "f2f437f9526862afb1ef8814dc893e9ac66aa908354b811c43eaf5e8291ee534",
+            "size": [
+              500,
+              375
+            ],
+            "path": ".codex-tmp/yolo-training/statue-places-20261217/wiki-12978279.jpg",
+            "status": "HOLD_NOT_NEGATIVE",
+            "reason": "Rider and ox merged"
+          },
+          "label_sha256": "535ea6d566f06aba7c6b657f0b806ab50f9f0bd958446755f3543f089a75819b",
+          "yolo": [
+            "0 0.493000000 0.390666667 0.170000000 0.429333333",
+            "1 0.443000000 0.589333333 0.530000000 0.362666667"
+          ]
+        },
+        "geo-788804": {
+          "source": {
+            "image_id": "geo-788804",
+            "caption": "Bronze horse sculpture at The Furlong in...",
+            "author": "DHL",
+            "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+            "page": "https://www.geograph.org.uk/photo/788804",
+            "page_path": ".codex-tmp/yolo-training/field-art-20261217/geo-788804.html",
+            "page_sha256": "53fb4345b029a9ecfde378a9afbbe88bcf3c2f504acbdeab69817f4edb53f6c8",
+            "photo": "https://s0.geograph.org.uk/photos/78/88/788804_a99f5901.jpg",
+            "image_path": ".codex-tmp/yolo-training/field-art-20261217/geo-788804.jpg",
+            "sha256": "1dcf1d569b6f1c18f3ddceb4fd0c7e2db0413759ee9604b9b7234f6c73b71432",
+            "size": [
+              640,
+              474
+            ],
+            "canonical_rgb_sha256": "d0f10c9b69059edbaa9a65a943f554583fa1ecdaa725ab3d1dd65cad99fbdc47",
+            "bytes": 108101,
+            "reason": "overlapping mare and foal with sign"
+          },
+          "label_sha256": "58737feb03f2c2a23f2a6de956bb6815d250926dfb0a1812ad088074e5d31ae4",
+          "yolo": [
+            "1 0.500781250 0.417721519 0.876562500 0.810126582",
+            "1 0.255468750 0.679324895 0.392187500 0.582278481"
+          ]
+        },
+        "geo-5453542": {
+          "source": {
+            "image_id": "geo-5453542",
+            "caption": "Archimedes under the arches",
+            "author": "Gerald England",
+            "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+            "page": "https://www.geograph.org.uk/photo/5453542",
+            "page_path": ".codex-tmp/yolo-training/field-art-20261217/geo-5453542.html",
+            "page_sha256": "cc8026079d6b8dba3045172183f7687c6f296fa19030c4a34cbe2a6d890a7a18",
+            "photo": "https://s0.geograph.org.uk/geophotos/05/45/35/5453542_a6820032.jpg",
+            "image_path": ".codex-tmp/yolo-training/field-art-20261217/geo-5453542.jpg",
+            "sha256": "9397175bcfe9706f8eec1ac531f59dc14e817649c267628895c49884b4c2731c",
+            "size": [
+              640,
+              480
+            ],
+            "canonical_rgb_sha256": "53e6a32dd7e675dd82c7d004bb8faabd92df7d632595b024b87086672046f0ff",
+            "bytes": 92278,
+            "reason": "distant figure behind railing"
+          },
+          "label_sha256": "4a47326d41fcad8a6a1167f0cbc747c1470ae5e60891e8ada6eb174e9f01b87f",
+          "yolo": [
+            "0 0.438281250 0.458333333 0.039062500 0.062500000"
+          ]
+        },
+        "94348361": {
+          "source": {
+            "id": 94348361,
+            "source_page": "https://commons.wikimedia.org/wiki/File:Standing_stones_and_recumbant_stone_circle.jpg",
+            "title": "File:Standing stones and recumbant stone circle.jpg",
+            "author": "Boghopper31",
+            "license": "https://creativecommons.org/licenses/by-sa/4.0",
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Standing_stones_and_recumbant_stone_circle.jpg/500px-Standing_stones_and_recumbant_stone_circle.jpg",
+            "sha256": "67b1e19acce18a6de457a62e215d0dfc9816338af80e3cc1057dbc2234879d7d",
+            "size": [
+              500,
+              375
+            ],
+            "path": ".codex-tmp/yolo-training/outdoor-negatives-20261217/wiki-94348361.jpg",
+            "status": "HOLD_NOT_NEGATIVE",
+            "reason": "Deep shadow"
+          },
+          "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "yolo": []
+        },
+        "27936543": {
+          "source": {
+            "id": 27936543,
+            "source_page": "https://commons.wikimedia.org/wiki/File:Park_dedication_stone.jpg",
+            "title": "File:Park dedication stone.jpg",
+            "author": "Jmettlen",
+            "license": "https://creativecommons.org/licenses/by-sa/3.0",
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Park_dedication_stone.jpg/500px-Park_dedication_stone.jpg",
+            "sha256": "c456471e5021da65b53374bb9364e2b08667782339a1e380f3cb6ac91b70daa9",
+            "size": [
+              500,
+              404
+            ],
+            "path": ".codex-tmp/yolo-training/outdoor-negatives-20261217/wiki-27936543.jpg",
+            "status": "HOLD_NOT_NEGATIVE",
+            "reason": "Monument detail"
+          },
+          "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "yolo": []
+        },
+        "109532712": {
+          "source": {
+            "id": 109532712,
+            "source_page": "https://commons.wikimedia.org/wiki/File:Balkhash_obelisk.jpg",
+            "title": "File:Balkhash obelisk.jpg",
+            "author": "\u0415\u0440\u0434\u0435\u043d \u041a\u0430\u0440\u0441\u044b\u0431\u0435\u043a\u043e\u0432",
+            "license": "https://creativecommons.org/licenses/by-sa/4.0",
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Balkhash_obelisk.jpg/500px-Balkhash_obelisk.jpg",
+            "sha256": "f5f5b44c6ec405275055b05826310161d98009cbf3fbc45a0c86c7761c9d0936",
+            "size": [
+              500,
+              667
+            ],
+            "path": ".codex-tmp/yolo-training/outdoor-negatives-20261217/wiki-109532712.jpg",
+            "status": "HOLD_NOT_NEGATIVE",
+            "reason": "Base unclear"
+          },
+          "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "yolo": []
+        },
+        "106822479": {
+          "source": {
+            "id": 106822479,
+            "source_page": "https://commons.wikimedia.org/wiki/File:Kreuz_im_Hohberg.jpg",
+            "title": "File:Kreuz im Hohberg.jpg",
+            "author": "Wolf.Beck",
+            "license": "https://creativecommons.org/licenses/by-sa/4.0",
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Kreuz_im_Hohberg.jpg/500px-Kreuz_im_Hohberg.jpg",
+            "sha256": "d703934a70b74c81e80a98f822ae16f4f02d48336ebaecf79f178e3501d4c40c",
+            "size": [
+              500,
+              333
+            ],
+            "path": ".codex-tmp/yolo-training/outdoor-negatives-20261217/wiki-106822479.jpg",
+            "status": "HOLD_NOT_NEGATIVE",
+            "reason": "Inscription unclear"
+          },
+          "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "yolo": []
+        },
+        "20228171": {
+          "source": {
+            "id": 20228171,
+            "source_page": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%B5%D0%BB%D1%8B%D0%B9_%D0%BA%D0%B0%D0%BC%D0%B5%D0%BD%D1%8C,_%D0%B4%D0%BE%D0%B1%D1%8B%D1%82%D1%8B%D0%B9_%D0%B2_%D0%BA%D0%B0%D0%BC%D0%B5%D0%BD%D0%BE%D0%BB%D0%BE%D0%BC%D0%BD%D0%B5_%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BD%D0%B8_%D0%9D%D0%B8%D0%B6%D0%BD%D0%B5%D0%B5_%D0%9A%D0%B0%D0%BB%D0%BE%D1%88%D0%B8%D0%BD%D0%BE.jpg",
+            "title": "File:\u0411\u0435\u043b\u044b\u0439 \u043a\u0430\u043c\u0435\u043d\u044c, \u0434\u043e\u0431\u044b\u0442\u044b\u0439 \u0432 \u043a\u0430\u043c\u0435\u043d\u043e\u043b\u043e\u043c\u043d\u0435 \u0434\u0435\u0440\u0435\u0432\u043d\u0438 \u041d\u0438\u0436\u043d\u0435\u0435 \u041a\u0430\u043b\u043e\u0448\u0438\u043d\u043e.jpg",
+            "author": "Vadim i z",
+            "license": "https://creativecommons.org/licenses/by-sa/3.0",
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/%D0%91%D0%B5%D0%BB%D1%8B%D0%B9_%D0%BA%D0%B0%D0%BC%D0%B5%D0%BD%D1%8C%2C_%D0%B4%D0%BE%D0%B1%D1%8B%D1%82%D1%8B%D0%B9_%D0%B2_%D0%BA%D0%B0%D0%BC%D0%B5%D0%BD%D0%BE%D0%BB%D0%BE%D0%BC%D0%BD%D0%B5_%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BD%D0%B8_%D0%9D%D0%B8%D0%B6%D0%BD%D0%B5%D0%B5_%D0%9A%D0%B0%D0%BB%D0%BE%D1%88%D0%B8%D0%BD%D0%BE.jpg/500px-%D0%91%D0%B5%D0%BB%D1%8B%D0%B9_%D0%BA%D0%B0%D0%BC%D0%B5%D0%BD%D1%8C%2C_%D0%B4%D0%BE%D0%B1%D1%8B%D1%82%D1%8B%D0%B9_%D0%B2_%D0%BA%D0%B0%D0%BC%D0%B5%D0%BD%D0%BE%D0%BB%D0%BE%D0%BC%D0%BD%D0%B5_%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BD%D0%B8_%D0%9D%D0%B8%D0%B6%D0%BD%D0%B5%D0%B5_%D0%9A%D0%B0%D0%BB%D0%BE%D1%88%D0%B8%D0%BD%D0%BE.jpg",
+            "sha256": "05d0f8058565a90ac4cffcbac9efa5402392b03e320000b9199d14813b398e91",
+            "size": [
+              500,
+              492
+            ],
+            "path": ".codex-tmp/yolo-training/outdoor-negatives-20261217/wiki-20228171.jpg",
+            "status": "HOLD_NOT_NEGATIVE",
+            "reason": "Crop lacks context"
+          },
+          "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "yolo": []
+        }
+      },
+      "audit": "f0b1d57650020f13635caa0be16d21833150e13bf0a60dbef9edea0941ffa3fa",
+      "excluded": [
+        "geo-5453542"
+      ],
+      "previous": "cce64689c6d72ede2ef9501e00d44a059327f63dcb7f0d25b411c262843aa96f",
+      "weight": "87925f29f968148f87aecf794cda30382137f467fcc23f10e4e94cb792f4fe17",
+      "probes": {
+        "640-0.399": {
+          "2077751": {
+            "split": "diagnostic",
+            "counts": {
+              "Statue": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1
+              },
+              "BronzeBeast": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "targets": [
+              {
+                "label": "Statue",
+                "best_iou": [
+                  0,
+                  0
+                ],
+                "best_matching_confidence": 0
+              },
+              {
+                "label": "BronzeBeast",
+                "best_iou": [
+                  0.9379959984732824,
+                  0.9611597061157227
+                ],
+                "best_matching_confidence": 0.9611597061157227
+              }
+            ],
+            "raw": 1,
+            "ms": 1276.7161000010674,
+            "before_filter": [
+              [
+                "BronzeBeast",
+                0.9611597061157227,
+                [
+                  174.19442749023438,
+                  29.498863220214844,
+                  403.066162109375,
+                  300.0541076660156
+                ]
+              ]
+            ],
+            "predictions": [
+              [
+                "BronzeBeast",
+                0.9611597061157227,
+                [
+                  174.19442749023438,
+                  29.498863220214844,
+                  403.066162109375,
+                  300.0541076660156
+                ]
+              ]
+            ],
+            "raw_counts": {
+              "Statue": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1
+              },
+              "BronzeBeast": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "best_same_class_iou": [
+              0,
+              0.9379959984868205
+            ]
+          },
+          "12978279": {
+            "split": "diagnostic",
+            "counts": {
+              "Statue": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 1
+              },
+              "BronzeBeast": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "targets": [
+              {
+                "label": "Statue",
+                "best_iou": [
+                  0.2227509294093568,
+                  0.49422478675842285
+                ],
+                "best_matching_confidence": 0
+              },
+              {
+                "label": "BronzeBeast",
+                "best_iou": [
+                  0.5782743469972909,
+                  0.8854766488075256
+                ],
+                "best_matching_confidence": 0.8854766488075256
+              }
+            ],
+            "raw": 2,
+            "ms": 10.973099997499958,
+            "before_filter": [
+              [
+                "BronzeBeast",
+                0.8854766488075256,
+                [
+                  89.21402740478516,
+                  60.36601257324219,
+                  360.7424621582031,
+                  288.6380615234375
+                ]
+              ],
+              [
+                "Statue",
+                0.49422478675842285,
+                [
+                  90.82772827148438,
+                  63.88702392578125,
+                  358.0054931640625,
+                  293.8325500488281
+                ]
+              ]
+            ],
+            "predictions": [
+              [
+                "BronzeBeast",
+                0.8854766488075256,
+                [
+                  89.21402740478516,
+                  60.36601257324219,
+                  360.7424621582031,
+                  288.6380615234375
+                ]
+              ],
+              [
+                "Statue",
+                0.49422478675842285,
+                [
+                  90.82772827148438,
+                  63.88702392578125,
+                  358.0054931640625,
+                  293.8325500488281
+                ]
+              ]
+            ],
+            "raw_counts": {
+              "Statue": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 1
+              },
+              "BronzeBeast": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "best_same_class_iou": [
+              0.2227509295823001,
+              0.5782743460440724
+            ]
+          },
+          "geo-788804": {
+            "split": "diagnostic",
+            "counts": {
+              "Statue": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "BronzeBeast": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 1
+              }
+            },
+            "targets": [
+              {
+                "label": "BronzeBeast",
+                "best_iou": [
+                  0.8445044322223033,
+                  0.6494889259338379
+                ],
+                "best_matching_confidence": 0.8233999609947205
+              },
+              {
+                "label": "BronzeBeast",
+                "best_iou": [
+                  0.2582170846093378,
+                  0.8233999609947205
+                ],
+                "best_matching_confidence": 0
+              }
+            ],
+            "raw": 2,
+            "ms": 9.629000000131782,
+            "before_filter": [
+              [
+                "BronzeBeast",
+                0.8233999609947205,
+                [
+                  32.7457275390625,
+                  67.90869140625,
+                  608.309326171875,
+                  394.18798828125
+                ]
+              ],
+              [
+                "BronzeBeast",
+                0.6494889259338379,
+                [
+                  92.27439880371094,
+                  0.0,
+                  583.719970703125,
+                  381.2535400390625
+                ]
+              ]
+            ],
+            "predictions": [
+              [
+                "BronzeBeast",
+                0.8233999609947205,
+                [
+                  32.7457275390625,
+                  67.90869140625,
+                  608.309326171875,
+                  394.18798828125
+                ]
+              ]
+            ],
+            "raw_counts": {
+              "Statue": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "BronzeBeast": {
+                "tp": 1,
+                "fp": 1,
+                "fn": 1
+              }
+            },
+            "best_same_class_iou": [
+              0.8120121840422233,
+              0.25821708496758883
+            ]
+          },
+          "94348361": {
+            "split": "diagnostic",
+            "counts": {
+              "Statue": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "BronzeBeast": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "targets": [],
+            "raw": 0,
+            "ms": 7.434899998770561,
+            "before_filter": [],
+            "predictions": [],
+            "raw_counts": {
+              "Statue": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "BronzeBeast": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "best_same_class_iou": []
+          },
+          "27936543": {
+            "split": "diagnostic",
+            "counts": {
+              "Statue": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "BronzeBeast": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "targets": [],
+            "raw": 0,
+            "ms": 15.126300000702031,
+            "before_filter": [],
+            "predictions": [],
+            "raw_counts": {
+              "Statue": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "BronzeBeast": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "best_same_class_iou": []
+          },
+          "109532712": {
+            "split": "diagnostic",
+            "counts": {
+              "Statue": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "BronzeBeast": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "targets": [],
+            "raw": 0,
+            "ms": 13.330599998880643,
+            "before_filter": [],
+            "predictions": [],
+            "raw_counts": {
+              "Statue": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "BronzeBeast": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "best_same_class_iou": []
+          },
+          "106822479": {
+            "split": "diagnostic",
+            "counts": {
+              "Statue": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "BronzeBeast": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "targets": [],
+            "raw": 0,
+            "ms": 13.935999995737802,
+            "before_filter": [],
+            "predictions": [],
+            "raw_counts": {
+              "Statue": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "BronzeBeast": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "best_same_class_iou": []
+          },
+          "20228171": {
+            "split": "diagnostic",
+            "counts": {
+              "Statue": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "BronzeBeast": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "targets": [],
+            "raw": 0,
+            "ms": 15.112899993255269,
+            "before_filter": [],
+            "predictions": [],
+            "raw_counts": {
+              "Statue": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "BronzeBeast": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "best_same_class_iou": []
+          }
+        }
+      },
+      "samples": [
+        {
+          "elapsed_s": 0.0,
+          "host_free_bytes": 7035092992,
+          "process_rss_bytes": 653811712,
+          "gpu_free_bytes": 5326766080,
+          "run_bytes": 594,
+          "artifact_bytes": 0,
+          "torch_allocated_bytes": 0,
+          "torch_reserved_bytes": 0
+        },
+        {
+          "elapsed_s": 1.547,
+          "host_free_bytes": 6338396160,
+          "process_rss_bytes": 1318047744,
+          "gpu_free_bytes": 5249171456,
+          "run_bytes": 924,
+          "artifact_bytes": 350,
+          "torch_allocated_bytes": 12648960,
+          "torch_reserved_bytes": 62914560
+        }
+      ],
+      "counts": {
+        "Statue": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 2
+        },
+        "BronzeBeast": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 1
+        }
+      },
+      "original_report": "241e84f79f6da9ee91a43854fbf4244a5f9422d740836ff8f78b21da718b14d9",
+      "resources": "2a9432981e34b44b1d96f634ac5f4f685753159624e0e6025016b3c1ade5e8c8"
+    }
+  },
+  "labels_sha256": "45bf52074715ccdc46ae2d464c893cd6c01016db96186d7f2e890614f7d6658d",
+  "training_approved": false
+}
