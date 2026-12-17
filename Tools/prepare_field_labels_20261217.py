@@ -59,7 +59,8 @@ def decode(labels, row, profile, size):
     return classes
 
 
-def audit(include_willow=False, joint_review=False, include_vase=False):
+def audit(include_willow=False, joint_review=False, include_vase=False, plant_test=False):
+    include_vase = include_vase or plant_test
     joint_review = joint_review or include_vase
     batches = dict(BATCHES)
     parent, expected = PARENT, (65,3,162)
@@ -75,6 +76,10 @@ def audit(include_willow=False, joint_review=False, include_vase=False):
         batches['plant-vase'] = ('plant', 'plant-vase.zip',
             '821b5c2a58511b2214808c77abe521a8ee19a7f6d767264ef5cec094b833f54c')
         parent, expected = 'ef0f2b643031a4bbf58aae42f016b2b8ea275902', (81,3,213)
+    if plant_test:
+        batches['plant-solo'] = ('plant', 'plant-solo.zip',
+            '9ae0feb7bab7c3edd2b02bbe5d44c15f476d03e19f90d31b85d4bf2f6b805634')
+        parent, expected = '6626a07dc5a69b651e1703d3c29cef93b7129272', (87,3,251)
     inputs, pairs, files, raw, held, pixels, hashes, repeats = {}, {}, {}, {}, {}, {}, {}, []
     groups = defaultdict(set)
     padded_matches = []
@@ -100,6 +105,8 @@ def audit(include_willow=False, joint_review=False, include_vase=False):
             members = set()
             for r in data['records']:
                 key, split = r.get('image_id', r.get('key')), r['split']
+                if batch == 'plant-solo':
+                    require(split == 'test' and r['source_group'] not in groups, key)
                 require(split in ('train','valid','test'), split)
                 jpg, txt = f'{split}/images/{key}.jpg', f'{split}/labels/{key}.txt'
                 members.update([jpg, txt])
@@ -181,8 +188,9 @@ def main():
     parser.add_argument('--portable', type=Path, help='Create a new portable ZIP with relative paths')
     parser.add_argument('--joint-review', action='store_true', help='Combine nine batches with cross-task exclusions')
     parser.add_argument('--include-vase', action='store_true', help='Include joint review and indoor plant/background batch')
+    parser.add_argument('--plant-test', action='store_true', help='Include ten batches and held-out PottedPlant photos')
     args = parser.parse_args()
-    result, files = audit(args.include_willow, args.joint_review, args.include_vase)
+    result, files = audit(args.include_willow, args.joint_review, args.include_vase, args.plant_test)
     index = (json.dumps(result, indent=2, ensure_ascii=False)+'\n').encode()
     print(json.dumps({k:v for k,v in result.items() if k not in ('records','inputs')}))
     print('index SHA256', digest(index))
