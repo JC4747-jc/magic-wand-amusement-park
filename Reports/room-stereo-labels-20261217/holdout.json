@@ -1,0 +1,22 @@
+{
+  "scope": "Manual visible-object references on the fixed 640x480 public stereo replay images. Two source captures. The two Couch scales are paired views of the same source, not separate test cases.",
+  "matchIoU": 0.5,
+  "unityPositionMinimumConfidence": 0.5,
+  "cases": {
+    "Couch-detail": {
+      "annotationCoverage": "One partly obstructed couch. The near vertical post, cardboard boxes and cart are separate objects.",
+      "targets": [{"id": "couch", "class": "couch", "bbox": [146, 94, 516, 391], "surfacePatch": [346, 230, 408, 275]}]
+    },
+    "Couch-depth": {
+      "annotationCoverage": "Same couch as the detail view, mapped by the fixed half-scale around the replay optical centre.",
+      "targets": [{"id": "couch", "class": "couch", "bbox": [233, 167, 418, 316], "surfacePatch": [333, 235, 364, 257]}]
+    },
+    "Classroom1": {
+      "annotationCoverage": "Two visible chair references near the middle and right. Overlapping chair stacks and rails elsewhere are unadjudicated. Unmatched class proposals require visual review.",
+      "targets": [
+        {"id": "middle-chair", "class": "chair", "bbox": [310, 314, 405, 378]},
+        {"id": "right-chair", "class": "chair", "bbox": [481, 322, 583, 371]}
+      ]
+    }
+  }
+}

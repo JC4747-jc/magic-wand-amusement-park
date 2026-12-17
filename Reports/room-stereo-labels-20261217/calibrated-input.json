@@ -1,0 +1,92 @@
+{
+  "cases": [
+    {
+      "dataset": "Couch-detail",
+      "scene": "room",
+      "sourceReceipt": ".codex-tmp\\room-furniture-holdout-20261122\\acquisition.json",
+      "sourceReceiptSha256": "a3708afd79e11808c2e3825fb4c4c1a677a0753e17a2d8c35564445c39053328",
+      "opticalScale": 0.2,
+      "originalSize": [
+        2300,
+        1992
+      ],
+      "replayWidth": 640,
+      "replayHeight": 480,
+      "intrinsics": [
+        1157.838082310426,
+        1157.838082310426,
+        319.5,
+        239.5
+      ],
+      "baselineMetres": 0.380062,
+      "referenceDisparityPublic": true,
+      "files": {
+        "left.gray": "2c1e6831ee6292a7cff80186089bf2dad1844b394aa8b6815d9e17784d2c661a",
+        "left.png": "1df40ccfa80d8001c1f15b7ee4360e92aacdf662820487a820f8c0aedbbc7dbb",
+        "reference-depth.f32": "688104a47b300bc161c643d28b78ff3003d6b23979f3771078a48d66005547d2",
+        "right.gray": "123e3217425cdcd39a1118f4a1243eadbab36363dacb2c0c6a6d92ef9c6a465b"
+      },
+      "sourceDataset": "Couch",
+      "referenceSupport": "finite disparity and positive GT sample count"
+    },
+    {
+      "dataset": "Couch-depth",
+      "scene": "room",
+      "sourceReceipt": ".codex-tmp\\room-furniture-holdout-20261122\\acquisition.json",
+      "sourceReceiptSha256": "a3708afd79e11808c2e3825fb4c4c1a677a0753e17a2d8c35564445c39053328",
+      "opticalScale": 0.1,
+      "originalSize": [
+        2300,
+        1992
+      ],
+      "replayWidth": 640,
+      "replayHeight": 480,
+      "intrinsics": [
+        578.919041155213,
+        578.919041155213,
+        319.5,
+        239.5
+      ],
+      "baselineMetres": 0.380062,
+      "referenceDisparityPublic": true,
+      "files": {
+        "left.gray": "894bacde2f9c1f943a9a5e5dc9a98b33895e5c84549fb62a0e490d40b248a2e8",
+        "left.png": "acde382c0fb2c10b0a229e363764250cf4371ee06da3d205ab33084eedeaeb74",
+        "reference-depth.f32": "e40da0b2e87cdf0054fb2c7b22e6dded6fd8e8dd26e88b0cf559cca4352e9818",
+        "right.gray": "2b98aec7ba1f1223566ff55084db0b7fb4c774e604dd24e8a6d316863ca016eb"
+      },
+      "sourceDataset": "Couch",
+      "referenceSupport": "finite disparity and positive GT sample count"
+    },
+    {
+      "dataset": "Classroom1",
+      "scene": "room",
+      "sourceReceipt": ".codex-tmp\\room-furniture-holdout-20261122\\acquisition.json",
+      "sourceReceiptSha256": "a3708afd79e11808c2e3825fb4c4c1a677a0753e17a2d8c35564445c39053328",
+      "opticalScale": 0.165,
+      "originalSize": [
+        3000,
+        1920
+      ],
+      "replayWidth": 640,
+      "replayHeight": 480,
+      "intrinsics": [
+        625.6168492116526,
+        625.6168492116526,
+        319.5,
+        239.5
+      ],
+      "baselineMetres": 0.237604,
+      "referenceDisparityPublic": true,
+      "files": {
+        "left.gray": "3968c42854f992dc9865ebf71bcef43789442b9adb3c7df99e4b8e7425c39af1",
+        "left.png": "b8cf492c1fe3f411800d46cdee7eaae9deb99215e6eb89caa366cb9c27ea7eaf",
+        "reference-depth.f32": "bda31eed3306c2e33c45662170ba7bab89d59bafa1d2f725e837c0225e42624f",
+        "right.gray": "2870beb10dec5c483212c6d2deaf776a2f9ba7891e88b2a7b7be55adec9816e5"
+      },
+      "sourceDataset": "Classroom1",
+      "referenceSupport": "finite disparity and positive GT sample count"
+    }
+  ],
+  "scope": "Actual public images rectified, resampled and padded with updated intrinsics. No project camera, tracked head pose or headset capture attestation."
+}
