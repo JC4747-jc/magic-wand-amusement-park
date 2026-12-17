@@ -1,0 +1,179 @@
+"""Rebuild four class-scoped review datasets from pinned archives, without training."""
+import argparse
+from collections import Counter, defaultdict
+from hashlib import sha256
+from io import BytesIO
+import json
+from pathlib import Path
+import zipfile
+
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+PARENT = 'b5360833be06ea8934c47ae9750e5592b3243648'
+NAMES = {'bugs': ['Cockroach', 'Spider'], 'plant': ['PottedPlant'],
+         'tree': ['Tree'], 'statue': ['Statue', 'BronzeBeast']}
+BATCHES = {
+    'bugs-context': ('bugs', 'reviewed-increment.zip', '4085def5f26c736590116ce588fb7f6be2b141e215157d97e9d5ea95613bce95'),
+    'potted-context': ('plant', 'reviewed-potted-increment.zip', '837f4dd418956ecdef400bf124f7a2f8706592d6045d46b517b3debba55965c8'),
+    'plant-group': ('plant', 'plants.zip', 'fbbf938fa9035aa7827710c341888b8a85623675d11621993f415cc39c1d6fb3'),
+    'plant-home': ('plant', 'plant-home.zip', '0dc1b4db1eb497195aaa45ff171e3bd197b63067d1ec4143733f1600d99127fe'),
+    'tree-context': ('tree', 'reviewed-tree-increment.zip', 'dbd826d0559f22d9064e2eb4f4d72fb3777500de18c6b9a177f860c1ca72f155'),
+    'willow-field': ('tree', 'willow-field.zip', 'b8451f8d8bcfd23d28f1b1b9b3d01ea1aeb81bdf951a8f76a4a9890fd3943cf8'),
+    'statue-outdoor': ('statue', 'statue-outdoor.zip', '6b02e51ef0c76196f40178d5f1886af3ba3352a34ebb40e1928d803868766e3d'),
+}
+
+
+def require(ok, context):
+    if not ok:
+        raise ValueError(str(context))
+
+
+def digest(data):
+    return sha256(data).hexdigest()
+
+
+def dhash(image):
+    thumb = image.convert('L').resize((9, 8), Image.Resampling.LANCZOS)
+    return sum((thumb.getpixel((x, y)) > thumb.getpixel((x+1, y))) << (8*y+x)
+               for y in range(8) for x in range(8))
+
+
+def decode(labels, row, profile, size):
+    expected = row.get('boxes_xyxy')
+    if expected is None:
+        expected = [row.get('box_normalized') or row.get('box')] if row.get('class_name') != 'Other' else []
+    lines = labels.decode('ascii').splitlines()
+    require(len(lines) == len(expected), row.get('image_id', row.get('key')))
+    classes = []
+    for line, box in zip(lines, expected):
+        idx, *fields = line.split()
+        x, y, w, h = map(float, fields)
+        cls = row.get('class_name', 'PottedPlant')
+        require(idx == str(NAMES[profile].index(cls)), line)
+        coords = (x-w/2, y-h/2, x+w/2, y+h/2)
+        require(w > 0 and h > 0 and all(-1e-8 <= t <= 1+1e-8 for t in coords), line)
+        target = box if 'box_normalized' in row else [v/d for v, d in zip(box, size*2)]
+        require(len(target) == 4 and max(abs(a-b) for a,b in zip(coords, target)) < 2e-8, (line, target))
+        classes.append(cls)
+    return classes
+
+
+def audit():
+    inputs, pairs, files, raw, held, pixels, hashes, repeats = {}, {}, {}, {}, {}, {}, {}, []
+    groups = defaultdict(set)
+    padded_matches = []
+    closest = (65, '', '')
+    for batch, (profile, archive, pin) in BATCHES.items():
+        stem = batch + '-20261217'
+        meta = Path('TrainingData') / (stem+'.json')
+        path = Path('Reports') / stem / archive
+        # Source commits contain both CRLF and LF files. Permit checkout EOL conversion only.
+        buf = (ROOT/meta).read_bytes().replace(b'\r\n', b'\n')
+        require(pin in (digest(buf), digest(buf.replace(b'\n', b'\r\n'))), meta)
+        data = json.loads(buf)
+        blob = (ROOT/path).read_bytes()
+        require(digest(blob) == data['archive_sha256'], path)
+        inputs[meta.as_posix()] = pin
+        inputs[path.as_posix()] = digest(blob)
+        for r in data.get('held', data.get('held_photos', [])):
+            require(r['sha256'] not in held, ('duplicate HOLD', r['sha256']))
+            held[r['sha256']] = batch
+        with zipfile.ZipFile(BytesIO(blob)) as z:
+            names = set(z.namelist())
+            require(len(names) == len(z.namelist()) and z.testzip() is None, path)
+            members = set()
+            for r in data['records']:
+                key, split = r.get('image_id', r.get('key')), r['split']
+                require(split in ('train','valid','test'), split)
+                jpg, txt = f'{split}/images/{key}.jpg', f'{split}/labels/{key}.txt'
+                members.update([jpg, txt])
+                image, label = z.read(jpg), z.read(txt)
+                require(digest(image) == r.get('camera_sha256', r['sha256']) and
+                        digest(label) == r['label_sha256'], key)
+                with Image.open(BytesIO(image)) as im:
+                    require(im.format == 'JPEG' and im.getexif().get(274, 1) == 1, key)
+                    size = im.size
+                    pix = digest(str(size).encode() + im.convert('RGB').tobytes())
+                    full = dhash(im)
+                    if profile == 'bugs':
+                        x,y,w,h = r['content_rect']
+                        require(0 <= x < x+w <= size[0] and 0 <= y < y+h <= size[1], key)
+                        dh = dhash(im.crop((x,y,x+w,y+h)))
+                    else:
+                        dh = full
+                classes = decode(label, r, profile, size)
+                source = r.get('source', r)
+                source_hash = source['sha256']
+                group = r.get('source_group') or 'author-name:' + r['author'].casefold()
+                record = dict(profile=profile, split=split, id=key, classes=classes,
+                              source_group=group, source_sha256=source_hash,
+                              image_sha256=digest(image), label_sha256=digest(label))
+                if key in pairs:
+                    require(batch == 'plant-group' and pairs[key]['batch'] == 'potted-context'
+                            and pairs[key] == dict(record, batch='potted-context'), key)
+                    repeats.append(key)
+                else:
+                    require(source_hash not in raw and pix not in pixels, ('duplicate', key))
+                    raw[source_hash], pixels[pix] = key, key
+                    for other, (old, frame) in hashes.items():
+                        distance = (dh ^ old).bit_count()
+                        closest = min(closest, (distance, key, other))
+                        if (full ^ frame).bit_count() <= 5:
+                            padded_matches.append([key, other, (full ^ frame).bit_count(), distance])
+                    hashes[key] = dh, full
+                groups[group].add(split)
+                pairs[key] = dict(record, batch=batch)
+                files[f'{profile}/{jpg}'] = image
+                files[f'{profile}/{txt}'] = label
+            require(members == {n for n in names if '/' in n} and len(members)==2*len(data['records']), path)
+            if batch != 'potted-context':
+                notice = 'ATTRIBUTION.txt' if 'ATTRIBUTION.txt' in names else 'review.json'
+                files[f'{profile}/sources/{batch}-{notice}'] = z.read(notice)
+    mixed = {k:sorted(v) for k,v in groups.items() if len(v)>1}
+    require(not mixed, mixed)
+    require(not (held.keys() & (raw.keys() | {r['image_sha256'] for r in pairs.values()})), 'HOLD conflict')
+    require(closest[0]>5, closest)
+    require((len(pairs),len(repeats),len(held))==(65,3,162), 'unexpected totals')
+    counts = {}
+    for profile in NAMES:
+        counts[profile] = {}
+        for split in ('train','valid','test'):
+            rows = [r for r in pairs.values() if r['profile']==profile and r['split']==split]
+            require(rows, (profile, split))
+            counts[profile][split] = dict(images=len(rows), backgrounds=sum(not r['classes'] for r in rows),
+                                          boxes=Counter(c for r in rows for c in r['classes']))
+    return dict(parent=PARENT, inputs=inputs, counts=counts, omitted_repeats=repeats,
+                held=len(held), source_groups=len(groups), mixed_groups=mixed, nearest_content_dhash=closest,
+                full_frame_matches=padded_matches,
+                training_approved=False, records=list(pairs.values())), files
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--out', type=Path, help='New, empty-location output directory')
+    args = parser.parse_args()
+    result, files = audit()
+    index = (json.dumps(result, indent=2, ensure_ascii=False)+'\n').encode()
+    print(json.dumps({k:v for k,v in result.items() if k not in ('records','inputs')}))
+    print('index SHA256', digest(index))
+    if args.out is None:
+        return
+    out = args.out.resolve()
+    out.mkdir(parents=True, exist_ok=False)
+    files['index.json'] = index
+    for profile, classes in NAMES.items():
+        yaml = ('path: '+json.dumps((out/profile).as_posix(),ensure_ascii=False)
+                +'\ntrain: train/images\nval: valid/images\ntest: test/images\nnames: '+json.dumps(classes)+'\n')
+        files[f'{profile}/data.yaml'] = yaml.encode()
+    for name, payload in files.items():
+        target = out/name
+        target.parent.mkdir(exist_ok=True, parents=True)
+        with target.open('xb') as stream:
+            stream.write(payload)
+        require(target.read_bytes()==payload, name)
+    print('Verified files:',len(files))
+
+
+if __name__ == '__main__':
+    main()

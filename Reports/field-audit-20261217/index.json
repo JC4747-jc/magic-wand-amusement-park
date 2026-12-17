@@ -1,0 +1,1028 @@
+{
+  "parent": "b5360833be06ea8934c47ae9750e5592b3243648",
+  "inputs": {
+    "TrainingData/bugs-context-20261217.json": "4085def5f26c736590116ce588fb7f6be2b141e215157d97e9d5ea95613bce95",
+    "Reports/bugs-context-20261217/reviewed-increment.zip": "79940ba3b9350f64be855c51da887f0773f5ed6cccdbc2aba0807950853e6602",
+    "TrainingData/potted-context-20261217.json": "837f4dd418956ecdef400bf124f7a2f8706592d6045d46b517b3debba55965c8",
+    "Reports/potted-context-20261217/reviewed-potted-increment.zip": "3e509449d3679ad6a112aa3fa86963fb5bb3346589416d1b23e3cb88b6233953",
+    "TrainingData/plant-group-20261217.json": "fbbf938fa9035aa7827710c341888b8a85623675d11621993f415cc39c1d6fb3",
+    "Reports/plant-group-20261217/plants.zip": "4f31e8c136f077695ff66c2992b50120d6ff55ee295d014bfe58659492175560",
+    "TrainingData/plant-home-20261217.json": "0dc1b4db1eb497195aaa45ff171e3bd197b63067d1ec4143733f1600d99127fe",
+    "Reports/plant-home-20261217/plant-home.zip": "ddf17566f2946524c9cf0da76908ce29dd8c52832b4e5146c22078dacf296bf1",
+    "TrainingData/tree-context-20261217.json": "dbd826d0559f22d9064e2eb4f4d72fb3777500de18c6b9a177f860c1ca72f155",
+    "Reports/tree-context-20261217/reviewed-tree-increment.zip": "b7354a7ce2631f60e2133350d8e6d9ba87b181b0af3adbbd39ca47ab2bd05266",
+    "TrainingData/willow-field-20261217.json": "b8451f8d8bcfd23d28f1b1b9b3d01ea1aeb81bdf951a8f76a4a9890fd3943cf8",
+    "Reports/willow-field-20261217/willow-field.zip": "9eee0998032fc7a0a701f2c3ac9cf35a7e2d709b92e2cb9b14d3860e37c33543",
+    "TrainingData/statue-outdoor-20261217.json": "6b02e51ef0c76196f40178d5f1886af3ba3352a34ebb40e1928d803868766e3d",
+    "Reports/statue-outdoor-20261217/statue-outdoor.zip": "2b64f4c79bb768b12ab8af3c897438d38592238d126e6758e7b45ed4c6885586"
+  },
+  "counts": {
+    "bugs": {
+      "train": {
+        "images": 14,
+        "backgrounds": 1,
+        "boxes": {
+          "Cockroach": 7,
+          "Spider": 6
+        }
+      },
+      "valid": {
+        "images": 7,
+        "backgrounds": 1,
+        "boxes": {
+          "Cockroach": 3,
+          "Spider": 3
+        }
+      },
+      "test": {
+        "images": 7,
+        "backgrounds": 1,
+        "boxes": {
+          "Cockroach": 3,
+          "Spider": 3
+        }
+      }
+    },
+    "plant": {
+      "train": {
+        "images": 8,
+        "backgrounds": 0,
+        "boxes": {
+          "PottedPlant": 12
+        }
+      },
+      "valid": {
+        "images": 3,
+        "backgrounds": 0,
+        "boxes": {
+          "PottedPlant": 3
+        }
+      },
+      "test": {
+        "images": 2,
+        "backgrounds": 0,
+        "boxes": {
+          "PottedPlant": 2
+        }
+      }
+    },
+    "tree": {
+      "train": {
+        "images": 5,
+        "backgrounds": 0,
+        "boxes": {
+          "Tree": 5
+        }
+      },
+      "valid": {
+        "images": 1,
+        "backgrounds": 0,
+        "boxes": {
+          "Tree": 1
+        }
+      },
+      "test": {
+        "images": 3,
+        "backgrounds": 0,
+        "boxes": {
+          "Tree": 3
+        }
+      }
+    },
+    "statue": {
+      "train": {
+        "images": 10,
+        "backgrounds": 0,
+        "boxes": {
+          "BronzeBeast": 6,
+          "Statue": 4
+        }
+      },
+      "valid": {
+        "images": 2,
+        "backgrounds": 0,
+        "boxes": {
+          "Statue": 1,
+          "BronzeBeast": 1
+        }
+      },
+      "test": {
+        "images": 3,
+        "backgrounds": 0,
+        "boxes": {
+          "BronzeBeast": 2,
+          "Statue": 1
+        }
+      }
+    }
+  },
+  "omitted_repeats": [
+    "e3bd466cff1d9796",
+    "65c710abcc744696",
+    "845d0d2554ac5e8d"
+  ],
+  "held": 162,
+  "source_groups": 64,
+  "mixed_groups": {},
+  "nearest_content_dhash": [
+    14,
+    "inat-photo-665739413",
+    "inat-photo-769078825"
+  ],
+  "full_frame_matches": [
+    [
+      "inat-photo-754757535",
+      "inat-photo-769078825",
+      4,
+      26
+    ],
+    [
+      "inat-photo-710617067",
+      "inat-photo-768233199",
+      2,
+      21
+    ],
+    [
+      "inat-photo-750899304",
+      "inat-photo-768233199",
+      4,
+      25
+    ],
+    [
+      "inat-photo-750899304",
+      "inat-photo-710617067",
+      2,
+      22
+    ],
+    [
+      "inat-photo-696335057",
+      "inat-photo-768233199",
+      1,
+      28
+    ],
+    [
+      "inat-photo-696335057",
+      "inat-photo-710617067",
+      1,
+      31
+    ],
+    [
+      "inat-photo-696335057",
+      "inat-photo-750899304",
+      3,
+      31
+    ],
+    [
+      "inat-photo-665739413",
+      "inat-photo-769078825",
+      4,
+      14
+    ]
+  ],
+  "training_approved": false,
+  "records": [
+    {
+      "profile": "bugs",
+      "split": "train",
+      "id": "inat-photo-774381706",
+      "classes": [
+        "Cockroach"
+      ],
+      "source_group": "inat-observer-7558018",
+      "source_sha256": "a613afba7080daf6312d9146f9e62a97206b2169489c63b539ffae52f98a60e4",
+      "image_sha256": "df4241c3bcc7ccf6b5009fdfa8039732a3acee7acadc3bb905d97d2f462392f8",
+      "label_sha256": "f1623fdf4cb07bc659efb09a5012f371c9b820ed582bbefe058c56cd46af5423",
+      "batch": "bugs-context"
+    },
+    {
+      "profile": "bugs",
+      "split": "valid",
+      "id": "inat-photo-773551260",
+      "classes": [
+        "Cockroach"
+      ],
+      "source_group": "inat-observer-9364311",
+      "source_sha256": "6315c2c0f7f778f2a8b7c5301041737811e810fe64a9089e85c101316a5f0fad",
+      "image_sha256": "e926e3d52fe183fa8d1c4034e60efc54f32af2abe6f5233f438d2481ce839cac",
+      "label_sha256": "0f15301c8abbc67523746b8ac6efc6fe5acbcdc1706c7fcf75092d65c0dae14a",
+      "batch": "bugs-context"
+    },
+    {
+      "profile": "bugs",
+      "split": "train",
+      "id": "inat-photo-770575975",
+      "classes": [
+        "Cockroach"
+      ],
+      "source_group": "inat-observer-10403123",
+      "source_sha256": "11e6a2a4608f468091c830c7747abffc540e7d93945bf6f62193d5653eaf8932",
+      "image_sha256": "9941995ab8da547735a7c34039fbf7825734ccc21cbf6e4f7f2b91e134970834",
+      "label_sha256": "89846c529f453ea0012631246d279e2ef200bb1cde7a815ad7f412e1d6facdd4",
+      "batch": "bugs-context"
+    },
+    {
+      "profile": "bugs",
+      "split": "test",
+      "id": "inat-photo-770049922",
+      "classes": [
+        "Cockroach"
+      ],
+      "source_group": "inat-observer-1331860",
+      "source_sha256": "7d09db67065e7fbe1636ecc960e57820efb383a49a84d1a64117f2e7533db9fa",
+      "image_sha256": "80cf63c5d0c84282d3e6af40bd587d5e1a4fad83ec09ad81be215932195cdc59",
+      "label_sha256": "4fcd0b3e105ad0ce36bf0d6fe75378fc9efd7c85824e6cc253c97c863b81f734",
+      "batch": "bugs-context"
+    },
+    {
+      "profile": "bugs",
+      "split": "train",
+      "id": "inat-photo-774952905",
+      "classes": [
+        "Spider"
+      ],
+      "source_group": "inat-observer-8874302",
+      "source_sha256": "512a0b55e479267f588f29676ccc7729e34f3ff394383223597f50da95bac962",
+      "image_sha256": "04397bbe4ab04809edd25988c1f3339636ec47d9d82ec483afa28e842772e126",
+      "label_sha256": "499994beef62c7943f4667e8ef3d32cfeb8fbac500bcc48c4c5f11d3bc46182f",
+      "batch": "bugs-context"
+    },
+    {
+      "profile": "bugs",
+      "split": "test",
+      "id": "inat-photo-773552166",
+      "classes": [
+        "Spider"
+      ],
+      "source_group": "inat-observer-64578",
+      "source_sha256": "a6f5f2ffc466aeb1420c51a1d4e29bf9726bed3251c41d9fdebd100c596ec9a8",
+      "image_sha256": "c14dc856a05b577c0d8704019203d515830e613ecdf2209751556d8c1fb6e9a6",
+      "label_sha256": "b39efa0eca699e062955b2f34e097dc4abfb4c7b3fbe1000f2ac018b34c4f733",
+      "batch": "bugs-context"
+    },
+    {
+      "profile": "bugs",
+      "split": "train",
+      "id": "inat-photo-770381501",
+      "classes": [
+        "Spider"
+      ],
+      "source_group": "inat-observer-605047",
+      "source_sha256": "1bc06d1d8ef4dfb035872e03b03b1f66109b6e9007deff4cf72ab9b3d8b88a0d",
+      "image_sha256": "2fdc8995de460ca7beab69be67bca5c324813738f5c17a09bb4262d45abb4224",
+      "label_sha256": "309061ca48499fbdfea5a1444a2e220e563b468f2c8e5568f934749c108ad9f3",
+      "batch": "bugs-context"
+    },
+    {
+      "profile": "bugs",
+      "split": "train",
+      "id": "inat-photo-773061666",
+      "classes": [
+        "Spider"
+      ],
+      "source_group": "inat-observer-3024048",
+      "source_sha256": "2f9d5983e1d0e8bd45f42fdd79fe10c60fae82a5681fb1588526813bdb14e5e0",
+      "image_sha256": "f05a964ca6d79a765723b66bbb95c44946fe9db5cf58a69336f428b380e2867b",
+      "label_sha256": "9031193d827884554a5db508df22057d3745544a1af2c76a25a9d6fcc21d6a7d",
+      "batch": "bugs-context"
+    },
+    {
+      "profile": "bugs",
+      "split": "test",
+      "id": "inat-photo-768233199",
+      "classes": [
+        "Spider"
+      ],
+      "source_group": "inat-observer-5422765",
+      "source_sha256": "1979c9958ffaf66d86b7ca5ab47952a146534370c18816172632a98b1d2bfd98",
+      "image_sha256": "a040b65103fb368e2f113a41ae51d6207de24c1ee3076007138690596023bb6f",
+      "label_sha256": "d3404dfdbec33111b60adff056acf782f79a96e6df214c095583cdbf08166ca0",
+      "batch": "bugs-context"
+    },
+    {
+      "profile": "bugs",
+      "split": "valid",
+      "id": "inat-photo-767115733",
+      "classes": [
+        "Spider"
+      ],
+      "source_group": "inat-observer-6428024",
+      "source_sha256": "2f7e022319380c26efef312a33606dd446b49f8ae14e82dd9ce7f586995609c2",
+      "image_sha256": "ac62bf4cd782864ac250fba7f240bd9ee0c90dbc12b3ac5eba4bc0e68e225998",
+      "label_sha256": "89b987c305b029dab77f19d032a14875ebdef8cae770d63762090366d950a9f5",
+      "batch": "bugs-context"
+    },
+    {
+      "profile": "bugs",
+      "split": "train",
+      "id": "inat-photo-769078825",
+      "classes": [],
+      "source_group": "inat-observer-10099348",
+      "source_sha256": "ca226be810c94c42177b54aec1e49ef7c1602f5da9c2f0a5b01bb3732da93b55",
+      "image_sha256": "122a2cb7e2492607352c33dfff570e4767130e636f185aafe9c0714c497fcb08",
+      "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "batch": "bugs-context"
+    },
+    {
+      "profile": "bugs",
+      "split": "test",
+      "id": "inat-photo-754757535",
+      "classes": [],
+      "source_group": "inat-observer-5741573",
+      "source_sha256": "a5c7f5f31bd044b4b4f17b813521b2d59145726f2c2a75a75b96fe911a14a722",
+      "image_sha256": "fadca3d407b232a0f1c3dd19cf673bf7cc78dc900cf09886cbd1a68370bf3875",
+      "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "batch": "bugs-context"
+    },
+    {
+      "profile": "bugs",
+      "split": "valid",
+      "id": "inat-photo-710617067",
+      "classes": [],
+      "source_group": "inat-observer-7742375",
+      "source_sha256": "8ed87de2986f1ab14c31bb938bc9893caf7db74ed446c7c23e0fa35160049aea",
+      "image_sha256": "363522078e6d28a0d36424a6a8cc64359930dc607ea169e00ac5641753d6a428",
+      "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "batch": "bugs-context"
+    },
+    {
+      "profile": "bugs",
+      "split": "train",
+      "id": "inat-photo-769131484",
+      "classes": [
+        "Cockroach"
+      ],
+      "source_group": "inat-observer-6452107",
+      "source_sha256": "2158c0b54ab32a98ff5b6d45b4d940e9c42ced1350912da3f14ecfb3b2e45cef",
+      "image_sha256": "2bf8b1efc144246f49eb19e3cd804d943076cca7de2064b63498b3b93caf30af",
+      "label_sha256": "c1085e1e01309d792424079ef9b033a42ded9b36b261a8e5f9eb71a0f0a8cd4a",
+      "batch": "bugs-context"
+    },
+    {
+      "profile": "bugs",
+      "split": "train",
+      "id": "inat-photo-766822712",
+      "classes": [
+        "Cockroach"
+      ],
+      "source_group": "inat-observer-11280050",
+      "source_sha256": "f71dd2378e306a1f1cf573c9c9352bc9e71aa41daf1c3ff3a4766155e9a3390b",
+      "image_sha256": "2c2c91fd1fee9272be09d1599cafbd84e3dd34ea1a235a830922cbd87d85e89e",
+      "label_sha256": "11dc055d3bae23dc222dce2dce1e5eb5410e7c69461401a746940b7b559f2dfd",
+      "batch": "bugs-context"
+    },
+    {
+      "profile": "bugs",
+      "split": "valid",
+      "id": "inat-photo-766251363",
+      "classes": [
+        "Cockroach"
+      ],
+      "source_group": "inat-observer-7750168",
+      "source_sha256": "22f241b3ccb2c66722dcbf40f29c68e1e773bc7eb074797b636e8144897e5612",
+      "image_sha256": "f2792a2b9463862f011d989dd846de41a543da4ed0b6c1273faff6aa21472477",
+      "label_sha256": "257cfb854ebd910eeea5171414e0f390c06ba1a2161c4fbc641f6cd1e4524c17",
+      "batch": "bugs-context"
+    },
+    {
+      "profile": "bugs",
+      "split": "train",
+      "id": "inat-photo-750899304",
+      "classes": [
+        "Cockroach"
+      ],
+      "source_group": "inat-observer-8932425",
+      "source_sha256": "a999a93674a61edf86826f4d58d7d5d8ce3ddc6d260c64f0e943705d41179a07",
+      "image_sha256": "06378642b1f8fd6f36dc430c3184ddefa6347bfedee59c45b03129850163e515",
+      "label_sha256": "838d33fd823fe32e5d7df8ea3fcb19bf8b97f1e9612b1b05b2515557554f6a10",
+      "batch": "bugs-context"
+    },
+    {
+      "profile": "bugs",
+      "split": "train",
+      "id": "inat-photo-749429088",
+      "classes": [
+        "Cockroach"
+      ],
+      "source_group": "inat-observer-10990643",
+      "source_sha256": "55afc6ffdfc0ef4a3d174df7720f4b46bd18f661715df6c146d8b94a7439e715",
+      "image_sha256": "fe79d1cf179e0c8e7fd005ade523387fe26ad6f2134a619686fb242da5a7a22d",
+      "label_sha256": "a30caed132c0c827a70b2ef3fbb08ac41abaff54a8cea16ea39e7bd9632c3921",
+      "batch": "bugs-context"
+    },
+    {
+      "profile": "bugs",
+      "split": "train",
+      "id": "inat-photo-697604136",
+      "classes": [
+        "Cockroach"
+      ],
+      "source_group": "inat-observer-9428107",
+      "source_sha256": "a8065fafb881582096f7ff80223d912ab51ef06868f3dfe13742e82ffaad4aa5",
+      "image_sha256": "b12fca45378dc2ae8773c5a750d459ca20cbfc384875910d6c8f1a4191916695",
+      "label_sha256": "9096e9bcc151e3993309aaa3fd7ef97952f0c67c80679cf9a929d18db16ef7bc",
+      "batch": "bugs-context"
+    },
+    {
+      "profile": "bugs",
+      "split": "test",
+      "id": "inat-photo-696335057",
+      "classes": [
+        "Cockroach"
+      ],
+      "source_group": "inat-observer-1345481",
+      "source_sha256": "6713e3084352de2c137db5bbe924d06cc3f4c8b01c4733f91e7024af81cd0cb1",
+      "image_sha256": "5bd4d020042ea1d005c3da5c77c6a20898f853bf658e815a28f7bf3baf148c64",
+      "label_sha256": "410d56817f0b08ba9dc1e5c04d915ad558fba808cf7b6f82a11b8c32574903cb",
+      "batch": "bugs-context"
+    },
+    {
+      "profile": "bugs",
+      "split": "valid",
+      "id": "inat-photo-665739413",
+      "classes": [
+        "Cockroach"
+      ],
+      "source_group": "inat-observer-3431361",
+      "source_sha256": "6c346f63fffcabd4b0bdcd7949d63eb6e756dfcfffd9b197fbf44f855dc104f9",
+      "image_sha256": "07cdb33c7c6cd189e90b6207be3ef6d67d530c9873ab421dc76c0ecb4785b1a6",
+      "label_sha256": "e51234190f023173d03e855e1f2de64d967de2bd0e6b6c395314edf55381392a",
+      "batch": "bugs-context"
+    },
+    {
+      "profile": "bugs",
+      "split": "test",
+      "id": "inat-photo-5998876",
+      "classes": [
+        "Cockroach"
+      ],
+      "source_group": "inat-observer-381878",
+      "source_sha256": "d904ca190bb192b24196c3efb020a2f48916c35cb375d1a7c512c5acfac1e71e",
+      "image_sha256": "ba8a04715fdb557c081a1e5f34750d3e7588a328e3535d0f8e0c97439ffdfc2c",
+      "label_sha256": "e37ded70eb29aae6b61f2403bbf842a4d5b41eda6a7cbf84b65bb7e8f5ee424d",
+      "batch": "bugs-context"
+    },
+    {
+      "profile": "bugs",
+      "split": "train",
+      "id": "inat-photo-751996309",
+      "classes": [
+        "Spider"
+      ],
+      "source_group": "inat-observer-3234199",
+      "source_sha256": "dea7ab42e4c960317cafb63560f874cfbac5919987e13005d32702f23cf0ce67",
+      "image_sha256": "dfd08c63a1da07ce579d40e00bd00f3eaa955d1a20fe581eb55079ecc4a7d7d0",
+      "label_sha256": "fca55d3e46b7a1c028a0c10de1a18198f244786dd50a9b0fdef72016cababccb",
+      "batch": "bugs-context"
+    },
+    {
+      "profile": "bugs",
+      "split": "train",
+      "id": "inat-photo-739316558",
+      "classes": [
+        "Spider"
+      ],
+      "source_group": "inat-observer-8048247",
+      "source_sha256": "b3032a54e21447b78d5c0413a21f1afd3d5ebc0ebd4b1dede99ca14172f2426e",
+      "image_sha256": "710a103390a8d323f1b2037ff93b7039f2ae6b1a54cc01da99249f064e85bbda",
+      "label_sha256": "72516285da706008dbbc474b8e627c6ade63650ccd78a6e492852e8c823d192f",
+      "batch": "bugs-context"
+    },
+    {
+      "profile": "bugs",
+      "split": "valid",
+      "id": "inat-photo-716303119",
+      "classes": [
+        "Spider"
+      ],
+      "source_group": "inat-observer-8710058",
+      "source_sha256": "7f919becdc3fd3113a431a0a184b52b266b00b8b0e5431c11154394c8eccd697",
+      "image_sha256": "659be0b8bb793af89ca5d210a4b1a56cca2ab706ed7bf3b31ac68a7f02e48a6b",
+      "label_sha256": "d15844cc69e4660a20d67ef4b98c9a368bf4a36bbb20e65c10be8a08215f0f82",
+      "batch": "bugs-context"
+    },
+    {
+      "profile": "bugs",
+      "split": "test",
+      "id": "inat-photo-713588154",
+      "classes": [
+        "Spider"
+      ],
+      "source_group": "inat-observer-4185605",
+      "source_sha256": "ff4d6f3b92fea91d4db8383572c335ee91d8f8fb27bccc854aaf51b15baf5b2b",
+      "image_sha256": "2fa3ecbf8d55352cb734b64ab0ea7cd95a1a956fb213e6046358adeb1a551bd2",
+      "label_sha256": "b9921f7a666486e1e88f6ee5c17f7444b970812ac6ec18d919e6577802536c32",
+      "batch": "bugs-context"
+    },
+    {
+      "profile": "bugs",
+      "split": "train",
+      "id": "inat-photo-705168814",
+      "classes": [
+        "Spider"
+      ],
+      "source_group": "inat-observer-8392498",
+      "source_sha256": "23fe5d71737398762e17f232d3fd7602c10d1c9af36d78fd3e24dbba796a6926",
+      "image_sha256": "4e4a0a2fc3659ece5fb6cbb68b3a5357e769245edf5a460db7f0ea89db225408",
+      "label_sha256": "325c671ee3518e9d68c85a97a7a13ab9e39032b4e7c336479b834fb04d041aa1",
+      "batch": "bugs-context"
+    },
+    {
+      "profile": "bugs",
+      "split": "valid",
+      "id": "inat-photo-700644731",
+      "classes": [
+        "Spider"
+      ],
+      "source_group": "inat-observer-7155144",
+      "source_sha256": "323c4c79f6f67460053fdfbeb920bbf91757d71af4211cf5e0c5894a3026e50f",
+      "image_sha256": "daf0bddcf7fd8f7a4fbcf9b4dc22de718c13c90039a23748f9ecdea534a3185b",
+      "label_sha256": "72c4cb4268d3c34b9d636e2950a890237ab658ffdc195746e0e241bf97f365a8",
+      "batch": "bugs-context"
+    },
+    {
+      "profile": "plant",
+      "split": "test",
+      "id": "e3bd466cff1d9796",
+      "classes": [
+        "PottedPlant"
+      ],
+      "source_group": "flickr:80565685@n00",
+      "source_sha256": "0296ee23923a886220f5d85b51a94bb01d799b8ff904e4780d5e216cf1d4ddd8",
+      "image_sha256": "0296ee23923a886220f5d85b51a94bb01d799b8ff904e4780d5e216cf1d4ddd8",
+      "label_sha256": "4262f611f13c10a94279e514bda0b8b777df94400a8b9db5141ae98d047d7e87",
+      "batch": "plant-group"
+    },
+    {
+      "profile": "plant",
+      "split": "train",
+      "id": "65c710abcc744696",
+      "classes": [
+        "PottedPlant"
+      ],
+      "source_group": "flickr:96810408@n07",
+      "source_sha256": "58311aabeebc59977b3a8193f7708366e4979b4a5a0095b6276e0bc899a71f4d",
+      "image_sha256": "58311aabeebc59977b3a8193f7708366e4979b4a5a0095b6276e0bc899a71f4d",
+      "label_sha256": "b6af7f0498966c60481a5bab3b6ce4d2a3b00631cefa6a225f6956b7629a00f2",
+      "batch": "plant-group"
+    },
+    {
+      "profile": "plant",
+      "split": "test",
+      "id": "845d0d2554ac5e8d",
+      "classes": [
+        "PottedPlant"
+      ],
+      "source_group": "flickr:tim_uk",
+      "source_sha256": "d954937189dd4143ed5d9ccda8681748941cfccc55e5efea787bc72a12923ba4",
+      "image_sha256": "d954937189dd4143ed5d9ccda8681748941cfccc55e5efea787bc72a12923ba4",
+      "label_sha256": "a396d60b8ef49ba743ef53f2fec9851aadbfa7ce7d98d74f9e1b0e79dfdc3bc0",
+      "batch": "plant-group"
+    },
+    {
+      "profile": "plant",
+      "split": "train",
+      "id": "e804773bc28294c5",
+      "classes": [
+        "PottedPlant"
+      ],
+      "source_group": "flickr:notahipster",
+      "source_sha256": "f46d64842a89e166725a14d4c9d94267813e929b1abe7e034dcf759c97549527",
+      "image_sha256": "f46d64842a89e166725a14d4c9d94267813e929b1abe7e034dcf759c97549527",
+      "label_sha256": "706f06296a9519df62c71eb9c081d6f1f371af85029ce857a02d1f6ad4e5d1cd",
+      "batch": "plant-group"
+    },
+    {
+      "profile": "plant",
+      "split": "train",
+      "id": "e78db8c474e6faf1",
+      "classes": [
+        "PottedPlant"
+      ],
+      "source_group": "flickr:18472724@n00",
+      "source_sha256": "fa9352ccbc6b9d9f9cf39852df545be0f0e557a968b4edbe2c713317d3a80853",
+      "image_sha256": "fa9352ccbc6b9d9f9cf39852df545be0f0e557a968b4edbe2c713317d3a80853",
+      "label_sha256": "f8fff2af43a328862ca6cd16795c1bae8e4d58e32b299fe0762f98993d96259f",
+      "batch": "plant-group"
+    },
+    {
+      "profile": "plant",
+      "split": "valid",
+      "id": "f6c96385814bff1b",
+      "classes": [
+        "PottedPlant"
+      ],
+      "source_group": "flickr:mpa",
+      "source_sha256": "b357e7f17134fea1ef600b721d7a34a610628d7300d73ab1c036cbd86212de2f",
+      "image_sha256": "b357e7f17134fea1ef600b721d7a34a610628d7300d73ab1c036cbd86212de2f",
+      "label_sha256": "df45c323eb9c1fddb94894dfa0a5b816c26533e81a1e6c1bead1db417a0b087b",
+      "batch": "plant-group"
+    },
+    {
+      "profile": "plant",
+      "split": "train",
+      "id": "cc687f4313e3fa71",
+      "classes": [
+        "PottedPlant"
+      ],
+      "source_group": "flickr:ares64",
+      "source_sha256": "a6bbcafb10d754a05e0706b37100a42cff9c1a0ff816e329215b29a9f5f9818d",
+      "image_sha256": "a6bbcafb10d754a05e0706b37100a42cff9c1a0ff816e329215b29a9f5f9818d",
+      "label_sha256": "cf2f410aa2e3b172703e47bd89800920bc29a9ee31c0e9aaabed107a7c4381e9",
+      "batch": "plant-group"
+    },
+    {
+      "profile": "plant",
+      "split": "valid",
+      "id": "eccb080e57b2aac5",
+      "classes": [
+        "PottedPlant"
+      ],
+      "source_group": "flickr:alpesdehauteprovence-tourisme",
+      "source_sha256": "176a555fd0c55c7908d2d495603800daeae5d6e0e98c87f79fcbd8ede3792859",
+      "image_sha256": "176a555fd0c55c7908d2d495603800daeae5d6e0e98c87f79fcbd8ede3792859",
+      "label_sha256": "4716cf5fd9586267e9a83f51ccd3aef0e3ecaa11b897ad4063ca65e3e67b8056",
+      "batch": "plant-group"
+    },
+    {
+      "profile": "plant",
+      "split": "valid",
+      "id": "coco-404484",
+      "classes": [
+        "PottedPlant"
+      ],
+      "source_group": "flickr:70278809@n00",
+      "source_sha256": "2bb53bad0d62a5c61dec1cc61a5fa1761bfc953aaaad16db9fd8ca9609e07a73",
+      "image_sha256": "2bb53bad0d62a5c61dec1cc61a5fa1761bfc953aaaad16db9fd8ca9609e07a73",
+      "label_sha256": "19bb3c99b50cacb084c589f49c5f3683ce4ea29d2dc49d6b969c3e72274532b8",
+      "batch": "plant-home"
+    },
+    {
+      "profile": "plant",
+      "split": "train",
+      "id": "wiki-85912518",
+      "classes": [
+        "PottedPlant"
+      ],
+      "source_group": "commons:bloodvalkyrie",
+      "source_sha256": "000d9a986b739c210049dde8c17d7c4a6e8ac0fbb8971bf0957cbfe20734a8a5",
+      "image_sha256": "000d9a986b739c210049dde8c17d7c4a6e8ac0fbb8971bf0957cbfe20734a8a5",
+      "label_sha256": "bb23dd04c7144642e75231776075f38861b749fadfe298c3d60bd1a8d47ac37b",
+      "batch": "plant-home"
+    },
+    {
+      "profile": "plant",
+      "split": "train",
+      "id": "wiki-109899304",
+      "classes": [
+        "PottedPlant",
+        "PottedPlant",
+        "PottedPlant",
+        "PottedPlant",
+        "PottedPlant"
+      ],
+      "source_group": "commons:the urban botanist images",
+      "source_sha256": "db0de7ad31a31c58e3323db1d3bab93c4082ea4e94eebdb66080435c75fa2685",
+      "image_sha256": "3737ed336a5ddd62ea5019fa4d55f5397dff0af45f4f9ab9983afb1d5e4ada78",
+      "label_sha256": "651065605c8bd39b04267cc0cd8b7eb270096f6366194917e072d84ee75c5f6d",
+      "batch": "plant-home"
+    },
+    {
+      "profile": "plant",
+      "split": "train",
+      "id": "wiki-124201755",
+      "classes": [
+        "PottedPlant"
+      ],
+      "source_group": "commons:steven walling",
+      "source_sha256": "1eec2d5265e58c098d668414d7b45985a91317f30691eb2661ceceaddabebab9",
+      "image_sha256": "1eec2d5265e58c098d668414d7b45985a91317f30691eb2661ceceaddabebab9",
+      "label_sha256": "380a69a2688310b5d70b4b18a3e0efbe47614fa2c5b1edb3b4cca803eca24e3a",
+      "batch": "plant-home"
+    },
+    {
+      "profile": "plant",
+      "split": "train",
+      "id": "wiki-148667846",
+      "classes": [
+        "PottedPlant"
+      ],
+      "source_group": "commons:slyronit",
+      "source_sha256": "4c3498d4e6ff39890ce3dc02a60af18dd856081c9ef3b29b17d00242d69ac280",
+      "image_sha256": "4c3498d4e6ff39890ce3dc02a60af18dd856081c9ef3b29b17d00242d69ac280",
+      "label_sha256": "5e55d74413e48b5a76b7e4e4734331b29f2a72b9c792714d96ade8ebea405dd5",
+      "batch": "plant-home"
+    },
+    {
+      "profile": "tree",
+      "split": "train",
+      "id": "geo-1292179",
+      "classes": [
+        "Tree"
+      ],
+      "source_group": "author-name:david lally",
+      "source_sha256": "b81cafcba5c461a2e47a79f08ea1308903e06a90578469ae1645a56393fbfb09",
+      "image_sha256": "b81cafcba5c461a2e47a79f08ea1308903e06a90578469ae1645a56393fbfb09",
+      "label_sha256": "f61e9a910e2456c203e29bc2128981a23539f2809d0a040186b1fc106abfdc53",
+      "batch": "tree-context"
+    },
+    {
+      "profile": "tree",
+      "split": "train",
+      "id": "geo-3091048",
+      "classes": [
+        "Tree"
+      ],
+      "source_group": "author-name:toby speight",
+      "source_sha256": "16840ca4061f565e9cedf67b1c77bd980b96e9d4cdab16ba456783607d3bdf80",
+      "image_sha256": "16840ca4061f565e9cedf67b1c77bd980b96e9d4cdab16ba456783607d3bdf80",
+      "label_sha256": "4288d255c6837f6e823a31137e529753d0ae7789a814fe9a18c85639cc1d2abd",
+      "batch": "tree-context"
+    },
+    {
+      "profile": "tree",
+      "split": "train",
+      "id": "geo-2713304",
+      "classes": [
+        "Tree"
+      ],
+      "source_group": "author-name:david p howard",
+      "source_sha256": "db91fb055db613646196ca7596a95df822162f4c8f62dccc01430d90dcc7dd27",
+      "image_sha256": "db91fb055db613646196ca7596a95df822162f4c8f62dccc01430d90dcc7dd27",
+      "label_sha256": "9f07bdce7d661f8512ff4c87fe262144390ca9cf5979d6d6a52a6722ef418e1f",
+      "batch": "tree-context"
+    },
+    {
+      "profile": "tree",
+      "split": "valid",
+      "id": "geo-3102594",
+      "classes": [
+        "Tree"
+      ],
+      "source_group": "author-name:christine johnstone",
+      "source_sha256": "af0656e65c65b730b134539940574196cd99b03c1f6cba698953ea0136771dd8",
+      "image_sha256": "af0656e65c65b730b134539940574196cd99b03c1f6cba698953ea0136771dd8",
+      "label_sha256": "93d1df37d5db6f16067b29a272bcecb257ff443e61085f44597b7dac2588513f",
+      "batch": "tree-context"
+    },
+    {
+      "profile": "tree",
+      "split": "train",
+      "id": "geo-5525733",
+      "classes": [
+        "Tree"
+      ],
+      "source_group": "author-name:jthomas",
+      "source_sha256": "a1a7a7801a4e3c93aad3419efae0b95f5b2f28b881bb640d70a0a4060d8da8e7",
+      "image_sha256": "a1a7a7801a4e3c93aad3419efae0b95f5b2f28b881bb640d70a0a4060d8da8e7",
+      "label_sha256": "2e5abf880dec073fb761a8a4ecd769fccd6871631e8b3b5c0e72c89d60a0bb6d",
+      "batch": "tree-context"
+    },
+    {
+      "profile": "tree",
+      "split": "test",
+      "id": "geo-6153245",
+      "classes": [
+        "Tree"
+      ],
+      "source_group": "author-name:brian deegan",
+      "source_sha256": "2a7cb334adb2f4386ae60f2fc5c26a599a9165d0d222cc1963599ade695e6557",
+      "image_sha256": "2a7cb334adb2f4386ae60f2fc5c26a599a9165d0d222cc1963599ade695e6557",
+      "label_sha256": "5075701c153e82a3e72f32d7994b3871b17f942857b15b2840d523d881ff13b6",
+      "batch": "tree-context"
+    },
+    {
+      "profile": "tree",
+      "split": "test",
+      "id": "geo-8232305",
+      "classes": [
+        "Tree"
+      ],
+      "source_group": "author-name:oscar taylor",
+      "source_sha256": "b8e1c28e317d0527ae18f241c4587cc7852997cda26743eac143c07a0876ece1",
+      "image_sha256": "b8e1c28e317d0527ae18f241c4587cc7852997cda26743eac143c07a0876ece1",
+      "label_sha256": "fa7230486247cc2c3eacc7f67cc42e98dd93afc85815a93cbb3013954d5e31d4",
+      "batch": "tree-context"
+    },
+    {
+      "profile": "tree",
+      "split": "train",
+      "id": "geo-7459383",
+      "classes": [
+        "Tree"
+      ],
+      "source_group": "author-name:jonathan thacker",
+      "source_sha256": "9a1afbe752af252c947b3bfea85e8fcd1a64d929ff5794e570b4e06ffe19ea0e",
+      "image_sha256": "9a1afbe752af252c947b3bfea85e8fcd1a64d929ff5794e570b4e06ffe19ea0e",
+      "label_sha256": "a5e5638f52abf75bb0390dec90b8d248953b46a8cbe694bfd75c91e4c4b1c460",
+      "batch": "willow-field"
+    },
+    {
+      "profile": "tree",
+      "split": "test",
+      "id": "geo-6708593",
+      "classes": [
+        "Tree"
+      ],
+      "source_group": "author-name:jaggery",
+      "source_sha256": "0d64f0a9f0142ff3f7f5bf2dc7308661aed5eb88db6f160d135b68abeecc9751",
+      "image_sha256": "0d64f0a9f0142ff3f7f5bf2dc7308661aed5eb88db6f160d135b68abeecc9751",
+      "label_sha256": "36892f6c8555dd98f5c7c891cb46567abeda503cbe31ceb8c2a1f8e7881084b2",
+      "batch": "willow-field"
+    },
+    {
+      "profile": "statue",
+      "split": "train",
+      "id": "geo-7189737",
+      "classes": [
+        "BronzeBeast"
+      ],
+      "source_group": "author-name:gerald england",
+      "source_sha256": "809cff856285ad1d75143034d9785ecc809e3f77b27dc020b8175b00ab9bb079",
+      "image_sha256": "809cff856285ad1d75143034d9785ecc809e3f77b27dc020b8175b00ab9bb079",
+      "label_sha256": "fcd7a1cc1c8610ce0918ee868b9ea13483944cbaca282c5de41d567b9508cecf",
+      "batch": "statue-outdoor"
+    },
+    {
+      "profile": "statue",
+      "split": "test",
+      "id": "geo-4315848",
+      "classes": [
+        "BronzeBeast"
+      ],
+      "source_group": "author-name:jonathan hutchins",
+      "source_sha256": "0c972988fc63272d4f6a1f4cb10fa652bdd767fb21859252b71d004cd6f253c1",
+      "image_sha256": "0c972988fc63272d4f6a1f4cb10fa652bdd767fb21859252b71d004cd6f253c1",
+      "label_sha256": "ecba6ba3480671f53b74b8ddc9fdeab2318415fb45f46d2dae58d1da8daec261",
+      "batch": "statue-outdoor"
+    },
+    {
+      "profile": "statue",
+      "split": "train",
+      "id": "geo-7924720",
+      "classes": [
+        "Statue"
+      ],
+      "source_group": "author-name:ian capper",
+      "source_sha256": "6a499ac87b0946a18561e2822749d85e9da0c66c318ad1a63364f84148191bd1",
+      "image_sha256": "6a499ac87b0946a18561e2822749d85e9da0c66c318ad1a63364f84148191bd1",
+      "label_sha256": "f8ae01fc5fe1d0e3a29d651f551f777dadb248adfad36a47dc9792c7cc59d030",
+      "batch": "statue-outdoor"
+    },
+    {
+      "profile": "statue",
+      "split": "valid",
+      "id": "geo-3047168",
+      "classes": [
+        "Statue"
+      ],
+      "source_group": "author-name:graham robson",
+      "source_sha256": "343d1229e2db20f9585825f95e15dc5ea9e6fbc440dd15651d9f7347c88d7621",
+      "image_sha256": "343d1229e2db20f9585825f95e15dc5ea9e6fbc440dd15651d9f7347c88d7621",
+      "label_sha256": "8da77ad632d752ef18dc286616d94ca9d7974670c8ed7fe5cf6da6e965e81fe4",
+      "batch": "statue-outdoor"
+    },
+    {
+      "profile": "statue",
+      "split": "test",
+      "id": "geo-7903164",
+      "classes": [
+        "Statue"
+      ],
+      "source_group": "author-name:stephen richards",
+      "source_sha256": "825a2e88e24e5555730d6c3a9efbd13c6d402600df3c2caf5a0ec8c09a3586be",
+      "image_sha256": "825a2e88e24e5555730d6c3a9efbd13c6d402600df3c2caf5a0ec8c09a3586be",
+      "label_sha256": "b88a062a169f38b710916f23e42e55320522a8cebe0875ce704e8a9f82d667e5",
+      "batch": "statue-outdoor"
+    },
+    {
+      "profile": "statue",
+      "split": "train",
+      "id": "geo-8393766",
+      "classes": [
+        "Statue"
+      ],
+      "source_group": "author-name:stephen craven",
+      "source_sha256": "03d0b0d399bcfd63dac69fefcccef69ab96f285fd535808964c94669c671b7f8",
+      "image_sha256": "03d0b0d399bcfd63dac69fefcccef69ab96f285fd535808964c94669c671b7f8",
+      "label_sha256": "9b05fc7825e0189ae22e4b36879e489c05c4277e4addd7195176089d5a899e95",
+      "batch": "statue-outdoor"
+    },
+    {
+      "profile": "statue",
+      "split": "train",
+      "id": "geo-8338992",
+      "classes": [
+        "Statue"
+      ],
+      "source_group": "author-name:stephen craven",
+      "source_sha256": "42acd2316662305e28691328d08c88c1acc8f096bafee498a69179ff921e89cc",
+      "image_sha256": "42acd2316662305e28691328d08c88c1acc8f096bafee498a69179ff921e89cc",
+      "label_sha256": "232c5fae619d657b438b086f89b388d3ca39456d671931b380461d8757b88df0",
+      "batch": "statue-outdoor"
+    },
+    {
+      "profile": "statue",
+      "split": "train",
+      "id": "geo-1762074",
+      "classes": [
+        "Statue"
+      ],
+      "source_group": "author-name:andrew curtis",
+      "source_sha256": "e1402d501c8c2d1fc649ddc36e34e0be300134ac3c14000abb7b859a53696a4c",
+      "image_sha256": "e1402d501c8c2d1fc649ddc36e34e0be300134ac3c14000abb7b859a53696a4c",
+      "label_sha256": "33bf1bbba6681ec2343b700a563b9ea4755fca2ff83bdcdf42d11ddd2a3c70e0",
+      "batch": "statue-outdoor"
+    },
+    {
+      "profile": "statue",
+      "split": "train",
+      "id": "geo-5164632",
+      "classes": [
+        "BronzeBeast"
+      ],
+      "source_group": "author-name:derek voller",
+      "source_sha256": "873d5ae910be96dabb7037d410e3ff39c7e947926aeb080d42427cb572d27503",
+      "image_sha256": "873d5ae910be96dabb7037d410e3ff39c7e947926aeb080d42427cb572d27503",
+      "label_sha256": "3cd4f33bb2b933ccac95f05fec4765d4b0f68dcac3a9a3c2061a75a967ca5a4c",
+      "batch": "statue-outdoor"
+    },
+    {
+      "profile": "statue",
+      "split": "valid",
+      "id": "geo-8018627",
+      "classes": [
+        "BronzeBeast"
+      ],
+      "source_group": "author-name:philip halling",
+      "source_sha256": "b4c1dd22e6915597643f171c4ec32e36340daea66f6fc29f0d6463b6b4bd3399",
+      "image_sha256": "b4c1dd22e6915597643f171c4ec32e36340daea66f6fc29f0d6463b6b4bd3399",
+      "label_sha256": "e34e4ccbe9481f618a9c4c4f39e4e3168161dd0e96072026d9e6a7a194ef02ea",
+      "batch": "statue-outdoor"
+    },
+    {
+      "profile": "statue",
+      "split": "train",
+      "id": "geo-814457",
+      "classes": [
+        "BronzeBeast"
+      ],
+      "source_group": "author-name:brian robert marshall",
+      "source_sha256": "ca7f52ef84f395850b32a3264016135e5d4ad2fc92e8c4e6d7a5fe00e9fab8ed",
+      "image_sha256": "ca7f52ef84f395850b32a3264016135e5d4ad2fc92e8c4e6d7a5fe00e9fab8ed",
+      "label_sha256": "3f053357b4118f9c7146ad6406389e3f8901fbbc7b7761c45eea58bb3856f4f4",
+      "batch": "statue-outdoor"
+    },
+    {
+      "profile": "statue",
+      "split": "train",
+      "id": "geo-3084637",
+      "classes": [
+        "BronzeBeast"
+      ],
+      "source_group": "author-name:jeremy bolwell",
+      "source_sha256": "d3d34188ddf44302d5d02eaaaa8b55a70ae4cad8e35a2c3785d44b3ed16c51ad",
+      "image_sha256": "d3d34188ddf44302d5d02eaaaa8b55a70ae4cad8e35a2c3785d44b3ed16c51ad",
+      "label_sha256": "4a156e87fcbef286849510199a6219886434ae7d0d445e3631733d6211b94e9c",
+      "batch": "statue-outdoor"
+    },
+    {
+      "profile": "statue",
+      "split": "train",
+      "id": "geo-1707178",
+      "classes": [
+        "BronzeBeast"
+      ],
+      "source_group": "author-name:robert lamb",
+      "source_sha256": "ed7222417dd94f67b3827468a0d47afdb6996d912c9dfb7f5544acf5002c8c59",
+      "image_sha256": "ed7222417dd94f67b3827468a0d47afdb6996d912c9dfb7f5544acf5002c8c59",
+      "label_sha256": "afee5870afe63108eb54a4dadcd051df409e9c573ee845695e01dc51327bced0",
+      "batch": "statue-outdoor"
+    },
+    {
+      "profile": "statue",
+      "split": "train",
+      "id": "geo-6023382",
+      "classes": [
+        "BronzeBeast"
+      ],
+      "source_group": "author-name:david dixon",
+      "source_sha256": "78d5905fe3eba57fd68ff5ac7eff36618ac858daa90b850d50f4b2c02a8e73da",
+      "image_sha256": "78d5905fe3eba57fd68ff5ac7eff36618ac858daa90b850d50f4b2c02a8e73da",
+      "label_sha256": "894a6b577ad10ddaa280e0749fac20027b88285ce46b0565cad90c0a829c52fe",
+      "batch": "statue-outdoor"
+    },
+    {
+      "profile": "statue",
+      "split": "test",
+      "id": "geo-1600280",
+      "classes": [
+        "BronzeBeast"
+      ],
+      "source_group": "author-name:anthony o'neil",
+      "source_sha256": "5fa86ff14cfa4b3a92669c76014d18336f220c556b297add7def4d3e0bca1fd0",
+      "image_sha256": "5fa86ff14cfa4b3a92669c76014d18336f220c556b297add7def4d3e0bca1fd0",
+      "label_sha256": "967906068b1528267f9e5badc211a4804eb27c04efc80a35aa2d0b631273ae4f",
+      "batch": "statue-outdoor"
+    }
+  ]
+}
