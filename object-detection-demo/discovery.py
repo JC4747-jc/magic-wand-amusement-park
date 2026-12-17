@@ -44,6 +44,8 @@ class DiscoveryPool:
             source['allowed'].update(p.get('allowed',p.get('aliases',{}).values()))
             source['validation'][scene]=p.get('validation','MAIN_BASELINE')
             source['confidence'][scene]=p.get('confidence')
+            if p.get('deduplicate_overlaps'):
+                source.setdefault('deduplicate_scenes',set()).add(scene)
             # Direct lighter tracking historically uses one box, discovery uses eight.
             # Preserve that distinction while allowing an explicit discovery budget.
             source['limits'][scene]=detection_limit(p.get('discovery_max_det',max(8,detection_limit(p.get('max_det',8)))))

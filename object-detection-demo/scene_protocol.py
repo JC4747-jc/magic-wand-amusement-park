@@ -30,6 +30,10 @@ def load_profile(name, config=None):
     if name not in profiles:
         raise ValueError('SCENE_NOT_CONFIGURED: ' + name)
     result = profiles[name]
+    if 'deduplicate_overlaps' in result:
+        enabled = result['deduplicate_overlaps']
+        if type(enabled) is not bool or (enabled and name not in ('bugs','statue')):
+            raise ValueError('Invalid overlap policy: ' + name)
     if not result.get('weights'):
         raise ValueError('SCENE_NOT_CONFIGURED: validated weights required for ' + name)
     confidence = result.get('confidence')
@@ -50,6 +54,22 @@ def iou(a, b):
     intersection = max(0, min(a['x2'], b['x2'])-max(a['x1'], b['x1'])) * max(0, min(a['y2'], b['y2'])-max(a['y1'], b['y1']))
     area = lambda x: max(0, x['x2']-x['x1'])*max(0, x['y2']-x['y1'])
     return intersection / max(1e-9, area(a)+area(b)-intersection)
+
+def suppress_overlaps(detections, labels):
+    """Only opt-in canonical labels. Greedy by score, preserving original output order."""
+    if not labels:
+        return detections
+    kept = {}
+    drop = set()
+    for index, d in sorted(enumerate(detections), key=lambda pair: -pair[1]['confidence']):
+        if d['class'] not in labels:
+            continue
+        group = kept.setdefault(d['class'], [])
+        if any(iou(d, other) > .5 for other in group):
+            drop.add(index)
+        else:
+            group.append(d)
+    return [d for i,d in enumerate(detections) if i not in drop]
 
 class InstanceTracker:
     def __init__(self, ttl=0.6):

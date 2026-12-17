@@ -8,7 +8,7 @@ import time
 
 from discovery import DiscoveryPool, detection_limit, inference_limit, filter_candidates
 from model_artifact import verify_artifact
-from scene_protocol import InstanceTracker, load_profile, native_class_filter
+from scene_protocol import InstanceTracker, load_profile, native_class_filter, suppress_overlaps
 
 
 # Park actors stop tracking after 0.65 s. Keep an overlapping detector ID
@@ -80,6 +80,8 @@ class SceneRouter:
                 provisional = dict(allowed=list(source['allowed']), aliases=source['aliases'], validation='DISCOVERY')
                 model, _, digest = self._model(source['path'], provisional)
                 profile = self.pool.profile(source, model.names)
+                dedup = {label for label, route in profile['routes'].items()
+                         if route in source.get('deduplicate_scenes', ())}
                 thresholds = {label: value if value is not None else self.config.conf for label, value in profile['class_confidence'].items()}
                 limit = detection_limit(profile['max_det'])
                 config = replace(self.config, conf=min(thresholds.values()), max_det=inference_limit(thresholds, limit))
@@ -88,6 +90,7 @@ class SceneRouter:
                 path = source['path']
             else:
                 profile = load_profile(scene, self.config_path)
+                dedup = set(profile['allowed']) if profile.get('deduplicate_overlaps') else set()
                 path = (self.base / profile['weights']).resolve()
                 model, profile, digest = self._model(path, profile)
                 config = replace(self.config, conf=profile.get('confidence', self.config.conf), max_det=detection_limit(profile.get('max_det', 8)))
@@ -104,6 +107,7 @@ class SceneRouter:
                     continue
                 detection.update({'class': label, 'class_name': label, 'bbox': [detection[k] for k in ('x1', 'y1', 'x2', 'y2')]})
                 detections.append(detection)
+            detections = suppress_overlaps(detections, dedup)
             if scene == 'discovery':
                 detections = filter_candidates(detections, thresholds, limit)
             detections = tracker.assign(detections, frame.frame_id, time.monotonic())
