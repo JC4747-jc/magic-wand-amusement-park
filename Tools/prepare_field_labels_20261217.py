@@ -76,7 +76,8 @@ def decode(labels, row, profile, size):
     return classes
 
 
-def audit(include_willow=False, joint_review=False, include_vase=False, plant_test=False, lighter=False, desk=False, places=False, room=False, context=False, pet=False, outdoor=False, plant_background=False, room_more=False, figures=False, beasts=False, room_test=False, pet_mixed=False):
+def audit(include_willow=False, joint_review=False, include_vase=False, plant_test=False, lighter=False, desk=False, places=False, room=False, context=False, pet=False, outdoor=False, plant_background=False, room_more=False, figures=False, beasts=False, room_test=False, pet_mixed=False, pet_holdout=False):
+    pet_mixed = pet_mixed or pet_holdout
     room_test = room_test or pet_mixed
     beasts = beasts or room_test
     figures = figures or beasts
@@ -164,6 +165,10 @@ def audit(include_willow=False, joint_review=False, include_vase=False, plant_te
         batches['pet-mixed'] = ('pet', 'pet-mixed.zip',
             'f486d05aa47ddc3cfb534847da95fb02ea20b3a577840d830a79680fa7772a9f')
         parent, expected = '1e06e81c368d6615053df66063c6f084350c4fe5', (264,3,568)
+    if pet_holdout:
+        batches['pet-holdout'] = ('pet', 'pet-holdout.zip',
+            '8c51505929d06e7184afa59c899ecc5af81c0106a7e5bc8fc612e479ab628822')
+        parent, expected = '37fab0a8ac180d0737697b1181e940b9abeb3031', (280,3,571)
     inputs, pairs, files, raw, held, pixels, hashes, repeats = {}, {}, {}, {}, {}, {}, {}, []
     groups = defaultdict(set)
     padded_matches = []
@@ -221,6 +226,9 @@ def audit(include_willow=False, joint_review=False, include_vase=False, plant_te
                 if batch == 'pet-mixed':
                     require(r['source_group'] not in groups and split == 'train'
                             and r['boxes_xyxy'] and set(r['box_classes']).intersection(('Cat','Dog')) and r['review'], key)
+                if batch == 'pet-holdout':
+                    require(r['source_group'] not in groups and split in ('valid','test')
+                            and r['boxes_xyxy'] and set(r['box_classes']) == set(NAMES['pet']) and r['review'], key)
                 if batch == 'statue-places':
                     require(split in ('valid','test') and r['source_group'] not in groups, key)
                 if batch == 'plant-solo':
@@ -331,9 +339,10 @@ def main():
     parser.add_argument('--beasts', action='store_true', help='Include additional bronze animal annotations')
     parser.add_argument('--room-test', action='store_true', help='Include additional held-out couch and dining table annotations')
     parser.add_argument('--pet-mixed', action='store_true', help='Include additional training cat and dog annotations')
+    parser.add_argument('--pet-holdout', action='store_true', help='Include additional held-out mixed cat and dog annotations')
     parser.add_argument('--outdoor', action='store_true', help='Include seventeen batches and outdoor negatives for tree and statue')
     args = parser.parse_args()
-    result, files = audit(args.include_willow, args.joint_review, args.include_vase, args.plant_test, args.lighter, args.desk, args.places, args.room, args.context, args.pet, args.outdoor, args.plant_background, args.room_more, args.figures, args.beasts, args.room_test, args.pet_mixed)
+    result, files = audit(args.include_willow, args.joint_review, args.include_vase, args.plant_test, args.lighter, args.desk, args.places, args.room, args.context, args.pet, args.outdoor, args.plant_background, args.room_more, args.figures, args.beasts, args.room_test, args.pet_mixed, args.pet_holdout)
     index = (json.dumps(result, indent=2, ensure_ascii=False)+'\n').encode()
     print(json.dumps({k:v for k,v in result.items() if k not in ('records','inputs')}))
     print('index SHA256', digest(index))
