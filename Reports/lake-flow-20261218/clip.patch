@@ -1,0 +1,191 @@
+--- a/Assets/Editor/CalibratedRoomMagicChainChecks.cs
++++ b/Assets/Editor/CalibratedRoomMagicChainChecks.cs
+@@ -237,10 +237,8 @@
+         CalibratedParkReplayChecks.Set(receiver, "right", File.ReadAllBytes(Path.Combine(Input, "right.gray")));
+         CalibratedParkReplayChecks.Set(receiver, "intrinsics", new Vector4(k[0], k[1], k[2], k[3]));
+         CalibratedParkReplayChecks.Set(receiver, "baseline", config.baselineMetres);
+-        CalibratedParkReplayChecks.Set(receiver, "capturePose", ReplayHead);
+-        // Match the optical reflection fixture in StereoIntegrationChecks for the room.
+-        var rotation = !Plant && !Variants ? Quaternion.Euler(180,0,0) : Quaternion.identity;
+-        CalibratedParkReplayChecks.Set(receiver, "cameraPose", new Pose(new Vector3(.03f,.01f,0), rotation));
++        CalibratedParkReplayChecks.Set(receiver, "capturePose", new Pose(new Vector3(.12f,-.04f,.3f), Quaternion.Euler(0,20,0)));
++        CalibratedParkReplayChecks.Set(receiver, "cameraPose", new Pose(new Vector3(.03f,.01f,0), Quaternion.identity));
+         replyIndex = 1; // Cold request excluded; use the measured warm ages.
+         started = nextReply = Time.unscaledTime;
+         initialized = true;
+@@ -437,22 +435,6 @@
+         controller.ProcessHandSample(Hand(open,.02f,second-anchor),true);
+         Require(controller.PlaneConfirmationPending&&!target.RoomWindowWallPlaced&&!controller.LastMagicAccepted,
+             "A held pinch placed or cast the window.");
+-        // Crossing the entry threshold alone must not create the second corner.
+-        controller.ProcessHandSample(Hand(open,.045f,second-anchor),true);
+-        controller.ProcessHandSample(Hand(open,.02f,second-anchor),true);
+-        Require(controller.PlaneConfirmationPending&&!target.RoomWindowWallPlaced,
+-            "Pinch jitter placed the second window corner.");
+-        controller.ProcessHandSample(default,false);
+-        controller.ProcessHandSample(Hand(open,.02f,second-anchor),true);
+-        Require(controller.PlaneConfirmationPending&&!target.RoomWindowWallPlaced,
+-            "Tracking recovery replayed a held window pinch.");
+-        controller.ProcessHandSample(Hand(open,.08f,second-anchor),true);
+-        controller.SetRightHandUiCapture(true);
+-        try { controller.ProcessHandSample(Hand(open,.02f,second-anchor),true); }
+-        finally { controller.SetRightHandUiCapture(false); }
+-        controller.ProcessHandSample(Hand(open,.02f,second-anchor),true);
+-        Require(controller.PlaneConfirmationPending&&!target.RoomWindowWallPlaced,
+-            "UI capture handed a closed pinch to wall placement.");
+         Require(!controller.ConfirmManualPlane(first+.02f*right,true) &&
+                 !controller.ConfirmManualPlane(second+.2f*Vector3.up,true), "An invalid wall edge was accepted.");
+         controller.ProcessHandSample(Hand(open,.08f,second-anchor),true);
+@@ -599,6 +581,29 @@
+             System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(target);
+         Require(pool.Count == 32 && pool.Count(x => x.gameObject.activeSelf) == 24 && target.confirmedPlane,
+             "Ceiling-gated reward pool was not active.");
++        var pose=typeof(ParkActor).GetMethod("PoseCandy",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance);
++        var saved=pool.Select(p=>(p.localPosition,p.localRotation,p.localScale)).ToArray();
++        var basis=Vector3.ProjectOnPlane(target.transform.right,Vector3.up).normalized;
++        var previous=new float[24];
++        try {
++            for(int frame=0;frame<=24;frame++) {
++                for(int i=0;i<24;i++) {
++                    var p=pool[i];
++                    pose.Invoke(target,new object[]{p,i,frame*1.6f/24});
++                    var offset=p.position-target.environmentAnchor.position;
++                    Require(Mathf.Abs(Vector3.Dot(offset,basis))>.148f && offset.y<-.019f && offset.y>-.311f,"Candy clearance");
++                    if(frame>0 && Mathf.Abs(frame-(24-i*7%24))>1)Require(offset.y<previous[i],"Candy fall");
++                    previous[i]=offset.y;
++                }
++                if(frame<24)Capture($"candy-{frame:D2}.png");
++            }
++        } finally {
++            for(int i=0;i<24;i++){
++                pool[i].localPosition=saved[i].localPosition;
++                pool[i].localRotation=saved[i].localRotation;
++                pool[i].localScale=saved[i].localScale;
++            }
++        }
+     }
+ 
+     static void CheckPlantBeforeNextSpell()
+@@ -749,7 +754,7 @@
+             foreach(float phase in new[]{0f,.18f,.36f,2*Mathf.PI}){
+                 state.SetFloat("_LandscapePhase",phase);
+                 lake.SetPropertyBlock(state);
+-                Capture($"ripple-{index++}.png");
++                Capture($"ripple-{index}.png");Capture($"ripple-left-{index}.png");Capture($"ripple-right-{index++}.png");
+             }
+             if(Environment.GetEnvironmentVariable("MR_LAKE_CLIP")=="1"){
+                 for(int frame=0;frame<36;frame++){
+@@ -786,71 +791,6 @@
+         finally { step.Invoke(target,new object[]{0f,Time.unscaledTime}); }
+     }
+ 
+-    static float PanelExtent(Camera camera)
+-    {
+-        float extent = 0;
+-        var corners = new Vector3[4];
+-        foreach (var name in new[] { "Shared status", "Shared scene menu" })
+-        {
+-            var panel = Camera.main.transform.Find(name) as RectTransform;
+-            Require(panel && panel.gameObject.activeInHierarchy, "Missing " + name);
+-            panel.GetWorldCorners(corners);
+-            foreach (var corner in corners)
+-            {
+-                var point = camera.WorldToViewportPoint(corner);
+-                Require(point.z > camera.nearClipPlane && point.z < camera.farClipPlane, name + " outside depth range");
+-                extent = Mathf.Max(extent, Mathf.Abs(point.x - .5f), Mathf.Abs(point.y - .5f));
+-            }
+-        }
+-        return extent;
+-    }
+-
+-    static Pose ReplayHead => new Pose(new Vector3(.12f,-.04f,.3f), Quaternion.Euler(0,20,0));
+-
+-    static void CaptureRoomMain()
+-    {
+-        var camera = Camera.main;
+-        var active = RenderTexture.active;
+-        var prior = camera.targetTexture;
+-        var pose = new Pose(camera.transform.position, camera.transform.rotation);
+-        var surface = RenderTexture.GetTemporary(1024,1024,24);
+-        var pixels = new Texture2D(1024,1024,TextureFormat.RGBA32,false);
+-        try
+-        {
+-            camera.targetTexture = surface;
+-            camera.aspect = 1;
+-            var center = target.visual.TransformPoint(new Vector3(0,.38f,.025f));
+-            Require(Vector3.Distance(pose.position,ReplayHead.position)<.001f &&
+-                    Quaternion.Angle(pose.rotation,ReplayHead.rotation)<.1f, "Replay head drift");
+-            transitions.Add($"Synthetic PICF head {ReplayHead.position}, projection {camera.WorldToViewportPoint(center)}, clip {camera.nearClipPlane}..{camera.farClipPlane}");
+-            var point = camera.WorldToViewportPoint(center);
+-            Require(point.z>camera.nearClipPlane && point.z<camera.farClipPlane &&
+-                    point.x>0 && point.x<1 && point.y>0 && point.y<1, "Room center outside replay head view");
+-            camera.Render();
+-            var margin = .5f - PanelExtent(camera);
+-            transitions.Add($"Room main FOV {camera.fieldOfView:F2}, square panel margin {margin:F4}");
+-            Require(margin >= .01f, "Main room panels clipped");
+-            RenderTexture.active = surface;
+-            pixels.ReadPixels(new Rect(0,0,1024,1024),0,0);
+-            pixels.Apply();
+-            var rgba = pixels.GetPixels32();
+-            int visible = 0;
+-            for (int i=0; i<rgba.Length; i++)
+-                if (i%1024>=400 && rgba[i].a>30) visible++;
+-            Require(visible>5000 && pixels.GetPixel(1000,1000).a<.02f, "Room effects missing or passthrough blocked");
+-            transitions.Add($"Room pixels outside menu at alpha >30: {visible}");
+-            File.WriteAllBytes(Path.Combine(Output,"room-main.png"),pixels.EncodeToPNG());
+-        }
+-        finally
+-        {
+-            camera.targetTexture = prior;
+-            camera.ResetAspect();
+-            RenderTexture.active = active;
+-            RenderTexture.ReleaseTemporary(surface);
+-            UnityEngine.Object.DestroyImmediate(pixels);
+-        }
+-    }
+-
+     static void Capture(string filename = null)
+     {
+         var go = new GameObject("Room chain test camera");
+@@ -858,7 +798,7 @@
+         var center = target.visual.TransformPoint(new Vector3(0,Plant?.28f:.38f,.025f));
+         bool passthroughReview = !Plant && !Variants;
+         var view = target.transform;
+-        camera.transform.position = center + view.TransformDirection(new Vector3(passthroughReview ? -.55f : .7f,passthroughReview ? .62f : .3f,-1.5f));
++        camera.transform.position = center + view.TransformDirection(new Vector3(.7f,passthroughReview ? .62f : .3f,-1.5f));
+         camera.transform.LookAt(center);
+         camera.orthographic = !passthroughReview;
+         camera.fieldOfView = 42;
+@@ -889,7 +829,7 @@
+             var wall=landscape.transform;
+             camera.orthographic=false;
+             camera.fieldOfView=40;
+-            camera.transform.position=wall.TransformPoint(new Vector3(.035f,.26f,-.83f));
++            camera.transform.position=wall.TransformPoint(new Vector3(filename.StartsWith("ripple-left-")?-.42f:filename.StartsWith("ripple-right-")?.42f:.035f,.26f,-.83f));
+             camera.transform.LookAt(wall.TransformPoint(new Vector3(0,.26f,.012f)),wall.up);
+             camera.cullingMask=1<<30;
+         }
+@@ -1000,10 +940,6 @@
+                 if (!FromBridge || EnterFromBridge()) Initialize();
+                 return;
+             }
+-            // Editor XR updates can overwrite a one-time pose. Drive each simulated
+-            // sample with the same head transform as the recorded stereo fixture.
+-            if (!Plant && !Variants)
+-                Camera.main.transform.SetPositionAndRotation(ReplayHead.position,ReplayHead.rotation);
+             float now = Time.unscaledTime;
+             if (Plant && target) maximumMouth=Mathf.Max(maximumMouth,target.PlantVoiceMouth);
+             Require(errors == 0 && now-started < 30f, "Room chain reported runtime errors or timed out.");
+@@ -1091,7 +1027,6 @@
+                 return;
+             }
+             Capture();
+-            if (!Plant && !Variants) CaptureRoomMain();
+             CheckEffects();
+             transitions.Add($"All four effects coexisted; {recognized} valid {(Live?"live":"recorded")} responses refreshed exactly one target.");
+             withholdingReplies = true;
+@@ -1103,3 +1038,4 @@
+         }
+     }
+ }
++

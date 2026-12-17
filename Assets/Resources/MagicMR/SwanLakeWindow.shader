@@ -23,7 +23,7 @@ Shader "MagicMR/SwanLakeWindow"
                 float _Opening, _LandscapePhase;
             CBUFFER_END
             struct Attr {float4 vertex:POSITION; float2 uv:TEXCOORD0; UNITY_VERTEX_INPUT_INSTANCE_ID};
-            struct Vary {float4 pos:SV_POSITION; float2 uv:TEXCOORD0; half2 wave:TEXCOORD1; UNITY_VERTEX_OUTPUT_STEREO};
+            struct Vary {float4 pos:SV_POSITION; float2 uv:TEXCOORD0; half4 wave:TEXCOORD1; UNITY_VERTEX_OUTPUT_STEREO};
             float Wake(float2 uv,float2 center,float scale){
                 float r=length((uv-center)*float2(1,4.8))*scale;
                 return sin(46*r-13*_LandscapePhase)*saturate(1-r*1.8);
@@ -43,7 +43,15 @@ Shader "MagicMR/SwanLakeWindow"
                 sincos(angles,height,slope);
                 float wake=Wake(uv,float2(.66,.41),1)+Wake(uv,float2(.24,.48),1.65);
                 v.vertex.z+=water*(dot(height,float2(.00095,.00048))+.00038*wake);
-                o.wave=half2(water*(dot(slope,float2(.55,.45))+.45*wake),water);
+                // Shift reflected detail with the local slope. Broader ripples
+                // in the foreground, shorter distortions at the far waterline.
+                // The unshifted UV still owns the opening and particle edge.
+                float depth=1-smoothstep(.08,.49,uv.y);
+                float2 bank=min(uv,1-uv);
+                float flow=water*(.32+.68*depth)*smoothstep(.035,.12,min(bank.x,bank.y));
+                float2 bend=float2(dot(slope,float2(.005,-.003))+.002*wake,
+                                   dot(height,float2(.0014,.00075))+.00055*wake);
+                o.wave=half4(water*(dot(slope,float2(.55,.45))+.45*wake),water,flow*bend);
                 o.pos=TransformObjectToHClip(v.vertex.xyz); o.uv=uv; return o;
             }
             float Hash(float2 p){
@@ -60,7 +68,7 @@ Shader "MagicMR/SwanLakeWindow"
                 float scallop=.021*sin(uv.y*92+uv.x*45)+.012*sin(uv.x*119-uv.y*59);
                 float coverage=_Opening*(.98+scallop)-edge-.055*grain;
                 clip(coverage);
-                half3 color=SAMPLE_TEXTURE2D(_BaseMap,sampler_BaseMap,uv).rgb;
+                half3 color=SAMPLE_TEXTURE2D(_BaseMap,sampler_BaseMap,uv+i.wave.zw).rgb;
                 half crest=smoothstep(.52,1.12,i.wave.x);
                 color*=1+.16*i.wave.x;
                 color+=half3(.09,.17,.23)*crest*crest*i.wave.y;
