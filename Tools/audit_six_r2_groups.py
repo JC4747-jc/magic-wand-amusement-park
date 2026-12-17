@@ -27,7 +27,7 @@ def tokens(row,meta):
         if a.startswith('page:'):result.add('url:'+norm(a[5:]))
     return result
 
-def audit():
+def audit(*, include_index=False):
     pins={}
     def read(p):
         b=p.read_bytes()
@@ -106,6 +106,9 @@ def audit():
             distances[v]+=1
             if v<=7:near.append([ka,kb,v])
     require(len(ph['train'])==554 and len(ph['valid'])==96,'split')
+    if include_index:
+        require(not hits,'existing source conflicts')
+        return groups,ph
     return dict(archive=dev,pins=pins,counts=dict(train=554,valid=96,test_metadata=90,legacy_metadata=94),
                 group_hits=hits,similar=near,histogram=dict(distances),comparisons=sum(distances.values()),
                 independent_review=False,training_approved=False)
