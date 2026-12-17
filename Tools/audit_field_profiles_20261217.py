@@ -13,8 +13,8 @@ CASES = {
 }
 
 
-def check():
-    index, files = audit(outdoor=True)
+def check(plant_background=False):
+    index, files = audit(outdoor=True, plant_background=plant_background)
     ref = index['parent']
     inputs = {}
 
@@ -62,5 +62,8 @@ def check():
 
 
 if __name__ == '__main__':
-    print(json.dumps(check(), indent=2, sort_keys=True))
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--plant-background', action='store_true')
+    print(json.dumps(check(parser.parse_args().plant_background), indent=2, sort_keys=True))
 
