@@ -59,12 +59,18 @@ def decode(labels, row, profile, size):
     return classes
 
 
-def audit():
+def audit(include_willow=False):
+    batches = dict(BATCHES)
+    parent, expected = PARENT, (65,3,162)
+    if include_willow:
+        batches['willow-valid'] = ('tree', 'willow-valid.zip',
+            '38e4fe0ad15973d2359c8b22536f96e69bd0e50249eae0853e8424f2a43f38d9')
+        parent, expected = '6acd23227677fa93a37c4eb266209161e9fcf7a7', (69,3,189)
     inputs, pairs, files, raw, held, pixels, hashes, repeats = {}, {}, {}, {}, {}, {}, {}, []
     groups = defaultdict(set)
     padded_matches = []
     closest = (65, '', '')
-    for batch, (profile, archive, pin) in BATCHES.items():
+    for batch, (profile, archive, pin) in batches.items():
         stem = batch + '-20261217'
         meta = Path('TrainingData') / (stem+'.json')
         path = Path('Reports') / stem / archive
@@ -134,7 +140,7 @@ def audit():
     require(not mixed, mixed)
     require(not (held.keys() & (raw.keys() | {r['image_sha256'] for r in pairs.values()})), 'HOLD conflict')
     require(closest[0]>5, closest)
-    require((len(pairs),len(repeats),len(held))==(65,3,162), 'unexpected totals')
+    require((len(pairs),len(repeats),len(held))==expected, 'unexpected totals')
     counts = {}
     for profile in NAMES:
         counts[profile] = {}
@@ -143,7 +149,7 @@ def audit():
             require(rows, (profile, split))
             counts[profile][split] = dict(images=len(rows), backgrounds=sum(not r['classes'] for r in rows),
                                           boxes=Counter(c for r in rows for c in r['classes']))
-    return dict(parent=PARENT, inputs=inputs, counts=counts, omitted_repeats=repeats,
+    return dict(parent=parent, inputs=inputs, counts=counts, omitted_repeats=repeats,
                 held=len(held), source_groups=len(groups), mixed_groups=mixed, nearest_content_dhash=closest,
                 full_frame_matches=padded_matches,
                 training_approved=False, records=list(pairs.values())), files
@@ -152,20 +158,33 @@ def audit():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, help='New, empty-location output directory')
+    parser.add_argument('--include-willow', action='store_true', help='Include the eighth validation batch')
+    parser.add_argument('--portable', type=Path, help='Create a new portable ZIP with relative paths')
     args = parser.parse_args()
-    result, files = audit()
+    result, files = audit(args.include_willow)
     index = (json.dumps(result, indent=2, ensure_ascii=False)+'\n').encode()
     print(json.dumps({k:v for k,v in result.items() if k not in ('records','inputs')}))
     print('index SHA256', digest(index))
+    files['index.json'] = index
+    for profile, classes in NAMES.items():
+        config = 'train: train/images\nval: valid/images\ntest: test/images\nnames: '+json.dumps(classes)+'\n'
+        files[f'{profile}/data.yaml'] = config.encode()
+    if args.portable:
+        with zipfile.ZipFile(args.portable,'x') as z:
+            for name, payload in sorted(files.items()):
+                z.writestr(zipfile.ZipInfo(name),payload)
+        with zipfile.ZipFile(args.portable) as z:
+            require(len(z.namelist())==len(files) and z.testzip() is None, args.portable)
+            for name,payload in files.items():
+                require(z.read(name)==payload,name)
+        print('ZIP SHA256',digest(args.portable.read_bytes()))
     if args.out is None:
         return
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
-    files['index.json'] = index
-    for profile, classes in NAMES.items():
-        yaml = ('path: '+json.dumps((out/profile).as_posix(),ensure_ascii=False)
-                +'\ntrain: train/images\nval: valid/images\ntest: test/images\nnames: '+json.dumps(classes)+'\n')
-        files[f'{profile}/data.yaml'] = yaml.encode()
+    for profile in NAMES:
+        header = 'path: '+json.dumps((out/profile).as_posix(),ensure_ascii=False)+'\n'
+        files[f'{profile}/data.yaml'] = header.encode()+files[f'{profile}/data.yaml']
     for name, payload in files.items():
         target = out/name
         target.parent.mkdir(exist_ok=True, parents=True)
