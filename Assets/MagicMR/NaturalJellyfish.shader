@@ -35,11 +35,19 @@ Shader "MagicMR/NaturalJellyfish"
                 float along=input.anatomy.y,role=input.anatomy.x;
                 if(role>0.5&&role<2.5)
                 {
-                    float amplitude=role<1.5?.0035:.015;
-                    // Phase wraps at 2*pi: integer temporal frequencies keep
-                    // both position and velocity continuous at that boundary.
-                    p.x+=sin(_Phase+input.uv.x*6.283185+along*2.5)*amplitude*along*along*_Motion;
-                    p.z+=cos(_Phase+input.uv.x*6.283185-along*1.8)*amplitude*.8*along*along*_Motion;
+                    // Transport a bend down each arm. Keep every cross-section
+                    // together and leave the attachment on the pulsing bell.
+                    bool arm=role>1.5;
+                    float angle=arm?floor(input.uv.x*4)*1.5707963+.35:input.uv.x*6.2831853;
+                    float2 radial=float2(cos(angle),sin(angle));
+                    float wave=_Phase-along*(arm?4.6:2.0);
+                    float envelope=along*along*_Motion;
+                    float spread=sin(wave+.35* sin(angle))*(arm?.018:.004);
+                    float curl=sin(2*wave+angle)*(arm?.006:.0015);
+                    p.xz+=envelope*(radial*spread+float2(-radial.y,radial.x)*curl);
+                    // Scale only the root height. Avoid stretching the entire
+                    // trailing membrane by 20 percent over a stroke.
+                    if(arm)p.y-=pulse*.10*(input.positionOS.y+.008);
                 }
                 output.positionWS=TransformObjectToWorld(p);output.positionCS=TransformWorldToHClip(output.positionWS);
                 output.normalWS=TransformObjectToWorldNormal(input.normalOS);output.colour=input.colour;output.uv=input.uv;output.role=role;return output;
@@ -77,8 +85,13 @@ Shader "MagicMR/NaturalJellyfish"
                 {
                     // A soft folded membrane, without high-frequency alpha
                     // patterns that reveal triangles as a wire-like lattice.
-                    alpha=input.colour.a*.55*saturate(_Opacity);
-                    colour=input.colour.rgb*_BaseColor.rgb*(.55+diffuse*.08)+glow*(.28+.55*pulse);
+                    float across=frac(input.uv.x*4)*25-1;
+                    half edge=smoothstep(.52,1,abs(across));
+                    half fold=.5+.5*sin(input.uv.y*45+across*2.4+2.4);
+                    half crest=pulse*pulse;
+                    alpha=input.colour.a*(.36+.23*fold+.15*edge)*saturate(_Opacity);
+                    colour=input.colour.rgb*_BaseColor.rgb*(.42+diffuse*.12+fold*.14)
+                           +glow*(.25+.5*crest+edge*(.32+.38*crest));
                 }
                 if(input.role>2.5)colour+=glow*(.46+.65*pulse);
                 return half4(colour*alpha,alpha);
