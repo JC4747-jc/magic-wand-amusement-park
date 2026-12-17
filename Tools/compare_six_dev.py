@@ -60,6 +60,19 @@ def main():
         fits = ROOT/'Reports/dev-audit-20261218/fits.json'
         assert digest(fits)=='1c3f98755b9f9951cb1648aeec4181a825b090bd98b68b7ebc6e12730f104aea'
         sources = json.loads(fits.read_bytes())['fits']
+        if args.run_id.startswith('six-win-compare-transfer-'):
+            profile = args.run_id.split('-')[4]
+            original = sources[profile]
+            train_id = profile+'-win-transfer-20261218'
+            checkpoint = workspace.parent/train_id/'report.json'
+            fit = json.loads(checkpoint.read_bytes())
+            assert fit['run_id']==train_id and fit['experiment']==profile
+            assert fit['runner']==digest(ROOT/'Tools/train_six_transfer.py')
+            assert fit['status']=='CANDIDATE_TRAINED_DEVELOPMENT_ONLY' and not fit['accepted_for_deployment']
+            assert all(fit[k]==original[k] for k in ('names','source','dev','splits','policy'))
+            assert fit['options']['imgsz']==640 and len(fit['metrics'])==20
+            report['transfer_fit']=digest(checkpoint)
+            sources = {profile:fit}
         report.update(profiles={},settings=vars(cfg),source=digest(fits),gpu=torch.cuda.get_device_name(),
             inputs={p.name:digest(p) for p in [prod,Path(__file__).with_name('score_six_boxes.py'),
                 *[service/(m+'.py') for m in ('tcp_server','detector_config','scene_protocol','scene_router','discovery','model_artifact')]]})
@@ -115,7 +128,7 @@ def main():
                 guard.check(force=True)
             if profiles[profile]['weights']:
                 assert {k:v['image'] for k,v in entry['baseline']['frames'].items()}=={k:v['image'] for k,v in entry['candidate']['frames'].items()}
-        assert len(report['profiles'])==6
+        assert len(report['profiles'])==(1 if 'transfer_fit' in report else 6)
         report.update(status='COMPARED_DEVELOPMENT_ONLY',samples=list(guard.samples))
     finally:
         (workspace/'report.json').write_text(json.dumps(report,indent=2),encoding='utf8')
