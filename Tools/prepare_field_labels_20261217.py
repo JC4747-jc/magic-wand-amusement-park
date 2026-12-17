@@ -48,6 +48,11 @@ def decode(labels, row, profile, size):
     require(len(lines) == len(expected), row.get('image_id', row.get('key')))
     if profile == 'room':
         require(len(row['box_classes']) == len(lines), row['image_id'])
+        if not lines:
+            # Empty labels are negatives only for the four furniture classes.
+            require(row.get('absent_classes') == NAMES['room'] and not labels, row['image_id'])
+        else:
+            require('absent_classes' not in row, row['image_id'])
     classes = []
     for line, box in zip(lines, expected):
         idx, *fields = line.split()
@@ -62,7 +67,8 @@ def decode(labels, row, profile, size):
     return classes
 
 
-def audit(include_willow=False, joint_review=False, include_vase=False, plant_test=False, lighter=False, desk=False, places=False, room=False):
+def audit(include_willow=False, joint_review=False, include_vase=False, plant_test=False, lighter=False, desk=False, places=False, room=False, context=False):
+    room = room or context
     places = places or room
     desk = desk or places
     lighter = lighter or desk
@@ -103,6 +109,10 @@ def audit(include_willow=False, joint_review=False, include_vase=False, plant_te
         batches['room-places'] = ('room', 'room-places.zip',
             '8a5000dd7eb67ed2dccb53602feea5146afbafa7b68722eef1afb7a4c072e7ae')
         parent, expected = '8d591d575a1fbcfca67d7f8325f43e06a45a9f64', (132,3,364)
+    if context:
+        batches['room-context'] = ('room', 'room-context.zip',
+            '73578000160ba5f3af7b00f43825844eeb4acb21cba13315b5ae7456e6e33cf6')
+        parent, expected = '77ce51d0044044e71d7f0564b824b2e708e047e6', (147,3,397)
     inputs, pairs, files, raw, held, pixels, hashes, repeats = {}, {}, {}, {}, {}, {}, {}, []
     groups = defaultdict(set)
     padded_matches = []
@@ -129,7 +139,7 @@ def audit(include_willow=False, joint_review=False, include_vase=False, plant_te
             for r in data['records']:
                 key, split = r.get('image_id', r.get('key')), r['split']
                 if profile == 'room':
-                    require(r['source_group'] not in groups and r['box_classes'], key)
+                    require(r['source_group'] not in groups and (r['box_classes'] or batch == 'room-context'), key)
                 if batch == 'statue-places':
                     require(split in ('valid','test') and r['source_group'] not in groups, key)
                 if batch == 'plant-solo':
@@ -208,6 +218,8 @@ def audit(include_willow=False, joint_review=False, include_vase=False, plant_te
             require(rows, (profile, split))
             if profile == 'room':
                 require({c for r in rows for c in r['classes']} == set(NAMES[profile]), split)
+                if context:
+                    require(any(not r['classes'] for r in rows), ('missing room background', split))
             counts[profile][split] = dict(images=len(rows), backgrounds=sum(not r['classes'] for r in rows),
                                           boxes=Counter(c for r in rows for c in r['classes']))
     return dict(parent=parent, inputs=inputs, counts=counts, omitted_repeats=repeats,
@@ -228,8 +240,9 @@ def main():
     parser.add_argument('--desk', action='store_true', help='Include twelve batches and lighter context/negative pairs')
     parser.add_argument('--places', action='store_true', help='Include thirteen batches and four sculpture evaluation pairs')
     parser.add_argument('--room', action='store_true', help='Include fourteen batches and multi-class room labels')
+    parser.add_argument('--context', action='store_true', help='Include fifteen batches and room positives and negatives')
     args = parser.parse_args()
-    result, files = audit(args.include_willow, args.joint_review, args.include_vase, args.plant_test, args.lighter, args.desk, args.places, args.room)
+    result, files = audit(args.include_willow, args.joint_review, args.include_vase, args.plant_test, args.lighter, args.desk, args.places, args.room, args.context)
     index = (json.dumps(result, indent=2, ensure_ascii=False)+'\n').encode()
     print(json.dumps({k:v for k,v in result.items() if k not in ('records','inputs')}))
     print('index SHA256', digest(index))
