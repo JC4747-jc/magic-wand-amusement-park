@@ -502,6 +502,10 @@ namespace MagicMR
                     color=i%3==0?new Color(1,.56f,.72f):i%3==1?new Color(.45f,.94f,1):new Color(1,.81f,.42f);
                 }
                 if(scenario==ParkScenario.Tree && kind==ParkAction.Wind) { shape=magicTree&&windSeason==0?ParkFeedbackShape.Petal:ParkFeedbackShape.Leaf;color=SeasonColors[windSeason]; }
+                if(scenario==ParkScenario.Tree && !magicTree && kind==ParkAction.Wind && windSeason==2) {
+                    shape=ParkFeedbackShape.Ginkgo;
+                    color=Color.Lerp(new Color(.94f,.29f,.035f),new Color(1,.78f,.15f),(i*7%17)/16f);
+                }
                 bool fragment=scenario==ParkScenario.Bugs && kind==ParkAction.Reward && i<8;
                 pool[i].GetComponent<MeshFilter>().sharedMesh=fragment?fragmentMesh:ParkFeedbackMeshes.Get(shape);
                 if(fragment)color=new Color(.5f,.16f,.1f);
@@ -703,11 +707,16 @@ namespace MagicMR
             }
             if(environmentAnchor && confirmedPlane) { environment.position=environmentAnchor.position; environment.rotation=environmentAnchor.rotation; environment.localScale=Vector3.one*Mathf.Clamp(environmentRadius,.1f,2); }
             float age=Time.unscaledTime-particleStart;
+            bool seasonGust=scenario==ParkScenario.Tree && !magicTree && particleKind==ParkAction.Wind;
             for(int i=0;i<pool.Count;i++) {
                 // Reuse the existing bounded pool for sustained candy rain. No per-frame spawning.
                 bool candyRain=scenario==ParkScenario.Room && state.rewarded && particleKind==ParkAction.Reward && confirmedPlane && environmentAnchor;
                 float particleAge=age;
-                bool on=i<particleCount && (candyRain || age<1.6f); var p=pool[i]; p.gameObject.SetActive(on); if(!on)continue;
+                bool on=i<particleCount && (candyRain || age<(seasonGust?2.4f:1.6f)); var p=pool[i]; p.gameObject.SetActive(on); if(!on)continue;
+                if(seasonGust) {
+                    PoseSeasonLeaf(p,i,age);
+                    continue;
+                }
                 if(candyRain) {
                     PoseCandy(p,i,age);
                     continue;
@@ -720,6 +729,30 @@ namespace MagicMR
             }
             ApplyVisibility();
             if(label) { label.text=scenario+" / "+(virtualTarget?"VIRTUAL TEST":"STEREO TRANSLATION")+"\n"+(StatueNarrativeVisible?"Story scroll open; swipe to replay":Feedback)+"\n"+(scenario==ParkScenario.Plant?"Moisture: DEMO 55% | no sensor":scenario==ParkScenario.Pet?"Affection (virtual): "+state.affection+" | head "+(reliableHeadPose?"tracked":"approximate"):"Local effects")+"\nOrientation: "+(orientationConfirmed?"manually confirmed":"UNCONFIRMED")+" | "+(sizeConfirmed?"MANUAL nominal height/bottom":"virtual size; bottom uncalibrated"); if(Camera.main)label.transform.rotation=Quaternion.LookRotation(label.transform.position-Camera.main.transform.position); }
+        }
+
+        void PoseSeasonLeaf(Transform p,int i,float age)
+        {
+            // The wind comes from a world-space hand. Keep gravity vertical after manual fitting.
+            Vector3 wind=Vector3.ProjectOnPlane(windDirection,Vector3.up);
+            wind=FinitePoint(wind)&&wind.sqrMagnitude>.0001f?wind.normalized:Vector3.right;
+            Vector3 across=Vector3.Cross(Vector3.up,wind);
+            float seed=i*2.399963f;
+            float delay=.38f*(i*5%23)/22f;
+            float landing=1.84f+.56f*(i*17%24)/23f;
+            float t=Mathf.Clamp01((age-delay)/(landing-delay));
+            float height=neutralBounds.size.y;
+            float radius=.17f+.09f*(i*13%19)/18f;
+            float flutter=seed+t*(10+2*Mathf.Sin(seed));
+            float strength=float.IsFinite(windStrength)?Mathf.Clamp01(windStrength):0;
+            float downwind=radius*Mathf.Cos(seed)+(.18f+.12f*strength)*t*(2-t);
+            float lateral=radius*Mathf.Sin(seed)+.077f*t*Mathf.Sin(flutter);
+            float drop=(.6f+.27f*(i*11%23)/22f)*(1-t*(.32f+.68f*t));
+            Vector3 offset=wind*downwind+across*lateral+Vector3.up*(drop+.018f*Mathf.Sin(flutter)*t);
+            p.position=ConfirmedBottomWorld+offset*(height*representationFit.lossyScale.y);
+            p.rotation=Quaternion.LookRotation(wind)*Quaternion.Euler(45*Mathf.Sin(flutter),i*47+t*220,seed*57+t*310);
+            float envelope=Mathf.SmoothStep(0,1,t/.075f)*Mathf.SmoothStep(0,1,(1-t)/.14f);
+            p.localScale=Vector3.one*(height*(.039f+.011f*Mathf.Cos(seed))*envelope);
         }
 
         void PoseCandy(Transform p,int i,float age)

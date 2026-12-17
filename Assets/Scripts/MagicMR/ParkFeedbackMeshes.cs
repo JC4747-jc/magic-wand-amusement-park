@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace MagicMR
 {
-    public enum ParkFeedbackShape { Star, Heart, Coin, Candy, Leaf, Fish, Bone, Petal, Mote }
+    public enum ParkFeedbackShape { Star, Heart, Coin, Candy, Leaf, Fish, Bone, Petal, Mote, Ginkgo }
 
     /// <summary>Shared, bounded geometry for recognizable virtual feedback.</summary>
     public static class ParkFeedbackMeshes
@@ -43,7 +43,17 @@ namespace MagicMR
             if(cache.TryGetValue(shape,out var mesh) && mesh)return mesh;
             if(shape==ParkFeedbackShape.Candy)return cache[shape]=WrappedCandy();
             var outline=new List<Vector2>();
-            if(shape==ParkFeedbackShape.Petal)outline.AddRange(new[]{new Vector2(0,-.5f),new Vector2(-.25f,-.1f),new Vector2(-.35f,.25f),new Vector2(-.2f,.5f),new Vector2(0,.38f),new Vector2(.2f,.5f),new Vector2(.35f,.25f),new Vector2(.25f,-.1f)});
+            if(shape==ParkFeedbackShape.Ginkgo) {
+                // Two fan lobes taper into a bent petiole. The fold catches light as the leaf turns.
+                outline.AddRange(new[]{
+                    new Vector2(-.09f,-.53f),new Vector2(-.04f,-.54f),new Vector2(.025f,-.24f),
+                    new Vector2(.17f,-.09f),new Vector2(.46f,.10f),new Vector2(.41f,.25f),
+                    new Vector2(.32f,.35f),new Vector2(.21f,.40f),new Vector2(.07f,.42f),
+                    new Vector2(-.01f,.21f),new Vector2(-.07f,.43f),new Vector2(-.23f,.38f),
+                    new Vector2(-.36f,.30f),new Vector2(-.46f,.13f),new Vector2(-.20f,-.045f),
+                    new Vector2(-.03f,-.24f)});
+            }
+            else if(shape==ParkFeedbackShape.Petal)outline.AddRange(new[]{new Vector2(0,-.5f),new Vector2(-.25f,-.1f),new Vector2(-.35f,.25f),new Vector2(-.2f,.5f),new Vector2(0,.38f),new Vector2(.2f,.5f),new Vector2(.35f,.25f),new Vector2(.25f,-.1f)});
             else if(shape==ParkFeedbackShape.Fish)outline.AddRange(new[]{new Vector2(-.5f,.22f),new Vector2(-.2f,.08f),new Vector2(0,.28f),new Vector2(.32f,.18f),new Vector2(.5f,0),new Vector2(.32f,-.18f),new Vector2(0,-.28f),new Vector2(-.2f,-.08f),new Vector2(-.5f,-.22f)});
             else if(shape==ParkFeedbackShape.Bone)outline.AddRange(new[]{new Vector2(-.5f,-.12f),new Vector2(-.42f,-.25f),new Vector2(-.27f,-.25f),new Vector2(-.2f,-.1f),new Vector2(.2f,-.1f),new Vector2(.27f,-.25f),new Vector2(.42f,-.25f),new Vector2(.5f,-.12f),new Vector2(.43f,0),new Vector2(.5f,.12f),new Vector2(.42f,.25f),new Vector2(.27f,.25f),new Vector2(.2f,.1f),new Vector2(-.2f,.1f),new Vector2(-.27f,.25f),new Vector2(-.42f,.25f),new Vector2(-.5f,.12f),new Vector2(-.43f,0)});
             else {
@@ -59,7 +69,14 @@ namespace MagicMR
             float area=0; for(int i=0;i<outline.Count;i++) { var a=outline[i];var b=outline[(i+1)%outline.Count]; area+=a.x*b.y-b.x*a.y; }
             if(area<0)outline.Reverse();
             int n=outline.Count;var vertices=new Vector3[n*2];
-            for(int i=0;i<n;i++) { vertices[i]=new Vector3(outline[i].x,outline[i].y,-.08f);vertices[i+n]=new Vector3(outline[i].x,outline[i].y,.08f); }
+            for(int i=0;i<n;i++) {
+                var point=outline[i];
+                bool fan=shape==ParkFeedbackShape.Ginkgo;
+                float fold=fan?.42f*point.x*point.x:0;
+                float half=fan?.014f:.08f;
+                vertices[i]=new Vector3(point.x,point.y,fold-half);
+                vertices[i+n]=new Vector3(point.x,point.y,fold+half);
+            }
             var indices=new List<int>();var remaining=new List<int>();for(int i=0;i<n;i++)remaining.Add(i);
             int budget=n*n;
             while(remaining.Count>2 && budget-->0) {
