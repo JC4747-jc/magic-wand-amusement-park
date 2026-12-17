@@ -1,0 +1,121 @@
+{
+  "queue": "596b901ccc0084388a6ce6f7f667d90d17ac9d6e53d4dae3aebc153f7b51a722",
+  "independent_review": false,
+  "labels_changed": 0,
+  "cases": {
+    "pet/commons-52117486": {
+      "note": "左犬右猫，原框保留。",
+      "label_sha256": "f85d3633b796939a7325a5ca6f525ca47e1955c8296c06b058ba09fc0acca38d",
+      "image_sha256": "d8af3e6a59f89740d2124d44fc8771ff4d8a46605f74aeaedc459d73aa0b4671",
+      "baseline": [
+        0,
+        0,
+        2
+      ],
+      "sensitivity": [
+        0,
+        0,
+        2
+      ]
+    },
+    "room/commons-23228287": {
+      "note": "金色远椅背在烛台右侧还有一小段可能可见，试算延伸至 x282。",
+      "label_sha256": "c06aaf1ff21dfb40f45db4f4fc223f6f280e85f3380b835484f1f7055d83b7f2",
+      "image_sha256": "9f30328dd5adcc4ad7c0ba1438e44a71b09587353020e08e9ff24347cb82e064",
+      "original": [
+        "chair",
+        [
+          222.0,
+          378.000000214,
+          268.0,
+          405.000000134
+        ]
+      ],
+      "alternative": [
+        "chair",
+        [
+          223,
+          378,
+          282,
+          405
+        ]
+      ],
+      "iou": 0.7499999913009255,
+      "baseline": [
+        3,
+        0,
+        2
+      ],
+      "sensitivity": [
+        3,
+        0,
+        2
+      ]
+    },
+    "room/commons-458854": {
+      "note": "墙边可见弧形椅背。右侧预测落在柜状家具上，暂不加框。原图限流，仅用本地版，需二审。",
+      "label_sha256": "7d18d853d6acfe5334d127f33f5f22a0c09d9a96004f558b845e548fb1af2160",
+      "image_sha256": "1d6a6e9cf3dafe6b7e8fdc5698ba827b7db847805f93fba26e77357fac9dd552",
+      "baseline": [
+        2,
+        1,
+        1
+      ],
+      "sensitivity": [
+        2,
+        1,
+        1
+      ]
+    },
+    "statue/commons-16506855": {
+      "note": "旧批明确含权杖和球。试算按主体上举手截断，保留手掌，排除台座。",
+      "label_sha256": "ef4db478c1627407045bb0463488585fc7b59d532b69c4b8b26051197a57a64d",
+      "image_sha256": "5cb9c6163731b753ec0af67e017173f61f4cd7aaf49b5566754f66b098946eac",
+      "original": [
+        "Statue",
+        [
+          146.0,
+          27.00000037499997,
+          333.99999999999994,
+          475.000000125
+        ]
+      ],
+      "alternative": [
+        "Statue",
+        [
+          153,
+          112,
+          334,
+          475
+        ]
+      ],
+      "iou": 0.7800983097058392,
+      "baseline": [
+        0,
+        0,
+        1
+      ],
+      "sensitivity": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "valid": 96,
+  "order": [
+    "tp",
+    "fp",
+    "fn"
+  ],
+  "baseline": [
+    92,
+    13,
+    42
+  ],
+  "sensitivity": [
+    92,
+    13,
+    42
+  ]
+}
