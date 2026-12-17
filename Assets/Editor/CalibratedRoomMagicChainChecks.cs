@@ -564,7 +564,10 @@ public static partial class CalibratedRoomMagicChainChecks
             "The photo particles and placed lake must use the same artwork.");
         if(FromBridge)Require(capturedPalm && capturedRelease,"Missing intermediate lake particles.");
         Capture("swan-lake-wall.png");
-        if(FromBridge && !Live) CheckLampStroke(jelly);
+        if(FromBridge && !Live){
+            CheckLampStroke(jelly);
+            CheckLakeMotion(room.LandscapeRenderer);
+        }
         CheckPassthroughRoom();
         Require(target.RoomWindowWallPlaced && room.Window.position==wallWindowPosition &&
                 room.Window.rotation==wallWindowRotation,
@@ -717,6 +720,30 @@ public static partial class CalibratedRoomMagicChainChecks
             "The recognized Room added a virtual room shell or furnishings over passthrough.");
     }
 
+    static void CheckLakeMotion(Renderer lake)
+    {
+        var original=new MaterialPropertyBlock();
+        var state=new MaterialPropertyBlock();
+        lake.GetPropertyBlock(original);
+        lake.GetPropertyBlock(state);
+        try {
+            int index=0;
+            foreach(float phase in new[]{0f,.18f,.36f,2*Mathf.PI}){
+                state.SetFloat("_LandscapePhase",phase);
+                lake.SetPropertyBlock(state);
+                Capture($"ripple-{index++}.png");
+            }
+            if(Environment.GetEnvironmentVariable("MR_LAKE_CLIP")=="1"){
+                for(int frame=0;frame<36;frame++){
+                    state.SetFloat("_LandscapePhase",frame*(.18f/12));
+                    lake.SetPropertyBlock(state);
+                    Capture($"ripple-clip-{frame:D2}.png");
+                }
+            }
+        }
+        finally { lake.SetPropertyBlock(original); }
+    }
+
     static void CheckLampStroke(NaturalJellyfish jelly)
     {
         var step=typeof(ParkActor).GetMethod("StepRoomJellyfish",
@@ -754,7 +781,8 @@ public static partial class CalibratedRoomMagicChainChecks
         camera.fieldOfView = 42;
         camera.orthographicSize = (Plant?.31f:.52f) * target.visual.lossyScale.y;
         bool particlesOnly=filename=="swan-lake-palm.png" || filename=="swan-lake-release.png";
-        
+        GameObject cloud=null;
+        int cloudLayer=0;
         if(particlesOnly){
             camera.orthographic=true;
             var particles=target.GetComponentsInChildren<ParticleSystem>(true).Single(p=>p.name=="Room photo particles - bounded");
@@ -766,10 +794,14 @@ public static partial class CalibratedRoomMagicChainChecks
             camera.transform.position=bounds.center+new Vector3(.045f,.025f,-.5f);
             camera.transform.LookAt(bounds.center);
             camera.orthographicSize=Mathf.Max(.08f,bounds.extents.magnitude*1.24f);
+            cloud=particles.gameObject;
+            cloudLayer=cloud.layer;
+            camera.cullingMask=1<<30;
         }
-        bool lakeDetail=filename=="swan-lake-wall.png";
-        var landscape=lakeDetail?target.GetComponent<RoomMagicVisual>().LandscapeRenderer:null;
-        int priorLayer=lakeDetail?landscape.gameObject.layer:0;
+        bool ripple=filename!=null && filename.StartsWith("ripple-");
+        bool lakeDetail=filename=="swan-lake-wall.png" || ripple;
+        var landscape=(lakeDetail || particlesOnly)?target.GetComponent<RoomMagicVisual>().LandscapeRenderer:null;
+        int priorLayer=landscape?landscape.gameObject.layer:0;
         if(lakeDetail){
             var wall=landscape.transform;
             camera.orthographic=false;
@@ -777,7 +809,6 @@ public static partial class CalibratedRoomMagicChainChecks
             camera.transform.position=wall.TransformPoint(new Vector3(.035f,.26f,-.83f));
             camera.transform.LookAt(wall.TransformPoint(new Vector3(0,.26f,.012f)),wall.up);
             camera.cullingMask=1<<30;
-            landscape.gameObject.layer=30;
         }
         var lamp=filename!=null && filename.StartsWith("lamp-") ?
             target.GetComponentInChildren<NaturalJellyfish>(true).Surface : null;
@@ -787,22 +818,28 @@ public static partial class CalibratedRoomMagicChainChecks
             camera.transform.LookAt(basis.TransformPoint(new Vector3(0,.52f,0)),basis.up);
             priorLayer=lamp.gameObject.layer;
             camera.cullingMask=1<<30;
-            lamp.gameObject.layer=30;
         }
         camera.nearClipPlane = .01f;
         camera.clearFlags = CameraClearFlags.SolidColor;
         camera.backgroundColor = passthroughReview ? Color.clear : new Color(.14f,.16f,.18f);
-        var surface = RenderTexture.GetTemporary(960,800,24);
-        var pixels = new Texture2D(960,800,passthroughReview ? TextureFormat.RGBA32 : TextureFormat.RGB24,false);
+        int width=ripple && filename.StartsWith("ripple-clip-")?480:960;
+        int height=width*5/6;
+        var surface = RenderTexture.GetTemporary(width,height,24);
+        var pixels = new Texture2D(width,height,passthroughReview ? TextureFormat.RGBA32 : TextureFormat.RGB24,false);
         var old = RenderTexture.active;
         try
         {
+            if(landscape)landscape.gameObject.layer=30;
+            if(cloud)cloud.layer=30;
+            if(lamp)lamp.gameObject.layer=30;
             camera.targetTexture = surface;
             camera.Render();
             RenderTexture.active = surface;
-            pixels.ReadPixels(new Rect(0,0,960,800),0,0);
+            pixels.ReadPixels(new Rect(0,0,width,height),0,0);
             pixels.Apply();
-            if(lamp || particlesOnly || (Live && Plant && filename!=null))
+            if(lakeDetail)Require(pixels.GetPixel(width/2,height/2).a>.98f && pixels.GetPixel(8,8).a<.02f,
+                "The placed lake lost its solid center or clear exterior.");
+            if(ripple || lamp || particlesOnly || (Live && Plant && filename!=null))
             {
                 // Compress after replay so PNG encoding cannot starve the tracked samples.
                 stagedPhotoCaptures.Add(filename,pixels);
@@ -813,12 +850,11 @@ public static partial class CalibratedRoomMagicChainChecks
             if(filename=="passthrough-idle.png")
                 Require(pixels.GetPixel(480,400).a<.02f && pixels.GetPixel(8,8).a<.02f,
                     "The tracked room blocked passthrough before its effects were cast.");
-            if(lakeDetail)Require(pixels.GetPixel(480,400).a>.98f && pixels.GetPixel(8,8).a<.02f,
-                "The placed lake lost its solid center or clear exterior.");
         }
         finally
         {
-            if(lakeDetail)landscape.gameObject.layer=priorLayer;
+            if(landscape)landscape.gameObject.layer=priorLayer;
+            if(cloud)cloud.layer=cloudLayer;
             if(lamp)lamp.gameObject.layer=priorLayer;
             camera.targetTexture = null;
             RenderTexture.active = old;

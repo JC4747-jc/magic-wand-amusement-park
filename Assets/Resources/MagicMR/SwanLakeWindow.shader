@@ -23,10 +23,28 @@ Shader "MagicMR/SwanLakeWindow"
                 float _Opening, _LandscapePhase;
             CBUFFER_END
             struct Attr {float4 vertex:POSITION; float2 uv:TEXCOORD0; UNITY_VERTEX_INPUT_INSTANCE_ID};
-            struct Vary {float4 pos:SV_POSITION; float2 uv:TEXCOORD0; UNITY_VERTEX_OUTPUT_STEREO};
+            struct Vary {float4 pos:SV_POSITION; float2 uv:TEXCOORD0; half2 wave:TEXCOORD1; UNITY_VERTEX_OUTPUT_STEREO};
+            float Wake(float2 uv,float2 center,float scale){
+                float r=length((uv-center)*float2(1,4.8))*scale;
+                return sin(46*r-13*_LandscapePhase)*saturate(1-r*1.8);
+            }
             Vary Vert(Attr v){
                 Vary o; UNITY_SETUP_INSTANCE_ID(v); UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
-                o.pos=TransformObjectToHClip(v.vertex.xyz); o.uv=v.uv; return o;
+                float2 uv=v.uv;
+                // Keep the two birds and distant shoreline stationary.
+                float nearBird=smoothstep(.38,.42,uv.x)*(1-smoothstep(.94,.99,uv.x));
+                float farBird=smoothstep(.10,.14,uv.x)*(1-smoothstep(.36,.40,uv.x));
+                float water=(1-smoothstep(.49,.535,uv.y))
+                    *(1-nearBird*smoothstep(.363,.397,uv.y))
+                    *(1-farBird*smoothstep(.445,.465,uv.y))*smoothstep(.55,1,_Opening);
+                float2 angles=float2(dot(uv,float2(14,94))+9*_LandscapePhase,
+                                     dot(uv,float2(-21,147))-12*_LandscapePhase);
+                float2 height,slope;
+                sincos(angles,height,slope);
+                float wake=Wake(uv,float2(.66,.41),1)+Wake(uv,float2(.24,.48),1.65);
+                v.vertex.z+=water*(dot(height,float2(.00095,.00048))+.00038*wake);
+                o.wave=half2(water*(dot(slope,float2(.55,.45))+.45*wake),water);
+                o.pos=TransformObjectToHClip(v.vertex.xyz); o.uv=uv; return o;
             }
             float Hash(float2 p){
                 float3 q=frac(p.xyx*float3(.1031,.1030,.0973));
@@ -42,9 +60,10 @@ Shader "MagicMR/SwanLakeWindow"
                 float scallop=.021*sin(uv.y*92+uv.x*45)+.012*sin(uv.x*119-uv.y*59);
                 float coverage=_Opening*(.98+scallop)-edge-.055*grain;
                 clip(coverage);
-                float2 sampleUV=uv;
-                sampleUV.x+=.0015*sin(uv.y*150+_LandscapePhase*4)*(1-smoothstep(.22,.41,uv.y));
-                half3 color=SAMPLE_TEXTURE2D(_BaseMap,sampler_BaseMap,sampleUV).rgb;
+                half3 color=SAMPLE_TEXTURE2D(_BaseMap,sampler_BaseMap,uv).rgb;
+                half crest=smoothstep(.52,1.12,i.wave.x);
+                color*=1+.16*i.wave.x;
+                color+=half3(.09,.17,.23)*crest*crest*i.wave.y;
                 float glint=(1-smoothstep(0,.026,coverage))*smoothstep(.79,.99,grain);
                 color+=half3(.34,.19,.08)*glint;
                 return half4(color,1);

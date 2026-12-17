@@ -16,22 +16,30 @@ namespace MagicMR
 
         internal static Mesh CreateLakeMesh()
         {
-            const int rows=32;
-            var vertices=new Vector3[2*(rows+1)];
+            // Only the water needs close spacing. Above the horizon the
+            // relief is planar, so one final strip reaches the top edge.
+            const int rows=65, columns=48, stride=columns+1;
+            var vertices=new Vector3[stride*(rows+1)];
             var uv=new Vector2[vertices.Length];
-            var indices=new int[rows*6];
+            var indices=new int[rows*columns*6];
             for(int row=0;row<=rows;row++){
-                int i=row*2;
-                float v=(float)row/rows;
-                vertices[i]=LakePoint(0,v); vertices[i+1]=LakePoint(1,v);
-                uv[i]=new Vector2(0,v); uv[i+1]=new Vector2(1,v);
-                if(row==rows)break;
-                int t=row*6;
-                indices[t]=i; indices[t+1]=i+2; indices[t+2]=i+1;
-                indices[t+3]=i+1; indices[t+4]=i+2; indices[t+5]=i+3;
+                float v=row==rows?1f:.56f*row/(rows-1);
+                for(int col=0;col<=columns;col++){
+                    int i=row*stride+col;
+                    float u=(float)col/columns;
+                    vertices[i]=LakePoint(u,v);
+                    uv[i]=new Vector2(u,v);
+                    if(row==rows || col==columns)continue;
+                    int t=(row*columns+col)*6;
+                    indices[t]=i; indices[t+1]=i+stride; indices[t+2]=i+1;
+                    indices[t+3]=i+1; indices[t+4]=i+stride; indices[t+5]=i+stride+1;
+                }
             }
             var mesh=new Mesh{name="Swan lake photographic relief",vertices=vertices,uv=uv,triangles=indices};
             mesh.RecalculateBounds();
+            var bounds=mesh.bounds;
+            bounds.Expand(new Vector3(0,0,.004f));
+            mesh.bounds=bounds;
             return mesh;
         }
         public static Mesh CreateMesh()

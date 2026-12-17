@@ -127,29 +127,96 @@ namespace MagicMR
             if(Elapsed<.2f){particles.Clear();return;}
             float gather=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.2f,.85f,Elapsed));
             float release=Mathf.SmoothStep(0,1,Mathf.InverseLerp(1.02f,Duration,Elapsed));
-            for(int i=0;i<ParticleBudget;i++) {
-                float a=i*2.399963f;var offset=new Vector3(Mathf.Cos(a),Mathf.Sin(a),Mathf.Sin(a*.71f))*(.013f*sceneScale);
-                var source=cardOrigin+cardRotation*(imagePoints[i]*sceneScale);
-                var held=focus+offset;
-                if(lakeArtwork){
-                    float h=imagePoints[i].y/.325f;
-                    float angle=a+6*h+Elapsed*7;
-                    float radius=.004f+.012f*(1-4*h*h);
-                    held=focus+cardRotation*new Vector3(radius*Mathf.Cos(angle)+.018f*h,.095f*h+.04f,radius*Mathf.Sin(angle));
+            bool releasing = Elapsed >= 1.02f;
+            bool lake = lakeArtwork;
+            float arc = Mathf.Sin(Mathf.PI * (releasing ? release : gather));
+            float scatter = arc * .025f * sceneScale;
+            float highlight = gather * (1 - release);
+            float size = Mathf.Lerp(.0065f, .004f, release) * Mathf.Min(sceneScale, 1.5f);
+            if (lake) size *= 1 - .70f * gather * (1 - release);
+            byte alpha = (byte)(255 * (1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.65f, 1, release))));
+
+            // The wall can move between frames. Snapshot its transform only during release.
+            var wall = releasing ? window.parent.localToWorldMatrix : Matrix4x4.identity;
+            var wallRotation = releasing ? window.parent.rotation : Quaternion.identity;
+            var origin = releasing ? window.localPosition : Vector3.zero;
+            // Three turning streams share a basis. The offset vanishes at
+            // both ends, preserving the palm and exact lake coordinates.
+            float turn = release * (Mathf.PI * 1.4f);
+            float ca = Mathf.Cos(turn), sa = Mathf.Sin(turn);
+            float spread = .105f * Mathf.Clamp(sceneScale, .65f, 1.4f);
+            var landing = lake && releasing
+                ? wall.MultiplyPoint3x4(origin + RoomWindowLandscape.LakePoint(.5f,.5f))
+                : Vector3.zero;
+            for (int i = 0; i < ParticleBudget; i++)
+            {
+                float angle = i * 2.399963f;
+                Vector3 held;
+                if (lake)
+                {
+                    float h = imagePoints[i].y / .325f;
+                    float spiral = angle + 6 * h + Elapsed * 7;
+                    float radius = .004f + .012f * (1 - 4 * h * h);
+                    held = focus + cardRotation * new Vector3(radius * Mathf.Cos(spiral) + .018f * h,
+                        .095f * h + .04f, radius * Mathf.Sin(spiral));
                 }
-                var target=window.parent.TransformPoint(window.localPosition+scenePoints[i]);
-                var p=Elapsed<1.02f?Vector3.Lerp(source,held,gather):Vector3.Lerp(held,target,release);
-                if(lakeArtwork){
-                    float arc=Mathf.Sin(Mathf.PI*(Elapsed<1.02f?gather:release));
-                    p+=cardRotation*new Vector3(Mathf.Cos(a+Elapsed*8)*.035f,.07f+.02f*Mathf.Sin(a+Elapsed*8),0)*arc;
+                else
+                {
+                    var offset = new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), Mathf.Sin(angle * .71f));
+                    held = focus + offset * (.013f * sceneScale);
                 }
-                if(Elapsed>=1.02f)p+=window.parent.TransformDirection(new Vector3(Mathf.Sin(a),Mathf.Cos(a),-1))*(Mathf.Sin(release*Mathf.PI)*.025f*sceneScale);
-                buffer[i].position=p;buffer[i].startSize=Mathf.Lerp(.0065f,.004f,release)*Mathf.Min(sceneScale,1.5f);
-                if(lakeArtwork)buffer[i].startSize*=1-.70f*gather*(1-release);
-                var color=colors[i];
-                if(lakeArtwork && i%13==0)color=Color32.Lerp(color,new Color32(255,190,117,255),gather*(1-release));
-                color.a=(byte)(255*(1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.65f,1,release))));
-                buffer[i].startColor=color;buffer[i].startLifetime=10;buffer[i].remainingLifetime=10;
+
+                Vector3 position;
+                float travel = release;
+                float envelope = 0;
+                if (releasing)
+                {
+                    var target = wall.MultiplyPoint3x4(origin + scenePoints[i]);
+                    if(lake){
+                        int stream=i%3;
+                        float delay=.065f*stream+.15f*(.5f-imagePoints[i].y/.325f)+.045f*((i*37)%101)/100f;
+                        travel=Mathf.SmoothStep(0,1,Mathf.InverseLerp(1.02f+delay,Duration,Elapsed));
+                        envelope=4*travel*(1-travel);
+                        float x=stream==0?1f:-.5f;
+                        float y=stream==0?0f:stream==1?.8660254f:-.8660254f;
+                        var bend=new Vector3(ca*x-sa*y, .85f+.65f*(sa*x+ca*y), -.45f);
+                        // Keep the stream narrow in flight. Unfold into the
+                        // wall only on approach so the photo grid stays hidden.
+                        float unfold=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.58f,1,travel));
+                        var destination=Vector3.Lerp(landing,target,.055f+.945f*unfold);
+                        position=Vector3.Lerp(held,destination,travel)+cardRotation*bend*(spread*envelope);
+                    }else{
+                        position = Vector3.Lerp(held, target, release);
+                        var direction = new Vector3(Mathf.Sin(angle), Mathf.Cos(angle), -1);
+                        position += wallRotation * direction * scatter;
+                    }
+                }
+                else
+                {
+                    var source = cardOrigin + cardRotation * (imagePoints[i] * sceneScale);
+                    position = Vector3.Lerp(source, held, gather);
+                }
+                if (lake && !releasing)
+                {
+                    float phase = angle + Elapsed * 8;
+                    position += cardRotation * new Vector3(Mathf.Cos(phase) * .035f,
+                        .07f + .02f * Mathf.Sin(phase), 0) * arc;
+                }
+
+                var color = colors[i];
+                if (lake && i % 13 == 0)
+                    color = Color32.Lerp(color, new Color32(255, 190, 117, 255), releasing?1-travel:highlight);
+                if(lake && releasing){
+                    var tint=i%3==1?new Color32(255,199,126,255):new Color32(164,234,255,255);
+                    color=Color32.Lerp(color,tint,.76f*envelope);
+                    color.a=(byte)(255*(1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.72f,1,travel))));
+                }
+                else color.a = alpha;
+                buffer[i].position = position;
+                buffer[i].startSize = size*(1+.6f*envelope);
+                buffer[i].startColor = color;
+                buffer[i].startLifetime = 10;
+                buffer[i].remainingLifetime = 10;
             }
             particles.SetParticles(buffer,ParticleBudget);
         }
