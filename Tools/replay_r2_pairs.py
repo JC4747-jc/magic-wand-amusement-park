@@ -65,6 +65,10 @@ def main():
     "tree-win-confusers": "b811e78ddac7c7eb3707e2613a2e6ea5937d7a44c566683aad78253b86202dac",
     "tree-win-r2": "21f18d2915607f540ab9f2c899005e1e0f36d556460aee69c611021e7deef933",
 }
+        bunks=args.run_id.startswith('six-win-compare-replay-bunks-')
+        if bunks:
+            pins={k:h for k,h in pins.items() if k.endswith('-r2')}
+            pins['room-win-bunks']='081ec44d109278010b642dbcd117d4695cc5cd1ade75456ca2568678338d17c8'
         report.update(archive=digest(DST),fits=pins,torch=torch.__version__,ultralytics=ultralytics.__version__)
         report.update(profiles={},settings=vars(cfg),gpu=torch.cuda.get_device_name(),
             inputs={p.name:digest(p) for p in [prod,Path(__file__).with_name('score_six_boxes.py'),
@@ -72,12 +76,27 @@ def main():
         source=ROOT/'TrainingData/overlap-stress-20261218.json'
         assert digest(source)=='7486f34d9a743dc4869c5c73dd925b37e8756a16f423a59e37f23fde27112445'
         report['manifest']=digest(source)
-        for profile,experiments in [('room',['public','occlusion','r2']),('tree',['confusers','r2'])]:
+        plan=[('room',['public','occlusion','r2']),('tree',['confusers','r2'])]
+        if bunks:
+            plan=[('room',['r2','bunks']),('tree',['r2'])]
+        for profile,experiments in plan:
             names=CLASSES[profile]
             photos=[dict(path=ROOT/r['path'],key=str(r['id']),split=r['role'],image=r['sha256'],size=r['size'],
                          gt=[[name,box] for name,*box in r['boxes']])
                     for r in json.loads(source.read_bytes())['records'] if r['profile']==profile]
             assert len(photos)==dict(room=5,tree=2)[profile]
+            if bunks and profile=='room':
+                with ZipFile(DST) as z:
+                    for k in sorted(k for k in z.namelist() if k.startswith('room/valid/images/')):
+                        p=run/Path(k).name
+                        with p.open('xb') as f:f.write(z.read(k))
+                        h,w=cv2.imread(str(p)).shape[:2]
+                        gt=[]
+                        for line in z.read(lab(k)).splitlines():
+                            c,x,y,a,b=map(float,line.split())
+                            gt.append([names[int(c)],[(x-a/2)*w,(y-b/2)*h,(x+a/2)*w,(y+b/2)*h]])
+                        photos.append(dict(path=p,key=k,split='valid',image=digest(p),size=[w,h],gt=gt))
+                assert len(photos)==30
             entry=report['profiles'][profile]={}
             for mode in experiments:
                 key=profile+'-win-'+mode

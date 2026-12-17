@@ -5,7 +5,7 @@ from pathlib import Path
 from windows_statue_training_policy import TrainingGuard, RUNS, digest, host_memory, load_admission, ROOT
 
 
-def prepare(profile):
+def prepare(profile, *, bunks=False):
     assert profile in ('room','tree')
     archive=ROOT/'.codex-tmp/yolo-training/six-dev-650-r2-20261218.zip'
     pin='50396e610b11a5aa6faeac3f51e99eecffe7ec4acc645d3128776f836a15d6be'
@@ -18,12 +18,26 @@ def prepare(profile):
     manifest=ROOT/'Reports/six-r2-20261218/manifest.json'
     assert digest(manifest)=='a3aca8b174dba750a86f3796c562709aaf97027292e67f3d062031b570d4a1bb'
     stats=json.loads(manifest.read_bytes())['stats'][profile]
+    if bunks:
+        assert profile=='room'
+        evidence=ROOT/'Reports/room-bunks-20261218/check.json'
+        labels=digest(evidence)
+        assert labels=='bab188b4750b998db687a07568eabb95d7648860e6ba83cc7535a000e393010e'
+        manifest=ROOT/'Reports/room-bunks-20261218/assembled.json'
+        assert digest(manifest)=='8fed08388071732bb79ad23b320e4b1227b768db13e3efba1684836dfdaa020c'
+        candidate=json.loads(manifest.read_bytes())
+        assert candidate['parent']==pin and candidate['counts']['valid']==stats['valid']
+        assert candidate['delta']==json.loads(evidence.read_bytes())['archive']
+        archive=archive.with_name('room-dev-bunks-20261218.zip')
+        pin=candidate['archive']
+        assert digest(archive)==pin
+        stats=candidate['counts']
     folder=RUNS.parent/'datasets'/('six-dev-'+pin[:12])/profile
     expected=set()
     splits={}
     result=dict(labels=labels,dev_sha256=pin,profiles={profile:splits})
     with zipfile.ZipFile(archive) as z:
-        assert len(z.namelist())==len(z.NameToInfo)==1306 and not any('/test/' in k for k in z.namelist())
+        assert len(z.namelist())==len(z.NameToInfo)==(205 if bunks else 1306) and not any('/test/' in k for k in z.namelist())
         names=['Tree'] if profile=='tree' else ['chair','couch','bed','dining table']
         assert json.loads(z.read(f'{profile}/data.yaml').decode().split('names: ')[1])==names
         for split in ('train','valid'):
@@ -83,7 +97,7 @@ def main():
     try:
         source = ROOT/'object-detection-demo/yolov8n.pt'
         assert digest(source)=='f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36'
-        data,names,result = prepare(profile)
+        data,names,result = prepare(profile,bunks=args.run_id.startswith('room-win-bunks-'))
         report.update(source=digest(source),group_audit=result['labels'],dev=result['dev_sha256'],names=names,splits=result['profiles'][profile])
         assert host_memory() >= 6*1024**3, 'Need 6 GiB host RAM before CUDA imports/warmup'
         os.environ['YOLO_OFFLINE'] = 'true'
