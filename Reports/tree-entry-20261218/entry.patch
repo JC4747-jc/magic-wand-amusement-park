@@ -1,0 +1,83 @@
+--- a/Tools/BridgeTreeEntryChecks.cs
++++ b/Tools/BridgeTreeEntryChecks.cs
+@@ -78,7 +78,7 @@
+                     && UnityEngine.Object.FindFirstObjectByType<StereoYoloLocator>(), "The saved production Bridge entry changed");
+                 Trace.Add("BridgeStereoFusion: existing locator present; invoking the saved Entry button");
+                 stage = 2;
+-                entry.onClick.Invoke();
++                InspectView("bridge");entry.onClick.Invoke();
+                 return;
+             }
+             if (stage == 2)
+@@ -184,7 +184,7 @@
+         var button = UnityEngine.Object.FindObjectsByType<Button>(FindObjectsInactive.Exclude,FindObjectsSortMode.None)
+             .SingleOrDefault(value=>value.name.StartsWith("Tree ",StringComparison.Ordinal) && value.name.EndsWith("\n"+config.instanceId,StringComparison.Ordinal));
+         if (!button) return false;
+-        button.onClick.Invoke();
++        InspectView("choice");button.onClick.Invoke();
+         Require(receiver.discovery.LockedId == config.instanceId && receiver.discovery.LockedScene == "tree"
+             && controller.recognitionLock == config.instanceId && !controller.selected && !controller.simulation,
+             "Live candidate button did not retain the real recognition instance");
+@@ -193,9 +193,55 @@
+         return true;
+     }
+ 
++    static void InspectView(string name)
++    {
++        var cam=Camera.main;
++        Canvas.ForceUpdateCanvases();
++        var corners=new Vector3[4];
++        var previous=cam.targetTexture;
++        var active=RenderTexture.active;
++        var aspect=cam.aspect;
++        var rt=new RenderTexture(1024,1024,24);
++        var image=new Texture2D(1024,1024,TextureFormat.RGB24,false);
++        try {
++            cam.targetTexture=rt;
++            cam.aspect=1;
++            cam.Render();
++            RenderTexture.active=rt;
++            image.ReadPixels(new Rect(0,0,1024,1024),0,0);
++            image.Apply();
++            File.WriteAllBytes(Output+"/"+name+".png",image.EncodeToPNG());
++            foreach(float ratio in new[]{1f,16f/9f}) {
++                cam.aspect=ratio;
++                foreach(var panel in cam.GetComponentsInChildren<Canvas>().Where(c=>c.name=="Shared status"||c.name=="Shared scene menu"||c.name=="Choose recognized target")) {
++                    float left=1,right=0,bottom=1,top=0;
++                    int count=0;
++                    foreach(var rect in panel.GetComponentsInChildren<RectTransform>()) {
++                        rect.GetWorldCorners(corners);
++                        foreach(var point in corners){
++                            var v=cam.WorldToViewportPoint(point);
++                            Require(v.z>0,"Panel behind camera");
++                            left=Mathf.Min(left,v.x);right=Mathf.Max(right,v.x);
++                            bottom=Mathf.Min(bottom,v.y);top=Mathf.Max(top,v.y);count++;
++                        }
++                    }
++                    Require(count>0&&left>.01f&&right<.99f&&bottom>.01f&&top<.99f,"Panel out of view "+panel.name);
++                    foreach(var button in panel.GetComponentsInChildren<Button>()){
++                        var rect=(RectTransform)button.transform;
++                        var center=cam.WorldToScreenPoint(rect.position);
++                        Require(RectTransformUtility.RectangleContainsScreenPoint(rect,center,cam),"Missed "+button.name);
++                    }
++                    File.AppendAllText(Output+"/bounds.txt",FormattableString.Invariant($"{name} {panel.name} {cam.fieldOfView} {ratio} {count} {left} {right} {bottom} {top}\n"));
++                }
++            }
++        } finally {
++            cam.targetTexture=previous;cam.aspect=aspect;RenderTexture.active=active;
++            UnityEngine.Object.DestroyImmediate(image);UnityEngine.Object.DestroyImmediate(rt);
++        }
++    }
+     static void CheckResult()
+     {
+-        Require(accepted==config.frameCount && manuallySelected && controller.recognitionLock==config.instanceId,
++        InspectView("locked");Require(accepted==config.frameCount && manuallySelected && controller.recognitionLock==config.instanceId,
+             "Original instance did not survive the full TCP replay");
+         var actors = UnityEngine.Object.FindObjectsByType<ParkActor>(FindObjectsInactive.Include,FindObjectsSortMode.None);
+         if (!config.isStereo)
+@@ -240,3 +286,5 @@
+         if (!condition) throw new InvalidOperationException(reason);
+     }
+ }
++
++

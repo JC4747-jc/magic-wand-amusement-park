@@ -48,6 +48,7 @@ namespace MagicMR {
         readonly Dictionary<long,byte[]> sentImages=new Dictionary<long,byte[]>();
         readonly Queue<long> sentImageOrder=new Queue<long>();
         GameObject statusRoot,menuRoot;
+        bool statusOnRight;
         GameObject candidatesRoot;
         readonly List<Button> candidateButtons=new List<Button>();
         string candidateSignature;
@@ -111,11 +112,11 @@ namespace MagicMR {
         void EnsureInterface() {
             if(interfaceInitialized||!Camera.main)return;
             interfaceInitialized=true;
-            statusRoot=Panel("Shared status",new Vector3(-.5f,.12f,1.2f),new Vector2(470,300));
+            statusRoot=ControlPanel("Shared status",.385f,420);
             // Main TargetLockDebugUI uses yellow 24px status; PicoCameraPreviewUI uses black .65 background.
-            status=Label(statusRoot.transform,"Status",new Vector2(440,270),24);status.color=Color.yellow;
+            status=Label(statusRoot.transform,"Status",new Vector2(440,390),24);status.color=Color.yellow;
             status.resizeTextForBestFit=true;status.resizeTextMinSize=16;status.resizeTextMaxSize=24;
-            menuRoot=Panel("Shared scene menu",new Vector3(-.5f,-.24f,1.2f),new Vector2(470,420));menuRect=menuRoot.GetComponent<RectTransform>();
+            menuRoot=ControlPanel("Shared scene menu",-.105f,420);menuRect=menuRoot.GetComponent<RectTransform>();
             string[] commands={"Entry","Lighter","Demon","Tree","Bugs","Statue","Plant","Pet","Room","Auto","Reset","Virtual test","Replay","Confirm room","Fit","Plane","Stop"};
             for(int i=0;i<commands.Length;i++) {
                 string command=commands[i];
@@ -164,7 +165,7 @@ namespace MagicMR {
             matchedPreview=previewObject.GetComponent<RawImage>();matchedPreview.raycastTarget=false;matchedPreview.enabled=false;
             previewSender=receiver?receiver.sender:FindFirstObjectByType<PicoYoloFrameSender>();
             if(previewSender)previewSender.EncodedFrameSent+=CacheSentImage;
-            candidatesRoot=Panel("Choose recognized target",new Vector3(-.5f,-.57f,1.2f),new Vector2(470,180));
+            candidatesRoot=ControlPanel("Choose recognized target",-.48f,180);
             if(receiver && enterDiscovery) { receiver.discoveryMode=true;enterDiscovery=false; }
             if(recordedReplay)replay=Resources.Load<TextAsset>("MagicMR/recorded-recognition-replay.jsonl");
             if(replay)replayLines=replay.text.Split(new[]{'\r','\n'},StringSplitOptions.RemoveEmptyEntries);
@@ -173,6 +174,30 @@ namespace MagicMR {
             if(!controller && requestDemonLighter) {
                 requestDemonLighter=false;
                 SelectDemonLighter();
+            }
+        }
+        GameObject ControlPanel(string name,float y,float height) {
+            // Reserve room for the full 610-unit menu without shifting buttons during a pinch.
+            // At 60 degrees, the square view spans ±0.693 m here. Detection begins at x=-0.2.
+            var panel=Panel(name,new Vector3(-.445f,y,1.2f),new Vector2(470,height));
+            panel.transform.localScale=Vector3.one*.00092f;
+            return panel;
+        }
+        void PositionTreeStatus(bool treeChoice,bool showingDetection) {
+            // Only the read-only text may switch sides. Never move a button under a pointing hand.
+            var camera=Camera.main;
+            var tree=treeChoice&&controller?controller.selected:null;
+            if(!tree || !tree.tracked || tree.virtualTarget || !camera || showingDetection)statusOnRight=false;
+            else {
+                var inView=camera.WorldToViewportPoint(tree.transform.position);
+                if(inView.z<=0 || inView.x>.56f)statusOnRight=false;
+                else if(inView.x<.44f)statusOnRight=true;
+            }
+            var position=statusRoot.transform.localPosition;
+            float x=statusOnRight?.445f:-.445f;
+            if(position.x!=x) {
+                position.x=x;
+                statusRoot.transform.localPosition=position;
             }
         }
         GameObject Panel(string name,Vector3 position,Vector2 size) {
@@ -474,6 +499,7 @@ namespace MagicMR {
                 (controller?"\n"+controller.MotionGestureStatus+" | "+CompactStatus(controller.InteractionStatus):"")+
                 "\n"+(Time.unscaledTime<actionFeedbackUntil?actionFeedback:controller?controller.GestureHint:"Main lighter gestures + wrist Reset");
             if(detectionPanel)detectionPanel.gameObject.SetActive(fresh && !roomInView);
+            if(statusRoot)PositionTreeStatus(treeChoice,fresh && !roomInView);
 
             hands=ParkHandTracking.Current;
             Button rightTarget=null,leftTarget=null;
