@@ -1,0 +1,5929 @@
+{
+  "status": "SCALE_DEVELOPMENT_ONLY",
+  "accepted_for_deployment": false,
+  "experiment": "six-scale",
+  "run_id": "six-win-scale-20261218-1",
+  "runner": "1616997b284a83085a6eedd4fa638c1fed492669d3cc79c818f0546eb35e3ecc",
+  "policy": "a3b06d96751d7d67b0cabfd0aff141afbc215198fad6b6624fd93cf2150514a0",
+  "evidence": "5c86ab99a4d68ad4fbe7a45de7e21d4094e6bacb253aea69ff6ec23496ce9ae4",
+  "inputs": {
+    "scene_profiles.json": "4c3a776c4133c60ff9be810630c1aa7002775230f98a03bb3fdfa020d78f8781",
+    "tcp_server.py": "10607c9a6a03bfb4e8875b3107f85608e382b90415e232dace093b2bf678acdd",
+    "scene_router.py": "40cd347bdf06a58266be18b7d0a1915554137c3412e4215c4675a16040737743",
+    "scene_protocol.py": "34470897e578a1caa9a63541cf2ed6e895416da94e520a4cc2d45dbaafab9ee6",
+    "discovery.py": "5b3eca0f82f5f728286538a1306a0cbc8cd0aa809c931bc9a51dad467a8aa679",
+    "model_artifact.py": "521b330e8b38ee6a93fe6475e168d8dc90aa9a6bcad035db8d17e07ee1060cab",
+    "detector_config.py": "b047405f41cd10523d6e51ab25ee8a1673a8219de8ce4ece7a684277b2f5640b"
+  },
+  "previous": "cce64689c6d72ede2ef9501e00d44a059327f63dcb7f0d25b411c262843aa96f",
+  "weight": "a5e5a027f8927c381f485deab20b34825e94386746b883063a07c80ce2a295b2",
+  "probes": {
+    "640-0.399": {
+      "commons-7381214": {
+        "split": "train",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 1
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.8593919131679156,
+              0.9188423752784729
+            ],
+            "best_matching_confidence": 0.9188423752784729
+          },
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.0,
+              0.9188423752784729
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 1,
+        "ms": 1290.509899998142
+      },
+      "commons-2131824": {
+        "split": "train",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 1
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.9117124586065098,
+              0.9647675156593323
+            ],
+            "best_matching_confidence": 0.9647675156593323
+          },
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.0984900813979158,
+              0.9647675156593323
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 1,
+        "ms": 18.7006999985897
+      },
+      "2ccf2343d8d6b899": {
+        "split": "train",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 3
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.09234491264044696,
+              0.82623690366745
+            ],
+            "best_matching_confidence": 0
+          },
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.8611539576682238,
+              0.82623690366745
+            ],
+            "best_matching_confidence": 0.82623690366745
+          },
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.18252737539511651,
+              0.82623690366745
+            ],
+            "best_matching_confidence": 0
+          },
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.0,
+              0.82623690366745
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 1,
+        "ms": 15.841199994611088
+      },
+      "commons-122142852": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [],
+        "raw": 0,
+        "ms": 8.750799999688752
+      },
+      "commons-131966660": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.7909310838731285,
+              0.5188687443733215
+            ],
+            "best_matching_confidence": 0.5188687443733215
+          }
+        ],
+        "raw": 1,
+        "ms": 7.828900001186412
+      },
+      "commons-13999583": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.8299289022690813,
+              0.6080814599990845
+            ],
+            "best_matching_confidence": 0.928287148475647
+          }
+        ],
+        "raw": 2,
+        "ms": 9.087399994314183
+      },
+      "commons-159596910": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.5689411247925367,
+              0.7246651649475098
+            ],
+            "best_matching_confidence": 0.7246651649475098
+          }
+        ],
+        "raw": 1,
+        "ms": 9.951299995009322
+      },
+      "commons-16506855": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.6382417651735286,
+              0.7950186729431152
+            ],
+            "best_matching_confidence": 0.7950186729431152
+          }
+        ],
+        "raw": 1,
+        "ms": 15.00599999417318
+      },
+      "commons-173390117": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.8050103976057634,
+              0.8986175060272217
+            ],
+            "best_matching_confidence": 0.8986175060272217
+          }
+        ],
+        "raw": 2,
+        "ms": 10.091399999510031
+      },
+      "commons-17617129": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0,
+              0
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 0,
+        "ms": 8.02809999731835
+      },
+      "commons-183985": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.8504776607423109,
+              0.9660882353782654
+            ],
+            "best_matching_confidence": 0.9660882353782654
+          }
+        ],
+        "raw": 1,
+        "ms": 8.792900000116788
+      },
+      "commons-184171911": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.9113096603673523,
+              0.7887410521507263
+            ],
+            "best_matching_confidence": 0.7887410521507263
+          }
+        ],
+        "raw": 1,
+        "ms": 8.80209999741055
+      },
+      "commons-18799247": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 1
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.4333676456605569,
+              0.40946829319000244
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 3,
+        "ms": 15.125399993848987
+      },
+      "commons-2168443": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.8563761291959286,
+              0.7810352444648743
+            ],
+            "best_matching_confidence": 0.7810352444648743
+          }
+        ],
+        "raw": 1,
+        "ms": 8.34210000175517
+      },
+      "commons-26435610": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.7858444599916544,
+              0.9659584164619446
+            ],
+            "best_matching_confidence": 0.9659584164619446
+          }
+        ],
+        "raw": 3,
+        "ms": 10.97239999944577
+      },
+      "commons-33248743": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.9367914722182544,
+              0.857363760471344
+            ],
+            "best_matching_confidence": 0.857363760471344
+          }
+        ],
+        "raw": 1,
+        "ms": 14.458400000876281
+      },
+      "commons-38053624": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0,
+              0
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 1,
+        "ms": 9.381199997733347
+      },
+      "commons-50353448": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.7725631642462027,
+              0.6598232388496399
+            ],
+            "best_matching_confidence": 0.6598232388496399
+          }
+        ],
+        "raw": 1,
+        "ms": 10.139599995454773
+      },
+      "commons-50402235": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.7748163640652126,
+              0.9711920022964478
+            ],
+            "best_matching_confidence": 0.9711920022964478
+          }
+        ],
+        "raw": 2,
+        "ms": 8.583799994084984
+      },
+      "commons-61603995": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [],
+        "raw": 0,
+        "ms": 15.103099998668768
+      },
+      "commons-83297914": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.9543208910074374,
+              0.9105934500694275
+            ],
+            "best_matching_confidence": 0.9105934500694275
+          }
+        ],
+        "raw": 1,
+        "ms": 8.674100005009677
+      },
+      "geo-3047168": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.7487038706225337,
+              0.7754426002502441
+            ],
+            "best_matching_confidence": 0.7754426002502441
+          }
+        ],
+        "raw": 2,
+        "ms": 7.844400002795737
+      },
+      "geo-8018627": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.668546142746948,
+              0.6422707438468933
+            ],
+            "best_matching_confidence": 0.6422707438468933
+          }
+        ],
+        "raw": 1,
+        "ms": 9.433899998839479
+      }
+    },
+    "640-0.15": {
+      "commons-7381214": {
+        "split": "train",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 1
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.8593919131679156,
+              0.9188423752784729
+            ],
+            "best_matching_confidence": 0.9188423752784729
+          },
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.23760354490700267,
+              0.1937328726053238
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 2,
+        "ms": 9.062400000402704
+      },
+      "commons-2131824": {
+        "split": "train",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 1
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.9117124586065098,
+              0.9647675156593323
+            ],
+            "best_matching_confidence": 0.9647675156593323
+          },
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.0984900813979158,
+              0.9647675156593323
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 1,
+        "ms": 9.504599998763297
+      },
+      "2ccf2343d8d6b899": {
+        "split": "train",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 3
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.09234491264044696,
+              0.82623690366745
+            ],
+            "best_matching_confidence": 0
+          },
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.8611539576682238,
+              0.82623690366745
+            ],
+            "best_matching_confidence": 0.82623690366745
+          },
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.38982553441919093,
+              0.2071598768234253
+            ],
+            "best_matching_confidence": 0
+          },
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.0,
+              0.82623690366745
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 2,
+        "ms": 10.41580000310205
+      },
+      "commons-122142852": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [],
+        "raw": 0,
+        "ms": 8.580099995015189
+      },
+      "commons-131966660": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.7909310838731285,
+              0.5188687443733215
+            ],
+            "best_matching_confidence": 0.5188687443733215
+          }
+        ],
+        "raw": 3,
+        "ms": 8.120300000882708
+      },
+      "commons-13999583": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.8299289022690813,
+              0.6080814599990845
+            ],
+            "best_matching_confidence": 0.928287148475647
+          }
+        ],
+        "raw": 2,
+        "ms": 8.345900001586415
+      },
+      "commons-159596910": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.5689411247925367,
+              0.7246651649475098
+            ],
+            "best_matching_confidence": 0.7246651649475098
+          }
+        ],
+        "raw": 2,
+        "ms": 10.819399998581503
+      },
+      "commons-16506855": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.8254531522339865,
+              0.2017960250377655
+            ],
+            "best_matching_confidence": 0.7950186729431152
+          }
+        ],
+        "raw": 2,
+        "ms": 9.447600001294632
+      },
+      "commons-173390117": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.8050103976057634,
+              0.8986175060272217
+            ],
+            "best_matching_confidence": 0.8986175060272217
+          }
+        ],
+        "raw": 3,
+        "ms": 9.747399999469053
+      },
+      "commons-17617129": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0,
+              0
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 0,
+        "ms": 8.293699997011572
+      },
+      "commons-183985": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.8504776607423109,
+              0.9660882353782654
+            ],
+            "best_matching_confidence": 0.9660882353782654
+          }
+        ],
+        "raw": 1,
+        "ms": 8.072099997662008
+      },
+      "commons-184171911": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.9113096603673523,
+              0.7887410521507263
+            ],
+            "best_matching_confidence": 0.7887410521507263
+          }
+        ],
+        "raw": 1,
+        "ms": 9.444299997994676
+      },
+      "commons-18799247": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 1
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.4333676456605569,
+              0.40946829319000244
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 3,
+        "ms": 9.959700000763405
+      },
+      "commons-2168443": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.8563761291959286,
+              0.7810352444648743
+            ],
+            "best_matching_confidence": 0.7810352444648743
+          }
+        ],
+        "raw": 1,
+        "ms": 8.68859999900451
+      },
+      "commons-26435610": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.7858444599916544,
+              0.9659584164619446
+            ],
+            "best_matching_confidence": 0.9659584164619446
+          }
+        ],
+        "raw": 3,
+        "ms": 9.613199996238109
+      },
+      "commons-33248743": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.9367914722182544,
+              0.857363760471344
+            ],
+            "best_matching_confidence": 0.857363760471344
+          }
+        ],
+        "raw": 1,
+        "ms": 10.017799999332055
+      },
+      "commons-38053624": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0,
+              0
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 1,
+        "ms": 9.149199999228586
+      },
+      "commons-50353448": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.7725631642462027,
+              0.6598232388496399
+            ],
+            "best_matching_confidence": 0.6598232388496399
+          }
+        ],
+        "raw": 1,
+        "ms": 9.830099996179342
+      },
+      "commons-50402235": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.7748163640652126,
+              0.9711920022964478
+            ],
+            "best_matching_confidence": 0.9711920022964478
+          }
+        ],
+        "raw": 2,
+        "ms": 8.775199996307492
+      },
+      "commons-61603995": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [],
+        "raw": 0,
+        "ms": 8.154900002409704
+      },
+      "commons-83297914": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.9543208910074374,
+              0.9105934500694275
+            ],
+            "best_matching_confidence": 0.9105934500694275
+          }
+        ],
+        "raw": 2,
+        "ms": 9.249000002455432
+      },
+      "geo-3047168": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.7487038706225337,
+              0.7754426002502441
+            ],
+            "best_matching_confidence": 0.7754426002502441
+          }
+        ],
+        "raw": 3,
+        "ms": 7.860099998652004
+      },
+      "geo-8018627": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.668546142746948,
+              0.6422707438468933
+            ],
+            "best_matching_confidence": 0.6422707438468933
+          }
+        ],
+        "raw": 1,
+        "ms": 8.500999996613245
+      }
+    },
+    "640-0.01": {
+      "commons-7381214": {
+        "split": "train",
+        "counts": {
+          "Statue": {
+            "tp": 2,
+            "fp": 3,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.8593919131679156,
+              0.9188423752784729
+            ],
+            "best_matching_confidence": 0.9188423752784729
+          },
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.6444116431510785,
+              0.11547264456748962
+            ],
+            "best_matching_confidence": 0.11547264456748962
+          }
+        ],
+        "raw": 7,
+        "ms": 10.14950000535464
+      },
+      "commons-2131824": {
+        "split": "train",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 2,
+            "fp": 2,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.9117124586065098,
+              0.9647675156593323
+            ],
+            "best_matching_confidence": 0.9647675156593323
+          },
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.7996695143885466,
+              0.026742108166217804
+            ],
+            "best_matching_confidence": 0.0722581222653389
+          }
+        ],
+        "raw": 11,
+        "ms": 9.733499995491002
+      },
+      "2ccf2343d8d6b899": {
+        "split": "train",
+        "counts": {
+          "Statue": {
+            "tp": 3,
+            "fp": 11,
+            "fn": 1
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.733771796904927,
+              0.014030884020030499
+            ],
+            "best_matching_confidence": 0.08581650257110596
+          },
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.8611539576682238,
+              0.82623690366745
+            ],
+            "best_matching_confidence": 0.82623690366745
+          },
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.6713195843000956,
+              0.024899769574403763
+            ],
+            "best_matching_confidence": 0.13571476936340332
+          },
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.603495554648628,
+              0.028994407504796982
+            ],
+            "best_matching_confidence": 0.028994407504796982
+          }
+        ],
+        "raw": 28,
+        "ms": 11.595000003580935
+      },
+      "commons-122142852": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          }
+        },
+        "targets": [],
+        "raw": 6,
+        "ms": 10.23200000054203
+      },
+      "commons-131966660": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 3,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.7909310838731285,
+              0.5188687443733215
+            ],
+            "best_matching_confidence": 0.5188687443733215
+          }
+        ],
+        "raw": 6,
+        "ms": 8.220899995649233
+      },
+      "commons-13999583": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.8299289022690813,
+              0.6080814599990845
+            ],
+            "best_matching_confidence": 0.928287148475647
+          }
+        ],
+        "raw": 4,
+        "ms": 8.012099999177735
+      },
+      "commons-159596910": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 7,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.5689411247925367,
+              0.7246651649475098
+            ],
+            "best_matching_confidence": 0.7246651649475098
+          }
+        ],
+        "raw": 10,
+        "ms": 8.696400000189897
+      },
+      "commons-16506855": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.8254531522339865,
+              0.2017960250377655
+            ],
+            "best_matching_confidence": 0.7950186729431152
+          }
+        ],
+        "raw": 3,
+        "ms": 8.412800001678988
+      },
+      "commons-173390117": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.8050103976057634,
+              0.8986175060272217
+            ],
+            "best_matching_confidence": 0.8986175060272217
+          }
+        ],
+        "raw": 4,
+        "ms": 9.042700003192294
+      },
+      "commons-17617129": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.7342339508541675,
+              0.05070118606090546
+            ],
+            "best_matching_confidence": 0.05070118606090546
+          }
+        ],
+        "raw": 4,
+        "ms": 8.826500001305249
+      },
+      "commons-183985": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.8504776607423109,
+              0.9660882353782654
+            ],
+            "best_matching_confidence": 0.9660882353782654
+          }
+        ],
+        "raw": 4,
+        "ms": 8.166500003426336
+      },
+      "commons-184171911": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.9113096603673523,
+              0.7887410521507263
+            ],
+            "best_matching_confidence": 0.7887410521507263
+          }
+        ],
+        "raw": 2,
+        "ms": 7.659800001420081
+      },
+      "commons-18799247": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 5,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.756904456910029,
+              0.023505020886659622
+            ],
+            "best_matching_confidence": 0.023505020886659622
+          }
+        ],
+        "raw": 10,
+        "ms": 8.938200000557117
+      },
+      "commons-2168443": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.8563761291959286,
+              0.7810352444648743
+            ],
+            "best_matching_confidence": 0.7810352444648743
+          }
+        ],
+        "raw": 5,
+        "ms": 9.21589999779826
+      },
+      "commons-26435610": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.7858444599916544,
+              0.9659584164619446
+            ],
+            "best_matching_confidence": 0.9659584164619446
+          }
+        ],
+        "raw": 5,
+        "ms": 8.64000000001397
+      },
+      "commons-33248743": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.9367914722182544,
+              0.857363760471344
+            ],
+            "best_matching_confidence": 0.857363760471344
+          }
+        ],
+        "raw": 6,
+        "ms": 8.767400002398062
+      },
+      "commons-38053624": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0,
+              0
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 2,
+        "ms": 8.892700003343634
+      },
+      "commons-50353448": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 4,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.7725631642462027,
+              0.6598232388496399
+            ],
+            "best_matching_confidence": 0.6598232388496399
+          }
+        ],
+        "raw": 9,
+        "ms": 8.779699994192924
+      },
+      "commons-50402235": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.7748163640652126,
+              0.9711920022964478
+            ],
+            "best_matching_confidence": 0.9711920022964478
+          }
+        ],
+        "raw": 4,
+        "ms": 8.31629999447614
+      },
+      "commons-61603995": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [],
+        "raw": 6,
+        "ms": 9.06329999997979
+      },
+      "commons-83297914": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.9543208910074374,
+              0.9105934500694275
+            ],
+            "best_matching_confidence": 0.9105934500694275
+          }
+        ],
+        "raw": 7,
+        "ms": 8.226099998864811
+      },
+      "geo-3047168": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 9,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.7487038706225337,
+              0.7754426002502441
+            ],
+            "best_matching_confidence": 0.7754426002502441
+          }
+        ],
+        "raw": 17,
+        "ms": 8.70510000095237
+      },
+      "geo-8018627": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 6,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.668546142746948,
+              0.6422707438468933
+            ],
+            "best_matching_confidence": 0.6422707438468933
+          }
+        ],
+        "raw": 10,
+        "ms": 9.308600005169865
+      }
+    },
+    "960-0.399": {
+      "commons-7381214": {
+        "split": "train",
+        "counts": {
+          "Statue": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.8301214852739213,
+              0.9914383888244629
+            ],
+            "best_matching_confidence": 0.9914383888244629
+          },
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.8228119090280246,
+              0.511148989200592
+            ],
+            "best_matching_confidence": 0.511148989200592
+          }
+        ],
+        "raw": 2,
+        "ms": 20.559199998388067
+      },
+      "commons-2131824": {
+        "split": "train",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 2
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0,
+              0
+            ],
+            "best_matching_confidence": 0
+          },
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0,
+              0
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 0,
+        "ms": 14.809000000241213
+      },
+      "2ccf2343d8d6b899": {
+        "split": "train",
+        "counts": {
+          "Statue": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 2
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.09482451044189034,
+              0.5234391689300537
+            ],
+            "best_matching_confidence": 0
+          },
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.7762373323121974,
+              0.8335924744606018
+            ],
+            "best_matching_confidence": 0.8335924744606018
+          },
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.7153576594332202,
+              0.5323028564453125
+            ],
+            "best_matching_confidence": 0.5323028564453125
+          },
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.0,
+              0.8335924744606018
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 5,
+        "ms": 14.46849999774713
+      },
+      "commons-122142852": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [],
+        "raw": 0,
+        "ms": 8.728599997994024
+      },
+      "commons-131966660": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.7162318627730087,
+              0.5213295817375183
+            ],
+            "best_matching_confidence": 0.5213295817375183
+          }
+        ],
+        "raw": 2,
+        "ms": 9.061400000064168
+      },
+      "commons-13999583": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.6650307345184365,
+              0.5684162974357605
+            ],
+            "best_matching_confidence": 0.5684162974357605
+          }
+        ],
+        "raw": 2,
+        "ms": 9.377200003655162
+      },
+      "commons-159596910": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.743454599207878,
+              0.9052727818489075
+            ],
+            "best_matching_confidence": 0.9052727818489075
+          }
+        ],
+        "raw": 1,
+        "ms": 8.844100004353095
+      },
+      "commons-16506855": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.5925243381727957,
+              0.7519962787628174
+            ],
+            "best_matching_confidence": 0.7519962787628174
+          }
+        ],
+        "raw": 2,
+        "ms": 15.839400002732873
+      },
+      "commons-173390117": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.8503012303238603,
+              0.9467772245407104
+            ],
+            "best_matching_confidence": 0.9467772245407104
+          }
+        ],
+        "raw": 1,
+        "ms": 13.17150000249967
+      },
+      "commons-17617129": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0,
+              0
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 0,
+        "ms": 9.163800001260825
+      },
+      "commons-183985": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.9344448819060704,
+              0.992097020149231
+            ],
+            "best_matching_confidence": 0.992097020149231
+          }
+        ],
+        "raw": 1,
+        "ms": 9.344999998575076
+      },
+      "commons-184171911": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.905500814066667,
+              0.7028223872184753
+            ],
+            "best_matching_confidence": 0.7028223872184753
+          }
+        ],
+        "raw": 1,
+        "ms": 8.944199995312374
+      },
+      "commons-18799247": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.4355132051899932,
+              0.798343300819397
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 1,
+        "ms": 15.418399998452514
+      },
+      "commons-2168443": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.6801825478183073,
+              0.8066508769989014
+            ],
+            "best_matching_confidence": 0.8066508769989014
+          }
+        ],
+        "raw": 3,
+        "ms": 9.085899997444358
+      },
+      "commons-26435610": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0,
+              0
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 0,
+        "ms": 8.461799996439368
+      },
+      "commons-33248743": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0,
+              0
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 0,
+        "ms": 15.194999999948777
+      },
+      "commons-38053624": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0,
+              0
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 0,
+        "ms": 8.641200001875404
+      },
+      "commons-50353448": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.6764799252787121,
+              0.9438194632530212
+            ],
+            "best_matching_confidence": 0.9438194632530212
+          }
+        ],
+        "raw": 1,
+        "ms": 9.302200000092853
+      },
+      "commons-50402235": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.7401825041405191,
+              0.9069258570671082
+            ],
+            "best_matching_confidence": 0.9069258570671082
+          }
+        ],
+        "raw": 1,
+        "ms": 9.475999999267515
+      },
+      "commons-61603995": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [],
+        "raw": 0,
+        "ms": 12.131199997384101
+      },
+      "commons-83297914": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.6779717129957666,
+              0.4084586799144745
+            ],
+            "best_matching_confidence": 0.4084586799144745
+          }
+        ],
+        "raw": 2,
+        "ms": 9.384199998748954
+      },
+      "geo-3047168": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0,
+              0
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 0,
+        "ms": 8.4973999983049
+      },
+      "geo-8018627": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0,
+              0
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 0,
+        "ms": 8.34249999752501
+      }
+    },
+    "960-0.15": {
+      "commons-7381214": {
+        "split": "train",
+        "counts": {
+          "Statue": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.8301214852739213,
+              0.9914383888244629
+            ],
+            "best_matching_confidence": 0.9914383888244629
+          },
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.8228119090280246,
+              0.511148989200592
+            ],
+            "best_matching_confidence": 0.511148989200592
+          }
+        ],
+        "raw": 5,
+        "ms": 9.8400999995647
+      },
+      "commons-2131824": {
+        "split": "train",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 1
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.8198068378954733,
+              0.22679919004440308
+            ],
+            "best_matching_confidence": 0.22679919004440308
+          },
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.05970086129797737,
+              0.22679919004440308
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 2,
+        "ms": 10.790000000270084
+      },
+      "2ccf2343d8d6b899": {
+        "split": "train",
+        "counts": {
+          "Statue": {
+            "tp": 2,
+            "fp": 3,
+            "fn": 2
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.37622681571992994,
+              0.18334360420703888
+            ],
+            "best_matching_confidence": 0
+          },
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.7762373323121974,
+              0.8335924744606018
+            ],
+            "best_matching_confidence": 0.8335924744606018
+          },
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.7153576594332202,
+              0.5323028564453125
+            ],
+            "best_matching_confidence": 0.5323028564453125
+          },
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.37003336293013445,
+              0.39483821392059326
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 12,
+        "ms": 9.821300001931377
+      },
+      "commons-122142852": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [],
+        "raw": 0,
+        "ms": 9.52310000138823
+      },
+      "commons-131966660": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.7162318627730087,
+              0.5213295817375183
+            ],
+            "best_matching_confidence": 0.5213295817375183
+          }
+        ],
+        "raw": 2,
+        "ms": 8.84070000029169
+      },
+      "commons-13999583": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.6650307345184365,
+              0.5684162974357605
+            ],
+            "best_matching_confidence": 0.5684162974357605
+          }
+        ],
+        "raw": 2,
+        "ms": 9.093800006667152
+      },
+      "commons-159596910": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.743454599207878,
+              0.9052727818489075
+            ],
+            "best_matching_confidence": 0.9052727818489075
+          }
+        ],
+        "raw": 1,
+        "ms": 8.625700000266079
+      },
+      "commons-16506855": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.5925243381727957,
+              0.7519962787628174
+            ],
+            "best_matching_confidence": 0.7519962787628174
+          }
+        ],
+        "raw": 2,
+        "ms": 10.022100002970546
+      },
+      "commons-173390117": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.8503012303238603,
+              0.9467772245407104
+            ],
+            "best_matching_confidence": 0.9467772245407104
+          }
+        ],
+        "raw": 2,
+        "ms": 10.199800002737902
+      },
+      "commons-17617129": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0,
+              0
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 0,
+        "ms": 9.195899998303503
+      },
+      "commons-183985": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.9344448819060704,
+              0.992097020149231
+            ],
+            "best_matching_confidence": 0.992097020149231
+          }
+        ],
+        "raw": 1,
+        "ms": 8.883800001058262
+      },
+      "commons-184171911": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.905500814066667,
+              0.7028223872184753
+            ],
+            "best_matching_confidence": 0.7028223872184753
+          }
+        ],
+        "raw": 1,
+        "ms": 8.231700005126186
+      },
+      "commons-18799247": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 1
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.4355132051899932,
+              0.798343300819397
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 2,
+        "ms": 9.934900001098868
+      },
+      "commons-2168443": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.6801825478183073,
+              0.8066508769989014
+            ],
+            "best_matching_confidence": 0.8066508769989014
+          }
+        ],
+        "raw": 4,
+        "ms": 9.309799999755342
+      },
+      "commons-26435610": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.569798273467164,
+              0.3798900246620178
+            ],
+            "best_matching_confidence": 0.3798900246620178
+          }
+        ],
+        "raw": 1,
+        "ms": 9.933699999237433
+      },
+      "commons-33248743": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.883429125756675,
+              0.3288264572620392
+            ],
+            "best_matching_confidence": 0.3288264572620392
+          }
+        ],
+        "raw": 2,
+        "ms": 10.553000000072643
+      },
+      "commons-38053624": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.4733923621324124,
+              0.1944047063589096
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 2,
+        "ms": 9.825100001762621
+      },
+      "commons-50353448": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.8612154690738755,
+              0.36585307121276855
+            ],
+            "best_matching_confidence": 0.9438194632530212
+          }
+        ],
+        "raw": 2,
+        "ms": 10.528800004976802
+      },
+      "commons-50402235": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.7401825041405191,
+              0.9069258570671082
+            ],
+            "best_matching_confidence": 0.9069258570671082
+          }
+        ],
+        "raw": 1,
+        "ms": 9.46970000222791
+      },
+      "commons-61603995": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [],
+        "raw": 0,
+        "ms": 8.665299996209797
+      },
+      "commons-83297914": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.6779717129957666,
+              0.4084586799144745
+            ],
+            "best_matching_confidence": 0.4084586799144745
+          }
+        ],
+        "raw": 3,
+        "ms": 9.875399999145884
+      },
+      "geo-3047168": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.8325302065273762,
+              0.17170450091362
+            ],
+            "best_matching_confidence": 0.17170450091362
+          }
+        ],
+        "raw": 1,
+        "ms": 9.642600001825485
+      },
+      "geo-8018627": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0,
+              0
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 2,
+        "ms": 10.184200000367127
+      }
+    },
+    "960-0.01": {
+      "commons-7381214": {
+        "split": "train",
+        "counts": {
+          "Statue": {
+            "tp": 2,
+            "fp": 2,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.8301214852739213,
+              0.9914383888244629
+            ],
+            "best_matching_confidence": 0.9914383888244629
+          },
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.8228119090280246,
+              0.511148989200592
+            ],
+            "best_matching_confidence": 0.511148989200592
+          }
+        ],
+        "raw": 10,
+        "ms": 10.746199994173367
+      },
+      "commons-2131824": {
+        "split": "train",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 4,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 2,
+            "fp": 3,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.8198068378954733,
+              0.22679919004440308
+            ],
+            "best_matching_confidence": 0.22679919004440308
+          },
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.789426285353965,
+              0.07240891456604004
+            ],
+            "best_matching_confidence": 0.07240891456604004
+          }
+        ],
+        "raw": 15,
+        "ms": 12.946800001373049
+      },
+      "2ccf2343d8d6b899": {
+        "split": "train",
+        "counts": {
+          "Statue": {
+            "tp": 3,
+            "fp": 8,
+            "fn": 1
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.7414957929128387,
+              0.0638553723692894
+            ],
+            "best_matching_confidence": 0.0638553723692894
+          },
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.7762373323121974,
+              0.8335924744606018
+            ],
+            "best_matching_confidence": 0.8335924744606018
+          },
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.7153576594332202,
+              0.5323028564453125
+            ],
+            "best_matching_confidence": 0.5323028564453125
+          },
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.41574596010000164,
+              0.0486026294529438
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 32,
+        "ms": 12.299299996811897
+      },
+      "commons-122142852": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 4,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          }
+        },
+        "targets": [],
+        "raw": 6,
+        "ms": 10.330199998861644
+      },
+      "commons-131966660": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.7162318627730087,
+              0.5213295817375183
+            ],
+            "best_matching_confidence": 0.5213295817375183
+          }
+        ],
+        "raw": 2,
+        "ms": 9.197799998219125
+      },
+      "commons-13999583": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 3,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.7123876902761089,
+              0.08544240891933441
+            ],
+            "best_matching_confidence": 0.5684162974357605
+          }
+        ],
+        "raw": 10,
+        "ms": 9.630599997763056
+      },
+      "commons-159596910": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.743454599207878,
+              0.9052727818489075
+            ],
+            "best_matching_confidence": 0.9052727818489075
+          }
+        ],
+        "raw": 4,
+        "ms": 9.67750000563683
+      },
+      "commons-16506855": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.7095546698495638,
+              0.08067555725574493
+            ],
+            "best_matching_confidence": 0.7519962787628174
+          }
+        ],
+        "raw": 4,
+        "ms": 11.441900001955219
+      },
+      "commons-173390117": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.8503012303238603,
+              0.9467772245407104
+            ],
+            "best_matching_confidence": 0.9467772245407104
+          }
+        ],
+        "raw": 4,
+        "ms": 10.733800001617055
+      },
+      "commons-17617129": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 1
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.503981814088484,
+              0.016673317179083824
+            ],
+            "best_matching_confidence": 0.016673317179083824
+          }
+        ],
+        "raw": 3,
+        "ms": 9.597599993867334
+      },
+      "commons-183985": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.9344448819060704,
+              0.992097020149231
+            ],
+            "best_matching_confidence": 0.992097020149231
+          }
+        ],
+        "raw": 3,
+        "ms": 8.825099997920915
+      },
+      "commons-184171911": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.905500814066667,
+              0.7028223872184753
+            ],
+            "best_matching_confidence": 0.7028223872184753
+          }
+        ],
+        "raw": 5,
+        "ms": 9.730999998282641
+      },
+      "commons-18799247": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 5,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.7745758078169414,
+              0.011536384001374245
+            ],
+            "best_matching_confidence": 0.021297438070178032
+          }
+        ],
+        "raw": 9,
+        "ms": 10.651700002199505
+      },
+      "commons-2168443": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 6,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.688734190634658,
+              0.017049232497811317
+            ],
+            "best_matching_confidence": 0.8066508769989014
+          }
+        ],
+        "raw": 15,
+        "ms": 10.081200001877733
+      },
+      "commons-26435610": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.6789209520393124,
+              0.06525839120149612
+            ],
+            "best_matching_confidence": 0.3798900246620178
+          }
+        ],
+        "raw": 4,
+        "ms": 10.835100001713727
+      },
+      "commons-33248743": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.883429125756675,
+              0.3288264572620392
+            ],
+            "best_matching_confidence": 0.3288264572620392
+          }
+        ],
+        "raw": 6,
+        "ms": 9.481999994022772
+      },
+      "commons-38053624": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 3,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.5657260910914487,
+              0.06101524457335472
+            ],
+            "best_matching_confidence": 0.06101524457335472
+          }
+        ],
+        "raw": 10,
+        "ms": 10.024799994425848
+      },
+      "commons-50353448": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.8612154690738755,
+              0.36585307121276855
+            ],
+            "best_matching_confidence": 0.9438194632530212
+          }
+        ],
+        "raw": 5,
+        "ms": 10.328099997423124
+      },
+      "commons-50402235": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.7401825041405191,
+              0.9069258570671082
+            ],
+            "best_matching_confidence": 0.9069258570671082
+          }
+        ],
+        "raw": 8,
+        "ms": 9.537099998851772
+      },
+      "commons-61603995": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [],
+        "raw": 3,
+        "ms": 11.177499996847473
+      },
+      "commons-83297914": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 1,
+            "fp": 5,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.7579953799522842,
+              0.11181647330522537
+            ],
+            "best_matching_confidence": 0.4084586799144745
+          }
+        ],
+        "raw": 11,
+        "ms": 11.102299999038223
+      },
+      "geo-3047168": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 5,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.8325302065273762,
+              0.17170450091362
+            ],
+            "best_matching_confidence": 0.17170450091362
+          }
+        ],
+        "raw": 11,
+        "ms": 9.979200003726874
+      },
+      "geo-8018627": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.6291503997230261,
+              0.04535282403230667
+            ],
+            "best_matching_confidence": 0.04535282403230667
+          }
+        ],
+        "raw": 7,
+        "ms": 10.613899998134002
+      }
+    },
+    "1280-0.399": {
+      "commons-7381214": {
+        "split": "train",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 1
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.8953003166633097,
+              0.9127339124679565
+            ],
+            "best_matching_confidence": 0.9127339124679565
+          },
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.0,
+              0.9127339124679565
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 2,
+        "ms": 14.321500006190035
+      },
+      "commons-2131824": {
+        "split": "train",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 2
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0,
+              0
+            ],
+            "best_matching_confidence": 0
+          },
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0,
+              0
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 1,
+        "ms": 15.37580000149319
+      },
+      "2ccf2343d8d6b899": {
+        "split": "train",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 3
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.15038970144889308,
+              0.4034467041492462
+            ],
+            "best_matching_confidence": 0
+          },
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.7192013460290608,
+              0.7934862375259399
+            ],
+            "best_matching_confidence": 0.7934862375259399
+          },
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.2654723499798006,
+              0.7063720226287842
+            ],
+            "best_matching_confidence": 0
+          },
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.2988695012840002,
+              0.5774726271629333
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 4,
+        "ms": 14.451000002736691
+      },
+      "commons-122142852": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [],
+        "raw": 0,
+        "ms": 11.99110000015935
+      },
+      "commons-131966660": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0,
+              0
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 0,
+        "ms": 10.861099995963741
+      },
+      "commons-13999583": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0,
+              0
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 0,
+        "ms": 11.479200002213474
+      },
+      "commons-159596910": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.9381995828381079,
+              0.7133936882019043
+            ],
+            "best_matching_confidence": 0.9415230751037598
+          }
+        ],
+        "raw": 2,
+        "ms": 12.327899996307679
+      },
+      "commons-16506855": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.6517415021242177,
+              0.8167415857315063
+            ],
+            "best_matching_confidence": 0.8167415857315063
+          }
+        ],
+        "raw": 2,
+        "ms": 16.361499998311047
+      },
+      "commons-173390117": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.6879438536462307,
+              0.9805342555046082
+            ],
+            "best_matching_confidence": 0.9805342555046082
+          }
+        ],
+        "raw": 2,
+        "ms": 15.479299996513873
+      },
+      "commons-17617129": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0,
+              0
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 0,
+        "ms": 11.842200001410674
+      },
+      "commons-183985": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.90916923465904,
+              0.9911760091781616
+            ],
+            "best_matching_confidence": 0.9911760091781616
+          }
+        ],
+        "raw": 1,
+        "ms": 12.858800000685733
+      },
+      "commons-184171911": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0,
+              0
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 0,
+        "ms": 10.42089999828022
+      },
+      "commons-18799247": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.6594667137649627,
+              0.8780264258384705
+            ],
+            "best_matching_confidence": 0.8780264258384705
+          }
+        ],
+        "raw": 2,
+        "ms": 16.102200002933387
+      },
+      "commons-2168443": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.7115879038651642,
+              0.41061997413635254
+            ],
+            "best_matching_confidence": 0.41061997413635254
+          }
+        ],
+        "raw": 3,
+        "ms": 12.652099998376798
+      },
+      "commons-26435610": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.3078519795727867,
+              0.5106365084648132
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 1,
+        "ms": 14.409599993086886
+      },
+      "commons-33248743": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0,
+              0
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 0,
+        "ms": 15.456799999810755
+      },
+      "commons-38053624": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0,
+              0
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 0,
+        "ms": 13.816600003337953
+      },
+      "commons-50353448": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.7616796230874299,
+              0.9689605236053467
+            ],
+            "best_matching_confidence": 0.9689605236053467
+          }
+        ],
+        "raw": 1,
+        "ms": 13.539100000343751
+      },
+      "commons-50402235": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.6092262400340093,
+              0.9059441685676575
+            ],
+            "best_matching_confidence": 0.9059441685676575
+          }
+        ],
+        "raw": 2,
+        "ms": 12.446100001398008
+      },
+      "commons-61603995": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [],
+        "raw": 0,
+        "ms": 14.757200005988125
+      },
+      "commons-83297914": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0,
+              0
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 0,
+        "ms": 12.986299996555317
+      },
+      "geo-3047168": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.9762934773143804,
+              0.5955299139022827
+            ],
+            "best_matching_confidence": 0.5955299139022827
+          }
+        ],
+        "raw": 1,
+        "ms": 12.806600003386848
+      },
+      "geo-8018627": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0,
+              0
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 0,
+        "ms": 11.127800004032906
+      }
+    },
+    "1280-0.15": {
+      "commons-7381214": {
+        "split": "train",
+        "counts": {
+          "Statue": {
+            "tp": 2,
+            "fp": 1,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.8953003166633097,
+              0.9127339124679565
+            ],
+            "best_matching_confidence": 0.9127339124679565
+          },
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.729038252685114,
+              0.23579587042331696
+            ],
+            "best_matching_confidence": 0.23579587042331696
+          }
+        ],
+        "raw": 4,
+        "ms": 13.861500003258698
+      },
+      "commons-2131824": {
+        "split": "train",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 2
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.4114394211645242,
+              0.2862706482410431
+            ],
+            "best_matching_confidence": 0
+          },
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.0,
+              0.2862706482410431
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 2,
+        "ms": 14.488599998003338
+      },
+      "2ccf2343d8d6b899": {
+        "split": "train",
+        "counts": {
+          "Statue": {
+            "tp": 2,
+            "fp": 4,
+            "fn": 2
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.3525825674052571,
+              0.2907825708389282
+            ],
+            "best_matching_confidence": 0
+          },
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.7192013460290608,
+              0.7934862375259399
+            ],
+            "best_matching_confidence": 0.7934862375259399
+          },
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.5821334600260923,
+              0.2659054100513458
+            ],
+            "best_matching_confidence": 0.2659054100513458
+          },
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.305706067608933,
+              0.22441859543323517
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 10,
+        "ms": 11.63760000054026
+      },
+      "commons-122142852": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [],
+        "raw": 0,
+        "ms": 12.078400002792478
+      },
+      "commons-131966660": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.8907849414442144,
+              0.24850469827651978
+            ],
+            "best_matching_confidence": 0.24850469827651978
+          }
+        ],
+        "raw": 2,
+        "ms": 12.25459999841405
+      },
+      "commons-13999583": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.5487387133945382,
+              0.23053966462612152
+            ],
+            "best_matching_confidence": 0.23053966462612152
+          }
+        ],
+        "raw": 1,
+        "ms": 11.815200006822124
+      },
+      "commons-159596910": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.9381995828381079,
+              0.7133936882019043
+            ],
+            "best_matching_confidence": 0.9415230751037598
+          }
+        ],
+        "raw": 2,
+        "ms": 12.229200001456775
+      },
+      "commons-16506855": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.6517415021242177,
+              0.8167415857315063
+            ],
+            "best_matching_confidence": 0.8167415857315063
+          }
+        ],
+        "raw": 2,
+        "ms": 12.02960000227904
+      },
+      "commons-173390117": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.6879438536462307,
+              0.9805342555046082
+            ],
+            "best_matching_confidence": 0.9805342555046082
+          }
+        ],
+        "raw": 3,
+        "ms": 11.212900004466064
+      },
+      "commons-17617129": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0,
+              0
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 0,
+        "ms": 12.820500000088941
+      },
+      "commons-183985": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.90916923465904,
+              0.9911760091781616
+            ],
+            "best_matching_confidence": 0.9911760091781616
+          }
+        ],
+        "raw": 1,
+        "ms": 12.942800000018906
+      },
+      "commons-184171911": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.6630317268636885,
+              0.3391808271408081
+            ],
+            "best_matching_confidence": 0.3391808271408081
+          }
+        ],
+        "raw": 1,
+        "ms": 12.013100000331178
+      },
+      "commons-18799247": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.6594667137649627,
+              0.8780264258384705
+            ],
+            "best_matching_confidence": 0.8780264258384705
+          }
+        ],
+        "raw": 3,
+        "ms": 12.905800002044998
+      },
+      "commons-2168443": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.7115879038651642,
+              0.41061997413635254
+            ],
+            "best_matching_confidence": 0.41061997413635254
+          }
+        ],
+        "raw": 4,
+        "ms": 14.40569999977015
+      },
+      "commons-26435610": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.3078519795727867,
+              0.5106365084648132
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 1,
+        "ms": 13.81039999978384
+      },
+      "commons-33248743": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0,
+              0
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 1,
+        "ms": 13.71560000552563
+      },
+      "commons-38053624": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.4073679516203359,
+              0.35563141107559204
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 1,
+        "ms": 13.109200001053978
+      },
+      "commons-50353448": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.7616796230874299,
+              0.9689605236053467
+            ],
+            "best_matching_confidence": 0.9689605236053467
+          }
+        ],
+        "raw": 1,
+        "ms": 13.843000000633765
+      },
+      "commons-50402235": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.6092262400340093,
+              0.9059441685676575
+            ],
+            "best_matching_confidence": 0.9059441685676575
+          }
+        ],
+        "raw": 3,
+        "ms": 13.269900002342183
+      },
+      "commons-61603995": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [],
+        "raw": 0,
+        "ms": 10.617699997965246
+      },
+      "commons-83297914": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.34568361994017727,
+              0.20398938655853271
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 1,
+        "ms": 13.1863999995403
+      },
+      "geo-3047168": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.9762934773143804,
+              0.5955299139022827
+            ],
+            "best_matching_confidence": 0.5955299139022827
+          }
+        ],
+        "raw": 1,
+        "ms": 12.399299994285684
+      },
+      "geo-8018627": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0,
+              0
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 2,
+        "ms": 12.605999996594619
+      }
+    },
+    "1280-0.01": {
+      "commons-7381214": {
+        "split": "train",
+        "counts": {
+          "Statue": {
+            "tp": 2,
+            "fp": 4,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.8953003166633097,
+              0.9127339124679565
+            ],
+            "best_matching_confidence": 0.9127339124679565
+          },
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.729038252685114,
+              0.23579587042331696
+            ],
+            "best_matching_confidence": 0.23579587042331696
+          }
+        ],
+        "raw": 14,
+        "ms": 14.331999998830725
+      },
+      "commons-2131824": {
+        "split": "train",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 6,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 1,
+            "fp": 3,
+            "fn": 1
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.4925215087482301,
+              0.08007321506738663
+            ],
+            "best_matching_confidence": 0
+          },
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.7107494707293907,
+              0.011333847418427467
+            ],
+            "best_matching_confidence": 0.05480758473277092
+          }
+        ],
+        "raw": 18,
+        "ms": 19.538499996997416
+      },
+      "2ccf2343d8d6b899": {
+        "split": "train",
+        "counts": {
+          "Statue": {
+            "tp": 2,
+            "fp": 14,
+            "fn": 2
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.46890596876830154,
+              0.028621412813663483
+            ],
+            "best_matching_confidence": 0
+          },
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.7192013460290608,
+              0.7934862375259399
+            ],
+            "best_matching_confidence": 0.7934862375259399
+          },
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.6725980783893334,
+              0.03449699282646179
+            ],
+            "best_matching_confidence": 0.2659054100513458
+          },
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.35198729431407694,
+              0.021604614332318306
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 32,
+        "ms": 13.868800000636838
+      },
+      "commons-122142852": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 5,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          }
+        },
+        "targets": [],
+        "raw": 11,
+        "ms": 14.891699996951502
+      },
+      "commons-131966660": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 3,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.8907849414442144,
+              0.24850469827651978
+            ],
+            "best_matching_confidence": 0.24850469827651978
+          }
+        ],
+        "raw": 8,
+        "ms": 13.89999999810243
+      },
+      "commons-13999583": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 3,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.7779409891799508,
+              0.02119433507323265
+            ],
+            "best_matching_confidence": 0.23053966462612152
+          }
+        ],
+        "raw": 6,
+        "ms": 13.406600002781488
+      },
+      "commons-159596910": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 4,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.9381995828381079,
+              0.7133936882019043
+            ],
+            "best_matching_confidence": 0.9415230751037598
+          }
+        ],
+        "raw": 9,
+        "ms": 13.485600000421982
+      },
+      "commons-16506855": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.6517415021242177,
+              0.8167415857315063
+            ],
+            "best_matching_confidence": 0.8167415857315063
+          }
+        ],
+        "raw": 6,
+        "ms": 14.259600000514183
+      },
+      "commons-173390117": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.7799732899898696,
+              0.02119312807917595
+            ],
+            "best_matching_confidence": 0.9805342555046082
+          }
+        ],
+        "raw": 5,
+        "ms": 15.01799999823561
+      },
+      "commons-17617129": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 1
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.48750052136122823,
+              0.012972920201718807
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 5,
+        "ms": 15.663300000596792
+      },
+      "commons-183985": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.90916923465904,
+              0.9911760091781616
+            ],
+            "best_matching_confidence": 0.9911760091781616
+          }
+        ],
+        "raw": 3,
+        "ms": 12.57630000327481
+      },
+      "commons-184171911": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.7591907691462649,
+              0.013412402011454105
+            ],
+            "best_matching_confidence": 0.3391808271408081
+          }
+        ],
+        "raw": 5,
+        "ms": 12.519799995061476
+      },
+      "commons-18799247": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 5,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.6930119785733632,
+              0.07975960522890091
+            ],
+            "best_matching_confidence": 0.8780264258384705
+          }
+        ],
+        "raw": 12,
+        "ms": 14.200699995853938
+      },
+      "commons-2168443": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 14,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.7115879038651642,
+              0.41061997413635254
+            ],
+            "best_matching_confidence": 0.41061997413635254
+          }
+        ],
+        "raw": 26,
+        "ms": 14.203399994585197
+      },
+      "commons-26435610": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 1
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.35205605125440814,
+              0.010700853541493416
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 3,
+        "ms": 14.001000003190711
+      },
+      "commons-33248743": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.8078766481774105,
+              0.10211891680955887
+            ],
+            "best_matching_confidence": 0.10211891680955887
+          }
+        ],
+        "raw": 9,
+        "ms": 14.510000000882428
+      },
+      "commons-38053624": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.511576280611741,
+              0.048104576766490936
+            ],
+            "best_matching_confidence": 0.048104576766490936
+          }
+        ],
+        "raw": 9,
+        "ms": 13.731300001381896
+      },
+      "commons-50353448": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.7722096533710606,
+              0.11334530264139175
+            ],
+            "best_matching_confidence": 0.9689605236053467
+          }
+        ],
+        "raw": 5,
+        "ms": 14.11050000024261
+      },
+      "commons-50402235": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 6,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.6092262400340093,
+              0.9059441685676575
+            ],
+            "best_matching_confidence": 0.9059441685676575
+          }
+        ],
+        "raw": 14,
+        "ms": 13.35990000370657
+      },
+      "commons-61603995": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          }
+        },
+        "targets": [],
+        "raw": 4,
+        "ms": 13.45220000075642
+      },
+      "commons-83297914": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 1,
+            "fp": 5,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.5601070961995827,
+              0.10225939005613327
+            ],
+            "best_matching_confidence": 0.10225939005613327
+          }
+        ],
+        "raw": 13,
+        "ms": 14.010300001245923
+      },
+      "geo-3047168": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 1,
+            "fp": 4,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          }
+        },
+        "targets": [
+          {
+            "label": "Statue",
+            "best_iou": [
+              0.9762934773143804,
+              0.5955299139022827
+            ],
+            "best_matching_confidence": 0.5955299139022827
+          }
+        ],
+        "raw": 7,
+        "ms": 13.150899998436216
+      },
+      "geo-8018627": {
+        "split": "valid",
+        "counts": {
+          "Statue": {
+            "tp": 0,
+            "fp": 5,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1
+          }
+        },
+        "targets": [
+          {
+            "label": "BronzeBeast",
+            "best_iou": [
+              0.43930382030306264,
+              0.03511352464556694
+            ],
+            "best_matching_confidence": 0
+          }
+        ],
+        "raw": 11,
+        "ms": 13.050499997916631
+      }
+    }
+  },
+  "samples": [
+    {
+      "elapsed_s": 0.0,
+      "host_free_bytes": 7173210112,
+      "process_rss_bytes": 653770752,
+      "gpu_free_bytes": 5326766080,
+      "run_bytes": 594,
+      "artifact_bytes": 0,
+      "torch_allocated_bytes": 0,
+      "torch_reserved_bytes": 0
+    },
+    {
+      "elapsed_s": 1.718,
+      "host_free_bytes": 6511157248,
+      "process_rss_bytes": 1320665088,
+      "gpu_free_bytes": 5249171456,
+      "run_bytes": 926,
+      "artifact_bytes": 0,
+      "torch_allocated_bytes": 12618752,
+      "torch_reserved_bytes": 62914560
+    },
+    {
+      "elapsed_s": 1.968,
+      "host_free_bytes": 6508261376,
+      "process_rss_bytes": 1320927232,
+      "gpu_free_bytes": 5249171456,
+      "run_bytes": 926,
+      "artifact_bytes": 0,
+      "torch_allocated_bytes": 12618752,
+      "torch_reserved_bytes": 62914560
+    },
+    {
+      "elapsed_s": 2.234,
+      "host_free_bytes": 6508224512,
+      "process_rss_bytes": 1321910272,
+      "gpu_free_bytes": 5249171456,
+      "run_bytes": 926,
+      "artifact_bytes": 0,
+      "torch_allocated_bytes": 12618752,
+      "torch_reserved_bytes": 62914560
+    },
+    {
+      "elapsed_s": 2.515,
+      "host_free_bytes": 6490939392,
+      "process_rss_bytes": 1344856064,
+      "gpu_free_bytes": 5226102784,
+      "run_bytes": 926,
+      "artifact_bytes": 0,
+      "torch_allocated_bytes": 12699136,
+      "torch_reserved_bytes": 83886080
+    },
+    {
+      "elapsed_s": 2.781,
+      "host_free_bytes": 6488547328,
+      "process_rss_bytes": 1345417216,
+      "gpu_free_bytes": 5226102784,
+      "run_bytes": 926,
+      "artifact_bytes": 0,
+      "torch_allocated_bytes": 12699648,
+      "torch_reserved_bytes": 83886080
+    },
+    {
+      "elapsed_s": 3.078,
+      "host_free_bytes": 6491766784,
+      "process_rss_bytes": 1345945600,
+      "gpu_free_bytes": 5226102784,
+      "run_bytes": 926,
+      "artifact_bytes": 0,
+      "torch_allocated_bytes": 12699648,
+      "torch_reserved_bytes": 83886080
+    },
+    {
+      "elapsed_s": 3.421,
+      "host_free_bytes": 6476644352,
+      "process_rss_bytes": 1351335936,
+      "gpu_free_bytes": 5179965440,
+      "run_bytes": 926,
+      "artifact_bytes": 0,
+      "torch_allocated_bytes": 12820480,
+      "torch_reserved_bytes": 130023424
+    },
+    {
+      "elapsed_s": 3.765,
+      "host_free_bytes": 6473142272,
+      "process_rss_bytes": 1352286208,
+      "gpu_free_bytes": 5179965440,
+      "run_bytes": 926,
+      "artifact_bytes": 0,
+      "torch_allocated_bytes": 12820992,
+      "torch_reserved_bytes": 130023424
+    },
+    {
+      "elapsed_s": 4.156,
+      "host_free_bytes": 6469021696,
+      "process_rss_bytes": 1352343552,
+      "gpu_free_bytes": 5179965440,
+      "run_bytes": 926,
+      "artifact_bytes": 0,
+      "torch_allocated_bytes": 12820992,
+      "torch_reserved_bytes": 130023424
+    }
+  ]
+}
