@@ -59,13 +59,17 @@ def decode(labels, row, profile, size):
     return classes
 
 
-def audit(include_willow=False):
+def audit(include_willow=False, joint_review=False):
     batches = dict(BATCHES)
     parent, expected = PARENT, (65,3,162)
-    if include_willow:
+    if include_willow or joint_review:
         batches['willow-valid'] = ('tree', 'willow-valid.zip',
             '38e4fe0ad15973d2359c8b22536f96e69bd0e50249eae0853e8424f2a43f38d9')
         parent, expected = '6acd23227677fa93a37c4eb266209161e9fcf7a7', (69,3,189)
+    if joint_review:
+        batches['tree-isolation'] = ('tree', 'tree-isolation.zip',
+            'f2a9b73ad884e1d7f352ac3001d4e6546558a458835c37c2c1fe1c0b0e1312b4')
+        parent, expected = '83637a2be3f6853b807c7eb4f2b0e4088ea42748', (77,3,200)
     inputs, pairs, files, raw, held, pixels, hashes, repeats = {}, {}, {}, {}, {}, {}, {}, []
     groups = defaultdict(set)
     padded_matches = []
@@ -141,6 +145,16 @@ def audit(include_willow=False):
     require(not (held.keys() & (raw.keys() | {r['image_sha256'] for r in pairs.values()})), 'HOLD conflict')
     require(closest[0]>5, closest)
     require((len(pairs),len(repeats),len(held))==expected, 'unexpected totals')
+    extra = {}
+    if joint_review:
+        key = 'geo-6153245'
+        row = pairs.pop(key)
+        require((row['profile'], row['split'], row['source_group']) ==
+                ('tree','test','author-name:brian deegan'), row)
+        del files[f'tree/test/images/{key}.jpg'], files[f'tree/test/labels/{key}.txt']
+        groups = {r['source_group'] for r in pairs.values()}
+        extra = dict(excluded=[dict(row, reason='Geograph profile 123467 also supplied statue train geograph-7751549')],
+                     similarity_scope='77 pairs before exclusion')
     counts = {}
     for profile in NAMES:
         counts[profile] = {}
@@ -152,7 +166,7 @@ def audit(include_willow=False):
     return dict(parent=parent, inputs=inputs, counts=counts, omitted_repeats=repeats,
                 held=len(held), source_groups=len(groups), mixed_groups=mixed, nearest_content_dhash=closest,
                 full_frame_matches=padded_matches,
-                training_approved=False, records=list(pairs.values())), files
+                training_approved=False, records=list(pairs.values()), **extra), files
 
 
 def main():
@@ -160,8 +174,9 @@ def main():
     parser.add_argument('--out', type=Path, help='New, empty-location output directory')
     parser.add_argument('--include-willow', action='store_true', help='Include the eighth validation batch')
     parser.add_argument('--portable', type=Path, help='Create a new portable ZIP with relative paths')
+    parser.add_argument('--joint-review', action='store_true', help='Combine nine batches with cross-task exclusions')
     args = parser.parse_args()
-    result, files = audit(args.include_willow)
+    result, files = audit(args.include_willow, args.joint_review)
     index = (json.dumps(result, indent=2, ensure_ascii=False)+'\n').encode()
     print(json.dumps({k:v for k,v in result.items() if k not in ('records','inputs')}))
     print('index SHA256', digest(index))
