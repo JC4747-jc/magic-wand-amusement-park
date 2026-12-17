@@ -59,7 +59,8 @@ def decode(labels, row, profile, size):
     return classes
 
 
-def audit(include_willow=False, joint_review=False):
+def audit(include_willow=False, joint_review=False, include_vase=False):
+    joint_review = joint_review or include_vase
     batches = dict(BATCHES)
     parent, expected = PARENT, (65,3,162)
     if include_willow or joint_review:
@@ -70,6 +71,10 @@ def audit(include_willow=False, joint_review=False):
         batches['tree-isolation'] = ('tree', 'tree-isolation.zip',
             'f2a9b73ad884e1d7f352ac3001d4e6546558a458835c37c2c1fe1c0b0e1312b4')
         parent, expected = '83637a2be3f6853b807c7eb4f2b0e4088ea42748', (77,3,200)
+    if include_vase:
+        batches['plant-vase'] = ('plant', 'plant-vase.zip',
+            '821b5c2a58511b2214808c77abe521a8ee19a7f6d767264ef5cec094b833f54c')
+        parent, expected = 'ef0f2b643031a4bbf58aae42f016b2b8ea275902', (81,3,213)
     inputs, pairs, files, raw, held, pixels, hashes, repeats = {}, {}, {}, {}, {}, {}, {}, []
     groups = defaultdict(set)
     padded_matches = []
@@ -154,7 +159,7 @@ def audit(include_willow=False, joint_review=False):
         del files[f'tree/test/images/{key}.jpg'], files[f'tree/test/labels/{key}.txt']
         groups = {r['source_group'] for r in pairs.values()}
         extra = dict(excluded=[dict(row, reason='Geograph profile 123467 also supplied statue train geograph-7751549')],
-                     similarity_scope='77 pairs before exclusion')
+                     similarity_scope=f'{expected[0]} pairs before exclusion')
     counts = {}
     for profile in NAMES:
         counts[profile] = {}
@@ -175,8 +180,9 @@ def main():
     parser.add_argument('--include-willow', action='store_true', help='Include the eighth validation batch')
     parser.add_argument('--portable', type=Path, help='Create a new portable ZIP with relative paths')
     parser.add_argument('--joint-review', action='store_true', help='Combine nine batches with cross-task exclusions')
+    parser.add_argument('--include-vase', action='store_true', help='Include joint review and indoor plant/background batch')
     args = parser.parse_args()
-    result, files = audit(args.include_willow, args.joint_review)
+    result, files = audit(args.include_willow, args.joint_review, args.include_vase)
     index = (json.dumps(result, indent=2, ensure_ascii=False)+'\n').encode()
     print(json.dumps({k:v for k,v in result.items() if k not in ('records','inputs')}))
     print('index SHA256', digest(index))
