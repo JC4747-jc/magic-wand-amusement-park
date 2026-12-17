@@ -8,12 +8,19 @@ param(
     [ValidateSet('unknown','editor_synthetic','pico_camera_claimed')][string]$DeclaredSource='unknown',
     [string]$ListenHost='127.0.0.1',
     [string]$ExpectedPeer,
+    [ValidatePattern('^[A-Za-z0-9_][A-Za-z0-9_.-]{0,99}$')][string]$UsbSerial,
     [ValidateRange(1024,65535)][int]$Port=15055,
     [string]$PythonExe
 )
 $ErrorActionPreference='Stop'
 if($SelfTest.IsPresent -eq $Capture.IsPresent){throw 'Choose exactly one explicit mode: -SelfTest or -Capture'}
 if($Port -eq 5005){throw 'Use a separate capture port; do not replace the production detector'}
+if($UsbSerial){
+    if(!$Capture -or $ExpectedPeer -or $ListenHost -ne '127.0.0.1' -or $Scene -in @('lighter','discovery') -or $DeclaredSource -eq 'editor_synthetic'){
+        throw 'USB capture needs -Capture, a park profile and default loopback'
+    }
+    $DeclaredSource='pico_camera_claimed'
+}
 $taskRoot=Split-Path $PSScriptRoot -Parent
 if(!$PythonExe){
     foreach($candidate in @((Join-Path $taskRoot '.venv/Scripts/python.exe'),'D:/MagicMRTraining/yolo-cuda-20261118/venv/Scripts/python.exe')){
@@ -47,6 +54,7 @@ if($SelfTest){$taskArgs+='--self-test'}
 else {
     $taskArgs+=@('--scene',$Scene,'--declared-source',$DeclaredSource,'--host',$ListenHost,'--port',$Port.ToString())
     if($ExpectedPeer){$taskArgs+=@('--peer',$ExpectedPeer)}
+    if($UsbSerial){$taskArgs+=@('--usb-serial',$UsbSerial)}
 }
 $taskProcess=$null;$taskJob=$null;$taskStop=$null;$taskExit=$null
 $taskSamples=[Collections.Generic.List[object]]::new()
@@ -86,6 +94,8 @@ if(!(Test-Path -LiteralPath $taskManifest)){throw 'Capture session receipt missi
 $taskResult=Get-Content -LiteralPath $taskManifest -Raw -Encoding utf8 | ConvertFrom-Json
 if($taskResult.source_hashes.recorder -ne $taskToolSha -or $taskResult.source_hashes.protocol_parser -ne $taskProtocolSha){throw 'Capture source/receipt mismatch'}
 if($taskResult.device_domain_verified -or $taskResult.training_approved -or $taskResult.independent_project_test_eligible -or $taskResult.real_yolo_validated){throw 'Capture must not auto-promote provenance, training or inference claims'}
+if($UsbSerial -and 'usb_route_removed' -notin $taskResult.events.kind){throw 'USB mapping changed during session. Check adb reverse --list'}
+if($Capture -and @($taskResult.records).Count -eq 0){throw 'No frames saved. Check selected scene, PICF version and session events'}
 if($SelfTest){
     $taskSummary=Get-Content -LiteralPath (Join-Path $taskOutput 'run-stdout.txt') -Raw -Encoding utf8 | ConvertFrom-Json
     if(!$taskSummary.syntheticLoopbackPass -or $taskSummary.images -ne 2 -or $taskSummary.heavyImports.Count -ne 0 -or $taskResult.declared_source -ne 'editor_synthetic'){throw 'Synthetic loopback contract failed'}

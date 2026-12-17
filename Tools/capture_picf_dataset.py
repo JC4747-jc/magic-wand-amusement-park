@@ -1,5 +1,7 @@
 """Bounded capture-only PICF receiver. No detection model, labels or device attestation."""
 import argparse
+from contextlib import ExitStack, contextmanager
+import subprocess
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 import hashlib
@@ -87,6 +89,8 @@ class PacketReader:
         result = bytes(data)
         if before == 4 and count == 1:
             self.version = result[0]
+            if self.version == 1 and self.session.declared_source == 'pico_camera_claimed':
+                raise ValueError('PICO capture requires PICF v2 scene ID')
         elif before == 5 and self.version == 2 and count == 1:
             scene_id = result[0]
             if scene_id >= len(SCENES):
@@ -178,6 +182,7 @@ class CaptureSession:
         self.event('frame', frame_id=frame_id, saved=saved, reason=reason)
         self.persist()
         return dict(frame_id=frame_id, timestamp=timestamp, width=width, height=height, detections=[],
+                    status='CAPTURE_ONLY', scene=wire_scene,
                     mode='capture_only_no_inference', saved=saved, reason=reason,
                     device_domain_verified=False)
 
@@ -197,11 +202,47 @@ def validate_network(host, peer):
     return str(address), str(expected)
 
 
-def serve(session, host='127.0.0.1', port=15055, peer=None, ready=None, stop_after_disconnect=False):
+@contextmanager
+def usb_route(serial, port, event):
+    """Only forward the selected device after our loopback listener has bound."""
+    if not re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_.-]{0,99}', serial) or not 1024 <= port <= 65535 or port == 5005:
+        raise ValueError('Expected USB serial and a separate capture port')
+    adb = shutil.which('adb.exe') or 'D:/Unity/Hub/Editor/6000.0.26f1/Editor/Data/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb.exe'
+    def run(*args):
+        return subprocess.run([adb,'-s',serial,*args], timeout=5, check=True,
+                              capture_output=True, text=True).stdout.strip()
+    device, local = 'tcp:5005', 'tcp:'+str(port)
+    def targets():
+        rows=[line.split() for line in run('reverse','--list').splitlines() if line.strip()]
+        if any(len(row)<2 for row in rows):
+            raise RuntimeError('Unexpected reverse list')
+        return [row[-1] for row in rows if row[-2]==device]
+    if run('get-state')!='device' or targets():
+        raise RuntimeError('Device unavailable or tcp:5005 already forwarded. Existing routes preserved.')
+    run('reverse','--no-rebind',device,local)
+    try:
+        if targets()!=[local]:
+            raise RuntimeError('Could not verify reverse mapping')
+        event('usb_route_ready',device_port=5005,pc_port=port)
+        yield
+    finally:
+        if targets()==[local]:
+            run('reverse','--remove',device)
+            if local in targets():
+                raise RuntimeError('Check USB reverse mapping after capture')
+            event('usb_route_removed')
+        else:
+            event('usb_route_missing_or_changed')
+
+
+def serve(session, host='127.0.0.1', port=15055, peer=None, ready=None, stop_after_disconnect=False, usb_serial=None):
     host, expected_peer = validate_network(host, peer)
+    if usb_serial and (host!='127.0.0.1' or expected_peer!='127.0.0.1' or
+                       session.declared_source!='pico_camera_claimed' or session.scene not in SCENES[1:7]):
+        raise ValueError('USB capture requires loopback and an explicit park profile')
     last_activity = time.monotonic()
     try:
-        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as listener:
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as listener, ExitStack() as stack:
             # No SO_REUSEADDR on Windows: do not replace an existing listener.
             if hasattr(socket, 'SO_EXCLUSIVEADDRUSE'):
                 listener.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
@@ -209,6 +250,9 @@ def serve(session, host='127.0.0.1', port=15055, peer=None, ready=None, stop_aft
             listener.listen(1)
             listener.settimeout(.2)
             session.endpoint = list(listener.getsockname())
+            if usb_serial:
+                stack.enter_context(usb_route(usb_serial,session.endpoint[1],session.event))
+                last_activity=time.monotonic()
             session.persist()
             if ready:
                 ready(listener.getsockname())
@@ -308,6 +352,7 @@ def main():
     parser.add_argument('--declared-source', choices=['unknown', 'editor_synthetic', 'pico_camera_claimed'], default='unknown')
     parser.add_argument('--host', default='127.0.0.1')
     parser.add_argument('--peer')
+    parser.add_argument('--usb-serial')
     parser.add_argument('--port', type=int, default=15055)
     parser.add_argument('--self-test', action='store_true')
     args = parser.parse_args()
@@ -319,7 +364,7 @@ def main():
     else:
         validate_network(args.host, args.peer)
         session = CaptureSession(output, args.session_id, args.scene, args.declared_source)
-        serve(session, args.host, args.port, args.peer)
+        serve(session, args.host, args.port, args.peer, usb_serial=args.usb_serial)
         result = dict(captureOnlyFinished=True, images=len(session.records), stopReason=session.stop_reason,
                       realDeviceValidated=False, yoloInferenceValidated=False)
     print(json.dumps(result))
