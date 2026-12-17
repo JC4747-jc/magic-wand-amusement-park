@@ -1,0 +1,132 @@
+{
+  "inputs": {
+    "dev_sha256": "ce56569088642c41b76858e9a698427061b0c66bc759b2acc9421c213e93564a",
+    "links_sha256": "c8102e477a463cd2221c662b99430ac841576e2cce206a1ac9e9739bebea9e00"
+  },
+  "groups": {
+    "demo-1218": [
+      {
+        "session": "six-loop-1218",
+        "source": "editor_synthetic",
+        "profile": "tree",
+        "package_sha256": "cd0426bd3ca7f9776bd20d51a4abb9b8e0ae32597f21c58fbd8481dd58b91cf7",
+        "session_sha256": "37e192bddc98ed8934d838451e5ffef5cf49e09db44a738690ae577922d73dc9",
+        "frames": 2
+      }
+    ]
+  },
+  "images": 646,
+  "comparisons": {
+    "valid/valid": 4560,
+    "train/valid": 52608,
+    "train/train": 149878,
+    "unassigned/valid": 192,
+    "train/unassigned": 1096,
+    "unassigned/unassigned": 1
+  },
+  "keep_together": {
+    "bugs/train/images/petneg-70d084caffbe49bb.jpg": "pet/train/images/70d084caffbe49bb.jpg",
+    "bugs/train/images/petneg-87939b8b25ebdf29.jpg": "pet/train/images/87939b8b25ebdf29.jpg",
+    "bugs/train/images/petneg-bdd827df4ebaa702.jpg": "pet/train/images/bdd827df4ebaa702.jpg",
+    "bugs/train/images/petneg-533f1c7a8f8f6a8e.jpg": "pet/train/images/533f1c7a8f8f6a8e.jpg",
+    "bugs/train/images/petneg-0f731adcd7458c2b.jpg": "pet/train/images/0f731adcd7458c2b.jpg",
+    "bugs/train/images/petneg-df547ecbec4313ca.jpg": "pet/train/images/df547ecbec4313ca.jpg"
+  },
+  "review_pairs": [
+    {
+      "a": "bugs/train/images/inat-photo-759942165.jpg",
+      "b": "bugs/valid/images/inat-photo-710617067.jpg",
+      "kind": "near_mirror",
+      "pair": "train/valid",
+      "same_group": false
+    },
+    {
+      "a": "bugs/train/images/larva-robot-0121.jpg",
+      "b": "bugs/train/images/larva-robot-0033.jpg",
+      "kind": "near_normal",
+      "pair": "train/train",
+      "same_group": true
+    },
+    {
+      "a": "bugs/train/images/larva-robot-0213.jpg",
+      "b": "bugs/train/images/larva-robot-0033.jpg",
+      "kind": "near_normal",
+      "pair": "train/train",
+      "same_group": true
+    },
+    {
+      "a": "bugs/train/images/larva-robot-0213.jpg",
+      "b": "bugs/train/images/larva-robot-0121.jpg",
+      "kind": "near_normal",
+      "pair": "train/train",
+      "same_group": true
+    },
+    {
+      "a": "bugs/train/images/larva-robot-0304.jpg",
+      "b": "bugs/train/images/larva-robot-0033.jpg",
+      "kind": "near_normal",
+      "pair": "train/train",
+      "same_group": true
+    },
+    {
+      "a": "bugs/train/images/larva-robot-0304.jpg",
+      "b": "bugs/train/images/larva-robot-0121.jpg",
+      "kind": "near_normal",
+      "pair": "train/train",
+      "same_group": true
+    },
+    {
+      "a": "bugs/train/images/larva-robot-0304.jpg",
+      "b": "bugs/train/images/larva-robot-0213.jpg",
+      "kind": "near_normal",
+      "pair": "train/train",
+      "same_group": true
+    },
+    {
+      "a": "pet/train/images/0f731adcd7458c2b.jpg",
+      "b": "bugs/train/images/petneg-0f731adcd7458c2b.jpg",
+      "kind": "shared_source",
+      "pair": "train/train",
+      "same_group": false
+    },
+    {
+      "a": "pet/train/images/533f1c7a8f8f6a8e.jpg",
+      "b": "bugs/train/images/petneg-533f1c7a8f8f6a8e.jpg",
+      "kind": "shared_source",
+      "pair": "train/train",
+      "same_group": false
+    },
+    {
+      "a": "pet/train/images/70d084caffbe49bb.jpg",
+      "b": "bugs/train/images/petneg-70d084caffbe49bb.jpg",
+      "kind": "shared_source",
+      "pair": "train/train",
+      "same_group": false
+    },
+    {
+      "a": "pet/train/images/87939b8b25ebdf29.jpg",
+      "b": "bugs/train/images/petneg-87939b8b25ebdf29.jpg",
+      "kind": "shared_source",
+      "pair": "train/train",
+      "same_group": false
+    },
+    {
+      "a": "pet/train/images/bdd827df4ebaa702.jpg",
+      "b": "bugs/train/images/petneg-bdd827df4ebaa702.jpg",
+      "kind": "shared_source",
+      "pair": "train/train",
+      "same_group": false
+    },
+    {
+      "a": "pet/train/images/df547ecbec4313ca.jpg",
+      "b": "bugs/train/images/petneg-df547ecbec4313ca.jpg",
+      "kind": "shared_source",
+      "pair": "train/train",
+      "same_group": false
+    }
+  ],
+  "training_approved": false,
+  "split_assigned": false,
+  "device_verified": false,
+  "test_pixels_used": false
+}

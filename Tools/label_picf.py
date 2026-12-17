@@ -60,7 +60,7 @@ def page(info, output):
     with output.open('x',encoding='utf8') as f:
         f.write(template.replace('/*DATA*/',json.dumps(info).replace('<',r'\u003c')))
 
-def export(info, receipt, output):
+def label_contents(info, receipt):
     raw=read(receipt,512*1024)
     doc=json.loads(raw,object_pairs_hook=unique)
     check(doc['session']==info['session'] and doc['group']==info['group'] and doc['names']==info['names'],'stale receipt')
@@ -92,11 +92,15 @@ def export(info, receipt, output):
             record.update(label=name,label_sha256=sha(labels[name]))
         records.append(record)
     manifest=dict(info,frames=records,receipt=sha(raw))
+    labels['manifest.json']=json.dumps(manifest,indent=2).encode()
+    return labels
+
+def export(info, receipt, output):
+    contents=label_contents(info,receipt)
     buf=io.BytesIO()
     with ZipFile(buf,'w') as z:
-        for key,data in labels.items():
+        for key,data in contents.items():
             z.writestr(key,data)
-        z.writestr('manifest.json',json.dumps(manifest,indent=2))
     with output.open('xb') as f:
         f.write(buf.getvalue())
 
