@@ -1,0 +1,1489 @@
+{
+  "status": "COMPARED_DEVELOPMENT_ONLY",
+  "accepted_for_deployment": false,
+  "experiment": "six-compare",
+  "run_id": "six-win-compare-trio-20261218-1",
+  "runner": "856f8d47c05bac7daf34d0eaf2563ac53a9ce909fa925bdc3cbb0661ec4cbdfd",
+  "policy": "a3b06d96751d7d67b0cabfd0aff141afbc215198fad6b6624fd93cf2150514a0",
+  "audit": "b213db31f64f53c28007a96f7c5c51d0b669099fa97d64e8a1fdbe954e6769bd",
+  "manifest": "3b05851e875f77bf9d6b63d5e2199ea1fcb79b2665328ebbd8a86c1a51399611",
+  "scope": "Isolated group diagnostics",
+  "torch": "2.14.1+cu126",
+  "ultralytics": "8.4.212",
+  "profiles": {
+    "plant": {
+      "baseline": {
+        "status": "OK",
+        "sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+        "max_det": 8,
+        "first_ms": 1365.866999993159,
+        "median_rest_ms": 17.056749999028398,
+        "classes": {
+          "PottedPlant": {
+            "tp": 6,
+            "fp": 3,
+            "fn": 4
+          }
+        },
+        "frames": {
+          "27698663": {
+            "image": "96f636b79c74ced0f11b01b581ec5063cba99993b0c121553ac61f5c7dacfc57",
+            "detections": [],
+            "counts": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1
+              }
+            },
+            "gt": [
+              [
+                "PottedPlant",
+                [
+                  0,
+                  8,
+                  491,
+                  658
+                ]
+              ]
+            ],
+            "kept": [],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1
+              }
+            }
+          },
+          "53929800": {
+            "image": "f82e2ecfb62fc59b8ecfa8bf4b9e1a7897a968c4bcfc481d502ca8614d81dc60",
+            "detections": [
+              [
+                "PottedPlant",
+                0.4920026659965515,
+                [
+                  263.51263427734375,
+                  147.85848999023438,
+                  314.0716857910156,
+                  174.86634826660156
+                ]
+              ],
+              [
+                "PottedPlant",
+                0.4683206379413605,
+                [
+                  154.3038787841797,
+                  141.264892578125,
+                  226.50218200683594,
+                  208.84475708007812
+                ]
+              ]
+            ],
+            "counts": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 2,
+                "fn": 3
+              }
+            },
+            "gt": [
+              [
+                "PottedPlant",
+                [
+                  156,
+                  137,
+                  225,
+                  178
+                ]
+              ],
+              [
+                "PottedPlant",
+                [
+                  260,
+                  144,
+                  320,
+                  191
+                ]
+              ],
+              [
+                "PottedPlant",
+                [
+                  323,
+                  149,
+                  378,
+                  178
+                ]
+              ]
+            ],
+            "kept": [
+              0,
+              1
+            ],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 2,
+                "fn": 3
+              }
+            }
+          },
+          "108411548": {
+            "image": "611519fc5e34ddfc6bac9679d292b681073f3ea30cfa3d0831697ea5a46fb899",
+            "detections": [
+              [
+                "PottedPlant",
+                0.8044233322143555,
+                [
+                  348.9485168457031,
+                  246.44863891601562,
+                  399.4749755859375,
+                  320.13775634765625
+                ]
+              ],
+              [
+                "PottedPlant",
+                0.7690625786781311,
+                [
+                  121.79061126708984,
+                  81.97855377197266,
+                  290.3687438964844,
+                  176.11570739746094
+                ]
+              ],
+              [
+                "PottedPlant",
+                0.654410719871521,
+                [
+                  98.66849517822266,
+                  163.4933319091797,
+                  145.72653198242188,
+                  238.50588989257812
+                ]
+              ],
+              [
+                "PottedPlant",
+                0.5698306560516357,
+                [
+                  310.86328125,
+                  179.65504455566406,
+                  353.4278564453125,
+                  238.18603515625
+                ]
+              ],
+              [
+                "PottedPlant",
+                0.5195996761322021,
+                [
+                  157.3113250732422,
+                  255.31903076171875,
+                  207.5886993408203,
+                  330.32244873046875
+                ]
+              ],
+              [
+                "PottedPlant",
+                0.49711260199546814,
+                [
+                  434.4624938964844,
+                  172.5614471435547,
+                  485.3321533203125,
+                  241.82315063476562
+                ]
+              ],
+              [
+                "PottedPlant",
+                0.44927820563316345,
+                [
+                  433.3813781738281,
+                  151.19717407226562,
+                  499.68768310546875,
+                  241.67149353027344
+                ]
+              ]
+            ],
+            "counts": {
+              "PottedPlant": {
+                "tp": 6,
+                "fp": 1,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "PottedPlant",
+                [
+                  120,
+                  83,
+                  285,
+                  174
+                ]
+              ],
+              [
+                "PottedPlant",
+                [
+                  98,
+                  175,
+                  145,
+                  239
+                ]
+              ],
+              [
+                "PottedPlant",
+                [
+                  311,
+                  181,
+                  352,
+                  238
+                ]
+              ],
+              [
+                "PottedPlant",
+                [
+                  435,
+                  171,
+                  481,
+                  240
+                ]
+              ],
+              [
+                "PottedPlant",
+                [
+                  158,
+                  256,
+                  210,
+                  325
+                ]
+              ],
+              [
+                "PottedPlant",
+                [
+                  347,
+                  244,
+                  402,
+                  319
+                ]
+              ]
+            ],
+            "kept": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 6,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          }
+        },
+        "counts_summary": {
+          "classes": {
+            "PottedPlant": {
+              "tp": 6,
+              "fp": 3,
+              "fn": 4
+            }
+          },
+          "background_fp": {}
+        },
+        "filtered_summary": {
+          "classes": {
+            "PottedPlant": {
+              "tp": 6,
+              "fp": 2,
+              "fn": 4
+            }
+          },
+          "background_fp": {}
+        }
+      },
+      "candidate": {
+        "status": "OK",
+        "sha256": "e70b639af6a7eb35c68b15e7aee2119bb057ddfd40788028b779ff2a964b3491",
+        "max_det": 8,
+        "first_ms": 102.04479999811156,
+        "median_rest_ms": 10.889849996601697,
+        "classes": {
+          "PottedPlant": {
+            "tp": 6,
+            "fp": 3,
+            "fn": 4
+          }
+        },
+        "frames": {
+          "27698663": {
+            "image": "96f636b79c74ced0f11b01b581ec5063cba99993b0c121553ac61f5c7dacfc57",
+            "detections": [
+              [
+                "PottedPlant",
+                0.8405917286872864,
+                [
+                  16.890907287597656,
+                  14.574975967407227,
+                  477.4424133300781,
+                  667.0
+                ]
+              ]
+            ],
+            "counts": {
+              "PottedPlant": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "PottedPlant",
+                [
+                  0,
+                  8,
+                  491,
+                  658
+                ]
+              ]
+            ],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "53929800": {
+            "image": "f82e2ecfb62fc59b8ecfa8bf4b9e1a7897a968c4bcfc481d502ca8614d81dc60",
+            "detections": [],
+            "counts": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 3
+              }
+            },
+            "gt": [
+              [
+                "PottedPlant",
+                [
+                  156,
+                  137,
+                  225,
+                  178
+                ]
+              ],
+              [
+                "PottedPlant",
+                [
+                  260,
+                  144,
+                  320,
+                  191
+                ]
+              ],
+              [
+                "PottedPlant",
+                [
+                  323,
+                  149,
+                  378,
+                  178
+                ]
+              ]
+            ],
+            "kept": [],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 3
+              }
+            }
+          },
+          "108411548": {
+            "image": "611519fc5e34ddfc6bac9679d292b681073f3ea30cfa3d0831697ea5a46fb899",
+            "detections": [
+              [
+                "PottedPlant",
+                0.993823766708374,
+                [
+                  311.5687561035156,
+                  178.943115234375,
+                  354.1979675292969,
+                  242.27032470703125
+                ]
+              ],
+              [
+                "PottedPlant",
+                0.9807284474372864,
+                [
+                  348.4134216308594,
+                  242.79266357421875,
+                  403.7936706542969,
+                  323.4212341308594
+                ]
+              ],
+              [
+                "PottedPlant",
+                0.9732532501220703,
+                [
+                  99.70086669921875,
+                  172.9846649169922,
+                  146.6915740966797,
+                  245.0209197998047
+                ]
+              ],
+              [
+                "PottedPlant",
+                0.9312416315078735,
+                [
+                  433.7397155761719,
+                  151.17640686035156,
+                  496.1596984863281,
+                  243.45953369140625
+                ]
+              ],
+              [
+                "PottedPlant",
+                0.8815829157829285,
+                [
+                  297.4682312011719,
+                  151.16050720214844,
+                  353.3614501953125,
+                  244.03952026367188
+                ]
+              ],
+              [
+                "PottedPlant",
+                0.8784765601158142,
+                [
+                  90.55010986328125,
+                  160.55722045898438,
+                  150.01283264160156,
+                  244.13690185546875
+                ]
+              ],
+              [
+                "PottedPlant",
+                0.8153912425041199,
+                [
+                  115.92267608642578,
+                  81.57130432128906,
+                  288.07806396484375,
+                  235.09756469726562
+                ]
+              ],
+              [
+                "PottedPlant",
+                0.6733524203300476,
+                [
+                  436.3156433105469,
+                  169.70301818847656,
+                  485.00518798828125,
+                  246.4217987060547
+                ]
+              ]
+            ],
+            "counts": {
+              "PottedPlant": {
+                "tp": 5,
+                "fp": 3,
+                "fn": 1
+              }
+            },
+            "gt": [
+              [
+                "PottedPlant",
+                [
+                  120,
+                  83,
+                  285,
+                  174
+                ]
+              ],
+              [
+                "PottedPlant",
+                [
+                  98,
+                  175,
+                  145,
+                  239
+                ]
+              ],
+              [
+                "PottedPlant",
+                [
+                  311,
+                  181,
+                  352,
+                  238
+                ]
+              ],
+              [
+                "PottedPlant",
+                [
+                  435,
+                  171,
+                  481,
+                  240
+                ]
+              ],
+              [
+                "PottedPlant",
+                [
+                  158,
+                  256,
+                  210,
+                  325
+                ]
+              ],
+              [
+                "PottedPlant",
+                [
+                  347,
+                  244,
+                  402,
+                  319
+                ]
+              ]
+            ],
+            "kept": [
+              0,
+              1,
+              2,
+              3,
+              6
+            ],
+            "filtered": {
+              "PottedPlant": {
+                "tp": 5,
+                "fp": 0,
+                "fn": 1
+              }
+            }
+          }
+        },
+        "counts_summary": {
+          "classes": {
+            "PottedPlant": {
+              "tp": 6,
+              "fp": 3,
+              "fn": 4
+            }
+          },
+          "background_fp": {}
+        },
+        "filtered_summary": {
+          "classes": {
+            "PottedPlant": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 4
+            }
+          },
+          "background_fp": {}
+        }
+      }
+    },
+    "tree": {
+      "candidate": {
+        "status": "OK",
+        "sha256": "25da06d3524c7e721e467f3de057a82af9036111a6a4ecafc8584310904ce78d",
+        "max_det": 8,
+        "first_ms": 92.21990000514779,
+        "median_rest_ms": 10.612300000502728,
+        "classes": {
+          "Tree": {
+            "tp": 5,
+            "fp": 1,
+            "fn": 1
+          }
+        },
+        "frames": {
+          "22394531": {
+            "image": "988b0acc5dea3686cd0ab39d151551b6fed49d508d87c30973228baae1554489",
+            "detections": [
+              [
+                "Tree",
+                0.957389771938324,
+                [
+                  16.008424758911133,
+                  125.97925567626953,
+                  322.7138671875,
+                  282.62615966796875
+                ]
+              ],
+              [
+                "Tree",
+                0.7238365411758423,
+                [
+                  131.09312438964844,
+                  126.44218444824219,
+                  315.3047180175781,
+                  283.71697998046875
+                ]
+              ]
+            ],
+            "counts": {
+              "Tree": {
+                "tp": 1,
+                "fp": 1,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "Tree",
+                [
+                  12,
+                  127,
+                  318,
+                  282
+                ]
+              ]
+            ],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "72651635": {
+            "image": "39d397fb28dfd89da8c56835dc59c8ca8c39b9cf0c09c7aa8da84b489dfcd706",
+            "detections": [
+              [
+                "Tree",
+                0.9854477047920227,
+                [
+                  116.80300903320312,
+                  214.09559631347656,
+                  406.21990966796875,
+                  399.29278564453125
+                ]
+              ]
+            ],
+            "counts": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "Tree",
+                [
+                  113,
+                  210,
+                  402,
+                  406
+                ]
+              ]
+            ],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "73130999": {
+            "image": "ebb3ba3840eabaa35347fd919771e6a51811934fdf0cb5caab6d8ba54e64e9de",
+            "detections": [
+              [
+                "Tree",
+                0.993065595626831,
+                [
+                  66.03401947021484,
+                  11.15731143951416,
+                  435.5542297363281,
+                  318.658203125
+                ]
+              ]
+            ],
+            "counts": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "Tree",
+                [
+                  67,
+                  16,
+                  441,
+                  308
+                ]
+              ]
+            ],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "134557570": {
+            "image": "a7a9f5bdf6cf071bf470706e5197214f3034ecd0f95d3cc01d7c099fb57dc895",
+            "detections": [
+              [
+                "Tree",
+                0.9755415916442871,
+                [
+                  35.11235809326172,
+                  14.915251731872559,
+                  359.6529541015625,
+                  358.8942565917969
+                ]
+              ]
+            ],
+            "counts": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "Tree",
+                [
+                  37,
+                  9,
+                  361,
+                  340
+                ]
+              ]
+            ],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "162341111": {
+            "image": "be34ae52852f0c929508853811ba8ab622226330fd4181f1c024b13e15972012",
+            "detections": [],
+            "counts": {
+              "Tree": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1
+              }
+            },
+            "gt": [
+              [
+                "Tree",
+                [
+                  268,
+                  427,
+                  323,
+                  473
+                ]
+              ]
+            ],
+            "kept": [],
+            "filtered": {
+              "Tree": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1
+              }
+            }
+          },
+          "178839972": {
+            "image": "d2180cc71bc278945380cbcbd9878bf8e55df50e3faf875c64f91ce944984bc0",
+            "detections": [
+              [
+                "Tree",
+                0.9709113240242004,
+                [
+                  0.0,
+                  14.12038803100586,
+                  459.35040283203125,
+                  360.68634033203125
+                ]
+              ]
+            ],
+            "counts": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "Tree",
+                [
+                  8,
+                  16,
+                  500,
+                  358
+                ]
+              ]
+            ],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "Tree": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          }
+        },
+        "counts_summary": {
+          "classes": {
+            "Tree": {
+              "tp": 5,
+              "fp": 1,
+              "fn": 1
+            }
+          },
+          "background_fp": {}
+        },
+        "filtered_summary": {
+          "classes": {
+            "Tree": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 1
+            }
+          },
+          "background_fp": {}
+        }
+      }
+    },
+    "statue": {
+      "candidate": {
+        "status": "OK",
+        "sha256": "a5e5a027f8927c381f485deab20b34825e94386746b883063a07c80ce2a295b2",
+        "max_det": 32,
+        "first_ms": 90.60150000004796,
+        "median_rest_ms": 16.48149999527959,
+        "classes": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 2
+          }
+        },
+        "frames": {
+          "12736916": {
+            "image": "61b5567bbe015899620025f1dd2bf558d875272848ac29401de8a827957bab53",
+            "detections": [],
+            "counts": {
+              "Statue": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "BronzeBeast": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1
+              }
+            },
+            "gt": [
+              [
+                "BronzeBeast",
+                [
+                  2,
+                  47,
+                  500,
+                  305
+                ]
+              ]
+            ],
+            "kept": [],
+            "filtered": {
+              "Statue": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "BronzeBeast": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1
+              }
+            }
+          },
+          "35617038": {
+            "image": "2e3fd672eefb5aae672f47ca4f65b38e093b6f24380852739cc97fddee97344a",
+            "detections": [
+              [
+                "BronzeBeast",
+                0.4118897616863251,
+                [
+                  185.04434204101562,
+                  116.54735565185547,
+                  353.19757080078125,
+                  259.262939453125
+                ]
+              ]
+            ],
+            "counts": {
+              "Statue": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "BronzeBeast": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "BronzeBeast",
+                [
+                  183,
+                  116,
+                  349,
+                  256
+                ]
+              ]
+            ],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "Statue": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "BronzeBeast": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "158488281": {
+            "image": "e91e69c230161427cab276653f5e1b0a9760e54c7dac890f7f60eb33f935128e",
+            "detections": [],
+            "counts": {
+              "Statue": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "BronzeBeast": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1
+              }
+            },
+            "gt": [
+              [
+                "BronzeBeast",
+                [
+                  18,
+                  36,
+                  484,
+                  402
+                ]
+              ]
+            ],
+            "kept": [],
+            "filtered": {
+              "Statue": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "BronzeBeast": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1
+              }
+            }
+          },
+          "188621027": {
+            "image": "65b3988768e9ff0ac8984f673ef119aae7b32e56cd644402520a451f7c150ec2",
+            "detections": [
+              [
+                "BronzeBeast",
+                0.5169371962547302,
+                [
+                  65.95101165771484,
+                  34.681373596191406,
+                  459.196533203125,
+                  414.379150390625
+                ]
+              ]
+            ],
+            "counts": {
+              "Statue": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "BronzeBeast": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "BronzeBeast",
+                [
+                  77,
+                  37,
+                  427,
+                  401
+                ]
+              ]
+            ],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "Statue": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "BronzeBeast": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          }
+        },
+        "counts_summary": {
+          "classes": {
+            "Statue": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "BronzeBeast": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 2
+            }
+          },
+          "background_fp": {}
+        },
+        "filtered_summary": {
+          "classes": {
+            "Statue": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "BronzeBeast": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 2
+            }
+          },
+          "background_fp": {}
+        }
+      },
+      "pose": {
+        "status": "OK",
+        "sha256": "ecf65a2cc7b72431dc492b31a07ec1c3ec810ce76f694da4e176db0c0448bc32",
+        "max_det": 32,
+        "first_ms": 88.71959999669343,
+        "median_rest_ms": 10.676000005332753,
+        "classes": {
+          "Statue": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "BronzeBeast": {
+            "tp": 4,
+            "fp": 1,
+            "fn": 0
+          }
+        },
+        "frames": {
+          "12736916": {
+            "image": "61b5567bbe015899620025f1dd2bf558d875272848ac29401de8a827957bab53",
+            "detections": [
+              [
+                "BronzeBeast",
+                0.7443530559539795,
+                [
+                  96.6745376586914,
+                  43.03901290893555,
+                  494.5043640136719,
+                  310.43939208984375
+                ]
+              ],
+              [
+                "BronzeBeast",
+                0.4564425051212311,
+                [
+                  5.435323715209961,
+                  68.56011962890625,
+                  480.8963623046875,
+                  298.63397216796875
+                ]
+              ]
+            ],
+            "counts": {
+              "Statue": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "BronzeBeast": {
+                "tp": 1,
+                "fp": 1,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "BronzeBeast",
+                [
+                  2,
+                  47,
+                  500,
+                  305
+                ]
+              ]
+            ],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "Statue": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "BronzeBeast": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "35617038": {
+            "image": "2e3fd672eefb5aae672f47ca4f65b38e093b6f24380852739cc97fddee97344a",
+            "detections": [
+              [
+                "BronzeBeast",
+                0.714066743850708,
+                [
+                  181.45155334472656,
+                  100.51889038085938,
+                  343.5016174316406,
+                  257.7337646484375
+                ]
+              ]
+            ],
+            "counts": {
+              "Statue": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "BronzeBeast": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "BronzeBeast",
+                [
+                  183,
+                  116,
+                  349,
+                  256
+                ]
+              ]
+            ],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "Statue": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "BronzeBeast": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "158488281": {
+            "image": "e91e69c230161427cab276653f5e1b0a9760e54c7dac890f7f60eb33f935128e",
+            "detections": [
+              [
+                "BronzeBeast",
+                0.7839452624320984,
+                [
+                  44.33837127685547,
+                  87.70545196533203,
+                  456.9060363769531,
+                  431.19061279296875
+                ]
+              ]
+            ],
+            "counts": {
+              "Statue": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "BronzeBeast": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "BronzeBeast",
+                [
+                  18,
+                  36,
+                  484,
+                  402
+                ]
+              ]
+            ],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "Statue": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "BronzeBeast": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          },
+          "188621027": {
+            "image": "65b3988768e9ff0ac8984f673ef119aae7b32e56cd644402520a451f7c150ec2",
+            "detections": [
+              [
+                "BronzeBeast",
+                0.8423327207565308,
+                [
+                  33.08625030517578,
+                  24.590152740478516,
+                  490.2602233886719,
+                  409.4039306640625
+                ]
+              ]
+            ],
+            "counts": {
+              "Statue": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "BronzeBeast": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "gt": [
+              [
+                "BronzeBeast",
+                [
+                  77,
+                  37,
+                  427,
+                  401
+                ]
+              ]
+            ],
+            "kept": [
+              0
+            ],
+            "filtered": {
+              "Statue": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "BronzeBeast": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          }
+        },
+        "counts_summary": {
+          "classes": {
+            "Statue": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "BronzeBeast": {
+              "tp": 4,
+              "fp": 1,
+              "fn": 0
+            }
+          },
+          "background_fp": {}
+        },
+        "filtered_summary": {
+          "classes": {
+            "Statue": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "BronzeBeast": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "background_fp": {}
+        }
+      }
+    }
+  },
+  "settings": {
+    "device": "cuda:0",
+    "half": false,
+    "imgsz": 640,
+    "conf": 0.399,
+    "iou": 0.7,
+    "max_det": 1
+  },
+  "source": "1e795236eea0cddc2180c992b8725554d1b0110ac32d2f13b9aa5eae70ad3e16",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "inputs": {
+    "scene_profiles.json": "4c3a776c4133c60ff9be810630c1aa7002775230f98a03bb3fdfa020d78f8781",
+    "score_six_boxes.py": "b401a6471bba4a267f277af4d8178ec9cc75546623a36c20f4830135100af526",
+    "tcp_server.py": "10607c9a6a03bfb4e8875b3107f85608e382b90415e232dace093b2bf678acdd",
+    "detector_config.py": "b047405f41cd10523d6e51ab25ee8a1673a8219de8ce4ece7a684277b2f5640b",
+    "scene_protocol.py": "34470897e578a1caa9a63541cf2ed6e895416da94e520a4cc2d45dbaafab9ee6",
+    "scene_router.py": "40cd347bdf06a58266be18b7d0a1915554137c3412e4215c4675a16040737743",
+    "discovery.py": "5b3eca0f82f5f728286538a1306a0cbc8cd0aa809c931bc9a51dad467a8aa679",
+    "model_artifact.py": "521b330e8b38ee6a93fe6475e168d8dc90aa9a6bcad035db8d17e07ee1060cab"
+  },
+  "transfer": "5c86ab99a4d68ad4fbe7a45de7e21d4094e6bacb253aea69ff6ec23496ce9ae4",
+  "pose": "90612fa2c73680e4054e09cf6e48734266c5c06e24d949c47183b2000eda2a4b",
+  "samples": [
+    {
+      "elapsed_s": 0.0,
+      "host_free_bytes": 6842298368,
+      "process_rss_bytes": 653832192,
+      "gpu_free_bytes": 5326766080,
+      "run_bytes": 594,
+      "artifact_bytes": 0,
+      "torch_allocated_bytes": 0,
+      "torch_reserved_bytes": 0
+    },
+    {
+      "elapsed_s": 1.469,
+      "host_free_bytes": 6152744960,
+      "process_rss_bytes": 1344761856,
+      "gpu_free_bytes": 5270142976,
+      "run_bytes": 856,
+      "artifact_bytes": 0,
+      "torch_allocated_bytes": 12491776,
+      "torch_reserved_bytes": 41943040
+    },
+    {
+      "elapsed_s": 1.609,
+      "host_free_bytes": 6166712320,
+      "process_rss_bytes": 1355083776,
+      "gpu_free_bytes": 5261754368,
+      "run_bytes": 856,
+      "artifact_bytes": 0,
+      "torch_allocated_bytes": 24983040,
+      "torch_reserved_bytes": 50331648
+    },
+    {
+      "elapsed_s": 1.781,
+      "host_free_bytes": 6158647296,
+      "process_rss_bytes": 1366265856,
+      "gpu_free_bytes": 5236588544,
+      "run_bytes": 1094,
+      "artifact_bytes": 0,
+      "torch_allocated_bytes": 30266880,
+      "torch_reserved_bytes": 75497472
+    },
+    {
+      "elapsed_s": 1.937,
+      "host_free_bytes": 6159339520,
+      "process_rss_bytes": 1365684224,
+      "gpu_free_bytes": 5232394240,
+      "run_bytes": 1680,
+      "artifact_bytes": 0,
+      "torch_allocated_bytes": 30266880,
+      "torch_reserved_bytes": 77594624
+    },
+    {
+      "elapsed_s": 2.078,
+      "host_free_bytes": 6146043904,
+      "process_rss_bytes": 1378557952,
+      "gpu_free_bytes": 5228199936,
+      "run_bytes": 1680,
+      "artifact_bytes": 0,
+      "torch_allocated_bytes": 36057600,
+      "torch_reserved_bytes": 81788928
+    }
+  ],
+  "report_hash": "de4cea1b26c063b5dac068bd4c643de69b4f7bb84a704223153e7ac6d74a5d39",
+  "resource_hash": "0d17b26b25549523074155547cefaef98935f8632cd42b6f9956ec701f9b6436",
+  "min_sample_ram": 6.188
+}
