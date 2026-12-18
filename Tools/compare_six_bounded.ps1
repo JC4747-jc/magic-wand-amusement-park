@@ -4,9 +4,11 @@ param([Parameter(Mandatory=$true)][ValidatePattern('^six-win-compare-[a-z0-9-]{4
       [switch]$BugAudit,
       [switch]$TrainAudit,
       [switch]$LimitAudit,
+      [switch]$DenseAudit,
       [switch]$CheckOnly)
 $ErrorActionPreference='Stop'
 if($LimitAudit -and !$TrainAudit){throw 'LimitAudit requires TrainAudit'}
+if($DenseAudit -and (!$TrainAudit -or $LimitAudit)){throw 'DenseAudit requires TrainAudit alone'}
 if(($PetPair -and $BugAudit) -or ($TrainAudit -and ($PetPair -or $BugAudit))){throw 'Choose one comparison worker'}
 $Experiment='six-compare'
 $taskEpochs=0
@@ -43,6 +45,7 @@ try {
 
     $taskArgs=@('-B',$taskRelative,'--run-id',$RunId,'--epochs',$taskEpochs,'--admission',('"'+$taskAdmission+'"'),'--nonce',$taskNonce,'--experiment',$Experiment)
     if($LimitAudit){$taskArgs+='--limit-audit'}
+    if($DenseAudit){$taskArgs+='--dense-audit'}
     $taskP=Start-Process -FilePath $taskPython -ArgumentList $taskArgs -WorkingDirectory $taskRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $taskReport 'stdout.txt') -RedirectStandardError (Join-Path $taskReport 'stderr.txt')
     $taskJob=[MagicMRBuildJob]::Attach($taskP)
     if(!$taskJob.Contains($taskP)){throw 'Worker Job membership not established; do not issue admission'}

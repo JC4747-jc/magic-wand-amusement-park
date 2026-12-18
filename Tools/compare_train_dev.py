@@ -12,6 +12,7 @@ def main():
         parser.add_argument('--'+arg,required=True)
     parser.add_argument('--epochs',type=int,required=True)
     parser.add_argument('--limit-audit',action='store_true')
+    parser.add_argument('--dense-audit',action='store_true')
     args = parser.parse_args()
     if not __debug__: raise RuntimeError('Assertions required')
     receipt = load_admission(args.admission,args.run_id,args.nonce,os.getpid(),digest(__file__))
@@ -83,6 +84,7 @@ def main():
             assert all(old[k]==report[k] for k in ('inputs','coverage','config','torch','gpu','policy'))
         for run_id,expected in weights.items():
             scene=run_id.split('-')[0]
+            if args.dense_audit and scene!='room':continue
             if args.limit_audit:
                 if scene not in ('plant','room'):continue
                 previous=old['scenes'][scene]
@@ -96,6 +98,38 @@ def main():
             assert trained['status']=='CANDIDATE_TRAINED_DEVELOPMENT_ONLY'
             assert digest(model)==trained['best']==expected and names==profiles[scene]['allowed']
             dev=run/(scene+'.json')
+            if args.dense_audit:
+                assert not args.limit_audit and profiles[scene]['max_det']==8
+                manifest=ROOT/'Reports/room-dense-20261218/labels.json'
+                report['labels']=digest(manifest)
+                assert report['labels']=='08d14999ad45c2a90b49e38a30be80dd8734e36ced37a5c58541570ff9da747f'
+                batch=json.loads(manifest.read_bytes())
+                assert batch['names']==names and batch['coverage']==digest(coverage)
+                report['scope']='HELD_DIAGNOSTIC_ONLY'
+                for limit in (8,16):
+                    profile=dict(profiles[scene],max_det=limit,weights=str(model),validation='DEV_ONLY')
+                    dev.write_text(json.dumps({scene:profile}))
+                    router=server.SceneRouter(None,run/'inactive.pt',dev,server.run_yolo_predict,server.detections_from_result,cfg,cfg.device)
+                    rows=[]
+                    report['scenes'][str(limit)]=dict(weight=expected,fit=digest(fit),profile=profile,rows=rows)
+                    for i,r in enumerate(batch['records']):
+                        guard.check()
+                        raw=(ROOT/r['path']).read_bytes()
+                        assert hashlib.sha256(raw).hexdigest()==r['sha256']
+                        im=cv2.imdecode(np.frombuffer(raw,np.uint8),cv2.IMREAD_COLOR|cv2.IMREAD_IGNORE_ORIENTATION)
+                        gt=[[names[0 if j else 3],box] for j,box in enumerate(r['boxes_xyxy'])]
+                        response,_=router.infer(SimpleNamespace(image=im,scene=scene,frame_id=i+1))
+                        assert response['status']=='OK' and response['weights_sha256']==expected
+                        ds=response['detections']
+                        pred=[[p['class'],p['confidence'],p['bbox']] for p in ds]
+                        filtered=[[p['class'],p['confidence'],p['bbox']] for p in suppress_overlaps(ds,set(names))]
+                        rows.append(dict(id=r['id'],image=r['sha256'],gt=gt,pred=pred,filtered=filtered,
+                            counts=score(names,gt,pred),post=score(names,gt,filtered)))
+                    del router
+                    gc.collect()
+                    torch.cuda.empty_cache()
+                    guard.check(force=True)
+                continue
             dev.write_text(json.dumps({scene:dict(profiles[scene],weights=str(model),validation='DEV_ONLY')}))
             router=server.SceneRouter(None,run/'inactive.pt',dev,server.run_yolo_predict,server.detections_from_result,cfg,cfg.device)
             rows=[]
