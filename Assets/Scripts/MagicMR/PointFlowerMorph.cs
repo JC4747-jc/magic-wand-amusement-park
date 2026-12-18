@@ -17,6 +17,8 @@ namespace MagicMR
         public bool Alive {get;private set;}
         public bool Active {get;private set;}
         public float Transition {get;private set;}=1;
+        public float BurstRemaining=>burst;
+        Vector3[] drift;
         public int LivePoints=>cloud?cloud.particleCount:0;
         public int OwnedMaterialCount=>material?1:0;
         public string Status {get;private set;}="Particle flower: A colors, B breathing, C flower/sphere/cube/ring, D scatter and regroup";
@@ -38,7 +40,9 @@ namespace MagicMR
             material=new Material(shader){name="Owned point flower material"};var renderer=cloud.GetComponent<ParticleSystemRenderer>();renderer.sharedMaterial=material;renderer.shadowCastingMode=ShadowCastingMode.Off;renderer.receiveShadows=false;
             particles=new ParticleSystem.Particle[PointBudget];current=new Vector3[PointBudget];starts=new Vector3[PointBudget];targets=new Vector3[4][];flowerColors=new Color[PointBudget];
             for(int i=0;i<4;i++)targets[i]=new Vector3[PointBudget];
+            drift=new Vector3[PointBudget];
             for(int i=0;i<PointBudget;i++){
+                drift[i]=new Vector3(Sample((uint)i+31013),Sample((uint)i+43117),Sample((uint)i+56123));
                 float u=(i+.5f)/PointBudget;float angle=i*2.39996323f;
                 if(u<.76f){
                     int petal=i%15,layer=petal/5;
@@ -88,9 +92,22 @@ namespace MagicMR
         {
             if(!cloud||current==null)return;if(!Active){cloud.Clear();return;}
             var brush=brushWeight>0?root.InverseTransformPoint(brushWorld):Vector3.zero;
-            float scatter=burst>0?Mathf.Sin(burst*Mathf.PI)*.10f:0;
+            // Displace only the rendered cloud so morphs retain their exact targets.
+            float pulse=burst>0 && burst<1?Mathf.Sin(burst*Mathf.PI):0;
+            float twist=(1-2*burst)*pulse;
             for(int i=0;i<PointBudget;i++){
-                var p=current[i];if(scatter>0)p+=p.normalized*scatter;
+                var p=current[i];
+                float glint=0;
+                if(pulse>0){
+                    var seed=drift[i];
+                    float wave=pulse*(1+(seed.z-.5f)*twist);
+                    var radial=p.normalized;
+                    var tangent=new Vector3(-radial.z,0,radial.x);
+                    p+=radial*((.018f+.14f*seed.x)*wave)
+                       +tangent*((.06f+.08f*seed.z)*twist)
+                       +Vector3.up*((.045f+.12f*seed.y)*pulse*pulse);
+                    glint=wave*Mathf.Clamp01((seed.x-.55f)*2.3f);
+                }
                 if(brushWeight>0)
                 {
                     var delta=p-brush;
@@ -103,8 +120,9 @@ namespace MagicMR
                         p+=direction*(BrushPush*brushWeight*falloff*falloff);
                     }
                 }
-                particles[i].position=p;particles[i].startSize=.0055f;var color=flowerColors[i];
+                particles[i].position=p;particles[i].startSize=.0055f+.005f*glint;var color=flowerColors[i];
                 if(Palette==1)color=new Color(color.b*.65f,color.r*.8f,color.g*.5f+.45f);else if(Palette==2)color=new Color(1,color.r*.7f+.2f,color.g*.25f);
+                if(glint>0)color=Color.Lerp(color,new Color(1,.78f,.32f),glint);
                 particles[i].startColor=color;particles[i].startLifetime=10;particles[i].remainingLifetime=10;
             }
             cloud.SetParticles(particles,PointBudget);

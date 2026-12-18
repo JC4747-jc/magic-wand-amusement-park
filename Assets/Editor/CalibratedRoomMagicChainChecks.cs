@@ -704,7 +704,22 @@ public static partial class CalibratedRoomMagicChainChecks
                     pointFlower.CurrentPoints.All(p=>Mathf.Abs(p.magnitude-.105f)<.0002f),
                 "C did not form the sphere on the recognized plant.");
         if (spellIndex == 4)
-            Require(pointFlower.Status.Contains("scatters and regroups"),"D did not request scatter/regroup.");
+        {
+            Require(pointFlower.Status.Contains("scatters and regroups") && pointFlower.BurstRemaining==0,
+                "D did not complete scatter/regroup.");
+            if(Live && FromBridge)
+            {
+                Require(stagedPhotoCaptures.ContainsKey("scatter.png") && stagedPhotoCaptures.ContainsKey("return.png"),
+                    "Missing mid-burst main camera evidence.");
+                var cloud=target.visual.Find("Owned finite point flower").GetComponent<ParticleSystem>();
+                var particles=new ParticleSystem.Particle[PointFlowerMorph.PointBudget];
+                Require(cloud.GetParticles(particles)==particles.Length,"D lost particles.");
+                for(int i=0;i<particles.Length;i++)
+                    Require((particles[i].position-pointFlower.CurrentPoints[i]).sqrMagnitude<1e-8f,
+                        "D left a residual particle displacement.");
+                transitions.Add("All 2048 rendered particles regrouped on the sphere.");
+            }
+        }
     }
 
     static void CheckXrCamera()
@@ -1038,6 +1053,12 @@ public static partial class CalibratedRoomMagicChainChecks
                 Camera.main.transform.SetPositionAndRotation(ReplayHead.position,ReplayHead.rotation);
             float now = Time.unscaledTime;
             if (Plant && target) maximumMouth=Mathf.Max(maximumMouth,target.PlantVoiceMouth);
+            if (Plant && Live && FromBridge && pointFlower && pointFlower.BurstRemaining>0)
+            {
+                float remaining=pointFlower.BurstRemaining;
+                if(remaining<=.55f && remaining>.38f) CapturePlantMain("scatter.png");
+                if(remaining<=.20f && remaining>.035f) CapturePlantMain("return.png");
+            }
             if (Plant && Live && FromBridge && target && !pointFlower && target.PlantVoiceActive)
             {
                 if (target.PlantVoiceMouth>.8f) CapturePlantMain("voice-open.png");
