@@ -1,5 +1,6 @@
 [CmdletBinding()]
 param([Parameter(Mandatory=$true)][ValidatePattern('^six-win-compare-[a-z0-9-]{4,48}$')][string]$RunId,
+      [switch]$PetPair,
       [switch]$CheckOnly)
 $ErrorActionPreference='Stop'
 $Experiment='six-compare'
@@ -27,14 +28,15 @@ $taskLockFolder=Join-Path $taskRoot '.codex-tmp/yolo-training'
 [void][IO.Directory]::CreateDirectory($taskLockFolder)
 $taskLock=[IO.File]::Open((Join-Path $taskLockFolder 'statue-training.lock'),[IO.FileMode]::OpenOrCreate,[IO.FileAccess]::ReadWrite,[IO.FileShare]::None)
 . (Join-Path $taskRoot 'Tools/build_process_job.ps1')
-$taskRunner=Join-Path $taskRoot 'Tools/compare_six_dev.py'
+$taskRelative=if($PetPair){'Tools/compare_pet_dev.py'}else{'Tools/compare_six_dev.py'}
+$taskRunner=Join-Path $taskRoot $taskRelative
 $taskRunnerHash=(Get-FileHash -LiteralPath $taskRunner).Hash.ToLowerInvariant()
 $taskAdmission=Join-Path $taskReport 'admission.json'
 $taskNonce=[guid]::NewGuid().ToString('N')
 $taskP=$null;$taskJob=$null;$taskStop=$null;$taskExit=$null;$taskReceiptIssued=$false;$taskClock=[Diagnostics.Stopwatch]::StartNew();$taskSamples=[Collections.Generic.List[object]]::new()
 try {
 
-    $taskArgs=@('-B','Tools/compare_six_dev.py','--run-id',$RunId,'--epochs',$taskEpochs,'--admission',('"'+$taskAdmission+'"'),'--nonce',$taskNonce,'--experiment',$Experiment)
+    $taskArgs=@('-B',$taskRelative,'--run-id',$RunId,'--epochs',$taskEpochs,'--admission',('"'+$taskAdmission+'"'),'--nonce',$taskNonce,'--experiment',$Experiment)
     $taskP=Start-Process -FilePath $taskPython -ArgumentList $taskArgs -WorkingDirectory $taskRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $taskReport 'stdout.txt') -RedirectStandardError (Join-Path $taskReport 'stderr.txt')
     $taskJob=[MagicMRBuildJob]::Attach($taskP)
     if(!$taskJob.Contains($taskP)){throw 'Worker Job membership not established; do not issue admission'}
