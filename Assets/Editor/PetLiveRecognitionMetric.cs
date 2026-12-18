@@ -10,6 +10,7 @@ public static partial class PetLiveRecognitionChecks
 {
     const string CandidateWeights = "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5";
     const float HandCadence = .03f;
+    static float sampleStart, previousSample, longestGap;
     static MetricFixture optics;
     static Texture2D[] metricPhotos;
     static byte[][] leftGray, rightGray;
@@ -110,7 +111,7 @@ public static partial class PetLiveRecognitionChecks
 
     static void StepMetric()
     {
-        if(CheckingDogMetric) Camera.main.transform.SetPositionAndRotation(Vector3.zero,Quaternion.identity);
+        Camera.main.transform.SetPositionAndRotation(Vector3.zero,Quaternion.identity);
         if (!metricActor || frame < 3) return;
         float now = Time.unscaledTime;
         if (!controller.selected && lossStart < 0)
@@ -134,11 +135,8 @@ public static partial class PetLiveRecognitionChecks
                     !controller.DispatchDimension(EditDimension.Appearance, metricActor.InteractionCenter, true),
                     "Tracking loss failed to hide the Pet, preserve its state or gate new input.");
                 trace.Add("Withheld frames; virtual Pet became hidden and refused interaction while keeping affection and style.");
-                if(CheckingDogMetric)
-                {
-                    Require(GameObject.Find("Shared YOLO detection"),"Fresh preview missing after dog loss.");
-                    trace.Add("Dog preview restored after loss.");
-                }
+                Require(GameObject.Find("Shared YOLO detection"),"Fresh preview missing after pet loss.");
+                trace.Add(MetricSpecies+" preview restored after loss.");
                 recovering = true;
                 recoveryStart = frame;
                 withholdMetricFrames = false;
@@ -158,6 +156,9 @@ public static partial class PetLiveRecognitionChecks
         {
             if (now < nextHand) return;
             var sample = handSamples[handIndex++];
+            if(handIndex==1){sampleStart=now;longestGap=0;}
+            else longestGap=Mathf.Max(longestGap,now-previousSample);
+            previousSample=now;
             sample.gesture.time = now;
             var result = controller.ProcessHandSample(sample,true);
             heldMetricHand = sample;
@@ -170,6 +171,7 @@ public static partial class PetLiveRecognitionChecks
             }
             nextHand = now + HandCadence;
             if (handIndex != handSamples.Length) return;
+            trace.Add($"{spells[spell]} samples={handIndex}, duration={now-sampleStart:F3}s, max gap={longestGap:F3}s, events={gestureEvents}.");
             Require(gestureEvents == 1, "Expected one accepted event for " + spells[spell]);
             handSamples = null;
             spell++;
@@ -241,7 +243,7 @@ public static partial class PetLiveRecognitionChecks
         int enabledShells = outline ? outline.GetComponentsInChildren<Renderer>(true)
             .Count(r => r.name == "Manga silhouette" && r.enabled) : 0;
         CaptureMetric(label);
-        if(CheckingDogMetric) CaptureDogView(label);
+        CapturePetView(label);
         Require(metricActor.PetComic && outline && enabledShells > 0,
             $"A did not enable the manga outline: comic={metricActor.PetComic}, active={metricActor.visual.gameObject.activeInHierarchy}, tracked={metricActor.tracked}, shells={enabledShells}/{(outline ? outline.ShellCount : 0)}, revision={metricActor.Revision}, feedback={metricActor.Feedback}.");
         Require(bubble == (completed == 1), $"Dream was {(bubble ? "visible" : "hidden")} after {label}.");
@@ -249,7 +251,7 @@ public static partial class PetLiveRecognitionChecks
         trace.Add($"{label}: outline={metricActor.PetComic}, dream={bubble}, affection={metricActor.Affection}, live {MetricSpecies}={id}.");
     }
 
-    static void CaptureDogView(string label)
+    static void CapturePetView(string label)
     {
         var camera=Camera.main;
         var previous=camera.targetTexture;
@@ -261,7 +263,7 @@ public static partial class PetLiveRecognitionChecks
             camera.aspect=1;
             var anchor=camera.WorldToViewportPoint(metricActor.InteractionCenter);
             Require(anchor.z>camera.nearClipPlane && anchor.z<camera.farClipPlane &&
-                anchor.x>0 && anchor.x<1 && anchor.y>0 && anchor.y<1,"Dog outside fixture viewport.");
+                anchor.x>0 && anchor.x<1 && anchor.y>0 && anchor.y<1,"Pet outside fixture viewport.");
             Require(!GameObject.Find("Shared YOLO detection"),"Preview covers selected pet.");
             camera.Render();
             RenderTexture.active=surface;
