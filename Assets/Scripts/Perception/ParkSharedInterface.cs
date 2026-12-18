@@ -484,13 +484,14 @@ namespace MagicMR {
             bool fresh=Time.unscaledTime-receivedAt<=staleAfter && (replayMode || (transport && transport.IsConnected));
             bool simulated=replayMode || (controller && controller.simulation);
             // Keep recognition running, but leave the tracked effect unobstructed.
-            var focus=(roomChoice || plantChoice) && !simulated ? controller.selected : null;
+            bool petChoice=controller && controller.scenario==ParkScenario.Pet;
+            var focus=(roomChoice || plantChoice || petChoice) && !simulated ? controller.selected : null;
             bool focused=focus && focus.tracked && !focus.virtualTarget;
             if(status)status.text=(replayMode?"REPLAY / SIMULATION":simulated?"VIRTUAL SIMULATION":"LIVE TCP")+" | "+(controller?controller.Profile:"lighter")+
                 "\nConnection: "+(transport && transport.IsConnected?"connected":"disconnected")+
                 "\nTarget class: "+(controller?controller.TargetClasses:"Lighter")+
                 "\nRecognition: "+(fresh?Feedback:"stale / waiting")+
-                "\nImage: "+(focused?(plantChoice?"plant view active":"room view active"):simulated?(matchedPreview && matchedPreview.enabled?"source JPEG replay":"simulation, no image"):fresh && matchedPreview && matchedPreview.enabled?"exact sent frame":"matching frame unavailable")+
+                "\nImage: "+(focused?(plantChoice?"plant view active":petChoice?"pet view active":"room view active"):simulated?(matchedPreview && matchedPreview.enabled?"source JPEG replay":"simulation, no image"):fresh && matchedPreview && matchedPreview.enabled?"exact sent frame":"matching frame unavailable")+
                 "\nLocation: "+(simulated?"NOT MEASURED":receiver?receiver.Status:LighterLocation())+
                 "\nTargets: "+Selection.Candidates.Count+" | Selected: "+(Selection.LockedId??(controller && controller.selected?controller.selected.instanceId:"none"))+
                 (controller && controller.scenario==ParkScenario.Bugs && controller.selected?" | Virtual score: "+controller.selected.VirtualScore:"")+

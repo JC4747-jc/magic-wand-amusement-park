@@ -110,6 +110,7 @@ public static partial class PetLiveRecognitionChecks
 
     static void StepMetric()
     {
+        if(CheckingDogMetric) Camera.main.transform.SetPositionAndRotation(Vector3.zero,Quaternion.identity);
         if (!metricActor || frame < 3) return;
         float now = Time.unscaledTime;
         if (!controller.selected && lossStart < 0)
@@ -133,6 +134,11 @@ public static partial class PetLiveRecognitionChecks
                     !controller.DispatchDimension(EditDimension.Appearance, metricActor.InteractionCenter, true),
                     "Tracking loss failed to hide the Pet, preserve its state or gate new input.");
                 trace.Add("Withheld frames; virtual Pet became hidden and refused interaction while keeping affection and style.");
+                if(CheckingDogMetric)
+                {
+                    Require(GameObject.Find("Shared YOLO detection"),"Fresh preview missing after dog loss.");
+                    trace.Add("Dog preview restored after loss.");
+                }
                 recovering = true;
                 recoveryStart = frame;
                 withholdMetricFrames = false;
@@ -235,11 +241,43 @@ public static partial class PetLiveRecognitionChecks
         int enabledShells = outline ? outline.GetComponentsInChildren<Renderer>(true)
             .Count(r => r.name == "Manga silhouette" && r.enabled) : 0;
         CaptureMetric(label);
+        if(CheckingDogMetric) CaptureDogView(label);
         Require(metricActor.PetComic && outline && enabledShells > 0,
             $"A did not enable the manga outline: comic={metricActor.PetComic}, active={metricActor.visual.gameObject.activeInHierarchy}, tracked={metricActor.tracked}, shells={enabledShells}/{(outline ? outline.ShellCount : 0)}, revision={metricActor.Revision}, feedback={metricActor.Feedback}.");
         Require(bubble == (completed == 1), $"Dream was {(bubble ? "visible" : "hidden")} after {label}.");
         Require(metricActor.Affection == (completed == 3 ? 1 : 0), "Expected one affection increment only after D.");
         trace.Add($"{label}: outline={metricActor.PetComic}, dream={bubble}, affection={metricActor.Affection}, live {MetricSpecies}={id}.");
+    }
+
+    static void CaptureDogView(string label)
+    {
+        var camera=Camera.main;
+        var previous=camera.targetTexture;
+        var active=RenderTexture.active;
+        var surface=RenderTexture.GetTemporary(1024,1024,24);
+        try
+        {
+            camera.targetTexture=surface;
+            camera.aspect=1;
+            var anchor=camera.WorldToViewportPoint(metricActor.InteractionCenter);
+            Require(anchor.z>camera.nearClipPlane && anchor.z<camera.farClipPlane &&
+                anchor.x>0 && anchor.x<1 && anchor.y>0 && anchor.y<1,"Dog outside fixture viewport.");
+            Require(!GameObject.Find("Shared YOLO detection"),"Preview covers selected pet.");
+            camera.Render();
+            RenderTexture.active=surface;
+            var pixels=new Texture2D(1024,1024,TextureFormat.RGBA32,false);
+            pixels.ReadPixels(new Rect(0,0,1024,1024),0,0);
+            pixels.Apply();
+            metricCaptures.Add("main-"+label,pixels);
+            trace.Add($"main-{label} anchor {anchor:F3} FOV {camera.fieldOfView:F2}");
+        }
+        finally
+        {
+            camera.targetTexture=previous;
+            camera.ResetAspect();
+            RenderTexture.active=active;
+            RenderTexture.ReleaseTemporary(surface);
+        }
     }
 
     static void CaptureMetric(string label)
