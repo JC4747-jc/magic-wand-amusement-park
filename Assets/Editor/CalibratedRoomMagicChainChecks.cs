@@ -238,8 +238,8 @@ public static partial class CalibratedRoomMagicChainChecks
         CalibratedParkReplayChecks.Set(receiver, "intrinsics", new Vector4(k[0], k[1], k[2], k[3]));
         CalibratedParkReplayChecks.Set(receiver, "baseline", config.baselineMetres);
         CalibratedParkReplayChecks.Set(receiver, "capturePose", ReplayHead);
-        // Match the optical reflection fixture in StereoIntegrationChecks for the room.
-        var rotation = !Plant && !Variants ? Quaternion.Euler(180,0,0) : Quaternion.identity;
+        // Match the optical reflection fixture in StereoIntegrationChecks for the room and plant.
+        var rotation = !Variants ? Quaternion.Euler(180,0,0) : Quaternion.identity;
         CalibratedParkReplayChecks.Set(receiver, "cameraPose", new Pose(new Vector3(.03f,.01f,0), rotation));
         replyIndex = 1; // Cold request excluded; use the measured warm ages.
         started = nextReply = Time.unscaledTime;
@@ -807,6 +807,38 @@ public static partial class CalibratedRoomMagicChainChecks
 
     static Pose ReplayHead => new Pose(new Vector3(.12f,-.04f,.3f), Quaternion.Euler(0,20,0));
 
+    static void CapturePlantMain()
+    {
+        Require(!roomDetectionPanel.activeInHierarchy, "Detection preview obscures selected plant.");
+        var key="main-"+(pointFlower?"flower":"plant")+"-"+spellIndex+".png";
+        if(stagedPhotoCaptures.ContainsKey(key))return;
+        var camera=Camera.main;
+        var active=RenderTexture.active;
+        var prior=camera.targetTexture;
+        var surface=RenderTexture.GetTemporary(1024,1024,24);
+        var pixels=new Texture2D(1024,1024,TextureFormat.RGBA32,false);
+        try {
+            camera.targetTexture=surface;
+            camera.aspect=1;
+            var screen=camera.WorldToViewportPoint(target.transform.position);
+            Require(screen.z>camera.nearClipPlane && screen.z<camera.farClipPlane &&
+                screen.x>0 && screen.x<1 && screen.y>0 && screen.y<1,"Plant anchor outside view");
+            transitions.Add($"{key} anchor {screen:F3}, fov {camera.fieldOfView:F2}, mouth {target.PlantVoiceMouth:F3}");
+            camera.Render();
+            RenderTexture.active=surface;
+            pixels.ReadPixels(new Rect(0,0,1024,1024),0,0);
+            pixels.Apply();
+            stagedPhotoCaptures.Add(key,pixels);
+            pixels=null;
+        } finally {
+            camera.targetTexture=prior;
+            camera.ResetAspect();
+            RenderTexture.active=active;
+            RenderTexture.ReleaseTemporary(surface);
+            if(pixels)UnityEngine.Object.DestroyImmediate(pixels);
+        }
+    }
+
     static void CaptureRoomMain()
     {
         var camera = Camera.main;
@@ -1002,7 +1034,7 @@ public static partial class CalibratedRoomMagicChainChecks
             }
             // Editor XR updates can overwrite a one-time pose. Drive each simulated
             // sample with the same head transform as the recorded stereo fixture.
-            if (!Plant && !Variants)
+            if (!Variants)
                 Camera.main.transform.SetPositionAndRotation(ReplayHead.position,ReplayHead.rotation);
             float now = Time.unscaledTime;
             if (Plant && target) maximumMouth=Mathf.Max(maximumMouth,target.PlantVoiceMouth);
@@ -1031,6 +1063,8 @@ public static partial class CalibratedRoomMagicChainChecks
                 {
                     Require(!target.PlantVoiceActive && !target.sizeConfirmed && !target.orientationConfirmed,
                         "Expired plant retained playback or fit.");
+                    if (FromBridge && !roomDetectionPanel.activeInHierarchy) { MaintainHand(now); return; }
+                    if (FromBridge) transitions.Add("Plant preview returned after expiry.");
                     transitions.Add("Withheld replies; tracked plant expired.");
                     Finish(0,Live
                         ? "PASS: saved BridgeStereoFusion sent live Plant PICF, verified point flower and target expiry."
@@ -1070,6 +1104,7 @@ public static partial class CalibratedRoomMagicChainChecks
                 CheckRoomVariants(now);
                 return;
             }
+            if (Plant && Live && FromBridge) CapturePlantMain();
             if (pointFlower) CheckPointFlower();
             else if (Plant) CheckPlantBeforeNextSpell();
             if (spellIndex < Spells.Length) { StartSpell(now); return; }
