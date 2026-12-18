@@ -1,0 +1,99 @@
+<!doctype html><html lang="zh"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>魔法乐园 · 独立标注</title>
+<style>
+body{background:#111923;color:#eee;font:15px system-ui;margin:16px auto;width:96%;text-align:center}
+button,input,select{padding:8px;margin:4px;border:0;border-radius:5px;background:#30445c;color:white}
+button{cursor:pointer}button:disabled{opacity:.4}#done{background:#087364}#warn{color:#ffd18b}
+canvas{display:block;margin:8px auto;max-width:98%;max-height:60vh;touch-action:none;cursor:crosshair}
+</style>
+<b>魔法乐园　独立标注</b>　<input id="who" placeholder="复核人代号" size="12">
+<button id="prev">上一张</button><select id="jump"></select><button id="next">下一张</button>
+<button id="save">导出进度</button><span id="count"></span>
+<p id="hint"></p>
+<canvas id="c"></canvas>
+<select id="cls"></select><button id="undo">撤销末框</button>
+<button id="done">确认全部框</button><button id="empty">确认无目标</button><button id="skip">不确定或见过</button>
+<p id="warn"></p>
+<script>
+const q=/*QUEUE*/null, el=id=>document.getElementById(id), c=el('c'), ctx=c.getContext('2d')
+const tips={room:'椅子、沙发、床、餐桌',plant:'盆栽须包含可见盆体与枝叶，同盆只画一框',bugs:'蟑螂、蜘蛛',tree:'树木',pet:'猫、狗',statue:'雕像、青铜兽'}
+let i=0,img,start,ready=false
+const storage='review-'+q.version
+let state=JSON.parse(localStorage.getItem(storage)||'null')||{version:q.version,reviewer:'',answers:{}}
+el('who').value=state.reviewer
+const row=()=>q.rows[i], ans=()=>state.answers[row().hash]??={boxes:[],status:'pending'}
+function sync(){
+ let n=0
+ q.rows.forEach((r,j)=>{
+  const status=state.answers[r.hash]?.status||'pending'
+  if(status!=='pending')n++
+  el('jump').options[j].text=(j+1)+' / '+q.rows.length+' '+({pending:'待审',positive:'有框',negative:'无目标',hold:'搁置'})[status]
+ })
+ el('count').textContent='已处理 '+n
+ el('warn').textContent='仅供独立人员。拖框后逐张确认，见过的照片请搁置。进度保存在本浏览器，请定期导出。'
+ try{localStorage.setItem(storage,JSON.stringify(state))}catch{el('warn').textContent='保存失败，请立即导出'}
+}
+function draw(extra){
+ if(!ready)return
+ ctx.drawImage(img,0,0)
+ const w=Math.max(2,c.width/450)
+ ctx.lineWidth=w;ctx.font='bold '+w*7+'px sans-serif'
+ for(const [name,x,y,X,Y] of [...ans().boxes,...(extra?[extra]:[])]){
+  ctx.strokeStyle='#111';ctx.strokeRect(x-w,y-w,X-x+2*w,Y-y+2*w)
+  ctx.strokeStyle=ctx.fillStyle='#55ffdf';ctx.strokeRect(x,y,X-x,Y-y)
+  ctx.strokeText(name,x,Math.max(w*7,y-w));ctx.fillText(name,x,Math.max(w*7,y-w))
+ }
+}
+function show(j){
+ if(j<0||j>=q.rows.length)return
+ ready=false;start=null;i=j;el('jump').selectedIndex=i
+ el('prev').disabled=!i;el('next').disabled=i===q.rows.length-1
+ el('hint').textContent='请框出全部可见目标 · '+tips[row().profile]
+ el('cls').replaceChildren(...q.names[row().profile].map(n=>new Option(n,n)))
+ const a=img=new Image()
+ ;[c.width,c.height]=row().size
+ a.onload=()=>{if(img===a){ready=true;draw()}}
+ a.onerror=()=>{if(img===a)el('warn').textContent='图片加载失败'}
+ a.src='data:image/jpeg;base64,'+row().src
+ sync()
+}
+function point(e){
+ const b=c.getBoundingClientRect()
+ return [Math.round(Math.min(1,Math.max(0,(e.clientX-b.left)/b.width))*c.width),Math.round(Math.min(1,Math.max(0,(e.clientY-b.top)/b.height))*c.height)]
+}
+function box(e){
+ const [x,y]=point(e),[u,v]=start
+ return [el('cls').value,Math.min(x,u),Math.min(y,v),Math.max(x,u),Math.max(y,v)]
+}
+c.onpointerdown=e=>{if(ready&&e.isPrimary){start=point(e);c.setPointerCapture(e.pointerId)}}
+c.onpointermove=e=>{if(start&&e.isPrimary)draw(box(e))}
+c.onpointercancel=()=>{start=null;draw()}
+c.onpointerup=e=>{
+ if(!start||!e.isPrimary)return
+ const b=box(e);start=null
+ if(b[3]>b[1]&&b[4]>b[2]){ans().boxes.push(b);ans().status='pending';sync()}
+ draw()
+}
+el('undo').onclick=()=>{ans().boxes.pop();ans().status='pending';sync();draw()}
+function mark(status){
+ if(!ready)return
+ if(status!=='hold'&&((status==='positive')!==!!ans().boxes.length)){el('warn').textContent='请核对框数与确认选项';return}
+ ans().status=status;sync();show(i+1)
+}
+el('done').onclick=()=>mark('positive')
+el('empty').onclick=()=>mark('negative')
+el('skip').onclick=()=>mark('hold')
+el('who').oninput=e=>{state.reviewer=e.target.value.trim();sync()}
+el('save').onclick=()=>{
+ if(!state.reviewer){el('warn').textContent='请填写复核人代号';return}
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:'application/json'}))
+ a.download='blind-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+q.rows.forEach(()=>el('jump').add(new Option()))
+el('jump').onchange=e=>show(e.target.selectedIndex)
+el('prev').onclick=()=>show(i-1)
+el('next').onclick=()=>show(i+1)
+show(0)
+</script></html>

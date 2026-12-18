@@ -1,0 +1,45 @@
+// Exercise only a synthetic page. Do not read the real queue.
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),{pathToFileURL}=require('url'),assert=require('assert/strict')
+;(async()=>{
+ const browser=await chromium.launch({channel:'msedge',headless:true,args:['--disable-gpu']})
+ try{
+  const page=await browser.newPage({viewport:{width:900,height:600}})
+  const errors=[]
+  page.on('pageerror',e=>errors.push(String(e)))
+  const src=await page.evaluate(()=>{let c=document.createElement('canvas');c.width=600;c.height=400;return c.toDataURL('image/jpeg').split(',')[1]})
+  const mock={version:'fixture',names:{room:['chair','bed']},rows:['a','b','c'].map(hash=>({hash,profile:'room',size:[600,400],src}))}
+  const f=path.resolve('.codex-tmp/mock-blind-review.html')
+  fs.writeFileSync(f,fs.readFileSync('Tools/blind_review.html','utf8').replace('/*QUEUE*/null',JSON.stringify(mock)))
+  await page.goto(pathToFileURL(f).href)
+  const wait=()=>page.waitForFunction(()=>ready,null,{timeout:3500})
+  await wait()
+  await page.fill('#who','test')
+  await page.click('#done')
+  assert.match(await page.textContent('#warn'),/框数/)
+  await page.selectOption('#cls','bed')
+  const b=await page.locator('canvas').boundingBox()
+  async function drag(){
+   await page.mouse.move(b.x+b.width*.75,b.y+b.height*.75)
+   await page.mouse.down()
+   await page.mouse.move(b.x+b.width*.25,b.y+b.height*.25)
+   await page.mouse.up()
+  }
+  await drag()
+  await page.click('#empty')
+  assert.match(await page.textContent('#warn'),/框数/)
+  await page.click('#undo')
+  assert.equal(await page.evaluate(()=>ans().boxes.length),0)
+  await drag()
+  await page.click('#done');await wait()
+  await page.click('#empty');await wait()
+  await page.click('#skip')
+  await page.reload();await wait()
+  const [dl]=await Promise.all([page.waitForEvent('download',{timeout:4000}),page.click('#save')])
+  const data=JSON.parse(fs.readFileSync(await dl.path()))
+  assert.equal(data.reviewer,'test')
+  assert.deepEqual(Object.values(data.answers).map(x=>x.status),['positive','negative','hold'])
+  assert.deepEqual(data.answers.a.boxes,[['bed',150,100,450,300]])
+  assert.deepEqual(errors,[])
+  console.log('PASS fixture only: guards, reverse drag, undo, positive, negative, hold, reload, export')
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})
