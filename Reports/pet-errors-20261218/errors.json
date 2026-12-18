@@ -1,0 +1,1738 @@
+{
+  "inputs": [
+    "8806ccd32456e7d76f7d74bb3154b6f24a44be344f0c25a116e2615d12dbfb19",
+    "ffd48d1ecc0ac127af52214889634a2c5c455088231ddd18408b8dad9dd6a2ca",
+    "50396e610b11a5aa6faeac3f51e99eecffe7ec4acc645d3128776f836a15d6be"
+  ],
+  "summary": {
+    "baseline": {
+      "Dog_absent": 6,
+      "Cat_absent": 10,
+      "Cat_opposite": 7,
+      "Dog_partial": 2,
+      "Cat_partial": 3,
+      "Dog_opposite": 2
+    },
+    "candidate": {
+      "Dog_absent": 3,
+      "Cat_absent": 3,
+      "Cat_opposite": 8,
+      "Dog_partial": 2,
+      "Dog_opposite": 1,
+      "Cat_partial": 3
+    }
+  },
+  "errors": [
+    {
+      "id": 0,
+      "key": "01125dd72c09cc5a",
+      "image": "5251c6f9c200714986bc18bdb82e119578b0c783c75bfdcd5d5158f0b905c0eb",
+      "label": "2674fbf804b0ae061c3044bea8684cb1ec5c4a983b9f5b5badebe9b756088c2f",
+      "boxes": [
+        [
+          "Dog",
+          407,
+          772,
+          580,
+          926
+        ]
+      ],
+      "baseline": {
+        "missed": [
+          {
+            "index": 0,
+            "cls": "Dog",
+            "reason": "absent",
+            "nearest": null,
+            "iou": 0,
+            "confidence": null
+          }
+        ],
+        "extra": []
+      },
+      "candidate": {
+        "missed": [],
+        "extra": []
+      }
+    },
+    {
+      "id": 4,
+      "key": "0e428d64951ff7db",
+      "image": "6038f00d638fe898db3880a1060222f6ce100da8b00e58fa1b83e12f0242a23e",
+      "label": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "boxes": [],
+      "baseline": {
+        "missed": [],
+        "extra": [
+          [
+            "Dog",
+            0.8715482950210571,
+            [
+              239.3630828857422,
+              300.9071350097656,
+              639.0105590820312,
+              533.1085205078125
+            ]
+          ]
+        ]
+      },
+      "candidate": {
+        "missed": [],
+        "extra": [
+          [
+            "Dog",
+            0.739098846912384,
+            [
+              238.7628936767578,
+              301.5249938964844,
+              637.7115478515625,
+              529.0890502929688
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "key": "1c1447676931b917",
+      "image": "f89e7483eb5b8f71dad6b29bb635c9b49a029b220054670307191ab6172562ce",
+      "label": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "boxes": [],
+      "baseline": {
+        "missed": [],
+        "extra": [
+          [
+            "Dog",
+            0.41673707962036133,
+            [
+              407.6611022949219,
+              190.60009765625,
+              828.6775512695312,
+              481.4938049316406
+            ]
+          ]
+        ]
+      },
+      "candidate": {
+        "missed": [],
+        "extra": []
+      }
+    },
+    {
+      "id": 9,
+      "key": "1ce1f362b5bcaafe",
+      "image": "587ed99de4c8e4baba8fe05d227471d76a6c7f92aec68582d52fe0d9cbf0c6e4",
+      "label": "d3313934ec645797ab36a3cf8f821a3a7395304cc34b0cdca77ffd9ed8b245d7",
+      "boxes": [
+        [
+          "Dog",
+          54,
+          236,
+          650,
+          1024
+        ]
+      ],
+      "baseline": {
+        "missed": [],
+        "extra": []
+      },
+      "candidate": {
+        "missed": [
+          {
+            "index": 0,
+            "cls": "Dog",
+            "reason": "absent",
+            "nearest": null,
+            "iou": 0,
+            "confidence": null
+          }
+        ],
+        "extra": []
+      }
+    },
+    {
+      "id": 17,
+      "key": "2f36f31c87748e5d",
+      "image": "1ab660262f7076651001559c780410e13171bc6f4b96e131e3f22b7a86290947",
+      "label": "7b3c3df86e14a5f7fc7118134d0d1767bbe8819a2896ad6ceaa892fa02c1eac4",
+      "boxes": [
+        [
+          "Dog",
+          118,
+          128,
+          1022,
+          681
+        ]
+      ],
+      "baseline": {
+        "missed": [
+          {
+            "index": 0,
+            "cls": "Dog",
+            "reason": "absent",
+            "nearest": null,
+            "iou": 0,
+            "confidence": null
+          }
+        ],
+        "extra": []
+      },
+      "candidate": {
+        "missed": [],
+        "extra": []
+      }
+    },
+    {
+      "id": 21,
+      "key": "3942d31189491e0a",
+      "image": "48b8fb8318cbeeb4839b32fd221d27a87d561dbf134f6b8b0dc4a813bba1ef5f",
+      "label": "b80eca2505a588b3bb6ed59ff49a6b295bddc1792b528dacd05faadb8f25518b",
+      "boxes": [
+        [
+          "Cat",
+          192,
+          118,
+          484,
+          379
+        ]
+      ],
+      "baseline": {
+        "missed": [
+          {
+            "index": 0,
+            "cls": "Cat",
+            "reason": "absent",
+            "nearest": null,
+            "iou": 0,
+            "confidence": null
+          }
+        ],
+        "extra": []
+      },
+      "candidate": {
+        "missed": [],
+        "extra": []
+      }
+    },
+    {
+      "id": 22,
+      "key": "3e9c8c9e06cb3e9e",
+      "image": "dd8b9832897e511bd116c248b2e73a746a7b7b7b34e6beb87d64e9047e328478",
+      "label": "47f42e959064ffc3680618ad01aaa9b3da777a24050f8b0b5748de9d767fffaf",
+      "boxes": [
+        [
+          "Dog",
+          78,
+          70,
+          838,
+          456
+        ]
+      ],
+      "baseline": {
+        "missed": [
+          {
+            "index": 0,
+            "cls": "Dog",
+            "reason": "absent",
+            "nearest": null,
+            "iou": 0,
+            "confidence": null
+          }
+        ],
+        "extra": []
+      },
+      "candidate": {
+        "missed": [],
+        "extra": []
+      }
+    },
+    {
+      "id": 39,
+      "key": "87939b8b25ebdf29",
+      "image": "02af8e77fbafc063f6be940f810179821751537490efb93ed290f69d9029d609",
+      "label": "a7a83b62839c43077d998148655037f77faac0bef1496e34172bd8e62ae13540",
+      "boxes": [
+        [
+          "Cat",
+          372,
+          248,
+          634,
+          906
+        ]
+      ],
+      "baseline": {
+        "missed": [
+          {
+            "index": 0,
+            "cls": "Cat",
+            "reason": "absent",
+            "nearest": null,
+            "iou": 0,
+            "confidence": null
+          }
+        ],
+        "extra": []
+      },
+      "candidate": {
+        "missed": [
+          {
+            "index": 0,
+            "cls": "Cat",
+            "reason": "absent",
+            "nearest": null,
+            "iou": 0,
+            "confidence": null
+          }
+        ],
+        "extra": []
+      }
+    },
+    {
+      "id": 41,
+      "key": "8f5f50aeb8658083",
+      "image": "229a19670dace5da9db1947aedc96fede1ea4dd292be011ee1d74cce00bb3ede",
+      "label": "0c83918e9452c3cd8fee402c3018c1e5e09c3015a07167676d39e40eec3d5f4c",
+      "boxes": [
+        [
+          "Cat",
+          547,
+          404,
+          666,
+          636
+        ]
+      ],
+      "baseline": {
+        "missed": [
+          {
+            "index": 0,
+            "cls": "Cat",
+            "reason": "opposite",
+            "nearest": "Dog",
+            "iou": 0.861926948182222,
+            "confidence": 0.7565322518348694
+          }
+        ],
+        "extra": [
+          [
+            "Dog",
+            0.7565322518348694,
+            [
+              554.4024658203125,
+              405.2981872558594,
+              665.1110229492188,
+              620.2416381835938
+            ]
+          ]
+        ]
+      },
+      "candidate": {
+        "missed": [
+          {
+            "index": 0,
+            "cls": "Cat",
+            "reason": "opposite",
+            "nearest": "Dog",
+            "iou": 0.8676165523298404,
+            "confidence": 0.7946823239326477
+          }
+        ],
+        "extra": [
+          [
+            "Dog",
+            0.7946823239326477,
+            [
+              553.2587890625,
+              405.29248046875,
+              668.4856567382812,
+              621.8972778320312
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": 42,
+      "key": "9257593fba828772",
+      "image": "f663d4b8d11c6bce38e97bb36129afd9a103887adf24d5e1d54b9fe3a9630126",
+      "label": "6f0f7add8bf79162b62bd59550870ba2cb39976993fa2a4831efda10e7ce05a6",
+      "boxes": [
+        [
+          "Dog",
+          295,
+          339,
+          464,
+          492
+        ]
+      ],
+      "baseline": {
+        "missed": [
+          {
+            "index": 0,
+            "cls": "Dog",
+            "reason": "partial",
+            "nearest": "Dog",
+            "iou": 0.36302096154440094,
+            "confidence": 0.5616642236709595
+          }
+        ],
+        "extra": [
+          [
+            "Dog",
+            0.5616642236709595,
+            [
+              396.02880859375,
+              327.992919921875,
+              475.3436584472656,
+              490.9666748046875
+            ]
+          ]
+        ]
+      },
+      "candidate": {
+        "missed": [
+          {
+            "index": 0,
+            "cls": "Dog",
+            "reason": "partial",
+            "nearest": "Dog",
+            "iou": 0.40085540923642304,
+            "confidence": 0.7425723075866699
+          }
+        ],
+        "extra": [
+          [
+            "Dog",
+            0.7425723075866699,
+            [
+              394.8957824707031,
+              336.3286437988281,
+              465.2754821777344,
+              491.2063903808594
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": 49,
+      "key": "bdd827df4ebaa702",
+      "image": "15f724a50752822417f7feed90105e09c70db4c9fef024d10a578b684e4d6e81",
+      "label": "4d71af0c6ca0520743bc4a8476e1a83f3a962eebd94d066cba02387dd13cc687",
+      "boxes": [
+        [
+          "Cat",
+          313,
+          134,
+          721,
+          338
+        ]
+      ],
+      "baseline": {
+        "missed": [
+          {
+            "index": 0,
+            "cls": "Cat",
+            "reason": "partial",
+            "nearest": "Cat",
+            "iou": 0.35809033293868475,
+            "confidence": 0.4886031746864319
+          }
+        ],
+        "extra": [
+          [
+            "Cat",
+            0.4886031746864319,
+            [
+              325.0047912597656,
+              134.29629516601562,
+              874.6023559570312,
+              539.5018920898438
+            ]
+          ]
+        ]
+      },
+      "candidate": {
+        "missed": [],
+        "extra": []
+      }
+    },
+    {
+      "id": 55,
+      "key": "commons-128958323",
+      "image": "a4c929524a6bd97c40b0341f39f1656b758c3cdc0f10db173449abbbeb411d03",
+      "label": "38e06e3c83427b20db73d0940ed82c648f0ca68f9bbd5a11d29924cd8f8c55c9",
+      "boxes": [
+        [
+          "Dog",
+          0,
+          71,
+          448,
+          333
+        ],
+        [
+          "Cat",
+          200,
+          128,
+          426,
+          333
+        ]
+      ],
+      "baseline": {
+        "missed": [
+          {
+            "index": 0,
+            "cls": "Dog",
+            "reason": "absent",
+            "nearest": null,
+            "iou": 0,
+            "confidence": null
+          },
+          {
+            "index": 1,
+            "cls": "Cat",
+            "reason": "absent",
+            "nearest": null,
+            "iou": 0,
+            "confidence": null
+          }
+        ],
+        "extra": []
+      },
+      "candidate": {
+        "missed": [
+          {
+            "index": 1,
+            "cls": "Cat",
+            "reason": "opposite",
+            "nearest": "Dog",
+            "iou": 0.8968945270877071,
+            "confidence": 0.8712388277053833
+          }
+        ],
+        "extra": [
+          [
+            "Dog",
+            0.8712388277053833,
+            [
+              199.44776916503906,
+              127.57479858398438,
+              447.54571533203125,
+              329.99652099609375
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": 56,
+      "key": "commons-129220593",
+      "image": "ebf2458a895d09ac39e94b0dc4bc0a5f839d437dd244bfa60725ac122ec6c470",
+      "label": "a5a65f5615b30d494bc2d1c8c84a8a8dd5bdffebe30a28293c19d5cf9e1a9ffd",
+      "boxes": [
+        [
+          "Dog",
+          28,
+          213,
+          500,
+          667
+        ],
+        [
+          "Cat",
+          227,
+          182,
+          449,
+          349
+        ]
+      ],
+      "baseline": {
+        "missed": [
+          {
+            "index": 1,
+            "cls": "Cat",
+            "reason": "absent",
+            "nearest": "Dog",
+            "iou": 0.09628081768969467,
+            "confidence": 0.7907648682594299
+          }
+        ],
+        "extra": []
+      },
+      "candidate": {
+        "missed": [
+          {
+            "index": 1,
+            "cls": "Cat",
+            "reason": "opposite",
+            "nearest": "Dog",
+            "iou": 0.8051790121235191,
+            "confidence": 0.48603108525276184
+          }
+        ],
+        "extra": [
+          [
+            "Dog",
+            0.48603108525276184,
+            [
+              228.1788787841797,
+              182.7080078125,
+              498.7785339355469,
+              349.93853759765625
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": 60,
+      "key": "commons-146553066",
+      "image": "bfa65279a790727093963facc510098eaab29018cafc424acf4ac7fc916d023e",
+      "label": "bf685e05ad93a3ef76d88f4841f1ae4e4eb91160ad619f964c5435a254338232",
+      "boxes": [
+        [
+          "Dog",
+          12,
+          111,
+          192,
+          258
+        ],
+        [
+          "Cat",
+          38,
+          139,
+          163,
+          241
+        ]
+      ],
+      "baseline": {
+        "missed": [
+          {
+            "index": 1,
+            "cls": "Cat",
+            "reason": "opposite",
+            "nearest": "Dog",
+            "iou": 0.5589872491349889,
+            "confidence": 0.7466197609901428
+          }
+        ],
+        "extra": []
+      },
+      "candidate": {
+        "missed": [
+          {
+            "index": 1,
+            "cls": "Cat",
+            "reason": "opposite",
+            "nearest": "Dog",
+            "iou": 0.562641756698341,
+            "confidence": 0.6006649732589722
+          }
+        ],
+        "extra": [
+          [
+            "Dog",
+            0.6006649732589722,
+            [
+              11.367630004882812,
+              155.61019897460938,
+              174.1595001220703,
+              259.3896789550781
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": 62,
+      "key": "commons-156823066",
+      "image": "39d770ed747146c2c455c5f3c424a1aef3f77657b10572bf8c133f7b5f1e9a3e",
+      "label": "e3aa08a12b7e9008be6d15cb6b4f3c8113d2413c6fca847bc603d9b3cb902ef8",
+      "boxes": [
+        [
+          "Dog",
+          331,
+          202,
+          416,
+          250
+        ]
+      ],
+      "baseline": {
+        "missed": [
+          {
+            "index": 0,
+            "cls": "Dog",
+            "reason": "absent",
+            "nearest": null,
+            "iou": 0,
+            "confidence": null
+          }
+        ],
+        "extra": []
+      },
+      "candidate": {
+        "missed": [
+          {
+            "index": 0,
+            "cls": "Dog",
+            "reason": "absent",
+            "nearest": null,
+            "iou": 0,
+            "confidence": null
+          }
+        ],
+        "extra": []
+      }
+    },
+    {
+      "id": 66,
+      "key": "commons-184189057",
+      "image": "3d589771dd5eb5fbf475c1dcd1521e963523f0fc95cdab361ebc7de0104a361f",
+      "label": "b3ccb8ceb87ddb46aca6774590deb0f9ea34b37cf60f5b4eb122714ed9d1033c",
+      "boxes": [
+        [
+          "Cat",
+          73,
+          132,
+          439,
+          593
+        ]
+      ],
+      "baseline": {
+        "missed": [
+          {
+            "index": 0,
+            "cls": "Cat",
+            "reason": "opposite",
+            "nearest": "Dog",
+            "iou": 0.8561572083041595,
+            "confidence": 0.5043905973434448
+          }
+        ],
+        "extra": [
+          [
+            "Dog",
+            0.5043905973434448,
+            [
+              65.69239044189453,
+              124.62118530273438,
+              469.4500427246094,
+              612.719970703125
+            ]
+          ]
+        ]
+      },
+      "candidate": {
+        "missed": [
+          {
+            "index": 0,
+            "cls": "Cat",
+            "reason": "opposite",
+            "nearest": "Dog",
+            "iou": 0.9784183343523014,
+            "confidence": 0.8689567446708679
+          }
+        ],
+        "extra": [
+          [
+            "Dog",
+            0.8689567446708679,
+            [
+              70.9100341796875,
+              132.10743713378906,
+              442.073974609375,
+              596.5065307617188
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": 67,
+      "key": "commons-184252679",
+      "image": "663e23f32264c2c988202f864fc8fb3ad11fd5031e92371d52a827117734e8fa",
+      "label": "cb7ec3fd0007553edf060ff71f3f0826b70537fdfe4fa05e37fc4b68e718b3b7",
+      "boxes": [
+        [
+          "Cat",
+          110,
+          11,
+          500,
+          223
+        ]
+      ],
+      "baseline": {
+        "missed": [
+          {
+            "index": 0,
+            "cls": "Cat",
+            "reason": "absent",
+            "nearest": null,
+            "iou": 0,
+            "confidence": null
+          }
+        ],
+        "extra": []
+      },
+      "candidate": {
+        "missed": [],
+        "extra": []
+      }
+    },
+    {
+      "id": 69,
+      "key": "commons-195913289",
+      "image": "cee275cc8a28b2526629ba4f78255af7386dcd06ab549e64a2e167d6827a7830",
+      "label": "84bd2d494ee83d33765348ec4672bb2f5c160ac281b311f40e97c3d933db2958",
+      "boxes": [
+        [
+          "Cat",
+          23,
+          76,
+          412,
+          622
+        ]
+      ],
+      "baseline": {
+        "missed": [
+          {
+            "index": 0,
+            "cls": "Cat",
+            "reason": "opposite",
+            "nearest": "Dog",
+            "iou": 0.9002148091337869,
+            "confidence": 0.7891201376914978
+          }
+        ],
+        "extra": [
+          [
+            "Dog",
+            0.7891201376914978,
+            [
+              13.193288803100586,
+              66.39657592773438,
+              414.1376037597656,
+              654.8499145507812
+            ]
+          ]
+        ]
+      },
+      "candidate": {
+        "missed": [
+          {
+            "index": 0,
+            "cls": "Cat",
+            "reason": "opposite",
+            "nearest": "Dog",
+            "iou": 0.9455455466311599,
+            "confidence": 0.6154959797859192
+          }
+        ],
+        "extra": [
+          [
+            "Dog",
+            0.6154959797859192,
+            [
+              21.810531616210938,
+              72.16785430908203,
+              409.5453186035156,
+              600.7076416015625
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": 70,
+      "key": "commons-19843834",
+      "image": "2b30d8ec3913efe56036504065dc62215117adcf8eec09149f7f959555e6d5ad",
+      "label": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "boxes": [],
+      "baseline": {
+        "missed": [],
+        "extra": []
+      },
+      "candidate": {
+        "missed": [],
+        "extra": [
+          [
+            "Dog",
+            0.853905439376831,
+            [
+              108.27172088623047,
+              224.87966918945312,
+              414.740234375,
+              536.0419311523438
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": 74,
+      "key": "commons-41569461",
+      "image": "75d0cd9244448151ba5f3cc66ac581ddb51cccb91119ae39e62c25361d1f2080",
+      "label": "2a24a27608dce3bb077a4398269abc8804e9c29f2ee6fe0272965906587e9a3c",
+      "boxes": [
+        [
+          "Dog",
+          11,
+          41,
+          494,
+          477
+        ]
+      ],
+      "baseline": {
+        "missed": [],
+        "extra": [
+          [
+            "Dog",
+            0.611431360244751,
+            [
+              13.109326362609863,
+              43.458946228027344,
+              329.43231201171875,
+              464.1320495605469
+            ]
+          ]
+        ]
+      },
+      "candidate": {
+        "missed": [],
+        "extra": []
+      }
+    },
+    {
+      "id": 75,
+      "key": "commons-51998758",
+      "image": "bf3afcda17e1a5e86fee573dce66473a75e906ef7feeff1c0773210765e0276f",
+      "label": "4b6087c7831a6fe5774332bb9abac811aa2319761b84a1276da7941e0534ed7e",
+      "boxes": [
+        [
+          "Cat",
+          9,
+          254,
+          182,
+          429
+        ],
+        [
+          "Dog",
+          131,
+          211,
+          279,
+          358
+        ]
+      ],
+      "baseline": {
+        "missed": [
+          {
+            "index": 0,
+            "cls": "Cat",
+            "reason": "partial",
+            "nearest": "Dog",
+            "iou": 0.12547787054151885,
+            "confidence": 0.5494255423545837
+          }
+        ],
+        "extra": []
+      },
+      "candidate": {
+        "missed": [
+          {
+            "index": 0,
+            "cls": "Cat",
+            "reason": "opposite",
+            "nearest": "Dog",
+            "iou": 0.9397987580839655,
+            "confidence": 0.4173704981803894
+          }
+        ],
+        "extra": [
+          [
+            "Dog",
+            0.4173704981803894,
+            [
+              7.138855934143066,
+              261.1435546875,
+              182.93504333496094,
+              429.8816223144531
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": 76,
+      "key": "commons-62584479",
+      "image": "57675935b2340d52b12b1e36d8d980346e1cb0d2a261cb89bc9ab5526f4d46cb",
+      "label": "adacc0e6ffe2a90bc9b9f234194cd9d2cf4b82f0442df23de3dc46a84bb27560",
+      "boxes": [
+        [
+          "Cat",
+          79,
+          139,
+          169,
+          208
+        ],
+        [
+          "Dog",
+          253,
+          75,
+          397,
+          162
+        ]
+      ],
+      "baseline": {
+        "missed": [
+          {
+            "index": 0,
+            "cls": "Cat",
+            "reason": "opposite",
+            "nearest": "Dog",
+            "iou": 0.8609344732361378,
+            "confidence": 0.4981963336467743
+          }
+        ],
+        "extra": [
+          [
+            "Dog",
+            0.4981963336467743,
+            [
+              79.45427703857422,
+              139.4844207763672,
+              181.95339965820312,
+              207.68382263183594
+            ]
+          ]
+        ]
+      },
+      "candidate": {
+        "missed": [],
+        "extra": []
+      }
+    },
+    {
+      "id": 78,
+      "key": "commons-68529219",
+      "image": "8533ce65a5a56b20fa947185f8e55c05bbde73b5d3e0a9dbfa4394494d40acfc",
+      "label": "d6abc051d1b40be22f2d8f059dba7d18ce98422df95e3fb7319662b8776ebbc0",
+      "boxes": [
+        [
+          "Cat",
+          125,
+          8,
+          405,
+          177
+        ],
+        [
+          "Dog",
+          119,
+          177,
+          350,
+          351
+        ]
+      ],
+      "baseline": {
+        "missed": [
+          {
+            "index": 1,
+            "cls": "Dog",
+            "reason": "opposite",
+            "nearest": "Cat",
+            "iou": 0.9698219196653216,
+            "confidence": 0.7043077349662781
+          }
+        ],
+        "extra": [
+          [
+            "Cat",
+            0.7043077349662781,
+            [
+              116.68406677246094,
+              177.1726837158203,
+              352.4831848144531,
+              352.5919189453125
+            ]
+          ]
+        ]
+      },
+      "candidate": {
+        "missed": [],
+        "extra": []
+      }
+    },
+    {
+      "id": 79,
+      "key": "commons-69496686",
+      "image": "550bfd65c8f2cf03be66abd9b49d5e9c44c875bea733aa2ab564769a468ca313",
+      "label": "54d329294c87a6c14bb8a6b93c54fac7247d484232ce7a0a2b83ce91391b38e0",
+      "boxes": [
+        [
+          "Dog",
+          81,
+          192,
+          345,
+          282
+        ]
+      ],
+      "baseline": {
+        "missed": [
+          {
+            "index": 0,
+            "cls": "Dog",
+            "reason": "opposite",
+            "nearest": "Cat",
+            "iou": 0.8907796448251192,
+            "confidence": 0.5285310745239258
+          }
+        ],
+        "extra": [
+          [
+            "Cat",
+            0.5285310745239258,
+            [
+              69.46949768066406,
+              186.57728576660156,
+              345.77313232421875,
+              283.11334228515625
+            ]
+          ]
+        ]
+      },
+      "candidate": {
+        "missed": [],
+        "extra": []
+      }
+    },
+    {
+      "id": 81,
+      "key": "commons-73248345",
+      "image": "43370ab9b2d68d9c4bdf9dc56250f2fcc97b1453768c1b955fd51cedb7b08e17",
+      "label": "87c24d2f49324df26dad1d76c8b1e1b84760c7891b9408de2e2be2af6c022be0",
+      "boxes": [
+        [
+          "Dog",
+          40,
+          48,
+          314,
+          375
+        ],
+        [
+          "Cat",
+          262,
+          64,
+          447,
+          220
+        ]
+      ],
+      "baseline": {
+        "missed": [
+          {
+            "index": 1,
+            "cls": "Cat",
+            "reason": "absent",
+            "nearest": "Dog",
+            "iou": 0.05249742418182231,
+            "confidence": 0.6062453389167786
+          }
+        ],
+        "extra": []
+      },
+      "candidate": {
+        "missed": [],
+        "extra": []
+      }
+    },
+    {
+      "id": 82,
+      "key": "commons-76953252",
+      "image": "758046571836444ec9e4e651a0ed138b5f48f42dcc0c4d6960528b13d61919ea",
+      "label": "13da6c4899a3238407a936e8dc7bd15ca90e08dc01602041c35a9d6a7b0386fb",
+      "boxes": [
+        [
+          "Dog",
+          29,
+          134,
+          169,
+          231
+        ],
+        [
+          "Cat",
+          291,
+          114,
+          389,
+          200
+        ]
+      ],
+      "baseline": {
+        "missed": [],
+        "extra": []
+      },
+      "candidate": {
+        "missed": [
+          {
+            "index": 0,
+            "cls": "Dog",
+            "reason": "opposite",
+            "nearest": "Cat",
+            "iou": 0.9783448732914288,
+            "confidence": 0.7992843389511108
+          }
+        ],
+        "extra": [
+          [
+            "Cat",
+            0.7992843389511108,
+            [
+              28.87677001953125,
+              134.70742797851562,
+              169.38966369628906,
+              229.9482421875
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": 84,
+      "key": "commons-95531155",
+      "image": "1991c8dd9eaccb488122664ffc1e698edc8606590a8098af81571c57fa7c4f80",
+      "label": "582ea17beb83496b8fec0203150fd748592594d4a58e1d0ea45f169a6788d7c4",
+      "boxes": [
+        [
+          "Cat",
+          118,
+          211,
+          358,
+          422
+        ],
+        [
+          "Dog",
+          76,
+          401,
+          500,
+          694
+        ]
+      ],
+      "baseline": {
+        "missed": [
+          {
+            "index": 0,
+            "cls": "Cat",
+            "reason": "opposite",
+            "nearest": "Dog",
+            "iou": 0.8760124039834838,
+            "confidence": 0.4498955309391022
+          }
+        ],
+        "extra": [
+          [
+            "Dog",
+            0.4498955309391022,
+            [
+              118.58238220214844,
+              185.27740478515625,
+              355.49993896484375,
+              420.77679443359375
+            ]
+          ]
+        ]
+      },
+      "candidate": {
+        "missed": [],
+        "extra": []
+      }
+    },
+    {
+      "id": 85,
+      "key": "commons-9952780",
+      "image": "d56c580b2252a093f8ea26c540062d040c658b2bc677fa13a9889407e69b1375",
+      "label": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "boxes": [],
+      "baseline": {
+        "missed": [],
+        "extra": []
+      },
+      "candidate": {
+        "missed": [],
+        "extra": [
+          [
+            "Cat",
+            0.4700416624546051,
+            [
+              33.66017532348633,
+              3.685439348220825,
+              461.3813171386719,
+              502.0199279785156
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": 86,
+      "key": "commons-99680318",
+      "image": "9ea0211d81d5226a75ccd693e750d4ccdff2bae2a0f9066635af2e439cf78eba",
+      "label": "043748adf25cf31c7dd10772ee13064ef80811d6fdc0dae93c6042725ad92254",
+      "boxes": [
+        [
+          "Cat",
+          0,
+          78,
+          446,
+          507
+        ]
+      ],
+      "baseline": {
+        "missed": [],
+        "extra": []
+      },
+      "candidate": {
+        "missed": [],
+        "extra": [
+          [
+            "Cat",
+            0.4835207760334015,
+            [
+              200.44635009765625,
+              76.25691223144531,
+              471.39495849609375,
+              511.2901611328125
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": 89,
+      "key": "dc9ea82d56223a4f",
+      "image": "1e96d3065ed09dddb5eaebad0422f0471b5c4a7c6dba8f198b19a64844ce619e",
+      "label": "5b1dca015896dac40f5df4a42c585d8919100009eab66c05cb531ac61dc1c70e",
+      "boxes": [
+        [
+          "Cat",
+          308,
+          273,
+          400,
+          346
+        ]
+      ],
+      "baseline": {
+        "missed": [
+          {
+            "index": 0,
+            "cls": "Cat",
+            "reason": "absent",
+            "nearest": null,
+            "iou": 0,
+            "confidence": null
+          }
+        ],
+        "extra": []
+      },
+      "candidate": {
+        "missed": [],
+        "extra": []
+      }
+    },
+    {
+      "id": 90,
+      "key": "df547ecbec4313ca",
+      "image": "d0025abc21bc9d19d0e8c9726742251ee6d57529a97bd03faa6f3d9f4d2d531f",
+      "label": "307086fbad1152433e88d6145cedc8da082650dff3762e5af6abff0ca259e8e6",
+      "boxes": [
+        [
+          "Dog",
+          577,
+          371,
+          787,
+          530
+        ]
+      ],
+      "baseline": {
+        "missed": [],
+        "extra": []
+      },
+      "candidate": {
+        "missed": [
+          {
+            "index": 0,
+            "cls": "Dog",
+            "reason": "absent",
+            "nearest": null,
+            "iou": 0,
+            "confidence": null
+          }
+        ],
+        "extra": []
+      }
+    },
+    {
+      "id": 92,
+      "key": "e224f21344205091",
+      "image": "898a9e6a2206be432feb5ddfb0f86500a830a3c183519f77c14a7a48ee68d110",
+      "label": "b09cd6f12a2f1cfbc84824ffafe344f340018474bf66afde32a5720d5c9b4cfb",
+      "boxes": [
+        [
+          "Cat",
+          291,
+          754,
+          414,
+          846
+        ]
+      ],
+      "baseline": {
+        "missed": [],
+        "extra": [
+          [
+            "Cat",
+            0.4856354296207428,
+            [
+              0.23057861626148224,
+              922.3356323242188,
+              175.97691345214844,
+              1023.5436401367188
+            ]
+          ]
+        ]
+      },
+      "candidate": {
+        "missed": [
+          {
+            "index": 0,
+            "cls": "Cat",
+            "reason": "absent",
+            "nearest": "Dog",
+            "iou": 0.0,
+            "confidence": 0.46068790555000305
+          }
+        ],
+        "extra": [
+          [
+            "Dog",
+            0.46068790555000305,
+            [
+              1.18560791015625,
+              923.3947143554688,
+              170.69747924804688,
+              1023.7369384765625
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": 98,
+      "key": "occlusion-121330894",
+      "image": "8a33febc6f0537f37448c8e433bd06c3af337ac7ea47f3051df484e23358215a",
+      "label": "7441d2c52d77704e6531283dbe592bd1f96bbbdfc6f243846e7c6bd0a713626e",
+      "boxes": [
+        [
+          "Dog",
+          52,
+          53,
+          436,
+          655
+        ],
+        [
+          "Cat",
+          175,
+          130,
+          480,
+          336
+        ],
+        [
+          "Cat",
+          166,
+          199,
+          392,
+          352
+        ]
+      ],
+      "baseline": {
+        "missed": [
+          {
+            "index": 0,
+            "cls": "Dog",
+            "reason": "absent",
+            "nearest": null,
+            "iou": 0,
+            "confidence": null
+          },
+          {
+            "index": 1,
+            "cls": "Cat",
+            "reason": "absent",
+            "nearest": null,
+            "iou": 0,
+            "confidence": null
+          },
+          {
+            "index": 2,
+            "cls": "Cat",
+            "reason": "absent",
+            "nearest": null,
+            "iou": 0,
+            "confidence": null
+          }
+        ],
+        "extra": []
+      },
+      "candidate": {
+        "missed": [
+          {
+            "index": 1,
+            "cls": "Cat",
+            "reason": "partial",
+            "nearest": "Dog",
+            "iou": 0.20710562219648662,
+            "confidence": 0.8982303142547607
+          },
+          {
+            "index": 2,
+            "cls": "Cat",
+            "reason": "partial",
+            "nearest": "Dog",
+            "iou": 0.14329176289454834,
+            "confidence": 0.8982303142547607
+          }
+        ],
+        "extra": []
+      }
+    },
+    {
+      "id": 99,
+      "key": "occlusion-197776376",
+      "image": "d7ca5a19a513193e0235426e18255b2fd8ae8f7474d4523b6624d3ae6d8a075a",
+      "label": "1aa152d814f9b906fb18408fae6ac131c4c304a04ff6838d57db2cf4b19c738e",
+      "boxes": [
+        [
+          "Dog",
+          20,
+          261,
+          201,
+          402
+        ],
+        [
+          "Cat",
+          366,
+          133,
+          474,
+          203
+        ]
+      ],
+      "baseline": {
+        "missed": [
+          {
+            "index": 1,
+            "cls": "Cat",
+            "reason": "absent",
+            "nearest": "Dog",
+            "iou": 0.0,
+            "confidence": 0.9211815595626831
+          }
+        ],
+        "extra": []
+      },
+      "candidate": {
+        "missed": [
+          {
+            "index": 1,
+            "cls": "Cat",
+            "reason": "absent",
+            "nearest": "Dog",
+            "iou": 0.0,
+            "confidence": 0.9215124249458313
+          }
+        ],
+        "extra": []
+      }
+    },
+    {
+      "id": 100,
+      "key": "occlusion-49767110",
+      "image": "fa02c333efe5f8557e803c10c58a5b1675a4c6d6ededc37a4611c59e57428514",
+      "label": "bd65632e0f026c5d488c8b7d181acf155e143477ea37d0569aec548a6616b049",
+      "boxes": [
+        [
+          "Dog",
+          0,
+          137,
+          295,
+          375
+        ],
+        [
+          "Cat",
+          141,
+          163,
+          220,
+          273
+        ]
+      ],
+      "baseline": {
+        "missed": [
+          {
+            "index": 1,
+            "cls": "Cat",
+            "reason": "partial",
+            "nearest": "Dog",
+            "iou": 0.190165191275071,
+            "confidence": 0.573777973651886
+          }
+        ],
+        "extra": [
+          [
+            "Dog",
+            0.573777973651886,
+            [
+              0.1560688018798828,
+              146.7973175048828,
+              229.69631958007812,
+              345.87835693359375
+            ]
+          ]
+        ]
+      },
+      "candidate": {
+        "missed": [
+          {
+            "index": 1,
+            "cls": "Cat",
+            "reason": "partial",
+            "nearest": "Dog",
+            "iou": 0.13961327023311243,
+            "confidence": 0.7196064591407776
+          }
+        ],
+        "extra": []
+      }
+    },
+    {
+      "id": 101,
+      "key": "occlusion-55235389",
+      "image": "8aec2e9636ef06a98360bbd5ac2857996cf3ad4661adada02aedb3acddd446cc",
+      "label": "fa6a85b67c5e9cbc5bd64cd55376faa27fa487a70826f06439ea99b09e7db667",
+      "boxes": [
+        [
+          "Dog",
+          193,
+          115,
+          286,
+          227
+        ],
+        [
+          "Cat",
+          256,
+          182,
+          291,
+          239
+        ]
+      ],
+      "baseline": {
+        "missed": [
+          {
+            "index": 1,
+            "cls": "Cat",
+            "reason": "opposite",
+            "nearest": "Dog",
+            "iou": 0.8663472617600557,
+            "confidence": 0.5006263256072998
+          }
+        ],
+        "extra": [
+          [
+            "Dog",
+            0.5006263256072998,
+            [
+              258.4765930175781,
+              183.47955322265625,
+              290.63287353515625,
+              237.2283935546875
+            ]
+          ]
+        ]
+      },
+      "candidate": {
+        "missed": [
+          {
+            "index": 1,
+            "cls": "Cat",
+            "reason": "opposite",
+            "nearest": "Dog",
+            "iou": 0.8186794726145359,
+            "confidence": 0.7050843238830566
+          }
+        ],
+        "extra": [
+          [
+            "Dog",
+            0.7050843238830566,
+            [
+              259.8838195800781,
+              182.7380828857422,
+              290.23028564453125,
+              236.55870056152344
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": 102,
+      "key": "occlusion-74533450",
+      "image": "8769502188fd7922b72e1d74e91a90ebe54170a95c385dbf85fe07ce27747f29",
+      "label": "5f545000f09bcf73a55ca067a2b7544eecd8c4ddf3a6185a4572521ab9df7d68",
+      "boxes": [
+        [
+          "Dog",
+          78,
+          66,
+          296,
+          228
+        ],
+        [
+          "Cat",
+          161,
+          108,
+          461,
+          340
+        ]
+      ],
+      "baseline": {
+        "missed": [
+          {
+            "index": 0,
+            "cls": "Dog",
+            "reason": "partial",
+            "nearest": "Cat",
+            "iou": 0.22725792312021031,
+            "confidence": 0.7418187260627747
+          }
+        ],
+        "extra": []
+      },
+      "candidate": {
+        "missed": [
+          {
+            "index": 0,
+            "cls": "Dog",
+            "reason": "partial",
+            "nearest": "Dog",
+            "iou": 0.2272629894059187,
+            "confidence": 0.6034157276153564
+          }
+        ],
+        "extra": [
+          [
+            "Dog",
+            0.6034157276153564,
+            [
+              162.33197021484375,
+              68.50189208984375,
+              457.88983154296875,
+              338.55029296875
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}
