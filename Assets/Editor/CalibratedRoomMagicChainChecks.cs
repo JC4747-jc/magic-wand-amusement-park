@@ -807,10 +807,10 @@ public static partial class CalibratedRoomMagicChainChecks
 
     static Pose ReplayHead => new Pose(new Vector3(.12f,-.04f,.3f), Quaternion.Euler(0,20,0));
 
-    static void CapturePlantMain()
+    static void CapturePlantMain(string phase=null)
     {
         Require(!roomDetectionPanel.activeInHierarchy, "Detection preview obscures selected plant.");
-        var key="main-"+(pointFlower?"flower":"plant")+"-"+spellIndex+".png";
+        var key=phase??("main-"+(pointFlower?"flower":"plant")+"-"+spellIndex+".png");
         if(stagedPhotoCaptures.ContainsKey(key))return;
         var camera=Camera.main;
         var active=RenderTexture.active;
@@ -1038,6 +1038,12 @@ public static partial class CalibratedRoomMagicChainChecks
                 Camera.main.transform.SetPositionAndRotation(ReplayHead.position,ReplayHead.rotation);
             float now = Time.unscaledTime;
             if (Plant && target) maximumMouth=Mathf.Max(maximumMouth,target.PlantVoiceMouth);
+            if (Plant && Live && FromBridge && target && !pointFlower && target.PlantVoiceActive)
+            {
+                if (target.PlantVoiceMouth>.8f) CapturePlantMain("voice-open.png");
+                else if (target.PlantVoiceMouth<.04f && stagedPhotoCaptures.ContainsKey("voice-open.png"))
+                    CapturePlantMain("voice-closed.png");
+            }
             Require(errors == 0 && now-started < 30f, "Room chain reported runtime errors or timed out.");
             PumpRecognition(now);
             if (recoveryReplyCount >= 0) { CheckRoomRecovery(now); return; }

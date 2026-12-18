@@ -9,6 +9,7 @@ namespace MagicMR
         readonly List<Quaternion> naturalPlantRestRotations=new List<Quaternion>();
         TextMesh plantSpeech;
         Transform plantMouth;
+        Transform[] plantEyes;
         Vector3 plantMouthScale;
         Vector3[] plantCrownCorners;
         Renderer plantSpeechRenderer;
@@ -18,13 +19,15 @@ namespace MagicMR
             // Small virtual face at pot height; reuse pooled lifetime and shared material.
             float unit=Mathf.Max(.01f,bounds.size.y*.055f);
             eyes.localPosition=new Vector3(bounds.center.x,bounds.min.y+bounds.size.y*.23f,bounds.center.z);
-            float front=Mathf.Max(bounds.extents.x,bounds.extents.z)*.78f;
-            foreach(float side in new[]{-1f,1f}) {
-                Part(eyes,"Plant eye",PrimitiveType.Sphere,new Vector3(side*unit,unit*.4f,front),Vector3.one*unit,new Color(.86f,.84f,.75f),false);
-                Part(eyes,"Plant pupil",PrimitiveType.Sphere,new Vector3(side*unit,unit*.4f,front+unit*.4f),Vector3.one*unit*.45f,new Color(.04f,.055f,.035f),false);
+            float front=Mathf.Max(bounds.extents.x,bounds.extents.z)*.86f;
+            plantEyes=new Transform[2];
+            for(int i=0;i<2;i++) {
+                float side=i==0?-1:1;
+                plantEyes[i]=Part(eyes,"Plant eye",PrimitiveType.Sphere,new Vector3(side*unit*1.55f,unit*.65f,front),new Vector3(1.55f,1.7f,.85f)*unit,new Color(.98f,.96f,.84f),false);
+                Part(plantEyes[i],"Plant pupil",PrimitiveType.Sphere,new Vector3(-side*.065f,0,.4f),new Vector3(.58f,.6f,.45f),new Color(.025f,.035f,.045f),false);
             }
-            plantMouthScale=new Vector3(unit*.9f,unit*.15f,unit*.2f);
-            plantMouth=Part(eyes,"Plant speaking mouth",PrimitiveType.Sphere,new Vector3(0,-unit*.7f,front),plantMouthScale,new Color(.055f,.065f,.04f),false);
+            plantMouthScale=new Vector3(2.2f,.32f,.6f)*unit;
+            plantMouth=Part(eyes,"Plant speaking mouth",PrimitiveType.Sphere,new Vector3(0,-unit,front),plantMouthScale,new Color(.115f,.025f,.04f),false);
             plantSpeech=new GameObject("Virtual plant dialogue").AddComponent<TextMesh>();
             plantSpeech.transform.SetParent(representationFit,false);
             plantSpeech.transform.localPosition=new Vector3(bounds.center.x,bounds.max.y+unit*5,bounds.center.z);
@@ -56,7 +59,14 @@ namespace MagicMR
             }
             StepPlantVoice();
             float syllable=PlantVoiceMouth;
-            plantMouth.localScale=new Vector3(plantMouthScale.x,plantMouthScale.y*(1+syllable*3),plantMouthScale.z);
+            plantMouth.localScale=new Vector3(plantMouthScale.x*(1-.27f*syllable),plantMouthScale.y*(1+3.4f*syllable),plantMouthScale.z);
+            // Each pupil inherits the eyelid compression, including during speech.
+            float blink=1-Mathf.SmoothStep(0,1,Mathf.Abs(Mathf.Repeat(now,3.7f)-1.85f)/.105f);
+            foreach(var eye in plantEyes) {
+                var scale=eye.localScale;
+                scale.y=scale.x*(1.7f/1.55f)*(1-.91f*blink);
+                eye.localScale=scale;
+            }
         }
         void BuildNaturalPlant()
         {
