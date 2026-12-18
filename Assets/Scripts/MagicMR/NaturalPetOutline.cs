@@ -44,7 +44,8 @@ namespace MagicMR
                     copy.quality=skin.quality;copy.updateWhenOffscreen=skin.updateWhenOffscreen;
                     var bounds=skin.localBounds;
                     var scale=skin.transform.lossyScale;float minimumScale=Mathf.Max(.0001f,Mathf.Min(Mathf.Abs(scale.x),Mathf.Abs(scale.y),Mathf.Abs(scale.z)));
-                    bounds.Expand(.008f/minimumScale);copy.localBounds=bounds;
+                    // Twice the shader's maximum 6.5 mm displacement.
+                    bounds.Expand(.013f/minimumScale);copy.localBounds=bounds;
                     shell=copy;
                 }
                 else {go.AddComponent<MeshFilter>().sharedMesh=mesh;shell=go.AddComponent<MeshRenderer>();}
