@@ -117,6 +117,11 @@ def freeze(z):
     return (json.dumps(result,sort_keys=True,ensure_ascii=False,indent=2)+'\n').encode(),hits
 
 if __name__=='__main__':
+    if sys.argv[1:]==['--evaluation-plan']:
+        # Metadata only. Never run freeze() or open the image archive in this mode.
+        from six_evaluation_scope import write_plan
+        write_plan()
+        sys.exit(0)
     path=Path(sys.argv[1]) if len(sys.argv)>1 else BASE
     with ZipFile(path) as z:
         data,hits=freeze(z)
