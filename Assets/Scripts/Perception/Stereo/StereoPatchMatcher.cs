@@ -47,6 +47,27 @@ public static class StereoPatchMatcher
     static readonly int[] SampleOffsetX = { -24, 0, 24, -24, 0, 24, -24, 0, 24 };
     static readonly int[] SampleOffsetY = { -16, -16, -16, 0, 0, 0, 16, 16, 16 };
 
+    // One scratch area per calling thread. No array from it escapes EstimateDepth.
+    sealed class Scratch
+    {
+        public readonly float[] disparity = new float[9], confidence = new float[9],
+            vertical = new float[9], sorted = new float[9];
+        public readonly int[] costs = new int[MaxDisparity + 1], offsets = new int[MaxDisparity + 1];
+        public readonly int[] rightSums = new int[2 * MaxVerticalOffset + 1];
+    }
+    [ThreadStatic] static Scratch threadScratch;
+    static readonly string[] InsufficientMatches =
+        { "Only 0/9 textured matches", "Only 1/9 textured matches", "Only 2/9 textured matches" };
+
+    // Mean-adjusted byte differences are in [-510, 510]. Avoid a branch for
+    // each pixel in the inner loop (up to 742k differences per detection).
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+    static int Magnitude(int delta)
+    {
+        int sign = delta >> 31;
+        return (delta ^ sign) - sign;
+    }
+
     public static Estimate EstimateDepth(byte[] leftGray, byte[] rightGray, int width, int height,
         int centerX, int centerY, float focalLengthPixels, float baselineMeters, int spreadX = 24, int spreadY = 16,
         Sample[] samples = null)
@@ -69,15 +90,16 @@ public static class StereoPatchMatcher
             return result;
         }
 
-        var disparities = new float[SampleOffsetX.Length];
-        var confidences = new float[SampleOffsetX.Length];
-        var verticalOffsets = new float[SampleOffsetX.Length];
+        var scratch = threadScratch ??= new Scratch();
+        var disparities = scratch.disparity;
+        var confidences = scratch.confidence;
+        var verticalOffsets = scratch.vertical;
         int count = 0;
         for (int i = 0; i < SampleOffsetX.Length; i++)
         {
             int x = centerX + Math.Sign(SampleOffsetX[i]) * spreadX;
             int y = centerY + Math.Sign(SampleOffsetY[i]) * spreadY;
-            Match match = MatchPoint(leftGray, rightGray, width, height, x, y);
+            Match match = MatchPoint(leftGray, rightGray, width, height, x, y, scratch);
             if (samples != null && i < samples.Length)
                 samples[i] = new Sample { x = x, y = y, valid = match.valid, disparity = match.disparity,
                     confidence = match.confidence, texture = match.texture, verticalOffset = match.verticalOffset,
@@ -92,25 +114,23 @@ public static class StereoPatchMatcher
         result.matchedSamples = count;
         if (count < 3)
         {
-            result.reason = "Only " + count + "/" + SampleOffsetX.Length + " textured matches";
+            result.reason = InsufficientMatches[count];
             return result;
         }
 
-        float medianDisparity = Median(disparities, count);
+        float medianDisparity = Median(disparities, count, scratch.sorted);
         float tolerance = Math.Max(2f, medianDisparity * 0.25f);
         if (samples != null)
             for (int i = 0; i < Math.Min(samples.Length, SampleOffsetX.Length); i++)
                 samples[i].inlier = samples[i].valid && Math.Abs(samples[i].disparity - medianDisparity) <= tolerance;
-        var acceptedDisparities = new float[count];
-        var acceptedConfidences = new float[count];
-        var acceptedVerticalOffsets = new float[count];
+        // Compact in place: accepted never exceeds the current read index.
         int accepted = 0;
         for (int i = 0; i < count; i++)
         {
             if (Math.Abs(disparities[i] - medianDisparity) > tolerance) continue;
-            acceptedDisparities[accepted] = disparities[i];
-            acceptedConfidences[accepted] = confidences[i];
-            acceptedVerticalOffsets[accepted] = verticalOffsets[i];
+            disparities[accepted] = disparities[i];
+            confidences[accepted] = confidences[i];
+            verticalOffsets[accepted] = verticalOffsets[i];
             accepted++;
         }
 
@@ -122,12 +142,12 @@ public static class StereoPatchMatcher
             return result;
         }
 
-        float disparity = Median(acceptedDisparities, accepted);
+        float disparity = Median(disparities, accepted, scratch.sorted);
         float depth = focalLengthPixels * baselineMeters / disparity;
         result.disparityPixels = disparity;
         result.depthMeters = depth;
-        result.confidence = Median(acceptedConfidences, accepted);
-        result.verticalOffsetPixels = Median(acceptedVerticalOffsets, accepted);
+        result.confidence = Median(confidences, accepted, scratch.sorted);
+        result.verticalOffsetPixels = Median(verticalOffsets, accepted, scratch.sorted);
         if (!Finite(depth) || depth < 0.20f || depth > 10f)
         {
             result.reason = "Estimated depth is outside 0.20-10.0 m";
@@ -135,17 +155,11 @@ public static class StereoPatchMatcher
         }
 
         result.valid = true;
-        result.disparityPixels = disparity;
-        result.depthMeters = depth;
-        result.confidence = Median(acceptedConfidences, accepted);
-        result.validRatio = accepted / (float)SampleOffsetX.Length;
-        result.verticalOffsetPixels = Median(acceptedVerticalOffsets, accepted);
-        result.acceptedSamples = accepted;
         result.reason = "OK";
         return result;
     }
 
-    static Match MatchPoint(byte[] left, byte[] right, int width, int height, int x, int y)
+    static Match MatchPoint(byte[] left, byte[] right, int width, int height, int x, int y, Scratch scratch)
     {
         var result = new Match { reason = "PATCH_OUT_OF_BOUNDS" };
         int maxDisparity = Math.Min(MaxDisparity, x - PatchRadiusX - 1);
@@ -168,8 +182,8 @@ public static class StereoPatchMatcher
         result.reason = "LOW_TEXTURE";
         if (result.texture < MinimumTexture) return result;
 
-        var costs = new int[maxDisparity + 1];
-        var offsets = new int[maxDisparity + 1];
+        var costs = scratch.costs;
+        var offsets = scratch.offsets;
         for (int d = 0; d <= maxDisparity; d++) costs[d] = int.MaxValue;
 
         for (int disparity = MinDisparity; disparity <= maxDisparity; disparity++)
@@ -179,22 +193,36 @@ public static class StereoPatchMatcher
             for (int dy = -MaxVerticalOffset; dy <= MaxVerticalOffset; dy++)
             {
                 int rightY = y + dy;
+                // Each disparity shifts the 9x7 window left by exactly one column.
+                int index = dy + MaxVerticalOffset;
                 int rightSum = 0;
-                for (int py = -PatchRadiusY; py <= PatchRadiusY; py++)
-                    for (int px = -PatchRadiusX; px <= PatchRadiusX; px++)
-                        rightSum += right[(rightY + py) * width + rightX + px];
-                int rightMean = rightSum / sampleCount;
+                if (disparity == MinDisparity)
+                {
+                    for (int py = -PatchRadiusY; py <= PatchRadiusY; py++)
+                        for (int px = -PatchRadiusX; px <= PatchRadiusX; px++)
+                            rightSum += right[(rightY + py) * width + rightX + px];
+                }
+                else
+                {
+                    rightSum = scratch.rightSums[index];
+                    for (int py = -PatchRadiusY; py <= PatchRadiusY; py++)
+                    {
+                        int row = (rightY + py) * width + rightX;
+                        rightSum += right[row - PatchRadiusX] - right[row + PatchRadiusX + 1];
+                    }
+                }
+                scratch.rightSums[index] = rightSum;
+                int meanDelta = rightSum / sampleCount - leftMean;
                 int cost = 0;
                 for (int py = -PatchRadiusY; py <= PatchRadiusY; py++)
                 {
-                    int leftRow = (y + py) * width;
-                    int rightRow = (rightY + py) * width;
-                    for (int px = -PatchRadiusX; px <= PatchRadiusX; px++)
-                    {
-                        int a = left[leftRow + x + px] - leftMean;
-                        int b = right[rightRow + rightX + px] - rightMean;
-                        cost += Math.Abs(a - b);
-                    }
+                    int a = (y + py) * width + x - PatchRadiusX;
+                    int b = (rightY + py) * width + rightX - PatchRadiusX;
+                    int end = a + 2 * PatchRadiusX + 1;
+                    for (; a < end; a++, b++)
+                        cost += Magnitude(left[a] - right[b] + meanDelta);
+                    // Remaining absolute differences cannot improve this vertical candidate.
+                    if (cost >= costs[disparity]) break;
                 }
                 if (cost < costs[disparity])
                 {
@@ -248,11 +276,21 @@ public static class StereoPatchMatcher
         return result;
     }
 
-    static float Median(float[] values, int count)
+    static float Median(float[] values, int count, float[] copy)
     {
-        var copy = new float[count];
         Array.Copy(values, copy, count);
-        Array.Sort(copy);
+        // At most nine elements. Sort only the populated prefix.
+        for (int i = 1; i < count; i++)
+        {
+            float value = copy[i];
+            int j = i;
+            while (j > 0 && copy[j - 1] > value)
+            {
+                copy[j] = copy[j - 1];
+                j--;
+            }
+            copy[j] = value;
+        }
         int middle = count / 2;
         return count % 2 == 0 ? (copy[middle - 1] + copy[middle]) * 0.5f : copy[middle];
     }

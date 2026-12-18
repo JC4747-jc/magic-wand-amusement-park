@@ -27,6 +27,8 @@ namespace Perception
 
         /// <summary>Raised once per YOLO/camera frame (preferred for multi-target lock).</summary>
         public event Action<DetectionFrame> DetectionFrameReceived;
+        // Render diagnostics after all synchronous selectors and depth consumers.
+        internal event Action<DetectionFrame> DetectionFrameProcessed;
 
         /// <summary>
         /// Raised for each valid detection (legacy / debug). Prefer DetectionFrameReceived.
@@ -114,6 +116,7 @@ namespace Perception
 
             LastFrameId = frameId;
             DetectionFrameReceived?.Invoke(frame);
+            DetectionFrameProcessed?.Invoke(frame);
 
             if (m_LogEveryFrame)
             {

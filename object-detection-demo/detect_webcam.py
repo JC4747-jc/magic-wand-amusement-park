@@ -2,7 +2,7 @@
 Standalone webcam object detection demo (Ultralytics).
 
 - Opens the default webcam
-- Loads active detector weights from weights/best.pt (currently YOLO26n)
+- Loads the same active detector weights as the PICO service
 - Draws bounding boxes + confidence
 - Overlays FPS
 - Prints detected objects to the terminal each frame
@@ -11,26 +11,20 @@ Standalone webcam object detection demo (Ultralytics).
 from __future__ import annotations
 
 import time
-from pathlib import Path
 
 import cv2
 from ultralytics import YOLO
 
-# Same runtime weights as tcp_server.py (YOLO26n lighter detector).
-WEIGHTS_PATH = Path(__file__).resolve().parent / "weights" / "best.pt"
+from detector_config import WEIGHTS_PATH
 
 
 def main() -> None:
     # 1) Load active custom detector (YOLO26n find-lighter weights).
-    if WEIGHTS_PATH.is_file():
-        print(f"[info] Loading detector: {WEIGHTS_PATH}")
-        model = YOLO(str(WEIGHTS_PATH))
-        print(f"[info] Model names={model.names}")
-    else:
-        print(
-            f"[warn] {WEIGHTS_PATH} not found; falling back to yolov8n.pt (COCO classes)."
-        )
-        model = YOLO("yolov8n.pt")
+    if not WEIGHTS_PATH.is_file():
+        raise FileNotFoundError(WEIGHTS_PATH)
+    print(f"[info] Loading detector: {WEIGHTS_PATH}")
+    model = YOLO(str(WEIGHTS_PATH))
+    print(f"[info] Model names={model.names}")
 
     # 2) Open default webcam (index 0). Change to 1/2 if you have multiple cameras.
     cap = cv2.VideoCapture(0)
@@ -44,7 +38,7 @@ def main() -> None:
     cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
     cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
 
-    window_name = "YOLOv8 Webcam Detection (press q to quit)"
+    window_name = f"{WEIGHTS_PATH.stem} Webcam Detection (press q to quit)"
     prev_time = time.perf_counter()
     fps = 0.0
 

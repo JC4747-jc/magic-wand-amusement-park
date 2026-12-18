@@ -2,7 +2,7 @@
 
 基于 Unity 和 PICO 的 MR 手势交互项目。当前主线通过 **YOLO 检测真实打火机 + 双目图像估计三维位置**，将虚拟打火机叠加到实物上，再用手势触发碳化、生命化、躲闪、变花和放大效果。
 
-当前默认场景为 `Assets/Scenes/BridgeStereoFusion.unity`，默认跟随模式为 **VisualAverage（1.10.0，最近三帧视觉位置加权平均）**。仓库同时保留桌面卡牌捕捉、AR 图像追踪和早期 MR 场景。
+当前默认场景为 `Assets/Scenes/BridgeStereoFusion.unity`，默认跟随模式为 **VisualAverage（按拍摄间隔和移动速度滤波，召唤后逐渲染帧跟随）**。仓库同时保留桌面卡牌捕捉、AR 图像追踪和早期 MR 场景。
 
 新增独立实验场景 `Assets/Scenes/BridgeStereoPoseFusion.unity`：保留原双目位置，增加 F2G-Pose 旋转通路。录制、Linux 推理环境、构建入口和当前验证限制见 [F2G_POSE.md](F2G_POSE.md)。真实模型推理与头显旋转尚未验收，默认主线不变。
 
@@ -25,12 +25,12 @@ Pose 1.11.2 / 27 已安装：真实模型已对 PICO 打火机帧输出有效姿
 - PICO 采集双目图像，PC 端 YOLO 返回打火机检测框，Unity 使用对应帧的双目结果与拍摄姿态计算世界位置。
 - 首次让直立打火机完整可见并保持静止，完成位置、底部和高度标定；右手点赞确认后显示虚拟模型。
 - 默认只跟随实物的三维平移，保留首次标定尺寸与召唤朝向，**不估计实物旋转**。
-- 最近三次可靠测量按 `0.2 / 0.3 / 0.5` 加权；仅保留最近 0.3 秒的数据，并拒绝过期、重复、乱序及不可靠深度结果。静止死区与跳变确认用于减少抖动。
-- 视觉模式下，左手不会接管模型位置。漏检或遮挡导致测量不可靠时保持最后位置；完全遮挡时不会继续追踪实物移动。
+- 以拍摄时间识别重复和乱序测量。慢速时加强防抖，快速移动时减少滤波历史。大跳变需要连续确认，遮挡后按丢失时间决定是否重新确认。预测默认关闭。
+- 视觉模式下，左手不会接管模型位置。召唤后短暂漏检时，以最近一次已应用的 YOLO 测量为起点，在 400 ms 内最多尝试 5 次局部图像追踪和双目测距。证据不足时保持最后位置。
 - Inspector 中可选择 `HybridGrip` 使用历史手部接续模式；它不是当前默认模式。
 - 已有编辑器合成回归检查；定位精度、延迟和遮挡恢复效果仍需 PICO 实机验证，不能把滤波参数或内部误差指标当成实测精度。
 
-详细实现和历史记录见 [STEREO_YOLO.md](STEREO_YOLO.md)。该文件包含多个历史版本，当前行为以顶部 1.10.0 说明和代码为准。
+主场景以 60 FPS 为发送目标。左右相机均支持且能启动 60 Hz 时使用该档位，否则尝试双方都支持的 30 Hz。JPEG 编码和 TCP 写入在后台执行，最多同时等待两个结果。调试面板上的 CAM cfg 是相机配置，TX、RX 和 3D 分别是实测发送、回包和有效三维位置更新频率。详见 [1.10.10 测试包与跟随说明](STEREO_YOLO.md) 和 [电脑回放记录](outputs/pico-yolo-fps60-20261214/README.md)。
 
 ## 环境
 
@@ -54,18 +54,26 @@ Pose 1.11.2 / 27 已安装：真实模型已对 PICO 打火机帧输出有效姿
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r object-detection-demo/requirements.txt
-.\.venv\Scripts\python.exe object-detection-demo/tcp_server.py
+.\.venv\Scripts\python.exe object-detection-demo/tcp_server.py --headless
 ```
 
-无需预览窗口时，可给最后一条命令加 `--headless`。服务接收的是 **PICO 相机图像**，不是电脑摄像头。
+上述命令在后台处理 PICO 相机图像，关闭 PC 预览窗口。
+
+本机已有 CUDA 环境时可以直接运行以下命令。只在电脑本地监听 USB 转发端口。
+
+```powershell
+.\object-detection-demo\.venv-gpu\Scripts\python.exe object-detection-demo\tcp_server.py --headless --host 127.0.0.1 --device 0
+```
+
+无预览、FP32、640 推理尺寸的 CUDA 服务默认尝试 CUDA Graph。启动日志应显示 `Predictor device: cuda:0` 和 `CUDA graph enabled`。追加 `--no-cuda-graph` 使用常规推理。CPU、不同输入形状以及捕获失败的情况仍可走常规路径。
 
 当前定位与姿态服务共用 `object-detection-demo/detector_config.py` 中的权重、imgsz=640、iou=0.7。定位 TCP 服务现默认保留 conf≥0.28 的最多 5 个候选；Unity 首次锁定要求 ≥0.5，低分框仅用于有近期可靠双目证据的同一目标接续。姿态服务仍默认 conf=0.399，联调姿态实验时请给定位服务显式添加 `--conf 0.399`，保持服务身份匹配。加载的权重为：
 
 ```text
-object-detection-demo/weights/best_yolo26n_assgn2_v6_50e.pt
+object-detection-demo/weights/best_yolo26n_modern_v9_35e.pt
 ```
 
-本开发版本已明确切换到 v6 部署权重；其他训练结果不会自动替换模型。启动时检查控制台输出的权重名称；训练资料与检测工具另见 [object-detection-demo](object-detection-demo/README.md)，默认配置以 `detector_config.py` 为准，更换权重后需重启定位和姿态服务。
+定位服务、姿态服务和调试窗口默认使用 V9。启动时请核对控制台输出的权重名称。要回退到 V6，在 `object-detection-demo/detector_config.py` 中将 `ACTIVE_VERSION` 改为 `"v6"`，然后重启已运行的服务和调试窗口。PC 端切换模型无需重装 APK。训练资料与检测工具见 [object-detection-demo](object-detection-demo/README.md)。
 
 ### 2. 连接头显
 
@@ -79,6 +87,8 @@ adb reverse tcp:5005 tcp:5005
 当前场景的连接地址为 `127.0.0.1:5005`，通过 USB 反向转发访问 PC 服务。重新连接设备后如无法连接，请重新执行转发命令。
 
 ### 3. 构建与安装
+
+跟随测试包 `Magic MR Box Debug` 使用 `PicoPositionFixBuild.Run`，直接打包现有场景。对应包名、版本、测试步骤与日志见 [跟随测试说明](STEREO_YOLO.md)。下面的通用菜单构建生成另一个应用。
 
 在 Unity 中确认 PICO SDK 和 Android 环境可用，然后选择：
 
@@ -189,7 +199,7 @@ adb pull /storage/emulated/0/Android/data/com.yn.picmagicmr.stereo/files/StudyLo
 | `Tools/` | 数据审查、标注整理、模型训练与报告脚本 |
 | `STEREO_YOLO.md` | 双目主线实现说明与历史验证记录 |
 
-`VisualAverageChecks`、`StereoIntegrationChecks`、`TabletopGestureChecks` 等提供合成检查入口。它们用于验证算法和集成行为，不替代头显上的实际叠加测试。
+`FollowPerformanceChecks`、`VisualAverageChecks`、`StereoIntegrationChecks`、`TabletopGestureChecks` 等提供合成检查入口。它们用于验证算法和集成行为，不替代头显上的实际叠加测试。
 
 ## Git 提交范围
 

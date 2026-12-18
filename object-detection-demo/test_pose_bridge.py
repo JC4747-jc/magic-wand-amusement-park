@@ -132,13 +132,16 @@ class PoseBridgeTests(unittest.TestCase):
         finally: a.close(); b.close()
 
     def test_record_server_roundtrip_and_reconnect(self):
-        with socket.socket() as reservation:
+        # A free image port does not guarantee that the next port is available.
+        with socket.socket() as reservation, socket.socket() as health:
             reservation.bind(("127.0.0.1",0))
+            health.bind(("127.0.0.1",0))
             port=reservation.getsockname()[1]
+            health_port=health.getsockname()[1]
         with tempfile.TemporaryDirectory() as directory:
             with open(Path(directory)/"server.log","w+") as log:
                 process=subprocess.Popen([sys.executable,str(Path(bridge.__file__)),"--record-only",
-                    "--record-dir",directory,"--port",str(port)],stdout=log,stderr=log)
+                    "--record-dir",directory,"--port",str(port),"--health-port",str(health_port)],stdout=log,stderr=log)
                 try:
                     deadline=time.monotonic()+10
                     while True:

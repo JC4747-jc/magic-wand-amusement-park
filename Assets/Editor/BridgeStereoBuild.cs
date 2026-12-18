@@ -71,7 +71,9 @@ public static class BridgeStereoBuild
         }
         var so = new SerializedObject(locator.sender);
         so.FindProperty("m_MaxLongEdge").intValue = 640;
-        so.FindProperty("m_MaxSendFps").floatValue = 10;
+        locator.pipelineStereo = !withPose && !repair;
+        if (locator.pipelineStereo) locator.maxResultAgeSeconds = .3f;
+        so.FindProperty("m_MaxSendFps").floatValue = locator.pipelineStereo ? 60 : 10;
         so.FindProperty("m_JpegQuality").intValue = 90;
         // Keep native row zero at the JPEG top, so YOLO sees an upright image.
         so.FindProperty("m_FlipVerticallyBeforeEncode").boolValue = true;

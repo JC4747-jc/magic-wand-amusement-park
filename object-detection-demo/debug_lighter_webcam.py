@@ -1,12 +1,12 @@
-"""Standalone PC webcam lighter test, defaulting to v6. No TCP/PICO required."""
+"""Standalone PC webcam lighter test using the shared detector. No TCP/PICO required."""
 import argparse
 import time
 from pathlib import Path
 import cv2
 from ultralytics import YOLO
+from detector_config import WEIGHTS_PATH as DEFAULT, model_label
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT = ROOT/'Find lighter/runs/detect/lighter-yolo26n-assgn2-v6-50e/weights/best.pt'
 
 
 def main():
@@ -20,7 +20,8 @@ def main():
     print(f'Model: {args.weights.resolve()}\nCamera: {args.camera}',flush=True)
     model=YOLO(str(args.weights))
     cap=cv2.VideoCapture(args.camera,cv2.CAP_DSHOW)
-    title='PC Lighter Debug - V6 default | Q: quit | S: screenshot'
+    label=model_label(args.weights)
+    title=f'PC Lighter Debug - {label} | Q: quit | S: screenshot'
     try:
         if not cap.isOpened():
             raise RuntimeError('Cannot open webcam. Close other camera apps or try --camera 1.')
@@ -36,7 +37,7 @@ def main():
             fps=1/max(now-previous,1e-6)
             previous=now
             picture=result.plot()
-            lines=[args.weights.parent.parent.name,
+            lines=[label,
                    f'Output {fps:.1f} FPS | predict {predict_ms:.1f} ms | conf {args.conf} | max_det 1']
             if result.boxes is None or len(result.boxes)==0:
                 lines.append('NO LIGHTER DETECTED')

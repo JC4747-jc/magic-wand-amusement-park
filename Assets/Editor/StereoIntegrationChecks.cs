@@ -6,8 +6,6 @@ public static class StereoIntegrationChecks
 {
     static void CheckCameraRowOrientation()
     {
-        var flags = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static;
-        var repack = typeof(PicoStereoCapture).GetMethod("RepackRows", flags);
         // A physical red upper half / blue lower half in PICO's bottom-up buffer.
         foreach (int stride in new[] { 640 * 4, 640 * 4 + 32 })
         {
@@ -19,7 +17,14 @@ public static class StereoIntegrationChecks
                     raw[p + (row < 240 ? 2 : 0)] = 255;
                     raw[p + 3] = 255;
                 }
-            var normalized = (byte[])repack.Invoke(null, new object[] { raw, stride });
+            var eye = new StereoPairBuffer.Eye();
+            eye.Prepare(1, stride, raw.Length);
+            Array.Copy(raw, eye.pixels, raw.Length);
+            var normalized = new byte[640 * 480 * 4];
+            var gray = new byte[640 * 480];
+            eye.Convert(gray, normalized);
+            if (gray[0] != 76 || gray[479 * 640] != 28)
+                throw new Exception("Stereo grayscale rows disagree with normalized RGB");
             if (normalized.Length != 640 * 480 * 4 || normalized[0] != 255 ||
                 normalized[(479 * 640) * 4 + 2] != 255)
                 throw new Exception("Camera rows were not normalized before stereo/YOLO");
@@ -28,15 +33,29 @@ public static class StereoIntegrationChecks
             var texture = new Texture2D(640, 480, TextureFormat.RGBA32, false);
             try
             {
-                texture.LoadRawTextureData(normalized); texture.Apply();
+                texture.LoadRawTextureData(normalized);
                 var sender = go.AddComponent<Perception.PicoYoloFrameSender>();
                 var instance = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
                 typeof(Perception.PicoYoloFrameSender).GetField("m_FlipVerticallyBeforeEncode", instance).SetValue(sender, true);
                 object[] args = { texture, 0, 0 };
                 var encoded = (Texture2D)typeof(Perception.PicoYoloFrameSender)
                     .GetMethod("PrepareEncodeTexture", instance).Invoke(sender, args);
-                Directory.CreateDirectory(".codex-tmp");
-                File.WriteAllBytes($".codex-tmp/camera-orientation-{stride}.jpg", encoded.EncodeToJPG(95));
+                var decoded = new Texture2D(2, 2);
+                try
+                {
+                    if (!decoded.LoadImage(encoded.EncodeToJPG(90)) || decoded.GetPixel(300,420).r < .9f ||
+                        decoded.GetPixel(300,60).b < .9f)
+                        throw new Exception("Encoded YOLO image disagrees with stereo rows");
+                    Directory.CreateDirectory(".codex-tmp");
+                    File.WriteAllBytes($".codex-tmp/camera-orientation-{stride}.jpg", encoded.EncodeToJPG(95));
+                    CheckWorkerJpeg(go, sender, normalized, decoded);
+                    CheckWorkerJpeg(go, sender, normalized, decoded, eye);
+                }
+                finally
+                {
+                    UnityEngine.Object.DestroyImmediate(decoded);
+                    if (encoded != texture) UnityEngine.Object.DestroyImmediate(encoded);
+                }
             }
             finally { UnityEngine.Object.DestroyImmediate(texture); UnityEngine.Object.DestroyImmediate(go); }
         }
@@ -47,6 +66,50 @@ public static class StereoIntegrationChecks
         if (below.y >= 0 || above.y <= 0 || below.z <= 0)
             throw new Exception("Image vertical coordinates project to the wrong side of the headset");
         Debug.Log("CAMERA_ROW_ORIENTATION_CHECKS_PASS");
+    }
+
+    static void CheckWorkerJpeg(GameObject go, Perception.PicoYoloFrameSender sender,
+        byte[] normalized, Texture2D decoded, StereoPairBuffer.Eye eye = null)
+    {
+        var server = new System.Net.Sockets.TcpListener(System.Net.IPAddress.Loopback, 0);
+        server.Start();
+        try
+        {
+            using var outgoing = new System.Net.Sockets.TcpClient();
+            outgoing.Connect((System.Net.IPEndPoint)server.LocalEndpoint);
+            using var incoming = server.AcceptTcpClient();
+            incoming.ReceiveTimeout = 4000;
+            var bridge = go.GetComponent<Perception.TcpClient>() ?? go.AddComponent<Perception.TcpClient>();
+            const System.Reflection.BindingFlags flags =
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+            typeof(Perception.TcpClient).GetField("m_Client", flags).SetValue(bridge, outgoing);
+            typeof(Perception.TcpClient).GetField("m_Stream", flags).SetValue(bridge, outgoing.GetStream());
+            var type = typeof(Perception.PicoYoloFrameSender);
+            type.GetField("m_TcpClient", flags).SetValue(sender, bridge);
+            type.GetField("m_NextSendTime", flags).SetValue(sender, 0d);
+            object[] args = { (object)eye ?? normalized, 0u };
+            string method = eye == null ? "TryQueueStereo" : "TryQueueStereoEye";
+            if (!(bool)type.GetMethod(method, flags).Invoke(sender, args))
+                throw new Exception("Worker did not accept stereo frame");
+            // Camera memory may be overwritten immediately, even before JPEG starts.
+            Array.Clear(normalized, 0, normalized.Length);
+            if (eye != null) Array.Clear(eye.pixels, 0, eye.pixels.Length);
+            var task = (System.Threading.Tasks.Task)type.GetField("stereoTask", flags).GetValue(sender);
+            if (!task.Wait(4000)) throw new Exception("JPEG worker timed out");
+            type.GetMethod("Update", flags).Invoke(sender, null);
+            if (sender.LastJpegBytes == 0) throw new Exception("Worker failed to send JPEG");
+            using var reader = new BinaryReader(incoming.GetStream());
+            if (new string(reader.ReadChars(4)) != "PICF" || reader.ReadByte() != 1 ||
+                reader.ReadUInt32() != (uint)args[1] || reader.ReadInt64() <= 0 ||
+                reader.ReadUInt32() != 640 || reader.ReadUInt32() != 480)
+                throw new Exception("Worker PICF header mismatch");
+            int size = reader.ReadInt32();
+            if (size != sender.LastJpegBytes || !decoded.LoadImage(reader.ReadBytes(size)) ||
+                decoded.GetPixel(300,420).r < .9f || decoded.GetPixel(300,60).b < .9f)
+                throw new Exception("Worker JPEG orientation, channels or buffer ownership mismatch");
+            Debug.Log(eye == null ? "STEREO_WORKER_TCP_JPEG_PASS" : $"DIRECT_EYE_JPEG_PASS stride={eye.stride}");
+        }
+        finally { server.Stop(); }
     }
     static void CheckHandheldFollowing()
     {
@@ -91,6 +154,8 @@ public static class StereoIntegrationChecks
         PinchFollowChecks.Run();
         FollowOptimizationChecks.Run();
         VisualAverageChecks.Run();
+        FollowPerformanceChecks.Run();
+        FollowClipChecks.Run();
         VisualCandidateChecks.Run();
         ObjectTrackingChecks.Run();
         CheckHandheldFollowing();

@@ -38,7 +38,7 @@ class ReconnectTests(unittest.TestCase):
         worker.join(3)
       self.assertFalse(worker.is_alive(),'Candidate response left session blocked')
 
-  def test_newest_frame_is_processed_without_waiting_for_a_third(self):
+  def test_busy_worker_returns_completed_then_latest_waiting_frame(self):
     config=server.InferenceConfig('cpu',False,640,.4,.7,1)
     result=SimpleNamespace(names={0:'lighter'},boxes=[],speed={})
     image=np.zeros((48,64,3),np.uint8)
@@ -49,6 +49,7 @@ class ReconnectTests(unittest.TestCase):
       calls.append(1)
       if len(calls)==1:
         buffer.publish(server.DecodedFrame(2,1100,64,48,image))
+        buffer.publish(server.DecodedFrame(3,1200,64,48,image))
       return [result]
     client,connection=socket.socketpair()
     client.settimeout(3)
@@ -59,8 +60,9 @@ class ReconnectTests(unittest.TestCase):
       worker.start()
       try:
         with client.makefile('rb') as response:
-          payload=json.loads(response.readline())
-        self.assertEqual(payload['frame_id'],2)
+          received=[json.loads(response.readline())['frame_id'] for _ in range(2)]
+        self.assertEqual(received,[1,3])
+        self.assertEqual(buffer.dropped_frames,1)
         self.assertEqual(len(calls),2)
       finally:
         stop.set()

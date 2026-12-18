@@ -8,7 +8,7 @@ using UnityEngine;
 namespace Perception
 {
     // Diagnostic build only. No network connection or inference; one bounded disk job at a time.
-    // Captured arrays are immutable and belong to the exact YOLO request being evaluated.
+    // Each disk job owns a snapshot of the exact YOLO request being evaluated.
     public sealed class StereoFrameDiagnostics
     {
         [Serializable]
@@ -50,14 +50,18 @@ namespace Perception
             frame.utc = DateTime.UtcNow.ToString("O");
             // Unity serialization runs on the main thread, file IO on a worker.
             string json = JsonUtility.ToJson(frame, true);
+            // The live capture buffers can be reused as soon as this callback returns.
+            // Snapshot only frames selected for this bounded, optional disk job.
+            var leftCopy = (byte[])left.Clone();
+            var rightCopy = (byte[])right.Clone();
             Task.Run(() =>
             {
                 try
                 {
                     Directory.CreateDirectory(directory);
                     string prefix = Path.Combine(directory, slot);
-                    WriteGray(prefix + "-left.pgm", left);
-                    WriteGray(prefix + "-right.pgm", right);
+                    WriteGray(prefix + "-left.pgm", leftCopy);
+                    WriteGray(prefix + "-right.pgm", rightCopy);
                     File.WriteAllText(prefix + ".json", json);
                 }
                 catch (Exception e) { Interlocked.Exchange(ref error, e.Message); }

@@ -3,10 +3,20 @@ import hashlib
 from pathlib import Path
 
 
-WEIGHTS_PATH = Path(__file__).resolve().parent / "weights/best_yolo26n_assgn2_v6_50e.pt"
+ACTIVE_VERSION = "v9"
+CHECKPOINTS = {
+    "v6": "best_yolo26n_assgn2_v6_50e.pt",
+    "v9": "best_yolo26n_modern_v9_35e.pt",
+}
+WEIGHTS_PATH = Path(__file__).resolve().parent / "weights" / CHECKPOINTS[ACTIVE_VERSION]
 DEFAULT_CONF = 0.399
 DEFAULT_IMGSZ = 640
 DEFAULT_IOU = 0.7
+
+
+def model_label(weights):
+    path = Path(weights).resolve()
+    return path.parent.parent.name if path.stem == "best" and path.parent.name == "weights" else path.stem
 
 
 def load_detector(weights, *, conf, imgsz, iou):

@@ -33,6 +33,23 @@ namespace Perception
         readonly byte[] m_ReadBuf = new byte[8192];
         readonly object m_SendLock = new object();
 
+        // Snapshot the connection on the Unity thread. A delayed JPEG must never
+        // be written to a replacement socket after reconnect.
+        internal readonly struct WriteTarget
+        {
+            internal readonly NetworkStream Stream;
+            readonly object gate;
+            internal WriteTarget(NetworkStream stream, object gate)
+            { Stream = stream; this.gate = gate; }
+            public void Write(byte[] packet, int size)
+            {
+                lock (gate) Stream.Write(packet, 0, size);
+            }
+        }
+
+        internal WriteTarget SnapshotWriter() => new WriteTarget(m_Stream, m_SendLock);
+        internal bool IsCurrent(WriteTarget target) => target.Stream != null && ReferenceEquals(target.Stream, m_Stream);
+
         /// <summary>Fired for each complete newline-delimited JSON string.</summary>
         public event Action<string> LineReceived;
 

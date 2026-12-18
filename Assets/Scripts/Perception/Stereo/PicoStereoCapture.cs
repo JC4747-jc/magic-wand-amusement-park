@@ -1,5 +1,5 @@
 using System;
-using System.Collections.Generic;
+using Unity.Profiling;
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;
@@ -15,15 +15,31 @@ using Debug = UnityEngine.Debug;
 
 public sealed class PicoStereoCapture : MonoBehaviour
 {
-    const int Width = 640;
-    const int Height = 480;
-    const int PollDelayMs = 55;
+    const int Width = StereoPairBuffer.Width;
+    const int Height = StereoPairBuffer.Height;
+    const XrCameraImageFpsPICO Fps30 = XrCameraImageFpsPICO.XR_CAMERA_IMAGE_FPS_30_PICO;
+    const XrCameraImageFpsPICO Fps60 = XrCameraImageFpsPICO.XR_CAMERA_IMAGE_FPS_60_PICO;
+    static readonly ProfilerMarker AcquireMarker = new ProfilerMarker("Lighter.AcquireStereo");
+    static readonly ProfilerMarker ConvertMarker = new ProfilerMarker("Lighter.ConvertStereo");
 
-    struct FrameCopy
+    sealed class GrayPair
     {
-        public long captureTime;
-        public byte[] rgba;
+        public readonly byte[] left = new byte[Width * Height], right = new byte[Width * Height];
     }
+    readonly StereoPairBuffer pairs = new StereoPairBuffer();
+    // Two in-flight requests, the currently dispatched reply, and one spare
+    // for capture (also used by the optional independent pose stream).
+    readonly GrayPair[] grayPool = new GrayPair[Perception.StereoRequestBuffer.Capacity + 2];
+    GrayPair AvailablePair()
+    {
+        for (int i = 0; i < grayPool.Length; i++)
+        {
+            var pair = grayPool[i] ??= new GrayPair();
+            if (locator == null || !locator.RetainsGray(pair.left)) return pair;
+        }
+        throw new InvalidOperationException("All stereo gray pairs are pinned");
+    }
+    byte[] colour;
 
     public Perception.StereoYoloLocator locator;
     public Perception.F2GPoseClient poseClient;
@@ -49,10 +65,8 @@ public sealed class PicoStereoCapture : MonoBehaviour
     bool stopping;
     bool running, destroyed;
     long pairCount;
-    long rejectedPairCount;
     long lastLeftTime;
     long lastRightTime;
-    double lastTimestampDeltaMs;
 
     async void Start()
     {
@@ -72,54 +86,82 @@ public sealed class PicoStereoCapture : MonoBehaviour
             journal?.Dispose();
             journal = new StreamWriter(Path.Combine(Application.persistentDataPath,
                 "stereo-depth-" + id + ".log")) { AutoFlush = true };
-            Trace("APP_START version=" + ("1.0 stereo YOLO") + " os=" + SystemInfo.operatingSystem +
+            Trace("APP_START version=" + Application.version + " os=" + SystemInfo.operatingSystem +
                   " device=" + SystemInfo.deviceModel);
 
             await WaitForXr();
             await RequireCameraPermission();
-            ValidateCameraCapabilities();
-            await CreateStereoCameras();
-            ReadCalibration();
+            float sendTarget = locator != null && locator.sender != null ? locator.sender.MaxSendFps : 0;
+            var rate = ValidateCameraCapabilities(sendTarget, out bool canUse30);
+            try
+            {
+                await StartStereoCameras(rate);
+            }
+            catch (InvalidOperationException e) when (rate == Fps60 && canUse30 && !stopping)
+            {
+                // Separate SDK capability lists do not guarantee this combination on both eyes.
+                Trace("CAMERA_FALLBACK from=60 to=30 reason=" + e.Message);
+                StopAndDestroyCameras();
+                rate = Fps30;
+                await StartStereoCameras(rate);
+            }
             if (stopping) return;
-            PXR_Manager.EnableVideoSeeThrough = true;
-
-            Require(PXR_CameraImage.BeginCameraCapture(Left), "Begin left capture");
-            leftCapturing = true;
-            Require(PXR_CameraImage.BeginCameraCapture(Right), "Begin right capture");
-            rightCapturing = true;
+            int cameraHz = rate == Fps60 ? 60 : 30;
+            if (locator != null) locator.CameraConfigHz = cameraHz;
+            Trace($"CAMERAS_OK config={Width}x{Height}@{cameraHz}/RGBA8888/RAW/PINHOLE sendTargetHz={sendTarget}");
             phase = "SEARCHING_DEPTH";
             detail = "Aim the yellow crosshair at a textured object 0.4-3 m away.";
             Trace("CAPTURE_BEGIN rows=top_down_from_bottom_up_raw center=" + Math.Round(leftK.principalPoint.X) + "," +
                   Math.Round(leftK.principalPoint.Y));
 
+            pairs.Consume(long.MaxValue, long.MaxValue);
+            // At 60 Hz let the sender's fractional deadline pace acquisition.
+            // A fixed 25 ms wait would skip every other exposure at 90 Hz Unity updates.
+            float pollInterval = sendTarget > 30 ? 0f : .025f;
+            float nextPoll = 0;
+            int previousUnmatched = pairs.Unmatched;
+            float reportAt = Time.unscaledTime + 5f;
+            long previousPairs = pairCount;
             while (!stopping)
             {
-                await Task.Delay(PollDelayMs);
+                // Wake on Unity's next tick, without adding a full polling interval
+                // after each completed JPEG. Gate expensive SDK copies before capture.
+                await Task.Yield();
                 if (stopping) break;
-                PxrResult leftResult = TryAcquire(Left, lastLeftTime, out FrameCopy leftFrame);
-                PxrResult rightResult = TryAcquire(Right, lastRightTime, out FrameCopy rightFrame);
-                if (leftResult == PxrResult.SUCCESS) lastLeftTime = leftFrame.captureTime;
-                if (rightResult == PxrResult.SUCCESS) lastRightTime = rightFrame.captureTime;
-                if (leftResult != PxrResult.SUCCESS || rightResult != PxrResult.SUCCESS) continue;
-                
-                lastLeftTime = leftFrame.captureTime;
-                lastRightTime = rightFrame.captureTime;
-                lastTimestampDeltaMs = Math.Abs((double)leftFrame.captureTime - rightFrame.captureTime) / 1_000_000.0;
-                if (lastTimestampDeltaMs > 5.0)
+                float now = Time.unscaledTime;
+                if (now >= reportAt)
                 {
-                    rejectedPairCount++;
-                    phase = "PAIR_NOT_SYNCHRONIZED";
-                    detail = "Waiting for a synchronized left/right pair.";
-                    locator?.Invalidate("PAIR_OUT_OF_SYNC");
-                    continue;
+                    float elapsed = now - reportAt + 5f;
+                    Debug.Log($"[StereoRate] pairs={pairCount-previousPairs} unmatchedEyes={pairs.Unmatched-previousUnmatched} seconds={elapsed:F2} " +
+                        $"pairHz={(pairCount-previousPairs)/elapsed:F1} cameraConfigHz={cameraHz} sendTargetHz={sendTarget}");
+                    previousPairs = pairCount;
+                    previousUnmatched = pairs.Unmatched;
+                    reportAt = now + 5f;
                 }
-
+                if (now < nextPoll) continue;
+                if ((locator == null || (!locator.CanRequestFrame && !locator.IsHeld && !locator.NeedsPreviewPair)) &&
+                    (poseClient == null || !poseClient.CanOfferPair)) continue;
+                using (AcquireMarker.Auto())
+                {
+                    TryAcquire(Left, ref lastLeftTime);
+                    TryAcquire(Right, ref lastRightTime);
+                }
+                if (!pairs.TryPeek(out var a, out var b)) continue;
+                nextPoll = now + pollInterval;
+                long leftTime = a.timestamp, rightTime = b.timestamp;
+                var gray = AvailablePair();
+                bool direct = locator != null && locator.pipelineStereo && poseClient == null;
+                if (!direct) colour ??= new byte[Width * Height * 4];
+                using (ConvertMarker.Auto())
+                {
+                    a.Convert(gray.left, direct ? null : colour);
+                    b.Convert(gray.right);
+                }
+                pairs.Consume(leftTime, rightTime);
                 pairCount++;
-                byte[] rightGray = ToGray(rightFrame.rgba);
-                locator?.AcceptPair(leftFrame.rgba, ToGray(leftFrame.rgba), rightGray, leftK, leftE, baselineMeters,
-                    leftFrame.captureTime, rightFrame.captureTime);
-                poseClient?.OfferPair(leftFrame.rgba, rightGray, leftK, rightK, leftE, rightE,
-                    leftFrame.captureTime, rightFrame.captureTime);
+                locator?.AcceptPair(colour, gray.left, gray.right, leftK, leftE, baselineMeters, leftTime, rightTime,
+                    direct ? a : null);
+                poseClient?.OfferPair(colour, gray.right, leftK, rightK, leftE, rightE, leftTime, rightTime);
             }
         }
         catch (Exception e)
@@ -191,20 +233,32 @@ public sealed class PicoStereoCapture : MonoBehaviour
         Trace("PERMISSION_GRANTED " + Permission.Camera);
     }
 
-    void ValidateCameraCapabilities()
+    XrCameraImageFpsPICO ValidateCameraCapabilities(float sendTarget, out bool canUse30)
     {
         phase = "CHECKING_STEREO_CAMERAS";
         Require(PXR_CameraImage.GetAvailableCameras(out XrCameraIdPICO[] cameras), "GetAvailableCameras");
         cameras ??= Array.Empty<XrCameraIdPICO>();
         if (!cameras.Contains(Left) || !cameras.Contains(Right))
             throw new NotSupportedException("RGB_LEFT and RGB_RIGHT are required");
-        ValidateCapabilities(Left);
-        ValidateCapabilities(Right);
-        Trace("CAMERAS_OK values=" + string.Join(",", cameras.Select(CameraName)) +
-              " config=640x480@30/RGBA8888/RAW/PINHOLE");
+        var left = ValidateCapabilities(Left);
+        var right = ValidateCapabilities(Right);
+        Trace($"CAMERA_RATES left={string.Join(",", left)} right={string.Join(",", right)} sendTargetHz={sendTarget}");
+        var rate = SelectStereoRate(sendTarget, left, right, out canUse30);
+        if (sendTarget > 30 && rate == Fps30)
+            Trace("CAMERA_FALLBACK from=60 to=30 reason=60_unavailable_on_both_eyes");
+        return rate;
     }
 
-    void ValidateCapabilities(XrCameraIdPICO id)
+    public static XrCameraImageFpsPICO SelectStereoRate(float sendTarget, XrCameraImageFpsPICO[] left,
+        XrCameraImageFpsPICO[] right, out bool canUse30)
+    {
+        canUse30 = left.Contains(Fps30) && right.Contains(Fps30);
+        if (sendTarget > 30 && left.Contains(Fps60) && right.Contains(Fps60)) return Fps60;
+        if (canUse30) return Fps30;
+        throw new NotSupportedException("No compatible stereo camera frame rate");
+    }
+
+    XrCameraImageFpsPICO[] ValidateCapabilities(XrCameraIdPICO id)
     {
         Require(PXR_CameraImage.GetCameraImageResolutionCapability(id, out PxrExtent2Di[] resolutions), CameraName(id) + " resolutions");
         Require(PXR_CameraImage.GetCameraImageFpsCapability(id, out XrCameraImageFpsPICO[] fps), CameraName(id) + " fps");
@@ -212,14 +266,14 @@ public sealed class PicoStereoCapture : MonoBehaviour
         Require(PXR_CameraImage.GetCameraDataTransferTypeCapability(id, out XrCameraDataTransferTypePICO[] transfers), CameraName(id) + " transfers");
         Require(PXR_CameraImage.GetCameraCameraModelCapability(id, out XrCameraModelPICO[] models), CameraName(id) + " models");
         if (!resolutions.Any(r => r.width == Width && r.height == Height) ||
-            !fps.Contains(XrCameraImageFpsPICO.XR_CAMERA_IMAGE_FPS_30_PICO) ||
             !formats.Contains(XrCameraImageFormatPICO.XR_CAMERA_IMAGE_FORMAT_RGBA_8888_PICO) ||
             !transfers.Contains(XrCameraDataTransferTypePICO.XR_CAMERA_DATA_TRANSFER_TYPE_RAW_BUFFER_PICO) ||
             !models.Contains(XrCameraModelPICO.XR_CAMERA_MODEL_PINHOLE_PICO))
             throw new NotSupportedException(CameraName(id) + " lacks the required stereo configuration");
+        return fps ?? Array.Empty<XrCameraImageFpsPICO>();
     }
 
-    async Task CreateStereoCameras()
+    async Task StartStereoCameras(XrCameraImageFpsPICO rate)
     {
         phase = "CREATING_STEREO_SESSIONS";
         Require(await PXR_CameraImage.CreateCameraDeviceAsync(Left), "Create left device");
@@ -228,20 +282,24 @@ public sealed class PicoStereoCapture : MonoBehaviour
         Require(await PXR_CameraImage.CreateCameraDeviceAsync(Right), "Create right device");
         rightDevice = true;
         if (stopping) throw new OperationCanceledException();
-        Require(await PXR_CameraImage.CreateCameraCaptureSessionAsync(Left, Width, Height,
-                XrCameraImageFpsPICO.XR_CAMERA_IMAGE_FPS_30_PICO,
+        Require(await PXR_CameraImage.CreateCameraCaptureSessionAsync(Left, Width, Height, rate,
                 XrCameraImageFormatPICO.XR_CAMERA_IMAGE_FORMAT_RGBA_8888_PICO,
                 XrCameraDataTransferTypePICO.XR_CAMERA_DATA_TRANSFER_TYPE_RAW_BUFFER_PICO,
                 XrCameraModelPICO.XR_CAMERA_MODEL_PINHOLE_PICO), "Create left session");
         leftSession = true;
         if (stopping) throw new OperationCanceledException();
-        Require(await PXR_CameraImage.CreateCameraCaptureSessionAsync(Right, Width, Height,
-                XrCameraImageFpsPICO.XR_CAMERA_IMAGE_FPS_30_PICO,
+        Require(await PXR_CameraImage.CreateCameraCaptureSessionAsync(Right, Width, Height, rate,
                 XrCameraImageFormatPICO.XR_CAMERA_IMAGE_FORMAT_RGBA_8888_PICO,
                 XrCameraDataTransferTypePICO.XR_CAMERA_DATA_TRANSFER_TYPE_RAW_BUFFER_PICO,
                 XrCameraModelPICO.XR_CAMERA_MODEL_PINHOLE_PICO), "Create right session");
         rightSession = true;
         if (stopping) throw new OperationCanceledException();
+        ReadCalibration();
+        PXR_Manager.EnableVideoSeeThrough = true;
+        Require(PXR_CameraImage.BeginCameraCapture(Left), "Begin left capture");
+        leftCapturing = true;
+        Require(PXR_CameraImage.BeginCameraCapture(Right), "Begin right capture");
+        rightCapturing = true;
     }
 
     void ReadCalibration()
@@ -263,49 +321,26 @@ public sealed class PicoStereoCapture : MonoBehaviour
               " right_q=" + QuaternionText(rightE.pose.Orientation));
     }
 
-    PxrResult TryAcquire(XrCameraIdPICO id, long lastTime, out FrameCopy frame)
+    void TryAcquire(XrCameraIdPICO id, ref long lastTime)
     {
-        frame = default;
-        PxrResult result = PXR_CameraImage.AcquireCameraImage(id, lastTime, out ulong imageId, out long captureTime);
-        if (result != PxrResult.SUCCESS) return result;
+        if (PXR_CameraImage.AcquireCameraImage(id, lastTime, out ulong imageId, out long captureTime)
+            != PxrResult.SUCCESS) return;
         try
         {
-            Require(PXR_CameraImage.GetCameraImageData(id, imageId, out XrCameraImageDataRawBuffer raw), CameraName(id) + " image data");
+            if (captureTime <= lastTime) return;
+            Require(PXR_CameraImage.GetCameraImageData(id, imageId, out XrCameraImageDataRawBuffer raw),
+                id == Left ? "RGB_LEFT image data" : "RGB_RIGHT image data");
             if (raw.width != Width || raw.height != Height || raw.buffer == IntPtr.Zero || raw.bufferSize == 0)
                 throw new InvalidDataException(CameraName(id) + " returned an invalid raw frame");
-            byte[] bytes = new byte[(int)raw.bufferSize];
-            Marshal.Copy(raw.buffer, bytes, 0, bytes.Length);
-            frame.captureTime = captureTime;
-            frame.rgba = RepackRows(bytes, (int)raw.stride);
-            return result;
+            var slot = pairs.Next(id == Left);
+            slot.Prepare(captureTime, checked((int)raw.stride), checked((int)raw.bufferSize));
+            Marshal.Copy(raw.buffer, slot.pixels, 0, slot.pixels.Length);
+            lastTime = captureTime;
         }
         finally
         {
             PXR_CameraImage.ReleaseCameraImage(id, imageId);
         }
-    }
-
-    static byte[] RepackRows(byte[] source, int stride)
-    {
-        int rowBytes = Width * 4;
-        int expected = rowBytes * Height;
-        if (stride < rowBytes || source.Length < stride * Height)
-            throw new InvalidDataException("Unexpected RGBA stride " + stride);
-        var packed = new byte[expected];
-        // PICO RGBA buffers are bottom-up (verified against saved camera pairs).
-        // Normalize BOTH eyes before grayscale, JPEG and pose transport. Intrinsics
-        // and OpticalToHead use top-down image coordinates, not buffer row indices.
-        for (int row = 0; row < Height; row++)
-            Buffer.BlockCopy(source, (Height - 1 - row) * stride, packed, row * rowBytes, rowBytes);
-        return packed;
-    }
-
-    static byte[] ToGray(byte[] rgba)
-    {
-        var gray = new byte[Width * Height];
-        for (int pixel = 0, source = 0; pixel < gray.Length; pixel++, source += 4)
-            gray[pixel] = (byte)((77 * rgba[source] + 150 * rgba[source + 1] + 29 * rgba[source + 2]) >> 8);
-        return gray;
     }
 
     void Trace(string message)

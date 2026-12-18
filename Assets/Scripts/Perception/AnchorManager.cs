@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
+using Unity.Profiling;
 using UnityEngine.SceneManagement;
 using Unity.XR.PXR;
 
@@ -101,6 +102,10 @@ namespace Perception
         Transform m_Anchor;
         Transform m_CachedLighter;
         Vector3 m_TargetPosition;
+        float nextAnchorLog;
+        static readonly ProfilerMarker RenderMarker = new ProfilerMarker("Lighter.RenderFollow");
+        bool VisualFollow => m_ProjectionMode == AnchorProjectionMode.StereoDepth &&
+            m_StereoLocator != null && m_StereoLocator.UsesVisualAverage;
         bool m_HasTarget;
         float m_LastConfidence;
         long m_LastTimestamp;
@@ -223,6 +228,16 @@ namespace Perception
         }
 
         public Vector3 PlacementPosition => m_Anchor != null ? m_Anchor.position : m_TargetPosition;
+        internal bool CanContinueVisual(StereoYoloLocator source)
+            => isActiveAndEnabled && VisualFollow && m_StereoLocator == source && m_HasTarget && m_Anchor != null;
+
+        // A locally measured point can only update an existing anchor. It must
+        // not create a YOLO detection, change the lock or repeat registration.
+        internal void SetLocalVisualTarget(Vector3 position)
+        {
+            m_TargetPosition = position;
+            m_LastProjectionPath = "LocalStereo";
+        }
         public void HoldPlacement() { if (m_Anchor != null) m_TargetPosition = m_Anchor.position; }
         bool m_HandDriven;
         public void SetHandPlacement(Vector3 position)
@@ -233,17 +248,35 @@ namespace Perception
 
         void Update()
         {
-            if (!m_HasTarget || m_Anchor == null)
+            if (!m_HasTarget || m_Anchor == null || VisualFollow)
                 return;
 
             float speed=m_SmoothSpeed;
             if(m_ProjectionMode==AnchorProjectionMode.StereoDepth)
                 speed+=Mathf.Min(50f,Vector3.Distance(m_Anchor.position,m_TargetPosition)*500f);
-            // VisualAverage already filters independent camera measurements; do not add a second lag.
-            bool averagedVision = m_ProjectionMode == AnchorProjectionMode.StereoDepth &&
-                m_StereoLocator != null && m_StereoLocator.UsesVisualAverage;
-            float t = m_HandDriven || averagedVision ? 1f : 1f - Mathf.Exp(-speed * Time.deltaTime);
+            float t = m_HandDriven ? 1f : 1f - Mathf.Exp(-speed * Time.deltaTime);
             m_Anchor.position = Vector3.Lerp(m_Anchor.position, m_TargetPosition, t);
+        }
+
+        // Consume Update's latest reply before the binder synchronizes effects at order 50.
+        void LateUpdate()
+        {
+            if (VisualFollow && m_HasTarget && m_Anchor != null)
+            {
+                using (RenderMarker.Auto())
+                {
+                    // Before summon the invisible anchor must already be aligned for registration.
+                    Vector3 previous = m_Anchor.position;
+                    bool ready = m_StereoLocator.InteractionReady;
+                    Vector3 target = ready ? m_StereoLocator.DisplayTarget(m_TargetPosition) : m_TargetPosition;
+                    float tau = ready ? m_StereoLocator.RenderTimeConstant : 0f;
+                    float dt = Time.unscaledDeltaTime;
+                    Vector3 next = ready ? TabletopVisualFollow.RenderStep(previous, target, dt, tau) : target;
+                    if (!previous.Equals(next)) m_Anchor.position = next;
+                    m_StereoLocator.RecordVisualStep(previous, next, target, dt, tau, m_Anchor);
+                }
+            }
+            if (m_StereoLocator != null) m_StereoLocator.ShowPlacement();
         }
 
         void OnLockedTargetUpdated(LockedTargetEvent evt)
@@ -297,11 +330,15 @@ namespace Perception
             }
             m_HasTarget = true;
 
-            Debug.Log(
-                $"[AnchorManager] LOCKED class={det.className} state={evt.state} path={path} " +
-                $"pixel=({det.centerX:F1},{det.centerY:F1}) " +
-                $"bbox=({det.x1:F0},{det.y1:F0})-({det.x2:F0},{det.y2:F0}) " +
-                $"match={evt.matchScore:F2} target={worldPosition}");
+            if (!VisualFollow || Time.unscaledTime >= nextAnchorLog)
+            {
+                nextAnchorLog = Time.unscaledTime + 1f;
+                Debug.Log(
+                    $"[AnchorManager] LOCKED class={det.className} state={evt.state} path={path} " +
+                    $"pixel=({det.centerX:F1},{det.centerY:F1}) " +
+                    $"bbox=({det.x1:F0},{det.y1:F0})-({det.x2:F0},{det.y2:F0}) " +
+                    $"match={evt.matchScore:F2} target={worldPosition}");
+            }
 
             AnchorUpdated?.Invoke(new AnchorPoseEvent(
                 className: m_AnchorClassName,

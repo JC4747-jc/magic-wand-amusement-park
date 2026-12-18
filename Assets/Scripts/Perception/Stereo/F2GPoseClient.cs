@@ -120,11 +120,13 @@ namespace Perception
         static float[] K(XrCameraIntrinsics k) => new[] {
             k.focalLength.X,0,k.principalPoint.X, 0,k.focalLength.Y,k.principalPoint.Y, 0,0,1f };
 
+        internal bool CanOfferPair => isActiveAndEnabled && !stopping && serviceReady && AdvertisedReady &&
+            locator.UsesVisualAverage && Time.realtimeSinceStartup >= nextSend && busy == 0;
+
         public void OfferPair(byte[] rgba, byte[] rightGray, XrCameraIntrinsics leftK, XrCameraIntrinsics rightK,
             XrCameraExtrinsics leftE, XrCameraExtrinsics rightE, long timestamp, long rightTimestamp)
         {
-            if (!isActiveAndEnabled || stopping || !serviceReady || !AdvertisedReady || locator == null || !locator.UsesVisualAverage ||
-                Time.realtimeSinceStartup < nextSend || busy != 0) return;
+            if (!CanOfferPair) return;
             if (!locator.TryGetCapturePose(timestamp, out Pose head, out float capturedAt)) return;
             if (rgba == null || rgba.Length != 640*480*4 || rightGray == null || rightGray.Length != 640*480) return;
             Pose left = SdkPose(leftE), right = SdkPose(rightE);
@@ -138,7 +140,8 @@ namespace Perception
             // No queue: if busy, the offered frame is dropped; next request takes a fresh camera pair.
             busy = 1;
             nextSend = Time.realtimeSinceStartup + 1/Mathf.Max(1,sendFps);
-            Launch(json, rgba, rightGray, result);
+            // Only the optional pose worker outlives the synchronous capture callback.
+            Launch(json, (byte[])rgba.Clone(), (byte[])rightGray.Clone(), result);
         }
 
         void Launch(byte[] json, byte[] left, byte[] right, Completed result)

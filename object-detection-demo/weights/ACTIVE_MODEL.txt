@@ -1,10 +1,13 @@
 Active runtime detector for Unity Bridge (via tcp_server.py):
 
-  File: object-detection-demo/weights/best.pt
-  Source: Find lighter/runs/detect/runs/find-lighter-yolo26n/weights/best.pt
-  Architecture: YOLO26n (train_args.model = yolo26n.pt)
+  File: object-detection-demo/weights/best_yolo26n_modern_v9_35e.pt
+  SHA256: 6f0b12ef5a36d3d00b46659392b444e3f858579d7c15e1b4c2ff09190444b906
+  Source: Find lighter/runs/detect/lighter-yolo26n-modern-v9-35e/weights/best.pt
+  Architecture: YOLO26n, fine-tuned from V6 on V6 + screened modern lighters
   Class in checkpoint: lighter
   Class sent to Unity: Lighter  (normalized in tcp_server.py)
 
-Previous YOLOv8n weights backed up as:
-  object-detection-demo/weights/best_yolov8n_Lighter_backup.pt
+V6 rollback
+  Set ACTIVE_VERSION = "v6" in detector_config.py and restart the PC services.
+  File: object-detection-demo/weights/best_yolo26n_assgn2_v6_50e.pt
+  SHA256: 999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a

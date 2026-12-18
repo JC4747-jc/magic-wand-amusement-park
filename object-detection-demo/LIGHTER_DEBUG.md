@@ -1,6 +1,8 @@
 # PICO real lighter debug window
 
-Double-click `Start-Lighter-Debug.cmd`. Default: saved v6 best.pt, confidence 0.399, max_det 1, TCP 5005. No deployed weights or Unity scenes are changed.
+Double-click `Start-Lighter-Debug.cmd` for PICO or `Start-PC-Lighter-Debug.cmd` for the PC webcam. Both use the active checkpoint in `detector_config.py`, confidence 0.399 and a single output box. The PICO viewer listens on TCP 5005. The debug windows show the selected model name.
+
+To compare with V6, run `.\Start-PC-Lighter-Debug.cmd --weights weights/best_yolo26n_assgn2_v6_50e.pt` in this folder. The PICO launcher accepts the same option. To switch the whole project back, set `ACTIVE_VERSION = "v6"` in `detector_config.py` and restart the PC services.
 
 1. Stop the other PC YOLO server: only one server can use port 5005.
 2. For USB with APK host 127.0.0.1, run `adb reverse tcp:5005 tcp:5005` with the intended headset connected. For LAN, configure the APK with the PC IP and allow the port on your trusted network.

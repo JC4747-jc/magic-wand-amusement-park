@@ -30,6 +30,10 @@ namespace MagicMR
         float m_HoldTimer;
         float m_CooldownUntil;
         float m_EarliestActivateTime;
+        TabletopInteractionBase m_Tabletop;
+#if XR_HANDS_1_1_OR_NEWER
+        readonly System.Collections.Generic.List<XRHandSubsystem> m_HandSubsystems = new();
+#endif
 
         void Start()
         {
@@ -75,19 +79,21 @@ namespace MagicMR
             if (m_Button == null)
                 return;
 
-            var cam = Camera.main != null ? Camera.main.transform : null;
+            var camera = Camera.main;
+            var cam = camera != null ? camera.transform : null;
             if (cam == null)
                 return;
 
-            m_Button.gameObject.SetActive(true);
+            if (!m_Button.gameObject.activeSelf) m_Button.gameObject.SetActive(true);
             m_Button.position = cam.position + cam.forward * 0.5f + cam.up * -0.16f + cam.right * -0.22f;
             m_Button.rotation = Quaternion.LookRotation(m_Button.position - cam.position, Vector3.up);
         }
 
         void UpdatePinchActivation()
         {
-            var heldTarget = FindFirstObjectByType<TabletopInteractionBase>();
-            if (heldTarget != null && heldTarget.IsHeld)
+            if (m_Tabletop == null || !m_Tabletop.gameObject.activeInHierarchy)
+                m_Tabletop = FindFirstObjectByType<TabletopInteractionBase>();
+            if (m_Tabletop != null && m_Tabletop.IsHeld)
             { m_HoldTimer = 0; m_EarliestActivateTime = Time.time + .5f; ResetChargeVisual(); return; }
             if (m_Button == null || Time.time < m_CooldownUntil || Time.time < m_EarliestActivateTime)
             {
@@ -96,15 +102,14 @@ namespace MagicMR
             }
 
 #if XR_HANDS_1_1_OR_NEWER
-            var subsystems = new System.Collections.Generic.List<XRHandSubsystem>();
-            SubsystemManager.GetSubsystems(subsystems);
-            if (subsystems.Count == 0)
+            SubsystemManager.GetSubsystems(m_HandSubsystems);
+            if (m_HandSubsystems.Count == 0)
                 return;
 
-            var subsystem = subsystems[0];
+            var subsystem = m_HandSubsystems[0];
             var near =
                 IsPinchNearButton(subsystem.leftHand) ||
-                (FindFirstObjectByType<TabletopInteractionBase>() == null && IsPinchNearButton(subsystem.rightHand));
+                (m_Tabletop == null && IsPinchNearButton(subsystem.rightHand));
 
             if (!near)
             {
@@ -146,7 +151,7 @@ namespace MagicMR
             var camera = Camera.main;
             var root = camera != null ? camera.transform.parent : null;
             if (root != null) pinchPoint = root.TransformPoint(pinchPoint);
-            float radius = FindFirstObjectByType<TabletopInteractionBase>() != null ? 0.1f : m_PinchActivateDistance;
+            float radius = m_Tabletop != null ? 0.1f : m_PinchActivateDistance;
             return Vector3.Distance(pinchPoint, m_Button.position) < radius;
         }
 #endif

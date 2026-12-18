@@ -154,10 +154,8 @@ namespace Perception
                     HandleAcquire(frame.timestamp);
                     break;
                 case TargetLockState.TARGET_LOCKED:
-                    HandleLocked(frame.timestamp);
-                    break;
                 case TargetLockState.TARGET_LOST:
-                    HandleLost(frame.timestamp);
+                    HandleTracked(frame);
                     break;
             }
 
@@ -210,54 +208,53 @@ namespace Perception
                 PromoteToLocked(timestamp, score);
         }
 
-        void HandleLocked(long timestamp)
+        void HandleTracked(DetectionFrame frame)
         {
-            int idx = m_Matching.FindBestMatch(
+            bool wasLost = m_State == TargetLockState.TARGET_LOST;
+            // Keep the original score for pre-summon, HybridGrip and as a same-frame
+            // comparison when a recent, stereo-verified reference is available.
+            int original = m_Matching.FindBestMatch(
                 m_LockedDetection, m_Scratch, m_FrameWidth, m_FrameHeight,
                 m_MatchAlphaIoU, m_MatchBetaCenter, m_MatchMinScore, out float score);
-            m_LastMatchScore = score;
-
-            if (idx < 0)
+            int idx = original;
+            if (UsesVisualCandidates && m_StereoLocator.TryGetVisualReference(out var box, out var velocity, out float dt))
             {
-                m_LostElapsed = 0f;
-                SetState(TargetLockState.TARGET_LOST);
-                Debug.Log("[SingleTarget] LOCKED → LOST (no match this frame)");
-                // Do not emit update — Anchor keeps last pose.
-                return;
+                float originalScore = score;
+                idx = VisualBoxMatching.Find(box, velocity, dt, m_Scratch, m_MatchMinScore, out score);
+                if (original >= 0 && idx < 0 && m_StereoLocator.TryRecoverOverlap(
+                    box, m_Scratch, original, score, m_MatchMinScore))
+                {
+                    idx = original;
+                    score = originalScore;
+                }
+                else if (idx >= 0) m_StereoLocator.RecordAssociation(original, idx);
+                else if (original < 0 && score < m_MatchMinScore)
+                {
+                    idx = m_StereoLocator.FindPendingMove(m_Scratch, m_MatchMinScore, out float stagedScore);
+                    if (idx >= 0) score = stagedScore;
+                    else m_StereoLocator.ContinuePastDistantBoxes(frame, box);
+                }
             }
-
-            // Critical: update tracked detection from MATCH, never from highest-confidence reselection.
-            if (!EmitMatchedUpdate(m_Scratch[idx], timestamp, score))
-            {
-                SetState(TargetLockState.TARGET_LOST);
-                return;
-            }
-            m_LostElapsed = 0f;
-        }
-
-        void HandleLost(long timestamp)
-        {
-            int idx = m_Matching.FindBestMatch(
-                m_LockedDetection, m_Scratch, m_FrameWidth, m_FrameHeight,
-                m_MatchAlphaIoU, m_MatchBetaCenter, m_MatchMinScore, out float score);
             m_LastMatchScore = score;
 
             if (idx >= 0)
             {
                 SetState(TargetLockState.TARGET_LOCKED);
-                if (!EmitMatchedUpdate(m_Scratch[idx], timestamp, score))
+                if (EmitMatchedUpdate(m_Scratch[idx], frame.timestamp, score))
                 {
-                    SetState(TargetLockState.TARGET_LOST);
+                    m_LostElapsed = 0f;
+                    if (wasLost) Debug.Log($"[SingleTarget] LOST → LOCKED (rematch score={score:F2})");
                     return;
                 }
-                m_LostElapsed = 0f;
-                Debug.Log($"[SingleTarget] LOST → LOCKED (reamatch score={score:F2})");
-                return;
             }
 
-            // No match: advance grace using wall time between frames approximately via Time.deltaTime
-            // (Detection frames may not be every Unity frame; also tick in Update).
-            // Here we only mark; Update accumulates lost time continuously.
+            // Rejected candidates must not restart the grace period.
+            SetState(TargetLockState.TARGET_LOST);
+            if (!wasLost)
+            {
+                m_LostElapsed = 0f;
+                Debug.Log("[SingleTarget] LOCKED → LOST (no verified match this frame)");
+            }
         }
 
         void Update()
@@ -279,9 +276,19 @@ namespace Perception
         void PromoteToLocked(long timestamp, float score)
         {
             SetState(TargetLockState.TARGET_LOCKED);
+            if (UsesVisualCandidates && m_StereoLocator.InteractionReady)
+            {
+                // After the loss grace expires, stay in acquisition until the
+                // same callback has actually committed the returning 3D point.
+                if (!EmitMatchedUpdate(m_AcquireCandidate, timestamp, score))
+                {
+                    SetState(TargetLockState.TARGET_ACQUIRE);
+                    return;
+                }
+            }
+            else EmitLockedUpdate(timestamp, score, 0f);
             m_LostElapsed = 0f;
             Debug.Log($"[SingleTarget] LOCKED conf={m_LockedDetection.confidence:F2}");
-            EmitLockedUpdate(timestamp, score, 0f);
         }
 
         void ClearToNoTarget()
@@ -298,10 +305,11 @@ namespace Perception
         {
             ObjectDetectionEvent previous = m_LockedDetection;
             m_LockedDetection = detection;
-            // Anchor projection is synchronous. A weak detection may update identity only
-            // after the locator has checked this exact frame's stereo depth and geometry.
+            // After summon, a new association must pass stereo on this exact frame
+            // before it can change the identity used by the next match.
             EmitLockedUpdate(timestamp, score, 0f);
-            if (UsesVisualCandidates && detection.confidence < StereoYoloLocator.VisualAcquireConfidence &&
+            if (UsesVisualCandidates && (m_StereoLocator.InteractionReady ||
+                detection.confidence < StereoYoloLocator.VisualAcquireConfidence) &&
                 !m_StereoLocator.IsCurrentVisualDetectionVerified(detection))
             {
                 m_LockedDetection = previous;

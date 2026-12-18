@@ -1,0 +1,184 @@
+[Detector] weights=D:\Unity\Project\magic-wand-amusement-park\object-detection-demo\weights\best_yolo26n_assgn2_v6_50e.pt sha256=999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a conf=0.28 imgsz=640 iou=0.7 names={0: 'lighter'}
+[Python] Model names={0: 'lighter'}
+[Python] CPU: Intel64 Family 6 Model 198 Stepping 2, GenuineIntel (Windows)
+[Python] PyTorch: 2.13.0+cu130
+[Python] CUDA available: True
+[Python] GPU (torch): NVIDIA GeForce RTX 5070 Laptop GPU
+[Python] Weights: best_yolo26n_assgn2_v6_50e.pt (5.14 MB)
+[Python] ACTIVE MODEL = best_yolo26n_assgn2_v6_50e
+[Python] Inference: device=0 imgsz=640 half=False dtype=FP32 conf=0.28 iou=0.7 max_det=5
+[Python] Input source = PICO Camera JPEG (no PC Webcam)
+[Python] Warming up YOLO predictor...
+[Python] Predictor device: cuda:0
+[Python] Warming up YOLO predictor...
+[Python] Predictor device: cuda:0
+[PERF] recv=10.5ms decode=0.9ms preprocess=0.8ms infer=8.6ms postprocess=0.4ms total_inference=10.1ms json=0.0ms send=0.1ms total=10.4ms fps=86.5 input_fps=86.5 inference_fps=86.5 output_fps=86.5 dropped_frames=0 stale_skips=0
+[PERF] recv=10.3ms decode=0.9ms preprocess=0.8ms infer=8.3ms postprocess=0.4ms total_inference=9.8ms json=0.0ms send=0.1ms total=10.1ms fps=89.2 input_fps=89.2 inference_fps=89.2 output_fps=89.2 dropped_frames=0 stale_skips=0
+[PERF] recv=14.7ms decode=0.9ms preprocess=0.9ms infer=9.0ms postprocess=0.5ms total_inference=10.7ms json=0.0ms send=0.1ms total=11.1ms fps=63.6 input_fps=63.6 inference_fps=63.6 output_fps=63.6 dropped_frames=0 stale_skips=0
+[PERF] recv=31.9ms decode=1.4ms preprocess=1.3ms infer=13.9ms postprocess=0.6ms total_inference=16.4ms json=0.0ms send=0.2ms total=16.9ms fps=29.9 input_fps=29.9 inference_fps=29.9 output_fps=29.9 dropped_frames=0 stale_skips=0
+[PERF] recv=31.7ms decode=1.6ms preprocess=1.3ms infer=15.0ms postprocess=0.7ms total_inference=17.6ms json=0.0ms send=0.2ms total=18.1ms fps=29.5 input_fps=30.5 inference_fps=29.5 output_fps=29.5 dropped_frames=0 stale_skips=0
+[PERF] recv=31.8ms decode=1.4ms preprocess=1.3ms infer=13.9ms postprocess=0.7ms total_inference=16.4ms json=0.0ms send=0.2ms total=16.9ms fps=30.3 input_fps=29.3 inference_fps=30.3 output_fps=30.3 dropped_frames=0 stale_skips=0
+[PERF] recv=19.6ms decode=1.5ms preprocess=1.2ms infer=13.8ms postprocess=0.7ms total_inference=16.1ms json=0.0ms send=0.2ms total=16.6ms fps=47.5 input_fps=47.5 inference_fps=47.5 output_fps=47.5 dropped_frames=0 stale_skips=0
+[PERF] recv=16.2ms decode=1.7ms preprocess=1.2ms infer=13.2ms postprocess=0.6ms total_inference=15.5ms json=0.0ms send=0.2ms total=15.9ms fps=55.9 input_fps=55.9 inference_fps=55.9 output_fps=55.9 dropped_frames=0 stale_skips=0
+[PERF] recv=14.7ms decode=1.3ms preprocess=1.1ms infer=11.9ms postprocess=0.6ms total_inference=13.9ms json=0.0ms send=0.2ms total=14.4ms fps=62.5 input_fps=62.5 inference_fps=62.5 output_fps=62.5 dropped_frames=0 stale_skips=0
+[Python] Client disconnected: client closed while reading
+eager {
+  "direct_640": {
+    "n": 190,
+    "wall_s": 2.0273221,
+    "wall_fps": 93.7196906204495,
+    "infer": {
+      "mean_ms": 8.962753157845183,
+      "median_ms": 8.680349998030579,
+      "p95_ms": 11.791180000363962,
+      "fps_equivalent": 111.57285963238768
+    },
+    "predict": {
+      "mean_ms": 10.488207894736842,
+      "median_ms": 10.2132,
+      "p95_ms": 13.442709999999998,
+      "fps_equivalent": 95.34517336387056
+    },
+    "with_boxes": {
+      "mean_ms": 10.667414210526314,
+      "median_ms": 10.39675,
+      "p95_ms": 13.64693,
+      "fps_equivalent": 93.7434302507188
+    },
+    "target_hits_028": 6,
+    "target_hits_050": 5
+  },
+  "tcp_640_warm": {
+    "n": 38,
+    "target_hz": 0,
+    "wall_s": 0.4368012,
+    "wall_fps": 86.99609799606777,
+    "rtt": {
+      "mean_ms": 11.472150000000001,
+      "median_ms": 10.0467,
+      "p95_ms": 14.03829,
+      "fps_equivalent": 87.16761897290394
+    }
+  },
+  "tcp_640_burst1": {
+    "n": 190,
+    "target_hz": 0,
+    "wall_s": 2.1658516,
+    "wall_fps": 87.72530860378431,
+    "rtt": {
+      "mean_ms": 11.37822894736842,
+      "median_ms": 10.92915,
+      "p95_ms": 15.357169999999998,
+      "fps_equivalent": 87.88713996050167
+    }
+  },
+  "tcp_640_paced": {
+    "n": 114,
+    "target_hz": 30,
+    "wall_s": 3.7893962,
+    "wall_fps": 30.08394846651295,
+    "rtt": {
+      "mean_ms": 18.776719298245617,
+      "median_ms": 18.8833,
+      "p95_ms": 23.580344999999998,
+      "fps_equivalent": 53.257439924206246
+    }
+  },
+  "tcp_640_burst2": {
+    "n": 190,
+    "target_hz": 0,
+    "wall_s": 3.0338541,
+    "wall_fps": 62.62661081823282,
+    "rtt": {
+      "mean_ms": 15.94300368421053,
+      "median_ms": 16.55975,
+      "p95_ms": 20.073264999999996,
+      "fps_equivalent": 62.72343780428088
+    }
+  }
+}
+[Python] CUDA graph enabled: (1, 3, 480, 640) torch.float32
+[Python] Warming up YOLO predictor...
+[Python] Predictor device: cuda:0
+[PERF] recv=3.9ms decode=1.0ms preprocess=0.8ms infer=1.7ms postprocess=0.6ms total_inference=3.4ms json=0.0ms send=0.1ms total=3.7ms fps=203.9 input_fps=204.9 inference_fps=203.9 output_fps=203.9 dropped_frames=0 stale_skips=0
+[PERF] recv=18.7ms decode=1.2ms preprocess=1.0ms infer=1.8ms postprocess=0.7ms total_inference=4.0ms json=0.0ms send=0.1ms total=4.4ms fps=50.2 input_fps=50.2 inference_fps=50.2 output_fps=50.2 dropped_frames=0 stale_skips=0
+[PERF] recv=31.4ms decode=1.9ms preprocess=1.6ms infer=1.8ms postprocess=1.1ms total_inference=5.2ms json=0.0ms send=0.2ms total=5.6ms fps=30.0 input_fps=30.0 inference_fps=30.0 output_fps=30.0 dropped_frames=0 stale_skips=0
+[PERF] recv=31.5ms decode=1.8ms preprocess=1.5ms infer=1.8ms postprocess=1.1ms total_inference=5.2ms json=0.0ms send=0.2ms total=5.7ms fps=30.9 input_fps=29.9 inference_fps=30.9 output_fps=30.9 dropped_frames=0 stale_skips=0
+[PERF] recv=19.7ms decode=1.6ms preprocess=1.3ms infer=1.8ms postprocess=0.9ms total_inference=4.6ms json=0.0ms send=0.1ms total=5.0ms fps=46.8 input_fps=46.8 inference_fps=46.8 output_fps=46.8 dropped_frames=0 stale_skips=0
+[Python] Client disconnected: client closed while reading
+graph {
+  "direct_640": {
+    "n": 190,
+    "wall_s": 0.64335,
+    "wall_fps": 295.32913655086656,
+    "infer": {
+      "mean_ms": 1.731158420749891,
+      "median_ms": 1.6713999975763727,
+      "p95_ms": 1.97347500215983,
+      "fps_equivalent": 577.6478848000677
+    },
+    "predict": {
+      "mean_ms": 3.2343042105263162,
+      "median_ms": 3.15075,
+      "p95_ms": 3.92318,
+      "fps_equivalent": 309.1855109811302
+    },
+    "with_boxes": {
+      "mean_ms": 3.3835794736842097,
+      "median_ms": 3.31355,
+      "p95_ms": 4.197075,
+      "fps_equivalent": 295.54500131517534
+    },
+    "target_hits_028": 6,
+    "target_hits_050": 5
+  },
+  "tcp_640_warm": {
+    "n": 38,
+    "target_hz": 0,
+    "wall_s": 0.2179356,
+    "wall_fps": 174.36343580397144,
+    "rtt": {
+      "mean_ms": 5.715371052631578,
+      "median_ms": 5.378299999999999,
+      "p95_ms": 7.886615,
+      "fps_equivalent": 174.96676782508482
+    }
+  },
+  "tcp_640_burst1": {
+    "n": 190,
+    "target_hz": 0,
+    "wall_s": 0.8963007,
+    "wall_fps": 211.9824295574019,
+    "rtt": {
+      "mean_ms": 4.701804736842106,
+      "median_ms": 4.5402000000000005,
+      "p95_ms": 5.92571,
+      "fps_equivalent": 212.6842895376456
+    }
+  },
+  "tcp_640_paced": {
+    "n": 114,
+    "target_hz": 30,
+    "wall_s": 3.7731466,
+    "wall_fps": 30.21350932932211,
+    "rtt": {
+      "mean_ms": 7.546743859649123,
+      "median_ms": 7.4529499999999995,
+      "p95_ms": 9.258445,
+      "fps_equivalent": 132.50747853611318
+    }
+  },
+  "tcp_640_burst2": {
+    "n": 190,
+    "target_hz": 0,
+    "wall_s": 1.0151894,
+    "wall_fps": 187.15719450971417,
+    "rtt": {
+      "mean_ms": 5.322881052631578,
+      "median_ms": 5.0489999999999995,
+      "p95_ms": 7.12949,
+      "fps_equivalent": 187.86818456249557
+    }
+  }
+}
+Exact matches 144 of 144 graph calls 886

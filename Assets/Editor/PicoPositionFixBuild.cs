@@ -21,14 +21,14 @@ public static class PicoPositionFixBuild
         {
             PlayerSettings.SetApplicationIdentifier(target, "com.yn.picmagicmr.stereo.test20261112");
             PlayerSettings.productName = "Magic MR Box Debug";
-            PlayerSettings.bundleVersion = "1.10.4-follow.20261127";
-            PlayerSettings.Android.bundleVersionCode = 27;
+            PlayerSettings.bundleVersion = "1.10.16-capture.20261218";
+            PlayerSettings.Android.bundleVersionCode = 39;
             PlayerSettings.Android.useCustomKeystore = false;
             Directory.CreateDirectory("Builds/Android");
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions {
                 scenes = new[] { "Assets/Scenes/BridgeStereoFusion.unity" },
                 target = BuildTarget.Android,
-                locationPathName = "Builds/Android/MagicMR-Follow-20261127.apk",
+                locationPathName = "Builds/Android/MagicMR-Capture-20261218.apk",
                 options = BuildOptions.Development
             });
             Debug.Log("PICO_CURRENT_TEST_BUILD=" + report.summary.result);

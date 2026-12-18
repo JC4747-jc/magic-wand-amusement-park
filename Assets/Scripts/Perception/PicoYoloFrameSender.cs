@@ -1,5 +1,11 @@
 using System;
 using System.Buffers;
+using System.Threading.Tasks;
+using System.Diagnostics;
+using Debug = UnityEngine.Debug;
+using UnityEngine.Experimental.Rendering;
+using Unity.Collections;
+using Unity.Profiling;
 using UnityEngine;
 
 namespace Perception
@@ -30,7 +36,7 @@ namespace Perception
         int m_MaxLongEdge = 640;
 
         [SerializeField]
-        [Tooltip("Rate-limit for PicoCameraCapture.FrameUpdated path. Editor test source uses its own FPS.")]
+        [Tooltip("Camera send target in Hz. Editor test source uses its own FPS.")]
         float m_MaxSendFps = 5f;
 
         [SerializeField]
@@ -41,7 +47,7 @@ namespace Perception
         bool m_LogEveryFrame = true;
 
         uint m_NextFrameId = 1;
-        float m_NextSendTime;
+        double m_NextSendTime;
         bool m_SendBusy;
         Texture2D m_ScratchReadable;
         Texture2D m_FlipScratch;
@@ -53,6 +59,113 @@ namespace Perception
         public int LastJpegBytes { get; private set; }
         public bool FlipVerticallyBeforeEncode => m_FlipVerticallyBeforeEncode;
         public int MaxLongEdge => m_MaxLongEdge;
+        public float MaxSendFps => m_MaxSendFps;
+        public bool CanSendNow => !m_SendBusy && stereoTask == null && m_TcpClient != null && m_TcpClient.IsConnected &&
+            Time.unscaledTimeAsDouble >= m_NextSendTime;
+        Task<StereoWrite> stereoTask;
+        byte[] stereoPixels;
+        TcpClient.WriteTarget writer;
+        internal event Action<uint, bool, float, float> StereoWriteFinished;
+        struct StereoWrite
+        {
+            public uint id;
+            public int bytes;
+            public float encodeMs, writeMs;
+            public Exception error;
+        }
+        static readonly ProfilerMarker JpegMarker = new ProfilerMarker("Lighter.JpegEncode");
+        static readonly ProfilerMarker WriteMarker = new ProfilerMarker("Lighter.TcpWrite");
+
+        // One worker owns the staging array until Update consumes its result.
+        // This bounds encoding and socket work independently of pending replies.
+        internal bool TryQueueStereo(byte[] topDown, out uint id)
+            => QueueStereoRows(topDown, 640 * 4, m_FlipVerticallyBeforeEncode, out id);
+
+        // Camera rows are already bottom-up, unlike the normalized pose buffer.
+        // Copy straight to worker-owned memory before the SDK reuses the eye.
+        internal bool TryQueueStereoEye(StereoPairBuffer.Eye eye, out uint id)
+            => QueueStereoRows(eye.pixels, eye.stride, !m_FlipVerticallyBeforeEncode, out id);
+
+        bool QueueStereoRows(byte[] source, int stride, bool flip, out uint id)
+        {
+            id = 0;
+            if (!CanSendNow || source == null || stride < 640 * 4 || source.Length < (long)stride * 480) return false;
+            var target = m_TcpClient.SnapshotWriter();
+            if (target.Stream == null) return false;
+            stereoPixels ??= new byte[640 * 480 * 4];
+            CopyStereoPixels(source, stride, stereoPixels, flip);
+            var pixels = stereoPixels;
+            int quality = m_JpegQuality;
+            long stamp = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+            uint frame = m_NextFrameId++;
+            writer = target;
+            stereoTask = Task.Run(() => EncodeAndWrite(pixels, quality, frame, stamp, target));
+            id = frame;
+            m_NextSendTime = NextStereoDeadline(Time.unscaledTimeAsDouble, m_NextSendTime, m_MaxSendFps);
+            return true;
+        }
+
+        // Carry fractional frame overshoot, without accumulating burst debt.
+        public static double NextStereoDeadline(double now, double deadline, float targetHz)
+        {
+            double interval = targetHz > .1f ? 1d / targetHz : .2d;
+            return (now - deadline >= interval ? now : deadline) + interval;
+        }
+
+        static void CopyStereoPixels(byte[] source, int stride, byte[] destination, bool flip)
+        {
+            const int row = 640 * 4;
+            if (!flip && stride == row) { Buffer.BlockCopy(source, 0, destination, 0, row * 480); return; }
+            for (int y = 0; y < 480; y++)
+                Buffer.BlockCopy(source, y * stride, destination, (flip ? 479 - y : y) * row, row);
+        }
+
+        static StereoWrite EncodeAndWrite(byte[] pixels, int quality, uint id, long stamp, TcpClient.WriteTarget target)
+        {
+            var result = new StereoWrite { id = id };
+            byte[] packet = null;
+            try
+            {
+                long start = Stopwatch.GetTimestamp();
+                byte[] jpeg;
+                using (JpegMarker.Auto())
+                    jpeg = ImageConversion.EncodeArrayToJPG(pixels, GraphicsFormat.R8G8B8A8_UNorm, 640, 480, 0, quality);
+                result.encodeMs = (Stopwatch.GetTimestamp() - start) * 1000f / Stopwatch.Frequency;
+                if (jpeg == null || jpeg.Length == 0) throw new InvalidOperationException("Empty stereo JPEG");
+                result.bytes = jpeg.Length;
+                int size = PicfHeaderSize + jpeg.Length;
+                packet = ArrayPool<byte>.Shared.Rent(size);
+                Pack(packet, jpeg, id, stamp, 640, 480);
+                start = Stopwatch.GetTimestamp();
+                using (WriteMarker.Auto()) target.Write(packet, size);
+                result.writeMs = (Stopwatch.GetTimestamp() - start) * 1000f / Stopwatch.Frequency;
+            }
+            catch (Exception e) { result.error = e; }
+            finally { if (packet != null) ArrayPool<byte>.Shared.Return(packet); }
+            return result;
+        }
+
+        void Update()
+        {
+            if (stereoTask == null || !stereoTask.IsCompleted) return;
+            StereoWrite result = stereoTask.Result;
+            stereoTask = null;
+            bool current = m_TcpClient != null && m_TcpClient.IsCurrent(writer);
+            writer = default;
+            if (result.error != null)
+            {
+                Debug.LogWarning($"[StereoSend] frame={result.id} {result.error.Message}");
+                if (current && result.bytes > 0) m_TcpClient.DisconnectSocket();
+            }
+            else if (current)
+            {
+                LastSentFrameId = result.id;
+                LastSentWidth = 640;
+                LastSentHeight = 480;
+                LastJpegBytes = result.bytes;
+            }
+            StereoWriteFinished?.Invoke(result.id, current && result.error == null, result.encodeMs, result.writeMs);
+        }
 
         /// <summary>Orientation notes recorded once for Phase 2.</summary>
         public static string OrientationAuditNotes { get; private set; } =
@@ -120,15 +233,15 @@ namespace Perception
         {
             if (texture == null || m_TcpClient == null || !m_TcpClient.IsConnected)
                 return false;
-            if (m_SendBusy)
+            if (m_SendBusy || stereoTask != null)
                 return false;
 
             if (respectSenderRateLimit)
             {
-                if (Time.unscaledTime < m_NextSendTime)
+                if (Time.unscaledTimeAsDouble < m_NextSendTime)
                     return false;
                 float interval = m_MaxSendFps <= 0.1f ? 0.2f : 1f / m_MaxSendFps;
-                m_NextSendTime = Time.unscaledTime + interval;
+                m_NextSendTime = Time.unscaledTimeAsDouble + interval;
             }
 
             m_SendBusy = true;
@@ -151,7 +264,7 @@ namespace Perception
             byte[] jpeg;
             try
             {
-                jpeg = encodeSource.EncodeToJPG(m_JpegQuality);
+                using (JpegMarker.Auto()) jpeg = encodeSource.EncodeToJPG(m_JpegQuality);
             }
             catch (Exception e)
             {
@@ -170,19 +283,11 @@ namespace Perception
 
             int packetLen = PicfHeaderSize + jpeg.Length;
             byte[] packet = RentPicfPacketBuffer(packetLen);
-            int o = 0;
-            Buffer.BlockCopy(Magic, 0, packet, o, 4);
-            o += 4;
-            packet[o++] = (byte)ProtocolVersion;
-            WriteU32LE(packet, ref o, frameId);
-            WriteI64LE(packet, ref o, timestampMs);
-            WriteU32LE(packet, ref o, (uint)width);
-            WriteU32LE(packet, ref o, (uint)height);
-            WriteU32LE(packet, ref o, (uint)jpeg.Length);
-            Buffer.BlockCopy(jpeg, 0, packet, o, jpeg.Length);
+            Pack(packet, jpeg, frameId, timestampMs, width, height);
 
-            if (!m_TcpClient.TrySend(packet, 0, packetLen))
-                return false;
+            using (WriteMarker.Auto())
+                if (!m_TcpClient.TrySend(packet, 0, packetLen))
+                    return false;
 
             LastSentFrameId = frameId;
             LastSentWidth = width;
@@ -197,6 +302,19 @@ namespace Perception
             }
 
             return true;
+        }
+
+        static void Pack(byte[] packet, byte[] jpeg, uint id, long stamp, int width, int height)
+        {
+            Buffer.BlockCopy(Magic, 0, packet, 0, 4);
+            int o = 4;
+            packet[o++] = (byte)ProtocolVersion;
+            WriteU32LE(packet, ref o, id);
+            WriteI64LE(packet, ref o, stamp);
+            WriteU32LE(packet, ref o, (uint)width);
+            WriteU32LE(packet, ref o, (uint)height);
+            WriteU32LE(packet, ref o, (uint)jpeg.Length);
+            Buffer.BlockCopy(jpeg, 0, packet, o, jpeg.Length);
         }
 
         byte[] RentPicfPacketBuffer(int requiredLength)
@@ -269,6 +387,17 @@ namespace Perception
         {
             int w = source.width;
             int h = source.height;
+            EnsureScratch(ref m_FlipScratch, w, h);
+            if (source.format == TextureFormat.RGBA32)
+            {
+                // Views over CPU pixels. JPEG never samples the GPU copy of this texture.
+                var input = source.GetPixelData<Color32>(0);
+                var output = m_FlipScratch.GetPixelData<Color32>(0);
+                for (int y = 0; y < h; y++)
+                    NativeArray<Color32>.Copy(input, y * w, output, (h - 1 - y) * w, w);
+                return m_FlipScratch;
+            }
+            // Non-RGBA editor sources still need colour conversion.
             Color32[] src = source.GetPixels32();
             Color32[] dst = new Color32[src.Length];
             for (int y = 0; y < h; y++)
@@ -278,7 +407,6 @@ namespace Perception
                 Array.Copy(src, srcRow, dst, dstRow, w);
             }
 
-            EnsureScratch(ref m_FlipScratch, w, h);
             m_FlipScratch.SetPixels32(dst);
             m_FlipScratch.Apply(false, false);
             return m_FlipScratch;

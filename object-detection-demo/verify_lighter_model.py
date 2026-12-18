@@ -7,14 +7,14 @@ from pathlib import Path
 import cv2
 from ultralytics import YOLO
 
-WEIGHTS = Path(__file__).resolve().parent / "weights" / "best.pt"
-TEST_DIR = Path(__file__).resolve().parent.parent / "Lighter" / "test" / "images"
+from detector_config import WEIGHTS_PATH as WEIGHTS
+TEST_DIR = Path(__file__).resolve().parent.parent / "Find lighter" / "test" / "images"
 
 
 def main() -> None:
     model = YOLO(str(WEIGHTS))
     print("model.names =", model.names)
-    if list(model.names.values()) != ["Lighter"]:
+    if [label.lower() for label in model.names.values()] != ["lighter"]:
         raise SystemExit(f"Expected only ['Lighter'], got {model.names}")
 
     images = sorted(TEST_DIR.glob("*"))
@@ -29,7 +29,7 @@ def main() -> None:
         for box in result.boxes:
             label = result.names[int(box.cls[0].item())]
             conf = float(box.conf[0].item())
-            if label == "Lighter":
+            if label.lower() == "lighter":
                 lighter_hits += 1
             else:
                 non_lighter.add(label)
@@ -61,7 +61,7 @@ def main() -> None:
             print(f"[webcam {i}] (none)")
     cap.release()
     print("webcam labels seen:", seen or "(none)")
-    unexpected = seen - {"Lighter"}
+    unexpected = {label for label in seen if label.lower() != "lighter"}
     print("UNEXPECTED_CLASSES=", unexpected or "(none)")
     if unexpected:
         raise SystemExit(f"Model predicted unexpected classes: {unexpected}")

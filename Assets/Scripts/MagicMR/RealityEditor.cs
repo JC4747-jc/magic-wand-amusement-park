@@ -984,7 +984,7 @@ namespace MagicMR
             m_CurrentScaleMultiplier = 1f;
             transform.position = m_InitialPosition;
 
-            if (m_Rigidbody != null)
+            if (m_Rigidbody != null && !m_Rigidbody.isKinematic)
             {
                 m_Rigidbody.linearVelocity = Vector3.zero;
                 m_Rigidbody.angularVelocity = Vector3.zero;

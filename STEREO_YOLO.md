@@ -1,6 +1,127 @@
 # 主项目：YOLO + 双目定位
 
-## 跟随连续性第一轮修改（2026-11-12，待实机验收）
+## PC 检测模型 V9（2026-12-16）
+
+PC 服务和两个调试窗口当前默认使用 `best_yolo26n_modern_v9_35e.pt`，由 V6 在原有数据与筛选后的现代款打火机图片上微调得到。此次只切换检测权重，保留候选阈值、双目定位与跟随设置。回退时将 `object-detection-demo/detector_config.py` 的 `ACTIVE_VERSION` 改为 `"v6"` 并重启 PC 服务。下文各次构建和历史回放中的 V6 表示当时测试所用的模型。
+
+## 短时预测与局部补测 1.10.12（2026-12-16）
+
+`PicoPositionFixBuild.Run` 构建 [MagicMR-Track-20261216.apk](Builds/Android/MagicMR-Track-20261216.apk)，版本 `1.10.12-track.20261216`，versionCode 35。沿用 Magic MR Box Debug 的测试包名和签名。PC 继续使用 v9。与 1.10.11 做真机对照时，两次运行使用同一份 PC 权重、相同相机设置和动作。
+
+- [主场景](Assets/Scenes/BridgeStereoFusion.unity#L683) 设置 `predictionMs` 为 20。仅在正式视觉跟随时补偿显示位置，最多 2 mm。估计采样间隔从 100 ms 增至 125 ms 时，补偿逐步衰减至零。临时预览优先，局部追踪不叠加预测。设为 0 可单独关闭预测。
+- 局部搜索半径维持 36 像素，模板从最近的 YOLO 正式采用帧起最多有效 400 ms。前 5 次中至少有一次局部三维位置通过验证并被接受，才有第 6–8 次搜索。局部测量不续期。两种选框方法都没有选中目标、没有平局且所有原始打火机框都在参考框中心 180 像素以外、与参考框无重叠时，也可以在原位置附近尝试一次局部双目补测。该路径不会重置 YOLO 失锁计时。
+- `[FollowPerf]` 中 `leadFrames` 是实际使用预测的显示帧数，`bonusSearch/bonusApplied` 为第 6–8 次搜索和成功采用次数，`distantSearch/distantApplied` 为远处干扰框场景的搜索和成功采用次数。这两类可能重合，且都已包含在 `localSearched/localApplied` 内。不能将预测显示帧计为三维位置更新。
+- [实验结果及测试说明](outputs/follow-112-20261216/README.md) 记录了左目图像回放、预测对照和 Unity 双目回归结果。实际三维采用率、延迟和误跟仍需头显验证。
+
+## 跟随与重复框恢复 1.10.11（2026-12-16）
+
+`PicoPositionFixBuild.Run` 生成 `Builds/Android/MagicMR-Follow-20261216.apk`，版本 `1.10.11-follow.20261216`，versionCode 34。沿用测试包 `com.yn.picmagicmr.stereo.test20261112` 和 1.10.10 的传输设置。头显 HUD 显示 1.10.11。检测器由 PC 服务加载。
+
+- 召唤后的 VisualAverage 使用 0.025–0.23 m/s 的速度区间，显示时间常数为 37–23 ms。保留测量时间常数 85–10 ms 和防抖门槛 2–0.5 mm。[联合回放](outputs/follow-111-20261216/README.md) 给出筛选依据。
+- 动态匹配因分数接近而放弃选框时，若原几何匹配选中的框和最近一次验证框有交集，且过滤后恰好有两个候选、彼此 IoU 至少 0.92，则复用该帧的左右眼测量。两点都须在历史允许的移动范围内，彼此距离最多 15 mm。满足条件才交给原定位流程更新一次。缺少双目证据或两点冲突时继续等待。召唤前、普通单框以及 HybridGrip 不使用此恢复逻辑。
+- 每个 `[FollowPerf]` 窗口按 `dupChecks` 查看重复框复核数，`dupNoDepth` 表示无法取得两份可用测量，`dupConflict` 表示点间距离或历史位移不符合要求，`dupConfirmed` 表示复核通过，`dupApplied` 表示跟随器最终接受。后者已计入 `overlapApplied` 和 `yoloApplied`，统计时避免重复相加。原来的 `overlapCompeting` 包含触发竞争判定后又恢复的情况。
+- 真机对照时分别测单个实物的慢移、变向、停住，以及两个实物靠近和交叉。比较相同召唤后时段的 `acceptedHz`、`maxGapMs`、`meanAcceptedAgeMs`、`p95Ms` 和误跟。两个框可能采到同一前景，单看 `dupApplied` 无法判定身份是否正确。
+
+## 60 FPS 传输测试 1.10.10（2026-12-14）
+
+`PicoPositionFixBuild.Run` 构建 `Builds/Android/MagicMR-Fps60-20261214.apk`，版本 `1.10.10-fps60.20261214`，versionCode 33。沿用 Magic MR Box Debug 包名 `com.yn.picmagicmr.stereo.test20261112`。构建不会安装应用。
+
+- 主场景及其生成器将发送目标设为 60 FPS。采集循环随 Unity 更新检查发送条件，取消高帧率模式下固定 25 ms 的取帧等待。仍按时间戳排除重复曝光，双目配对偏差上限保持 5 ms。分辨率 640×480、JPEG 90、双请求上限、300 ms 过期和 PC 检测参数均保持不变。
+- 启动时先查左右眼支持的帧率。双方均支持 60 Hz 才尝试开启 60 Hz。若缺少支持，或双目启动返回错误且双方支持 30 Hz，则使用 30 Hz。启动日志记录 `CAMERA_RATES`、发生回退时的 `CAMERA_FALLBACK` 和成功后的 `CAMERAS_OK`。HUD 的 `TX target` 和 `CAM cfg` 表示目标和所选相机档位。
+- 实机比较 1.10.9 与 1.10.10 时，保持场景、距离和动作一致。用 `[StereoRate]` 的 `pairHz` 查看实际取得的双目帧对频率，用 `[FollowPerf]` 的 `sentHz`、`replyHz`、`acceptedHz` 分别查看发送、回包和有效三维更新。若发送增加但跟随仍卡顿，检查 `maxGapMs`、`meanAcceptedAgeMs`、`emptyReplies` 和 `[StereoPipeline]` 的编码耗时、等待数、过期数。
+
+[电脑回放与打包证据](outputs/pico-yolo-fps60-20261214/README.md) 仅覆盖本机 TCP、JPEG 解码、YOLO、回包，以及编辑器检查。此版尚无头显实测数据。
+
+## 双帧异步跟随 1.10.9（2026-12-14）
+
+`PicoPositionFixBuild.Run` 生成 `Builds/Android/MagicMR-Pipeline-20261214.apk`。应用仍为 Magic MR Box Debug，包名 `com.yn.picmagicmr.stereo.test20261112`，版本 `1.10.9-pipeline.20261214`，versionCode 32。仅构建，不自动安装。
+
+- 主场景使用 640×480、30 Hz 双目相机与 JPEG 90，发送目标从 15 提高到 30 Hz。一个后台任务负责编码和写入。最多保留两份未完成的请求，按帧号取回拍摄姿态、相机参数和同一曝光的左右眼灰度图。超过 300 ms、尺寸错误、已取消和倒序回复都不能驱动锚点。重置、断连和暂停时清空请求。Pose 和 Repair 场景保留单请求的发送方式。
+- 当工作线程仍在计算时，电脑只保留下一张待处理的最新图，已经算完的结果正常返回。PC 的无预览 CUDA 服务默认在 640、FP32 时复用 CUDA Graph。比较时可用 `--no-cuda-graph`。保持现用 v6 权重和置信度设置。
+- 召唤后遇到回包等待，最近已验证的模板可在 50–140 ms 的拍摄间隔内尝试两次临时显示修正。需要纹理匹配、当前左右眼测距、至少 5 个内点、置信度不低于 0.04、位移不超过 4.5 厘米及随时间变化的位移上限。临时显示最长 50 ms，不写入正式三维滤波、身份或模板，不计入 acceptedHz。空回包仍沿用 1.10.8 的独立局部搜索预算。
+- HUD 每约 5 秒更新 TX/RX/3D 及平均已采用位置的图像年龄。3D 包含已采用的 YOLO 和局部测距，图像年龄从拍摄到采用为止。另查 `[StereoPipeline]` 中的 queued、sent、replies、peakPending、sendErrors、expired、rejected、meanJpegMs、meanWriteMs、previewSearches、previewMatches。异步计数可能跨窗口。保留 `[FollowPerf]` 的更新率、间隔和帧时间字段。
+
+本次电脑实测和逐帧记录见 [性能证据](outputs/pico-yolo-bench-20261214/README.md)。设备验收仍需在相同场景比较 1.10.8 与 1.10.9 的 acceptedHz、maxGapMs、meanAcceptedAgeMs、p99Ms，并观察急停、转向和遮挡后误跟。30 Hz 是发送目标。
+
+## 连续漏检和双目消歧 1.10.8（2026-12-14，历史版本）
+
+`PicoPositionFixBuild.Run` 构建 `BridgeStereoFusion`，测试应用仍为 `Magic MR Box Debug`（`com.yn.picmagicmr.stereo.test20261112`）。版本 `1.10.8-continue.20261214`，versionCode 31，输出 `Builds/Android/MagicMR-Continue-20261214.apk`。头显显示 `VISUAL FOLLOW / CONTINUE 1.10.8`。
+
+- 召唤后收到无打火机框的回包，从最近已应用的 YOLO 拍摄时间起，400 ms 内最多搜索 5 次。图像匹配、同帧双目测量、三维位移和移动确认仍须通过。局部测量不刷新模板、身份或期限，不确认跳变。没有回包时保持位置。
+- 动态得分不足时沿用旧版的重叠补救。动态得分接近时，只有两个候选、旧规则选中框有明确的重叠优势、双方同帧深度均有效，且旧框通过位移检查、另一框比位移上限还远 4 cm 以上，才尝试接续。位移上限为 `min(0.12, 0.015 + 1.2 × Δt)` 米，Δt 为距离上次双目验证的拍摄时间差（秒）。两个框都可能正确时等待下一次识别。
+- 继续用 v6、15 Hz 发送上限和 JPEG 90。三维预测关闭。标定、手势、运动确认和 HybridGrip 逻辑不变。重置时跳过运动学刚体的速度清零操作。
+
+沿用下方 1.10.7 的 `[FollowPerf]` 字段，每约 5 秒增加以下统计。
+
+| 字段 | 解释 |
+| --- | --- |
+| `maxGapMs` | 召唤后两次接受位置之间的最长间隔，含召唤至首次更新、窗口末尾尚未结束的停顿。跨窗口的停顿从最后一次更新续算 |
+| `extendedSearch` / `extendedApplied` | 超出旧版 220 ms 或 3 次限制后实际搜索和成功采用的次数，包含在 localSearched / localApplied 内 |
+| `skipInactive` / `skipNoAnchor` / `skipPair` | 视觉跟随尚未激活、缺少有效锚点、帧号或双目图像等条件不满足 |
+| `skipTemplate` / `skipTexture` / `skipSuperseded` | 无可用模板、纹理不足、模板与最近已验证 YOLO 时间不符 |
+| `skipOrder` / `skipExpired` / `skipLimit` | 重复或乱序、超过 400 ms、已尝试 5 次。每个空回包只记首个跳过原因，所有 skip 之和等于 emptyReplies 减 localSearched |
+| `localTravelRejected` / `localFollowRejected` | 已测出局部深度，分别因位移过大、跟随器拒绝更新而保持原位 |
+| `overlapNone` / `overlapCompeting` / `overlapAmbiguous` | 旧框无重叠、其他候选也有接近或更高重叠、超过两框且动态匹配有歧义 |
+| `overlapNoDepth` / `overlapConflict` | 两框无法取得有效的同帧双目证据、无法根据三维位移排除竞争框。这两项与前三项、overlapTried 之和等于 assocSkipped |
+| `tieResolved` / `tieApplied` | 双目排除竞争框后尝试和实际采用的次数，分别包含在 overlapTried / overlapApplied 内 |
+
+验收时保持 v6 和相同光照，分开测试单目标连续移动、短遮挡（约 0.25–0.4 秒）、完全遮挡超过 0.5 秒、同深度与不同深度的双目标交错。各重复三次，比较完整跟随窗口的 `acceptedHz`、`maxGapMs`、`p99Ms` 和 `meanAcceptedAgeMs`。同时观察紫红框和青色锚点有无误跟、漂移。新增计数只反映触发次数，不能单独证明定位准确度或实际提速。
+
+## 召唤后匹配与短时视觉追踪 1.10.7（2026-12-14，历史版本）
+
+`PicoPositionFixBuild.Run` 打包现有 `BridgeStereoFusion` 场景。应用 `Magic MR Box Debug` 的包名为 `com.yn.picmagicmr.stereo.test20261112`，版本 `1.10.7-recover.20261214`，versionCode 30，输出 `Builds/Android/MagicMR-Recover-20261214.apk`。头显显示 `VISUAL FOLLOW / RECOVER 1.10.7`。
+
+1. 有打火机框时优先使用 1.10.6 的动态匹配。若得分不足，且旧规则选中的框与最近经双目验证的目标重叠，则尝试旧规则接续。动态匹配存在歧义或存在其他接近的重叠候选时保持等待。接续需要通过当前双目测距、三维位移检查和原有移动确认。
+2. 当前回包没有打火机框时，使用最近一次召唤后已应用的 YOLO 测量作为模板，最多搜索 3 次，拍摄时间间隔不得超过 220 ms。取当前左眼图做局部归一化相关搜索，逐像素细化两个峰值，检查纹理分区，再用当前左右眼图及拍摄姿态重新定位。只有通过位移和深度检查的点能更新已有锚点。局部结果不能刷新模板、修改 YOLO 目标身份、确认跳变或延长搜索期限。没有回包、长时间遮挡或证据不足时不推算新位置。
+3. 绿框表示有深度的 YOLO 候选，黄框表示未测得深度，紫红框表示已采用的局部追踪位置，青色十字表示显示锚点。仍用原 v6、15 Hz 上限和 JPEG 90，三维预测关闭，保留图像边缘限制。未改变首次标定、手势和 HybridGrip。
+4. 在相同距离和照明下分别测连续快移、急停反向、短暂部分遮挡、完全遮挡半秒后恢复、多目标交错。各重复三次，记录可见时段和人为遮挡时段。比较 `acceptedHz`、`meanAcceptedAgeMs`、`p99Ms`，同时观察错误切换和完全遮挡后漂移。Profiler 的 `Lighter.LocalSearch` 仅统计局部图像搜索，测距仍计入 `Lighter.StereoDepth`。
+
+| 每约 5 秒的 FollowPerf 字段 | 计数含义 |
+| --- | --- |
+| `assocSkipped` | 动态规则拒绝但旧规则有候选，包含后续成功接续的情况 |
+| `overlapTried` / `overlapApplied` | 旧规则接续尝试 / 实际采用三维位置，后者已计入 yoloApplied |
+| `emptyReplies` / `localSearched` | 没有打火机框的回包 / 实际执行局部搜索 |
+| `localMatched` / `localDepth` / `localApplied` | 局部图像匹配成功 / 获得有效双目深度 / 最终被锚点接受 |
+| `edgeRejected` | 视觉跟随时因 YOLO 框接近画面边界而被拒的次数 |
+| `yoloApplied` / `localApplied` | 两者之和除以窗口秒数得到 acceptedHz。位置被接受不代表模型一定有位移 |
+
+`VisualCandidateChecks` 覆盖反向移动中的重叠接续和歧义拒绝。`FollowPerformanceChecks` 覆盖局部位移、过期、重复图案和空白遮挡。`VisualAverageChecks` 检查无框时的立体投影、右眼失效、深度跳变、锚点更新和恢复 YOLO。这些检查不提供头显的有效更新率或误跟率。
+
+## 召唤后目标匹配 1.10.6（2026-12-14，历史版本）
+
+`PicoPositionFixBuild.Run` 使用 `BridgeStereoFusion` 生成 `Builds/Android/MagicMR-Match-20261214.apk`。应用仍为 `Magic MR Box Debug`，包名 `com.yn.picmagicmr.stereo.test20261112`，版本 `1.10.6-match.20261214`，versionCode 29。头显显示 `VISUAL FOLLOW / MATCH 1.10.6`。
+
+- 对已召唤的 VisualAverage 目标，使用最近 0.5 s 内双目验证过的检测框，在锁定和短暂丢失时做关联。按连续两次曝光的中心位移估计图像速度，最多预测 120 ms、90 像素和一个框对角线长度。间隔 150–250 ms 时逐渐取消预测，急停或变向也可匹配原位置。预测只用于挑选当前检测框。
+- 匹配分数采用 0.3 × IoU + 0.7 × 中心相似度，最低分沿用场景的 0.3。距离按框尺寸和采样间隔归一化，单一候选的搜索范围扩大 15%。两候选同时过线且分差小于 0.05 时暂缓选取。召唤后未通过双目验证的候选不会更新匹配参考。初始选取、HybridGrip、YOLO 置信度、双目测量和三维移动确认规则沿用上版。
+- `[FollowPerf]` 仅在有近期参考和候选时做同帧对照。`assocExtra` 为旧规则未匹配而新规则选中次数，`assocExtraApplied` 为其中实际接受三维位置的次数，`assocSkipped` 为旧规则有匹配但新规则拒绝次数，`assocChanged` 为两者选中不同框的次数。对照使用同一条已运行的历史轨迹，不能替代两个版本的独立实机对照。
+- 实机对照时固定场景、距离和照明，各做三轮连续水平快移、急停反向、短遮挡后重新出现及多打火机干扰。记录可见阶段的 `acceptedHz`、`meanAcceptedAgeMs`、`assocExtraApplied` 和误切换次数。完全无框时不会补造位置。保留 15 Hz 发送上限、JPEG 90 和三维预测关闭的设置。
+
+## 平滑跟随测试版 1.10.5（2026-12-14，历史版本）
+
+`BridgeStereoFusion` 沿用 `VisualAverage` 枚举和现有场景绑定。右手点赞召唤，默认只跟随三维平移，保持登记尺寸和召唤朝向。HUD 版本标记为 `VISUAL FOLLOW / SMOOTH`。绿框表示该框有有效深度，黄框表示未获得深度，青色十字表示当前显示锚点。多目标时可以同时有多个绿框，只有选中的目标能驱动锚点。
+
+- `PicoStereoCapture` 按需求采集。左右眼各保留两次曝光，选最新且时间差不超过 5 ms 的一对。主场景的发送上限从 10 调到 15 Hz，保留 640×480、JPEG 90 和一次一个未完成请求。实际频率受采集、传输及推理耗时影响。
+- 同一请求和同一个框的测距结果在检测框及模型间共享，包括测距失败。采集、灰度、翻转和匹配复用缓冲区。可选的 F2G 线程和诊断写盘只在接受任务时复制数据。JPEG 编码仍会生成字节数组，网络写入仍为同步调用。
+- `TabletopVisualFollow` 按曝光间隔使用指数滤波。速度从 0.025 到 0.26 m/s 时，测量时间常数从 85 降到 10 ms，死区从 2 降到 0.5 mm。跟踪期间根据采样间隔和上一次速度容许 6–16 cm 的单次位移，超出范围时需要两次相符的测量。首次大跳变和长时间中断恢复需三次。恢复阈值为三倍估计周期，限制在 0.3–0.6 s，用于判别丢失，与单帧回包超时分开。
+- 保留双目有效性、边界、低分关联、序号与时间顺序检查。默认视觉跟随没有重新启用原先的 0.04 质量、5 点、登记尺寸比例或 0.3 秒帧龄门槛。传输超时仍由 `maxResultAgeSeconds` 控制。
+- 召唤前直接对齐隐藏锚点，召唤后由 `AnchorManager.LateUpdate` 以实际帧间隔向最近接受的位置收敛，显示时间常数 23–42 ms。随后 `LighterUnderAnchorBinder` 同步特效。丢失时不延伸轨迹。`predictionMs` 默认 0，试验时上限 35 ms、15 mm，急停和变向会撤销预测。
+
+### 验证与构建
+
+1. `FollowPerformanceChecks.Run` 使用固定视差、不同帧率和运动轨迹，覆盖双目配对、跨帧缓存隔离、异常值、遮挡和急停。该检查已接入 `StereoIntegrationChecks.Run`，后者还检查 JPEG 行方向、投影、召唤及显示锚点。
+2. Unity 批处理指定 `-buildTarget Android -executeMethod PicoPositionFixBuild.Run`。测试包输出为 `Builds/Android/MagicMR-Smooth-20261214.apk`，应用名 `Magic MR Box Debug`，包名 `com.yn.picmagicmr.stereo.test20261112`，版本 `1.10.5-smooth.20261214`，versionCode 28。该入口使用现有场景。构建依赖有效 Unity 许可证。
+3. 保持 PC 使用同一 v6 权重，启动 `tcp_server.py --headless`，反向转发 TCP 5005。对照旧包和新包，预热后各重复三轮。保持光照、距离、目标、刷新率和检测框显示一致，分别测试静止 10 s、慢移、快速往返、急停、短遮挡及长遮挡。记录实际帧时间和丢失后恢复时间，同时观察绿框、青色点和模型。再关闭检测框做一次对照。
+4. 用 `adb logcat -s Unity` 查看每约 5 s 的 `[FollowPerf]`。对比 `sentHz`、`replyHz`、`acceptedHz` 和 `confirming`，区分发送不足、返回不足和测量被拒。`depthCalls`、`cacheHits` 是该窗口内计算及复用次数。`meanAcceptedAgeMs` 和 `peakAcceptedAgeMs` 是采集到接受测量的时间，未计入后续显示。`[StereoRate]` 记录实际配对和淘汰的过时单眼数量。
+5. `updateHz`、`worstFrameMs`、`p95Ms`、`p99Ms` 取自 Unity 更新间隔。`low1Hz` 为 1000 除以最慢 1% 帧的平均毫秒数。用 Unity Profiler 对照 `Lighter.*` 采集、测距、编码、写入和显示标记，核对主线程、GC 和 GPU。用头显性能工具确认实际呈现和掉帧，使用同步高帧率录像比较实物到显示的延迟。优先检查有效更新率、帧时间尾部、静止抖动和急停过冲，再决定是否试用预测。
+
+### 离线结果的边界
+
+- 在 PC 独立 Mono 测试中，用模拟的 640×480 RGBA 双目原始缓冲区重复 36 次复制、整理行序与灰度转换。左右灰度图和左眼彩色图逐字节一致。预热后标准行宽每对托管分配从 5,529,696 降至 0 字节，每行多 32 字节时从 5,560,416 降至 0 字节。计量范围不含 SDK、JPEG 编码、网络和渲染。
+- 同一台 PC 上以固定视差预热后交替执行新旧匹配器各 120 次。该轮平均每次 9.32 / 7.07 ms，匹配函数托管分配 10128 / 0 字节。另对比了 100 组合成输入、274 对历史图像的中心区域及两档 JPEG 产生的 37 个可测候选框，新旧结果逐项一致。耗时受主机负载影响。
+- 4 s 合成轨迹，0.5 m/s 往返和急停，6.4 Hz 采样、72 Hz 渲染。旧版和新版分别接受 18/26 和 26/26 次测量，平均绝对位置误差 56.22 / 23.84 mm，最大显示单帧位移 240.23 / 36.06 mm。此回放未模拟真实网络延迟、遮挡和双目噪声。
+- 274 对历史图像用 OpenCV 分别按 JPEG 90 和 85 编码，经相同 v6 权重推理后各有 14 帧出框，其中至少一个框获得有效深度的分别有 12、10 帧。样本稀疏且无人工标注，因此保留 JPEG 90。以上数据不能用于估计识别准确率、真机帧率或端到端延迟。
+
+## 跟随连续性第一轮修改（2026-11-12，历史）
 
 按“测试”对话的第一轮方案保留现有三帧平均及丢失恢复规则，新增以下行为：
 
@@ -13,7 +134,7 @@
 
 同帧模型对照工具与实测步骤见 [FOLLOW_CONTINUITY.md](Tools/FOLLOW_CONTINUITY.md)。下文 1.10.0 是原三帧平均行为说明，其置信度门槛由本节更新。
 
-## 三帧视觉平均跟随 1.10.0（当前，以此节为准）
+## 三帧视觉平均跟随 1.10.0（历史）
 
 `BridgeStereoFusion` 默认使用 `StereoYoloLocator.followMode = VisualAverage`。初次稳定标定、右手点赞召唤、底部/高度配准和施法效果沿用原流程；召唤后用 YOLO 检测框及对应双目图像计算世界位置。只跟随三维平移，保留首次标定尺寸与召唤朝向。
 

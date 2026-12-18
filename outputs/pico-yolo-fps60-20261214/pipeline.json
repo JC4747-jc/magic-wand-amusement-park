@@ -1,0 +1,74 @@
+{
+  "note": "PC only. 60 Hz simulated exposures. 25 ms is injected after TCP. No USB or headset encoding.",
+  "server_sha256": "92aa40c5239825a034a87ebd2a88780727212192624bc1e3340bb6502b6288c0",
+  "cuda_graph": true,
+  "tests": {
+    "30Hz_window2_added0ms": {
+      "input_ticks": 600,
+      "sent": 300,
+      "replies": 300,
+      "peak_outstanding": 1,
+      "replies_per_source_second": 30.0,
+      "elapsed_s": 10.000385299994377,
+      "replies_per_second": 29.998844144551978,
+      "tcp": {
+        "mean_ms": 7.6754469997589085,
+        "median_ms": 7.742249999864725,
+        "p95_ms": 9.315639999476845,
+        "fps_equivalent": 130.28557164571794
+      },
+      "cuda_graph_replays": 300
+    },
+    "60Hz_window2_added0ms": {
+      "input_ticks": 600,
+      "sent": 600,
+      "replies": 600,
+      "peak_outstanding": 2,
+      "replies_per_source_second": 60.0,
+      "elapsed_s": 10.0075616000031,
+      "replies_per_second": 59.95466468073643,
+      "tcp": {
+        "mean_ms": 7.4116536665314925,
+        "median_ms": 7.306599996809382,
+        "p95_ms": 8.849999997255509,
+        "fps_equivalent": 134.92265626437188
+      },
+      "cuda_graph_replays": 600
+    },
+    "30Hz_window2_added25ms": {
+      "input_ticks": 600,
+      "sent": 299,
+      "replies": 299,
+      "peak_outstanding": 2,
+      "replies_per_source_second": 29.9,
+      "elapsed_s": 10.037001299999247,
+      "replies_per_second": 29.789773963666065,
+      "tcp": {
+        "mean_ms": 7.964090969890276,
+        "median_ms": 7.872599999245722,
+        "p95_ms": 9.322750000137603,
+        "fps_equivalent": 125.5636084244499
+      },
+      "cuda_graph_replays": 299
+    },
+    "60Hz_window2_added25ms": {
+      "input_ticks": 600,
+      "sent": 438,
+      "replies": 438,
+      "peak_outstanding": 2,
+      "replies_per_source_second": 43.8,
+      "elapsed_s": 10.028999699999986,
+      "replies_per_second": 43.67334859926266,
+      "tcp": {
+        "mean_ms": 7.977629908561609,
+        "median_ms": 7.863299997552531,
+        "p95_ms": 9.432840003137244,
+        "fps_equivalent": 125.35051280415978
+      },
+      "cuda_graph_replays": 438
+    }
+  },
+  "first_capture": "00001_1_1797258197637.jpg",
+  "last_capture": "00600_600_1797258217898.jpg",
+  "jpeg_sequence_sha256": "3ed1b2d25921114bdcf7fea5f6c22ae55b30f6eb8de698f64483d35ab0deb9b9"
+}

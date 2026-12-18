@@ -7,6 +7,7 @@ namespace Perception
     public sealed class LighterDetectionOverlay : MonoBehaviour
     {
         readonly List<LineRenderer> boxes = new List<LineRenderer>();
+        readonly Vector3[] corners = new Vector3[4], cross = new Vector3[5];
         LineRenderer marker;
         Material material;
         float expires;
@@ -51,7 +52,7 @@ namespace Perception
             return head.position + head.rotation * StereoFusionGeometry.OpticalToHead(optical, camera);
         }
 
-        public void Box(Rect rect, float depth, bool measured, Vector4 k, Pose camera, Pose head)
+        public void Box(Rect rect, float depth, bool measured, Vector4 k, Pose camera, Pose head, bool local = false)
         {
             if (!enabled) return;
             if (count == boxes.Count)
@@ -61,14 +62,14 @@ namespace Perception
                 boxes.Add(created);
             }
             var line = boxes[count++];
-            line.startColor = line.endColor = measured ? Color.green : Color.yellow;
+            line.startColor = line.endColor = local ? Color.magenta : measured ? Color.green : Color.yellow;
             line.enabled = true;
             line.positionCount = 4; line.loop = true;
-            line.SetPositions(new[] {
-                Project(new Vector2(rect.xMin,rect.yMin),depth,k,camera,head),
-                Project(new Vector2(rect.xMax,rect.yMin),depth,k,camera,head),
-                Project(new Vector2(rect.xMax,rect.yMax),depth,k,camera,head),
-                Project(new Vector2(rect.xMin,rect.yMax),depth,k,camera,head) });
+            corners[0] = Project(rect.min, depth, k, camera, head);
+            corners[1] = Project(new Vector2(rect.xMax,rect.yMin), depth, k, camera, head);
+            corners[2] = Project(rect.max, depth, k, camera, head);
+            corners[3] = Project(new Vector2(rect.xMin,rect.yMax), depth, k, camera, head);
+            line.SetPositions(corners);
         }
 
         public void Placement(Vector3 point, bool visible)
@@ -76,16 +77,25 @@ namespace Perception
             if (!enabled) return;
             if (marker == null && visible) marker = MakeLine("Applied lighter position", Color.cyan);
             if (marker == null) return;
-            marker.enabled = visible;
+            bool wasVisible = marker.enabled;
+            if (wasVisible != visible) marker.enabled = visible;
+            if (!visible || (wasVisible && marker.positionCount == 5 && cross[2] == point)) return;
             marker.positionCount = 5;
-            marker.SetPositions(new[] { point-Vector3.right*.012f, point+Vector3.right*.012f,
-                point, point-Vector3.up*.012f, point+Vector3.up*.012f });
+            cross[0] = point-Vector3.right*.012f;
+            cross[1] = point+Vector3.right*.012f;
+            cross[2] = point;
+            cross[3] = point-Vector3.up*.012f;
+            cross[4] = point+Vector3.up*.012f;
+            marker.SetPositions(cross);
         }
 
         void Update()
         {
-            if (Time.realtimeSinceStartup > expires)
+            if (count > 0 && Time.realtimeSinceStartup > expires)
+            {
                 foreach (var box in boxes) box.enabled = false;
+                count = 0;
+            }
         }
         void OnDisable()
         {

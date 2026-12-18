@@ -115,6 +115,9 @@ class LatestFrameBuffer:
       if self._generation == last_generation:
         return None, last_generation
       assert self._frame is not None
+      # The worker now owns this image. Only overwrite a waiting image, never
+      # count a frame already being processed as dropped.
+      self._has_unconsumed = False
       return self._frame, self._generation
 
   def generation(self) -> int:
@@ -365,6 +368,21 @@ def warmup_model(model: YOLO, config: InferenceConfig, resolved_device: str) -> 
     print(f"[Python] Predictor device: {model.predictor.device}")
 
 
+def enable_cuda_graph(model, resolved_device):
+  """Capture only the warmed predictor. Do not change detection settings."""
+  if resolved_device == "cpu":
+    return False
+  try:
+    from cuda_graph import GraphInference
+    graph = GraphInference(model.predictor, np.zeros((480, 640, 3), dtype=np.uint8))
+  except Exception as exc:
+    print(f"[Python] CUDA graph unavailable, using eager inference: {exc}")
+    return False
+  model.predictor.inference = graph
+  print(f"[Python] CUDA graph enabled: {tuple(graph.input.shape)} {graph.input.dtype}")
+  return True
+
+
 def read_exact(conn: socket.socket, n: int) -> bytes:
   buf = bytearray()
   while len(buf) < n:
@@ -546,14 +564,10 @@ def inference_loop(
       record_yolo_speed(perf, results[0], total_inference_ms)
       perf.record_inference_done()
 
-      if buffer.generation() != generation:
-        perf.record_stale_skip()
-        # Only this completed inference has been consumed. The newer buffered
-        # frame still needs inference, even if no third frame ever arrives.
-        last_generation = generation
-        perf.maybe_flush()
-        continue
-
+      # Unity retains the matching stereo pair for two outstanding requests.
+      # Suppressing every completed prediction when a newer image arrived
+      # during inference can starve a camera running faster than the worker.
+      # Return this result, then pick up the latest waiting frame only.
       result = results[0]
       detections = detections_from_result(result)
 
@@ -649,6 +663,12 @@ def parse_args() -> argparse.Namespace:
     help="Inference device: auto (CUDA if available else CPU), cpu, cuda, or GPU index (default: auto)",
   )
   parser.add_argument(
+    "--cuda-graph",
+    action=argparse.BooleanOptionalAction,
+    default=None,
+    help="CUDA graph replay (automatic for headless FP32 640 on CUDA, --no-cuda-graph for eager)",
+  )
+  parser.add_argument(
     "--half",
     action="store_true",
     help="Use FP16 on CUDA (ignored on CPU; default FP32)",
@@ -694,6 +714,8 @@ def main() -> None:
 
   model, resolved_device = load_model(config)
   warmup_model(model, config, resolved_device)
+  if args.cuda_graph or (args.cuda_graph is None and headless and config.imgsz == 640 and not config.half):
+    enable_cuda_graph(model, resolved_device)
   POSE_AVAILABILITY.expected_detector = model.magicmr_detector_identity
   POSE_AVAILABILITY.start()
 

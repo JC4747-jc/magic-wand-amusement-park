@@ -13,6 +13,34 @@ import tcp_server
 
 
 class DetectorConfigTests(unittest.TestCase):
+    def test_cuda_graph_cli_and_cpu_bypass(self):
+        for flags, expected in [([], None), (["--cuda-graph"], True), (["--no-cuda-graph"], False)]:
+            with patch.object(sys, "argv", ["tcp_server.py", *flags]):
+                self.assertIs(tcp_server.parse_args().cuda_graph, expected)
+        self.assertFalse(tcp_server.enable_cuda_graph(None, "cpu"))
+
+    def test_graph_capture_failure_keeps_eager_inference(self):
+        eager = Mock()
+        model = SimpleNamespace(predictor=SimpleNamespace(inference=eager))
+        with patch("cuda_graph.GraphInference", side_effect=RuntimeError("test unavailable")):
+            self.assertFalse(tcp_server.enable_cuda_graph(model, "0"))
+        self.assertIs(model.predictor.inference, eager)
+
+    def test_graph_shape_fallback_and_failed_replay(self):
+        from cuda_graph import GraphInference
+        graph = GraphInference.__new__(GraphInference)
+        graph.input = Mock(shape=(1, 3, 480, 640), device="cuda:0", dtype="float32")
+        graph.eager = Mock(return_value="original")
+        graph.graph = Mock()
+        graph.graph.replay.side_effect = RuntimeError("test failure")
+        graph.disabled = False
+        self.assertEqual(graph(SimpleNamespace(shape=(1, 3, 640, 640))), "original")
+        graph.graph.replay.assert_not_called()
+        self.assertEqual(graph(graph.input), "original")
+        self.assertTrue(graph.disabled)
+        self.assertEqual(graph(graph.input), "original")
+        graph.graph.replay.assert_called_once()
+
     def test_position_candidates_keep_shared_model_and_pose_defaults(self):
         with patch.object(sys, 'argv', ['tcp_server.py']):
             position = tcp_server.parse_args()

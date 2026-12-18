@@ -1,0 +1,52 @@
+test_candidate_settings_reach_warmup_and_live_predict_with_overrides (test_detector_config.DetectorConfigTests.test_candidate_settings_reach_warmup_and_live_predict_with_overrides) ... ok
+[Python] Warming up YOLO predictor...
+[Python] Warming up YOLO predictor...
+[Detector] weights=D:\WpSystem\S-1-5-21-3077497838-2318261425-2645322518-1001\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{573df704-1992-4450-9491-f16b437dfb0c}\Temp\tmp0maqz7nm\model.pt sha256=21986c89468bd99e50d1967b18999c6d5659d63603da0dbaba69d4bcea449e65 conf=0.399 imgsz=640 iou=0.7 names={0: 'Lighter'}
+[Detector] weights=D:\WpSystem\S-1-5-21-3077497838-2318261425-2645322518-1001\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{573df704-1992-4450-9491-f16b437dfb0c}\Temp\tmp0maqz7nm\model.pt sha256=892291ec7fc448a752f4f4d044aae3419b0b4ac4f5afd241e37d94dcd6f050dd conf=0.399 imgsz=640 iou=0.7 names={0: 'Lighter'}
+test_class_and_content_identity_validation (test_detector_config.DetectorConfigTests.test_class_and_content_identity_validation) ... ok
+test_cuda_graph_cli_and_cpu_bypass (test_detector_config.DetectorConfigTests.test_cuda_graph_cli_and_cpu_bypass) ... ok
+test_graph_capture_failure_keeps_eager_inference (test_detector_config.DetectorConfigTests.test_graph_capture_failure_keeps_eager_inference) ... ok
+test_graph_shape_fallback_and_failed_replay (test_detector_config.DetectorConfigTests.test_graph_shape_fallback_and_failed_replay) ... ok
+test_missing_weights_fail_without_loading_fallback (test_detector_config.DetectorConfigTests.test_missing_weights_fail_without_loading_fallback) ... ok
+test_position_candidates_keep_shared_model_and_pose_defaults (test_detector_config.DetectorConfigTests.test_position_candidates_keep_shared_model_and_pose_defaults) ... ok
+[Python] CUDA graph unavailable, using eager inference: test unavailable
+[Python] CUDA graph replay failed, falling back to eager inference: test failure
+[PoseAvailability] DETECTOR_MISMATCH: match YOLO weights/conf/imgsz/iou and restart services
+[PoseAvailability] DETECTOR_MISMATCH: match YOLO weights/conf/imgsz/iou and restart services
+[PoseAvailability] DETECTOR_MISMATCH: match YOLO weights/conf/imgsz/iou and restart services
+test_detector_mismatch_blocks_real_pose_but_keeps_record_mode (test_pose_availability.AvailabilityTests.test_detector_mismatch_blocks_real_pose_but_keeps_record_mode) ... ok
+test_poll_recovers_then_withdraws_after_service_stops (test_pose_availability.AvailabilityTests.test_poll_recovers_then_withdraws_after_service_stops) ... ok
+test_snapshot_has_no_io_and_expires (test_pose_availability.AvailabilityTests.test_snapshot_has_no_io_and_expires) ... ok
+test_bottom_up_model_inputs_and_native_rotation (test_pose_bridge.PoseBridgeTests.test_bottom_up_model_inputs_and_native_rotation) ... ok
+test_compressed_frame_preserves_native_pixels (test_pose_bridge.PoseBridgeTests.test_compressed_frame_preserves_native_pixels) ... ok
+test_compressed_size_limit (test_pose_bridge.PoseBridgeTests.test_compressed_size_limit) ... ok
+test_mask_depth_gate (test_pose_bridge.PoseBridgeTests.test_mask_depth_gate) ... ok
+test_metric_depth_and_rgb_alignment (test_pose_bridge.PoseBridgeTests.test_metric_depth_and_rgb_alignment) ... ok
+test_native_detector_box_maps_to_upright_sam_and_back (test_pose_bridge.PoseBridgeTests.test_native_detector_box_maps_to_upright_sam_and_back) ... ok
+test_native_frame_transport_and_identity (test_pose_bridge.PoseBridgeTests.test_native_frame_transport_and_identity) ... ok
+test_oversized_json (test_pose_bridge.PoseBridgeTests.test_oversized_json) ... ok
+test_partial_client_does_not_block_second_health_client (test_pose_bridge.PoseBridgeTests.test_partial_client_does_not_block_second_health_client) ... ok
+test_record_only_never_emits_pose (test_pose_bridge.PoseBridgeTests.test_record_only_never_emits_pose) ... ok
+test_record_server_roundtrip_and_reconnect (test_pose_bridge.PoseBridgeTests.test_record_server_roundtrip_and_reconnect) ... ok
+test_rectified_rotation_returned_to_native_camera (test_pose_bridge.PoseBridgeTests.test_rectified_rotation_returned_to_native_camera) ... ok
+test_reject_improper_rotation (test_pose_bridge.PoseBridgeTests.test_reject_improper_rotation) ... ok
+test_reject_invalid_headers (test_pose_bridge.PoseBridgeTests.test_reject_invalid_headers) ... ok
+test_reject_reversed_stereo (test_pose_bridge.PoseBridgeTests.test_reject_reversed_stereo) ... ok
+test_truncated_payload (test_pose_bridge.PoseBridgeTests.test_truncated_payload) ... ok
+test_failed_stage_preserves_exception_and_records_time (test_pose_diagnostics.PoseDiagnosticsTests.test_failed_stage_preserves_exception_and_records_time) ... ok
+test_legacy_and_new_replies_remain_reportable (test_pose_diagnostics.PoseDiagnosticsTests.test_legacy_and_new_replies_remain_reportable) ... ok
+test_process_failure_retains_stage_without_producing_rotation (test_pose_diagnostics.PoseDiagnosticsTests.test_process_failure_retains_stage_without_producing_rotation) ... ok
+test_busy_worker_returns_completed_then_latest_waiting_frame (test_tcp_reconnect.ReconnectTests.test_busy_worker_returns_completed_then_latest_waiting_frame) ... ok
+test_consecutive_sessions_have_fresh_buffers (test_tcp_reconnect.ReconnectTests.test_consecutive_sessions_have_fresh_buffers) ... ok
+test_multiple_candidates_preserve_low_score_and_pixel_coordinates_on_wire (test_tcp_reconnect.ReconnectTests.test_multiple_candidates_preserve_low_score_and_pixel_coordinates_on_wire) ... ok
+test_worker_failure_unblocks_receiver (test_tcp_reconnect.ReconnectTests.test_worker_failure_unblocks_receiver) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 4.784s
+
+OK
+[Python] Client disconnected: client closed while reading
+[Python] Client disconnected: client closed while reading
+[Python] Client disconnected: client closed while reading
+[Python] Send failed / client disconnected: test worker failure
+[Python] Client disconnected: client closed while reading

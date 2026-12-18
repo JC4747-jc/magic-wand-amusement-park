@@ -1,0 +1,84 @@
+{
+  "note": "PC only. 30 Hz simulated exposures. 25 ms is injected after TCP, not measured USB.",
+  "server_sha256": "f29742b76033881ca8c85a8a171ed1d640986e2a3a6109414d8fbfca8b5a2f9c",
+  "tests": {
+    "15Hz_window1_added0ms": {
+      "input_ticks": 120,
+      "replies": 60,
+      "peak_outstanding": 1,
+      "replies_per_source_second": 15.0,
+      "elapsed_s": 3.9909182999981567,
+      "tcp": {
+        "mean_ms": 22.744051666692638,
+        "median_ms": 22.50839999760501,
+        "p95_ms": 31.09672499958833,
+        "fps_equivalent": 43.9675399376815
+      }
+    },
+    "30Hz_window1_added0ms": {
+      "input_ticks": 120,
+      "replies": 105,
+      "peak_outstanding": 1,
+      "replies_per_source_second": 26.25,
+      "elapsed_s": 3.9811779000010574,
+      "tcp": {
+        "mean_ms": 24.84971904770992,
+        "median_ms": 26.666500001738314,
+        "p95_ms": 33.55892000399763,
+        "fps_equivalent": 40.24190366418477
+      }
+    },
+    "30Hz_window2_added0ms": {
+      "input_ticks": 120,
+      "replies": 120,
+      "peak_outstanding": 1,
+      "replies_per_source_second": 30.0,
+      "elapsed_s": 4.004885700000159,
+      "tcp": {
+        "mean_ms": 17.276349166483367,
+        "median_ms": 16.817449999507517,
+        "p95_ms": 26.80801499809604,
+        "fps_equivalent": 57.88259952166455
+      }
+    },
+    "15Hz_window1_added25ms": {
+      "input_ticks": 120,
+      "replies": 59,
+      "peak_outstanding": 1,
+      "replies_per_source_second": 14.75,
+      "elapsed_s": 3.999199199999566,
+      "tcp": {
+        "mean_ms": 21.23117966143813,
+        "median_ms": 20.430800002941396,
+        "p95_ms": 27.3442299949238,
+        "fps_equivalent": 47.100538733431044
+      }
+    },
+    "30Hz_window1_added25ms": {
+      "input_ticks": 120,
+      "replies": 61,
+      "peak_outstanding": 1,
+      "replies_per_source_second": 15.25,
+      "elapsed_s": 4.0579625999962445,
+      "tcp": {
+        "mean_ms": 24.90630327854172,
+        "median_ms": 25.6124000006821,
+        "p95_ms": 32.17140000197105,
+        "fps_equivalent": 40.150478728875036
+      }
+    },
+    "30Hz_window2_added25ms": {
+      "input_ticks": 120,
+      "replies": 120,
+      "peak_outstanding": 2,
+      "replies_per_source_second": 30.0,
+      "elapsed_s": 4.047071799999685,
+      "tcp": {
+        "mean_ms": 20.69086666651856,
+        "median_ms": 19.811300000583287,
+        "p95_ms": 30.457704997388646,
+        "fps_equivalent": 48.33050331420746
+      }
+    }
+  }
+}

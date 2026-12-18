@@ -82,6 +82,72 @@ public static class VisualCandidateChecks
             Require(manager.State == TargetLockState.TARGET_LOCKED && manager.LostElapsed == 0 &&
                 manager.LockedDetection.centerX == 328, "Verified weak continuation did not recover lost track");
 
+            // A 60 px step of a 40 px wide box has zero IoU. The old policy
+            // remains in force until summon, even for a high-confidence candidate.
+            PrepareContinuation(manager.LockedDetection);
+            Send(Box(.9f, 388));
+            Require(manager.State == TargetLockState.TARGET_LOST, "Pre-summon matching changed");
+            Set(locator, "summoned", true);
+            float t = Time.realtimeSinceStartup - 1.1f;
+            Set(locator, "verifiedCaptureAt", t);
+            Set(locator, "verifiedBoxVelocity", Vector2.zero);
+            void Next(float delta, params ObjectDetectionEvent[] boxes)
+            {
+                t += delta;
+                Set(locator, "capturedAt", t);
+                Set(locator, "pendingId", frame + 1);
+                Send(boxes);
+            }
+            void CheckLock(float x, string message)
+                => Require(manager.State == TargetLockState.TARGET_LOCKED &&
+                    manager.LockedDetection.centerX == x, message);
+
+            Next(.08f, Box(.9f, 388));
+            CheckLock(388, "Non-overlapping single target did not recover");
+            Next(.08f, Box(.99f, 388), Box(.65f, 448));
+            CheckLock(448, "Stationary distractor beat the moving target");
+            Next(.08f, Box(.85f, 448));
+            CheckLock(448, "Sudden stop lost the target");
+            Next(.08f, Box(.91f, 388));
+            CheckLock(388, "Reversal lost the target");
+            Next(.08f);
+            Require(manager.State == TargetLockState.TARGET_LOST, "Empty frame synthesized a target");
+            Next(.08f, Box(.8f, 268), Box(.99f, 570));
+            CheckLock(268, "Short occlusion lost a moving target");
+            Next(.08f, Box(.99f, 570));
+            Require(manager.State == TargetLockState.TARGET_LOST && manager.LockedDetection.centerX == 268,
+                "A distant single box hijacked the lock");
+            stereoPassed = false;
+            Next(.08f, Box(.92f, 188));
+            Require(emitted.centerX == 188 && manager.State == TargetLockState.TARGET_LOST &&
+                manager.LockedDetection.centerX == 268, "A stereo failure changed the visual reference");
+            stereoPassed = true;
+            Next(.12f, Box(.99f, 228), Box(.8f, 308));
+            Require(manager.State == TargetLockState.TARGET_LOST,
+                "Ambiguous candidates should not be decided by list order");
+            Next(.08f, Box(.95f, 328));
+            CheckLock(328, "Fresh unambiguous box did not recover");
+            // The tall box still overlaps the verified target after a sharp
+            // reversal. Dynamic center distance alone rejects it.
+            ObjectDetectionEvent Tall(float y) => new ObjectDetectionEvent("Lighter", .9f,
+                328, y, 1, 308, y - 80, 348, y + 80);
+            Next(.08f, Tall(240));
+            Set(locator, "verifiedBoxVelocity", new Vector2(0, -900));
+            Next(.08f, Tall(365));
+            Require(manager.State == TargetLockState.TARGET_LOCKED && manager.LockedDetection.centerY == 365 &&
+                (int)typeof(StereoYoloLocator).GetField("overlapTried", Private).GetValue(locator) == 1,
+                "Overlapping target lost on reversal");
+            Next(.08f, Tall(240), Tall(242));
+            Require(manager.State == TargetLockState.TARGET_LOST && manager.LockedDetection.centerY == 365,
+                "Competing overlaps bypassed ambiguity protection");
+            Next(.08f, Tall(240));
+            Require(manager.State == TargetLockState.TARGET_LOCKED && manager.LockedDetection.centerY == 240,
+                "Overlap recovery failed after an ambiguous frame");
+            Next(.55f, Box(.9f, 388));
+            Require(manager.State == TargetLockState.TARGET_LOST, "Expired velocity revived a distant box");
+            Set(locator, "summoned", false);
+            Debug.Log("VISUAL_MOTION_ASSOCIATION_CHECKS_PASS");
+
             PrepareContinuation(manager.LockedDetection);
             Send(Box(.35f, 328, 120));
             Require(manager.State == TargetLockState.TARGET_LOST, "Wrong-size weak candidate continued target");

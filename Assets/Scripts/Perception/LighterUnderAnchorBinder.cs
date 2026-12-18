@@ -7,6 +7,7 @@ namespace Perception
     /// Does not move the anchor, does not touch MagicMR gesture code, does not
     /// change AnchorManager / DetectionManager / TCP.
     /// </summary>
+    [DefaultExecutionOrder(50)]
     public class LighterUnderAnchorBinder : MonoBehaviour
     {
         [SerializeField]
@@ -73,7 +74,7 @@ namespace Perception
             if (!m_Bound || m_Lighter.parent != evt.anchor)
                 BindToAnchor(evt.anchor);
 
-            var stereo = FindFirstObjectByType<StereoYoloLocator>();
+            var stereo = m_Stereo;
             if (stereo != null && stereo.TargetLocated && m_RegisteredRevision != stereo.RegistrationRevision)
             {
                 m_RealityEditor?.RegisterVisualBounds(stereo.RegisteredBottom, stereo.RegisteredHeight);

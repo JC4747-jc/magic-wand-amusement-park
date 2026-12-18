@@ -680,7 +680,9 @@ MonoBehaviour:
   trackedCamera: {fileID: 820000112}
   lighter: {fileID: 710000006}
   debugText: {fileID: 17169856}
-  maxResultAgeSeconds: 1.5
+  predictionMs: 20
+  maxResultAgeSeconds: 0.3
+  pipelineStereo: 1
   recordStereoDiagnostics: 0
   followMode: 0
 --- !u!4 &544026147
@@ -1800,7 +1802,7 @@ MonoBehaviour:
   m_TcpClient: {fileID: 881570801}
   m_JpegQuality: 90
   m_MaxLongEdge: 640
-  m_MaxSendFps: 10
+  m_MaxSendFps: 60
   m_FlipVerticallyBeforeEncode: 1
   m_LogEveryFrame: 0
 --- !u!114 &840000006

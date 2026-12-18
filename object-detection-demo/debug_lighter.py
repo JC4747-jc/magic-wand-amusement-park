@@ -9,9 +9,9 @@ from pathlib import Path
 import cv2
 import numpy as np
 import tcp_server as bridge
+from detector_config import WEIGHTS_PATH as DEFAULT, model_label
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT = ROOT / 'Find lighter/runs/detect/lighter-yolo26n-assgn2-v6-50e/weights/best.pt'
 
 
 def main():
@@ -48,7 +48,7 @@ def main():
     def work():
         try:
             bridge.WEIGHTS_PATH = args.weights.resolve()
-            bridge.ACTIVE_MODEL_LABEL = args.weights.parent.parent.name
+            bridge.ACTIVE_MODEL_LABEL = model_label(args.weights)
             model, device = bridge.load_model(config)
             bridge.warmup_model(model, config, device)
             while not stop.is_set():
@@ -122,7 +122,7 @@ def main():
                 message += f' | STALE: last frame {age:.1f}s ago'
             picture = cv2.copyMakeBorder(picture,0,65,0,0,cv2.BORDER_CONSTANT)
             cv2.putText(picture,message[:110],(10,picture.shape[0]-40),cv2.FONT_HERSHEY_SIMPLEX,.45,(0,220,255),1)
-            cv2.putText(picture,args.weights.parent.parent.name,(10,picture.shape[0]-15),cv2.FONT_HERSHEY_SIMPLEX,.45,(255,255,255),1)
+            cv2.putText(picture,bridge.ACTIVE_MODEL_LABEL,(10,picture.shape[0]-15),cv2.FONT_HERSHEY_SIMPLEX,.45,(255,255,255),1)
             cv2.imshow(title,picture)
             key = cv2.waitKey(30)&255
             if key in (ord('q'),27) or cv2.getWindowProperty(title,cv2.WND_PROP_VISIBLE)<1:
