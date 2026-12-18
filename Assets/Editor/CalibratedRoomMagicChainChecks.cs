@@ -722,6 +722,69 @@ public static partial class CalibratedRoomMagicChainChecks
         }
     }
 
+    static void FinishPlantPass()
+    {
+        plantUi.Command("Plant effects");
+        Require(!target.PointFlowerMode && !pointFlower.Active && controller.selected==target,
+            "Original menu did not restore default Plant on the same instance.");
+        transitions.Add($"{recognized} {(Live?"live":"recorded")} real PICF replies maintained the selected instance.");
+        withholdingReplies=true;
+    }
+
+    static int shapeStage;
+    static readonly string[] shapeNames={"flower","sphere","cube","ring"};
+    static ParticleSystem.Particle[] beforeBurst;
+
+    // Extend the gesture pass with timed production controller commands on the same tracked pot.
+    static void CheckOtherShapes(float now)
+    {
+        int shape=(2+(shapeStage-1)/3)%4;
+        string label=shapeNames[shape];
+        var cloud=target.visual.Find("Owned finite point flower").GetComponent<ParticleSystem>();
+        var sample=new ParticleSystem.Particle[PointFlowerMorph.PointBudget];
+        Require(cloud.GetParticles(sample)==sample.Length && pointFlower.OwnedMaterialCount==1 &&
+            pointFlower.Alive && pointFlower.Palette==1,"Point ownership, breathing or palette changed.");
+        switch((shapeStage-1)%3)
+        {
+            case 0:
+                Require(controller.Dispatch(ParkAction.Wind,anchor,true),"Shape switch rejected: "+target.Feedback);
+                readyAt=now+.96f;
+                break;
+            case 1:
+                Require(pointFlower.Shape==shape && pointFlower.Transition==1,"Shape transition unfinished: "+label);
+                beforeBurst=sample;
+                CapturePlantMain(label+"-rest.png");
+                Require(controller.Dispatch(ParkAction.Reward,anchor,true),"Burst rejected: "+target.Feedback);
+                readyAt=now+.48f;
+                break;
+            case 2:
+                Require(pointFlower.BurstRemaining>0 && pointFlower.BurstRemaining<.65f,"Missed burst peak.");
+                int moved=sample.Where((p,i)=>(p.position-beforeBurst[i].position).magnitude>.04f).Count();
+                Require(moved>sample.Length/2,"Too few displaced particles.");
+                CapturePlantMain(label+"-burst.png");
+                Require(controller.Dispatch(ParkAction.Undo,anchor,true),"Mid-burst undo rejected: "+target.Feedback);
+                transitions.Add($"{label}: {moved} points moved over 4 cm in local coordinates. Mid-burst Undo accepted.");
+                readyAt=now+.96f;
+                break;
+        }
+        shapeStage++;
+    }
+
+    static void VerifyShapeUndo()
+    {
+        int shape=(1+(shapeStage-1)/3)%4;
+        var cloud=target.visual.Find("Owned finite point flower").GetComponent<ParticleSystem>();
+        var sample=new ParticleSystem.Particle[PointFlowerMorph.PointBudget];
+        Require(cloud.GetParticles(sample)==sample.Length && pointFlower.Shape==shape && pointFlower.Transition==1 &&
+            pointFlower.BurstRemaining==0 && pointFlower.Alive && pointFlower.Palette==1,"Undo state mismatch.");
+        for(int i=0;i<sample.Length;i++)
+            Require((sample[i].position-beforeBurst[i].position).sqrMagnitude<1e-8f &&
+                sample[i].startColor.Equals(beforeBurst[i].startColor) && sample[i].startSize==beforeBurst[i].startSize,
+                "Particle position, color or size drift after undo.");
+        CapturePlantMain(shapeNames[shape]+"-undo.png");
+        transitions.Add(shapeNames[shape]+": all 2048 positions, colors and sizes restored.");
+    }
+
     static void CheckXrCamera()
     {
         var scene = SceneManager.GetActiveScene();
@@ -1065,7 +1128,7 @@ public static partial class CalibratedRoomMagicChainChecks
                 else if (target.PlantVoiceMouth<.04f && stagedPhotoCaptures.ContainsKey("voice-open.png"))
                     CapturePlantMain("voice-closed.png");
             }
-            Require(errors == 0 && now-started < 30f, "Room chain reported runtime errors or timed out.");
+            Require(errors == 0 && now-started < (shapeStage>0?40f:30f), "Room chain reported runtime errors or timed out.");
             PumpRecognition(now);
             if (recoveryReplyCount >= 0) { CheckRoomRecovery(now); return; }
             if (!selectedByPinch)
@@ -1131,6 +1194,13 @@ public static partial class CalibratedRoomMagicChainChecks
                 CheckRoomVariants(now);
                 return;
             }
+            if(shapeStage>0)
+            {
+                if(shapeStage%3==1) VerifyShapeUndo();
+                if(shapeStage<=9){CheckOtherShapes(now);return;}
+                FinishPlantPass();
+                return;
+            }
             if (Plant && Live && FromBridge) CapturePlantMain();
             if (pointFlower) CheckPointFlower();
             else if (Plant) CheckPlantBeforeNextSpell();
@@ -1145,11 +1215,8 @@ public static partial class CalibratedRoomMagicChainChecks
                 }
                 transitions.Add("Point flower retained 2048 points and one material; A/B/C/D completed on the selected instance.");
                 Capture();
-                plantUi.Command("Plant effects");
-                Require(!target.PointFlowerMode && !pointFlower.Active && controller.selected==target,
-                    "Original menu did not restore default Plant on the same instance.");
-                transitions.Add($"{recognized} {(Live?"live":"recorded")} real PICF replies maintained the selected instance.");
-                withholdingReplies = true;
+                if(Live && FromBridge){shapeStage=1;CheckOtherShapes(now);}
+                else FinishPlantPass();
                 return;
             }
             Capture();

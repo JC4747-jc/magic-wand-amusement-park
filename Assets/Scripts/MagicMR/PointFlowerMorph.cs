@@ -26,7 +26,7 @@ namespace MagicMR
         Transform root;ParticleSystem cloud;Material material;
         ParticleSystem.Particle[] particles;Vector3[] current,starts;Vector3[][] targets;Color[] flowerColors;
         struct State {public int shape,palette;public bool alive;public float burst;}
-        float phase,burst;readonly State[] history=new State[12];int historyCount;
+        float phase,burst,tilt;readonly State[] history=new State[12];int historyCount;
         Vector3 fingertip, brushWorld;
         float handRemaining, brushWeight;
         static float Sample(uint value){value^=value>>16;value*=0x7feb352d;value^=value>>15;value*=0x846ca68b;value^=value>>16;return (value&0x00ffffff)/16777216f;}
@@ -67,7 +67,7 @@ namespace MagicMR
         }
         void Remember(){if(historyCount==history.Length){Array.Copy(history,1,history,0,history.Length-1);historyCount--;}history[historyCount++]=new State{shape=Shape,palette=Palette,alive=Alive,burst=burst};}
         public void SetActive(bool value){Active=value;if(root)root.gameObject.SetActive(value);ResetCloud();}
-        public void ResetCloud(){Shape=Palette=0;Alive=false;Transition=1;phase=burst=0;historyCount=0;handRemaining=brushWeight=0;if(root){root.localRotation=Quaternion.identity;root.localScale=Vector3.one;}if(current!=null){Array.Copy(targets[0],current,PointBudget);Draw();}}
+        public void ResetCloud(){Shape=Palette=0;Alive=false;Transition=1;phase=burst=tilt=0;historyCount=0;handRemaining=brushWeight=0;if(root){root.localRotation=Quaternion.identity;root.localScale=Vector3.one;}if(current!=null){Array.Copy(targets[0],current,PointBudget);Draw();}}
         public void ObserveHand(Vector3 indexTip)
         {
             if(!Active||!root||!TabletopHandSample.Finite(indexTip)||
@@ -136,7 +136,9 @@ namespace MagicMR
             handRemaining=Mathf.Max(0,handRemaining-dt);
             brushWeight=Mathf.MoveTowards(brushWeight,handRemaining>0?1:0,dt*6);
             if(handRemaining>0)brushWorld=Vector3.Lerp(brushWorld,fingertip,1-Mathf.Exp(-24*dt));
-            root.localRotation=Alive?Quaternion.Euler(0,phase*20,0):Quaternion.identity;
+            // Show the ring opening and the cube's top face at eye level.
+            tilt=Mathf.MoveTowards(tilt,Shape==3?52f:Shape==2?18f:0f,dt*80f);
+            root.localRotation=Quaternion.AngleAxis(tilt,Vector3.right)*Quaternion.AngleAxis(Alive?phase*20:0,Vector3.up);
             root.localScale=Vector3.one*(Alive?1+.035f*Mathf.Sin(phase*2.4f):1);Draw();
         }
         void Update(){Step(Time.unscaledDeltaTime);}
