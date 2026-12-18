@@ -11,6 +11,7 @@ def main():
     for arg in ('run-id','experiment','nonce','admission'):
         parser.add_argument('--'+arg,required=True)
     parser.add_argument('--epochs',type=int,required=True)
+    parser.add_argument('--limit-audit',action='store_true')
     args = parser.parse_args()
     if not __debug__: raise RuntimeError('Assertions required')
     receipt = load_admission(args.admission,args.run_id,args.nonce,os.getpid(),digest(__file__))
@@ -74,8 +75,20 @@ def main():
         index=json.loads(coverage.read_bytes())
         report.update(inputs=sources,coverage=digest(coverage),gpu=torch.cuda.get_device_name(),
                     torch=torch.__version__,config=vars(cfg),scenes={})
+        if args.limit_audit:
+            prior=ROOT/'Reports/six-win-compare-trainaudit-20261218-2/comparison.json'
+            report['baseline']=digest(prior)
+            assert report['baseline']=='a3d48c470a3d123db39201d7d2fe0f16118705cd37ea4011bd56c729276a994e'
+            old=json.loads(prior.read_bytes())
+            assert all(old[k]==report[k] for k in ('inputs','coverage','config','torch','gpu','policy'))
         for run_id,expected in weights.items():
             scene=run_id.split('-')[0]
+            if args.limit_audit:
+                if scene not in ('plant','room'):continue
+                previous=old['scenes'][scene]
+                assert profiles[scene]==previous['profile'] and profiles[scene]['max_det']==8
+                assert previous['weight']==expected
+                profiles[scene]=dict(profiles[scene],max_det=16)
             model=base/run_id/'best.pt'
             fit=model.with_name('report.json')
             trained=json.loads(fit.read_bytes())
