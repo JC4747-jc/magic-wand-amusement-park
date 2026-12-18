@@ -29,7 +29,7 @@ def aliases(parts):
                 if norm(who):out.add('name:'+norm(who))
     return out
 
-def audit():
+def audit(reserved=None):
     pins={}
     def read(p,pin=None):
         p=Path(p)
@@ -98,6 +98,8 @@ def audit():
             if side=='test' and viewed.intersection(hashes):
                 exposed[key]=sorted(viewed.intersection(hashes))
     require(len(exposed)==len(viewed)==26 and len(records)==869,'inventory')
+    if reserved is not None:
+        reserved.update(groups)
     pairs=defaultdict(list)
     for token,keys in groups.items():
         for i,x in enumerate(sorted(keys)):
