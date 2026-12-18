@@ -5,8 +5,10 @@ param([Parameter(Mandatory=$true)][ValidatePattern('^six-win-compare-[a-z0-9-]{4
       [switch]$TrainAudit,
       [switch]$LimitAudit,
       [switch]$DenseAudit,
+      [switch]$PlantTargets,
       [switch]$CheckOnly)
 $ErrorActionPreference='Stop'
+if($PlantTargets -and !$DenseAudit){throw 'PlantTargets requires DenseAudit'}
 if($LimitAudit -and !$TrainAudit){throw 'LimitAudit requires TrainAudit'}
 if($DenseAudit -and (!$TrainAudit -or $LimitAudit)){throw 'DenseAudit requires TrainAudit alone'}
 if(($PetPair -and $BugAudit) -or ($TrainAudit -and ($PetPair -or $BugAudit))){throw 'Choose one comparison worker'}
@@ -46,6 +48,7 @@ try {
     $taskArgs=@('-B',$taskRelative,'--run-id',$RunId,'--epochs',$taskEpochs,'--admission',('"'+$taskAdmission+'"'),'--nonce',$taskNonce,'--experiment',$Experiment)
     if($LimitAudit){$taskArgs+='--limit-audit'}
     if($DenseAudit){$taskArgs+='--dense-audit'}
+    if($PlantTargets){$taskArgs+='--plant-targets'}
     $taskP=Start-Process -FilePath $taskPython -ArgumentList $taskArgs -WorkingDirectory $taskRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $taskReport 'stdout.txt') -RedirectStandardError (Join-Path $taskReport 'stderr.txt')
     $taskJob=[MagicMRBuildJob]::Attach($taskP)
     if(!$taskJob.Contains($taskP)){throw 'Worker Job membership not established; do not issue admission'}

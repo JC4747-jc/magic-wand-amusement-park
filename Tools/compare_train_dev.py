@@ -13,7 +13,9 @@ def main():
     parser.add_argument('--epochs',type=int,required=True)
     parser.add_argument('--limit-audit',action='store_true')
     parser.add_argument('--dense-audit',action='store_true')
+    parser.add_argument('--plant-targets',action='store_true')
     args = parser.parse_args()
+    if args.plant_targets and not args.dense_audit:parser.error('Plant targets require dense audit')
     if not __debug__: raise RuntimeError('Assertions required')
     receipt = load_admission(args.admission,args.run_id,args.nonce,os.getpid(),digest(__file__))
     assert args.experiment==receipt['experiment']=='six-compare' and args.epochs==receipt['requested_epochs']==0
@@ -84,7 +86,7 @@ def main():
             assert all(old[k]==report[k] for k in ('inputs','coverage','config','torch','gpu','policy'))
         for run_id,expected in weights.items():
             scene=run_id.split('-')[0]
-            if args.dense_audit and scene!='room':continue
+            if args.dense_audit and scene!=('plant' if args.plant_targets else 'room'):continue
             if args.limit_audit:
                 if scene not in ('plant','room'):continue
                 previous=old['scenes'][scene]
@@ -100,12 +102,13 @@ def main():
             dev=run/(scene+'.json')
             if args.dense_audit:
                 assert not args.limit_audit and profiles[scene]['max_det']==8
-                manifest=ROOT/'Reports/room-dense-20261218/labels.json'
+                manifest=ROOT/f'Reports/{scene}-dense-20261218/labels.json'
                 report['labels']=digest(manifest)
-                assert report['labels']=='08d14999ad45c2a90b49e38a30be80dd8734e36ced37a5c58541570ff9da747f'
+                assert report['labels']=={'room':'08d14999ad45c2a90b49e38a30be80dd8734e36ced37a5c58541570ff9da747f',
+                    'plant':'03096b819237da583733aea5ece81e9969b0d46af502652bc63e6295dd8232a1'}[scene]
                 batch=json.loads(manifest.read_bytes())
                 assert batch['names']==names and batch['coverage']==digest(coverage)
-                report['scope']='HELD_DIAGNOSTIC_ONLY'
+                report['scope']=batch['status']
                 for limit in (8,16):
                     profile=dict(profiles[scene],max_det=limit,weights=str(model),validation='DEV_ONLY')
                     dev.write_text(json.dumps({scene:profile}))
@@ -117,14 +120,16 @@ def main():
                         raw=(ROOT/r['path']).read_bytes()
                         assert hashlib.sha256(raw).hexdigest()==r['sha256']
                         im=cv2.imdecode(np.frombuffer(raw,np.uint8),cv2.IMREAD_COLOR|cv2.IMREAD_IGNORE_ORIENTATION)
-                        gt=[[names[0 if j else 3],box] for j,box in enumerate(r['boxes_xyxy'])]
+                        gt=[[names[0 if j or args.plant_targets else 3],box] for j,box in enumerate(r['boxes_xyxy'])]
                         response,_=router.infer(SimpleNamespace(image=im,scene=scene,frame_id=i+1))
                         assert response['status']=='OK' and response['weights_sha256']==expected
                         ds=response['detections']
                         pred=[[p['class'],p['confidence'],p['bbox']] for p in ds]
                         filtered=[[p['class'],p['confidence'],p['bbox']] for p in suppress_overlaps(ds,set(names))]
-                        rows.append(dict(id=r['id'],image=r['sha256'],gt=gt,pred=pred,filtered=filtered,
-                            counts=score(names,gt,pred),post=score(names,gt,filtered)))
+                        row=dict(id=r['id'],image=r['sha256'],gt=gt,pred=pred,filtered=filtered)
+                        if not args.plant_targets:
+                            row.update(counts=score(names,gt,pred),post=score(names,gt,filtered))
+                        rows.append(row)
                     del router
                     gc.collect()
                     torch.cuda.empty_cache()
