@@ -12,7 +12,7 @@ from score_six_boxes import iou
 run='six-win-compare-seats17-20261219-1'
 out=Path('Reports')/run
 zooms={}
-def build(run=run,pin='569999ad6f08c38523c5bd02e61253cf9ec6ed120fc908a402daa7ab1a25ea8d',native=False,wood=False,table=False):
+def build(run=run,pin='569999ad6f08c38523c5bd02e61253cf9ec6ed120fc908a402daa7ab1a25ea8d',native=False,wood=False,table=False,edge=False):
     out=Path('Reports')/run
     f=out/'comparison.json'
     raw=pinned(f if f.exists() else root/'artifacts'/run/'report.json',pin)
@@ -25,7 +25,10 @@ def build(run=run,pin='569999ad6f08c38523c5bd02e61253cf9ec6ed120fc908a402daa7ab1
     service=Path('object-detection-demo')
     for name,h in doc['inputs'].items():
         pinned((Path('Tools') if name=='score_six_boxes.py' else service)/name,h)
-    if table:
+    if edge:
+        require(not (native or wood or table) and doc['archive']=='f6945b7c12db9d6dffc3337a4da115b0d2f8b65e0f157e5468ed1d68cee99152','archive')
+        archive=Path('Reports/edge-chair-20261219/supplement63.zip')
+    elif table:
         require(not native and not wood and doc['archive']=='fa754ecd1343b44c70ce3d7d905390a1bc1e1bb9610099d17a158f6c3139f650','archive')
         archive=Path('Reports/table-pair-20261219/supplement52.zip')
     elif wood:
@@ -36,6 +39,9 @@ def build(run=run,pin='569999ad6f08c38523c5bd02e61253cf9ec6ed120fc908a402daa7ab1
         archive=Path('Reports/lounge-20261219/seats17.zip')
     with ZipFile(BytesIO(pinned(archive,doc['archive']))) as z:
         rows=json.loads(z.read('index.json'))['records']
+    if edge:
+        rows=[r for r in rows if r['local'].startswith('edge-chair-20261219/')]
+        require(len(rows)==11 and sum(len(r['gt']) for r in rows)==13,'edge')
     if table:
         rows=[r for r in rows if r['local'].startswith('table-pair-20261219/')]
         require(len(rows)==9 and sum(not r['gt'] for r in rows)==2,'table')
@@ -86,7 +92,7 @@ def build(run=run,pin='569999ad6f08c38523c5bd02e61253cf9ec6ed120fc908a402daa7ab1
             issues.append(dict(tag=tag,key=key,hits=hits,unmatched=false,missed=list(remaining)))
         require(all(sum(v[k] for v in model['totals'].values())==total[k] for k in total),tag)
         counts[tag]=dict(total)
-        for group in (('table',) if table else ('wood',) if wood else ('78836084','office','lounge')):
+        for group in (('edge',) if edge else ('table',) if table else ('wood',) if wood else ('78836084','office','lounge')):
             keys=[k for k,r in items.items() if (k if k=='78836084' else r['local'].split('-')[0])==group]
             print(idx,group,len(keys),[sum(v[m] for k in keys for v in model['frames'][k]['counts'].values()) for m in ('tp','fp','fn')])
     require(len(counts)==4 and 0<len(issues)<=68,'coverage')

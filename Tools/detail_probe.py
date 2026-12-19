@@ -15,6 +15,7 @@ def main():
     parser.add_argument('--seats17',action='store_true')
     parser.add_argument('--wood8',action='store_true')
     parser.add_argument('--table9',action='store_true')
+    parser.add_argument('--edge11',action='store_true')
     parser.add_argument('--seats960',action='store_true')
     parser.add_argument('--native-seats',action='store_true')
     args = parser.parse_args()
@@ -60,7 +61,12 @@ def main():
         sys.path.insert(0,str(service))
         import tcp_server as server
         cv2.setNumThreads(1)
-        if args.table9:
+        if args.edge11:
+            assert not (args.table9 or args.wood8 or args.seats17 or args.seats960 or args.native_seats)
+            archive=ROOT/'Reports/edge-chair-20261219/supplement63.zip'
+            assert digest(archive)=='f6945b7c12db9d6dffc3337a4da115b0d2f8b65e0f157e5468ed1d68cee99152'
+            sizes={'room':11}
+        elif args.table9:
             assert not (args.wood8 or args.seats17 or args.seats960 or args.native_seats)
             archive=ROOT/'Reports/table-pair-20261219/supplement52.zip'
             assert digest(archive)=='fa754ecd1343b44c70ce3d7d905390a1bc1e1bb9610099d17a158f6c3139f650'
@@ -82,6 +88,10 @@ def main():
         from hashlib import sha256
         with ZipFile(archive) as z:
             doc=json.loads(z.read('index.json'))
+            if args.edge11:
+                assert len(doc['records'])==63
+                doc['records']=[r for r in doc['records'] if r['local'].startswith('edge-chair-20261219/')]
+                assert all(r['profile']=='room' and r['gt'] for r in doc['records'])
             if args.table9:
                 assert len(doc['records'])==52
                 doc['records']=[r for r in doc['records'] if r['local'].startswith('table-pair-20261219/')]
@@ -152,7 +162,7 @@ def main():
             router=server.SceneRouter(None,run/'inactive.pt',config,server.run_yolo_predict,
                                       server.detections_from_result,cfg,cfg.device)
             frames={}
-            if args.seats17 or args.wood8 or args.table9:assert settings['max_det']==8
+            if args.seats17 or args.wood8 or args.table9 or args.edge11:assert settings['max_det']==8
             total={n:dict(tp=0,fp=0,fn=0) for n in names}
             for r in doc['records']:
                 if r['profile']!=profile:continue

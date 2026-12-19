@@ -11,11 +11,14 @@ out=Path('Reports')/run
 def main():
     build(run,pin,table=True)
     pool(pins|{run:pin},out,'Reports/table-pair-20261219/supplement52.zip',[8,17,8,9],77,3)
+    summarize(pins|{run:pin},out,'Reports/table-pair-20261219/supplement52.zip',49)
+
+def summarize(sources,out,archive,chair_count):
     tables={}
     chairs={}
-    with ZipFile('Reports/table-pair-20261219/supplement52.zip') as z:
+    with ZipFile(archive) as z:
         sizes={r['image']:r['size'] for r in json.loads(z.read('index.json'))['records']}
-    for d,h in (pins|{run:pin}).items():
+    for d,h in sources.items():
         job=json.loads(pinned(Path('Reports')/d/'comparison.json',h))
         for tag,model in job['models'].items():
             if model['profile']!='room':continue
@@ -45,10 +48,11 @@ def main():
         print(tag,[(k,[n for n,c,b in r['predictions']]) for k,r in rows.items() if r['positive'] or r['control']])
     save(out/'tables.json',canonical(tables))
     for tag,items in chairs.items():
-        require(len(items)==49,tag)
+        require(len(items)==chair_count,tag)
         print(tag,Counter((r['small'],r['edge'],r['miss']) for r in items if not r['dense']),
               'dense',sum(r['miss'] for r in items if r['dense']))
     save(out/'chairs.json',canonical(chairs))
+    return chairs
 
 if __name__=='__main__':main()
 

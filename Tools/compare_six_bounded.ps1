@@ -12,10 +12,12 @@ param([Parameter(Mandatory=$true)][ValidatePattern('^six-win-compare-[a-z0-9-]{4
       [switch]$Seats17,
       [switch]$Wood8,
       [switch]$Table9,
+      [switch]$Edge11,
       [switch]$Seats960,
       [switch]$NativeSeats,
       [switch]$CheckOnly)
 $ErrorActionPreference='Stop'
+if($Edge11 -and ($Table9 -or $Wood8 -or $Detail18 -or $Seats17 -or $RoomScale -or $PetPair -or $BugAudit -or $TrainAudit)){throw 'Choose one comparison worker'}
 if($Table9 -and ($Wood8 -or $Detail18 -or $Seats17 -or $RoomScale -or $PetPair -or $BugAudit -or $TrainAudit)){throw 'Choose one comparison worker'}
 if($Seats960 -and !$Seats17){throw 'Seats960 requires Seats17'}
 if($Wood8 -and ($Detail18 -or $Seats17 -or $RoomScale -or $PetPair -or $BugAudit -or $TrainAudit)){throw 'Choose one comparison worker'}
@@ -53,7 +55,7 @@ $taskLockFolder=Join-Path $taskRoot '.codex-tmp/yolo-training'
 $taskLock=[IO.File]::Open((Join-Path $taskLockFolder 'statue-training.lock'),[IO.FileMode]::OpenOrCreate,[IO.FileAccess]::ReadWrite,[IO.FileShare]::None)
 . (Join-Path $taskRoot 'Tools/build_process_job.ps1')
 $taskRelative=if($RoomScale){'Tools/room_scale_dev.py'}elseif($PetPair){'Tools/compare_pet_dev.py'}elseif($BugAudit){'Tools/compare_bug_dev.py'}elseif($TrainAudit){'Tools/compare_train_dev.py'}else{'Tools/compare_six_dev.py'}
-if($Detail18 -or $Seats17 -or $Wood8 -or $Table9){$taskRelative='Tools/detail_probe.py'}
+if($Detail18 -or $Seats17 -or $Wood8 -or $Table9 -or $Edge11){$taskRelative='Tools/detail_probe.py'}
 $taskRunner=Join-Path $taskRoot $taskRelative
 $taskRunnerHash=(Get-FileHash -LiteralPath $taskRunner).Hash.ToLowerInvariant()
 $taskAdmission=Join-Path $taskReport 'admission.json'
@@ -66,6 +68,7 @@ try {
     if($Seats17){$taskArgs+='--seats17'}
     if($Wood8){$taskArgs+='--wood8'}
     if($Table9){$taskArgs+='--table9'}
+    if($Edge11){$taskArgs+='--edge11'}
     if($Seats960){$taskArgs+='--seats960'}
     if($NativeSeats){$taskArgs+='--native-seats'}
     if($DenseAudit){$taskArgs+='--dense-audit'}
