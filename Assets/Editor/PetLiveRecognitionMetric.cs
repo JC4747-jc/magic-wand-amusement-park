@@ -294,6 +294,18 @@ public static partial class PetLiveRecognitionChecks
             .Count(r => r.name == "Manga silhouette" && r.enabled) : 0;
         CaptureMetric(label);
         CapturePetView(label);
+        if(completed==3){
+            var pool=metricActor.visual.GetComponentsInChildren<MeshFilter>(true)
+                .Where(m=>m.name.StartsWith("Pooled feedback ")).ToArray();
+            var hearts=pool.Where(m=>m.gameObject.activeInHierarchy && m.transform.localScale.x>.04f).ToArray();
+            Require(pool.Length==32 && hearts.Length==8 && pool.Count(m=>m.gameObject.activeInHierarchy)==24,
+                "Pet reward pool or primary heart count changed.");
+            float height=hearts.Max(m=>m.transform.localPosition.y)-hearts.Min(m=>m.transform.localPosition.y);
+            float facing=hearts.Min(m=>Vector3.Dot(m.transform.forward,
+                (m.transform.position-Camera.main.transform.position).normalized));
+            Require(height>.075f && facing>.9f,"Reward hearts flattened or edge-on.");
+            trace.Add(FormattableString.Invariant($"Reward: 8 hearts, 16 echoes; vertical spread={height:F4}, minimum facing={facing:F4}."));
+        }
         Require(metricActor.PetComic && outline && enabledShells > 0,
             $"A did not enable the manga outline: comic={metricActor.PetComic}, active={metricActor.visual.gameObject.activeInHierarchy}, tracked={metricActor.tracked}, shells={enabledShells}/{(outline ? outline.ShellCount : 0)}, revision={metricActor.Revision}, feedback={metricActor.Feedback}.");
         Require(bubble == (completed == 1), $"Dream was {(bubble ? "visible" : "hidden")} after {label}.");

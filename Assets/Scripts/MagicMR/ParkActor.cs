@@ -172,6 +172,7 @@ namespace MagicMR
         Vector3 dance;
         Color targetColor = new Color(.2f,.65f,.35f), currentColor;
         int particleCount;
+        Quaternion rewardPlane=Quaternion.identity;
         float particleStart;
         ParkAction particleKind;
         bool built;
@@ -486,6 +487,12 @@ namespace MagicMR
             // The continuous D rain owns the shared pool; C may still turn on its lamp.
             if(scenario==ParkScenario.Room&&kind==ParkAction.Wind&&state.rewarded)return;
             particleKind=kind; particleCount=Mathf.Min(count,pool.Count); particleStart=Time.unscaledTime;
+            if(scenario==ParkScenario.Pet && kind==ParkAction.Reward){
+                // Freeze the spread direction at the cast so a head turn won't drag the hearts.
+                var forward=Vector3.ProjectOnPlane(bubble.forward,Vector3.up);
+                rewardPlane=Quaternion.Inverse(visual.rotation)*(forward.sqrMagnitude>.0001f ?
+                    Quaternion.LookRotation(forward,Vector3.up) : visual.rotation);
+            }
             if(scenario==ParkScenario.Room && kind==ParkAction.Wind)particleCount=Mathf.Min(particleCount,6);
             if(scenario==ParkScenario.Tree && kind!=ParkAction.Wind)particleCount=Mathf.Min(particleCount,6);
             if(scenario==ParkScenario.Statue && kind==ParkAction.Awaken)particleCount=Mathf.Min(particleCount,6);
@@ -498,7 +505,11 @@ namespace MagicMR
                 if(scenario==ParkScenario.Tree && kind!=ParkAction.Wind){shape=ParkFeedbackShape.Mote;color=new Color(.70f,.59f,.40f);}
                 if(scenario==ParkScenario.Statue && kind==ParkAction.Awaken){shape=ParkFeedbackShape.Mote;color=new Color(.62f,.53f,.37f);}
                 if(scenario==ParkScenario.Bugs && kind==ParkAction.Reward)shape=ParkFeedbackShape.Coin;
-                if(scenario==ParkScenario.Pet && (kind==ParkAction.Feed || kind==ParkAction.Reward)) { shape=ParkFeedbackShape.Heart;color=new Color(1,.2f,.45f); }
+                if(scenario==ParkScenario.Pet && (kind==ParkAction.Feed || kind==ParkAction.Reward)) {
+                    shape=ParkFeedbackShape.Heart;
+                    color=kind==ParkAction.Feed || i%3==0 ? new Color(1,.2f,.45f) :
+                        i%3==1 ? new Color(1,.49f,.62f) : new Color(1,.75f,.58f);
+                }
                 if(scenario==ParkScenario.Room && kind==ParkAction.Reward) {
                     shape=ParkFeedbackShape.Candy;
                     color=i%3==0?new Color(1,.56f,.72f):i%3==1?new Color(.45f,.94f,1):new Color(1,.81f,.42f);
@@ -715,6 +726,10 @@ namespace MagicMR
                 bool candyRain=scenario==ParkScenario.Room && state.rewarded && particleKind==ParkAction.Reward && confirmedPlane && environmentAnchor;
                 float particleAge=age;
                 bool on=i<particleCount && (candyRain || age<(seasonGust?2.4f:1.6f)); var p=pool[i]; p.gameObject.SetActive(on); if(!on)continue;
+                if(scenario==ParkScenario.Pet && particleKind==ParkAction.Reward){
+                    PosePetHeart(p,i,age);
+                    continue;
+                }
                 if(scenario==ParkScenario.Bugs && (particleKind==ParkAction.Wind || particleKind==ParkAction.Reward)){
                     PoseBugFeedback(p,i,age,particleKind==ParkAction.Reward);
                     continue;
@@ -735,6 +750,25 @@ namespace MagicMR
             }
             ApplyVisibility();
             if(label) { label.text=scenario+" / "+(virtualTarget?"VIRTUAL TEST":"STEREO TRANSLATION")+"\n"+(StatueNarrativeVisible?"Story scroll open; swipe to replay":Feedback)+"\n"+(scenario==ParkScenario.Plant?"Moisture: DEMO 55% | no sensor":scenario==ParkScenario.Pet?"Affection (virtual): "+state.affection+" | head "+(reliableHeadPose?"tracked":"approximate"):"Local effects")+"\nOrientation: "+(orientationConfirmed?"manually confirmed":"UNCONFIRMED")+" | "+(sizeConfirmed?"MANUAL nominal height/bottom":"virtual size; bottom uncalibrated"); if(Camera.main)label.transform.rotation=Quaternion.LookRotation(label.transform.position-Camera.main.transform.position); }
+        }
+
+        // Eight staggered hearts, each followed by two smaller echoes. Reuse the
+        // dream's viewing plane; neither tracking nor the fitted pet turns with it.
+        void PosePetHeart(Transform p,int i,float age)
+        {
+            int lane=i/3, echo=i%3, rank=lane/2;
+            float side=(lane&1)==0 ? -1f : 1f;
+            float delay=.055f*((lane*5)%8)+.075f*echo;
+            float t=Mathf.Clamp01((age-delay)/(1.6f-delay));
+            float spread=1f-(1f-t)*(1f-t)*(1f-t);
+            float x=side*(.014f+(.035f+.088f*rank)*spread+.004f*Mathf.Sin(t*7+lane));
+            float y=.225f+(.391f-.066f*rank)*t+.015f*Mathf.Sin(lane*2f)*spread-.024f*echo;
+            float z=.014f*Mathf.Sin(lane*2.4f)*spread;
+            p.localPosition=rewardPlane*new Vector3(x,y,z);
+            p.rotation=bubble.rotation*Quaternion.AngleAxis(side*(12f+9f*Mathf.Sin(t*5+lane)),Vector3.forward);
+            float size=echo==0 ? .057f-.004f*rank : echo==1 ? .018f : .010f;
+            float pulse=Mathf.SmoothStep(0,1,t/.17f)*Mathf.SmoothStep(0,1,(1-t)/.24f);
+            p.localScale=Vector3.one*(size*pulse);
         }
 
         void PoseBugFeedback(Transform p,int i,float age,bool reward)
