@@ -136,6 +136,42 @@ class Checks(unittest.TestCase):
         self.assertEqual(hits,{('copy-bug','identical_bytes'),('mirror-bug','near_mirror')})
         self.assertFalse(any(doc[k] for k in ('training_approved','device_verified','split_assigned','test_pixels_used')))
 
+    @unittest.skipUnless(os.environ.get('PICF_DEV786'),'combined profile paths required')
+    def test_combined(self):
+        from six786 import build,out
+        from picf_inventory import cache
+        from hashlib import sha256
+        root=Path(os.environ['PICF_DEV786'])
+        doc,lists=build(root)
+        m=json.loads((out/'manifest.json').read_bytes())
+        self.assertEqual({k:m[k] for k in doc},doc)
+        folder=root/m['folder']
+        self.assertEqual(len(m['hashes']),18)
+        for n,h in m['hashes'].items():
+            data=(folder/n).read_bytes()
+            self.assertEqual(sha256(data).hexdigest(),h)
+            if n.endswith('.txt'):
+                self.assertEqual(data.decode().splitlines(),lists[n])
+            else:
+                self.assertEqual(Path(json.loads(data)['path']),(folder/n).parent)
+        with self.assertRaisesRegex(ValueError,'choose one'):
+            run([],dev786=root,dev828=root)
+        a=self.fixture('active-copy','site-a',(cache/'statue-garden-20261219/35617038.jpg').read_bytes())
+        b=self.fixture('removed-copy','site-b',(root/m['excluded']['path']).read_bytes())
+        c=self.fixture('held-copy','site-c',(cache/'statue-garden-20261219/8346330.jpg').read_bytes())
+        buf=io.BytesIO()
+        with Image.open(cache/'tree-meadow-20261219/149404698.jpg') as im:
+            ImageOps.mirror(im).save(buf,'JPEG',quality=90)
+        d=self.fixture('tree-flip','site-d',buf.getvalue())
+        report=run([a,b,c,d],dev786=root)
+        hits={(p['a'].split('/')[0],p['b'],p['kind']) for p in report['review_pairs'] if 'unassigned' in p['pair']}
+        self.assertIn(('active-copy','statue/commons-35617038','identical_bytes'),hits)
+        self.assertIn(('removed-copy',m['excluded']['key'],'identical_bytes'),hits)
+        self.assertIn(('held-copy','held/commons-8346330','identical_bytes'),hits)
+        self.assertIn(('tree-flip','tree/commons-149404698','near_mirror'),hits)
+        self.assertEqual(report['images'],874)
+        self.assertFalse(report['training_approved'] or report['device_verified'])
+
     def test_tamper(self):
         for case in ['jpeg','receipt','txt','manifest','extra']:
             item=self.fixture('take-'+case,'room-test',pattern())

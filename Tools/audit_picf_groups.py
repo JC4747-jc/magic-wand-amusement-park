@@ -95,14 +95,17 @@ def development_725(root, inputs, links, record=None):
             name=profile+'/images/'+t['group']+'.jpg'
             yield item('indoor-extra-61b8e9fa31b6',extra['files'],name,profile+'/'+t['group'],t['group'],'train')
 
-def run(packages,dev=None,dev725=None,dev794=None,dev828=None):
-    check(sum(x is not None for x in (dev,dev725,dev794,dev828))<=1,'choose one development set')
+def run(packages,dev=None,dev725=None,dev794=None,dev828=None,dev786=None):
+    check(sum(x is not None for x in (dev,dev725,dev794,dev828,dev786))<=1,'choose one development set')
     groups=defaultdict(list)
     fingerprints=[]
     inputs={}
     links={}
     counts=Counter()
     extra={}
+    if dev786:
+        from six786 import screen
+        extra['coverage']=screen(dev786,inputs,links,fingerprints,fingerprint)
     if dev794 or dev828:
         from picf_inventory import inventory
         extra['coverage']=inventory(dev794 or dev828,inputs,links,fingerprints,development_725,fingerprint)
@@ -168,10 +171,11 @@ if __name__=='__main__':
     source.add_argument('--dev725',type=Path,help='parent directory of both development dataset trees')
     source.add_argument('--dev794',type=Path,help='parent of four dataset trees, plus local supplemental cache')
     source.add_argument('--dev828',type=Path,help='as dev794, including 34 unassigned insect frames')
+    source.add_argument('--dev786',type=Path,help='786 active development rows plus diagnostic and quarantined images')
     p.add_argument('--out',type=Path,required=True)
     args=p.parse_args()
-    check(args.dev or args.dev725 or args.dev794 or args.dev828 or args.capture,'no inputs')
-    report=run([(Path(f),g,Path(r),Path(z)) for f,g,r,z in args.capture],args.dev,args.dev725,args.dev794,args.dev828)
+    check(args.dev or args.dev725 or args.dev794 or args.dev828 or args.dev786 or args.capture,'no inputs')
+    report=run([(Path(f),g,Path(r),Path(z)) for f,g,r,z in args.capture],args.dev,args.dev725,args.dev794,args.dev828,args.dev786)
     with args.out.open('x',encoding='utf8') as f:
         json.dump(report,f,ensure_ascii=False,indent=2)
     print(report['images'],report['comparisons'],len(report['review_pairs']))

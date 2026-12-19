@@ -1,0 +1,333 @@
+{
+  "inputs": {
+    "six-ready-20261219/manifest.json": "287c8aa77798cd06fea0233c560ed9235346205f5d7466e160918f691270c318",
+    "indoor-fit-20261219/manifest.json": "b041a407b0738050cbedb20ce4f1d9cd10a0f92a92e2cf6f13c85951ff8906ab",
+    "dining-fit-20261219/manifest.json": "ea75e3b3970cf4354389db50e98a49d9e3795949a5fd33d11e4d876158f931b6",
+    "chair-review-20261219/manifest.json": "b1ead4999fb4a842bf801a31f3f8f2b1d9e2b3810441268d9a0f4d2538404673",
+    "bugs261-20261219/candidate.json": "43b3a5cc85506949e3e6217f1ff3c1f3725f7c1a809e5286e30ca1bda96e9367",
+    "garden207-20261219/candidate.json": "8b45735230b937b7eb23754cda6990c5947f66e7f6369e792b3be9dbc3f19ef8",
+    "bugs-review-20261219/queue.json": "bbe5050da582558e723fe48d6e3d499bcb2cf13358b216859a4d795b1b291802",
+    "statue-garden-20261219/binding.json": "d3f797adf281c39d26b474158452f764134860e5a70896ddb629ab90b0c01337",
+    "tree-meadow-20261219/binding.json": "971a11394c06df54c568432857ed93052e13fe1efefa7e0c098a1f7d1bc93200",
+    "active_records": "77384056ba66031d4953e50619b3acdeb860ea2ed51b9184b227aa6f1eb960db",
+    "edge-chair-20261219/supplement63.zip": "f6945b7c12db9d6dffc3337a4da115b0d2f8b65e0f157e5468ed1d68cee99152"
+  },
+  "groups": {},
+  "images": 870,
+  "comparisons": {
+    "train/valid": 66240,
+    "valid/valid": 4560,
+    "train/train": 237705,
+    "excluded/train": 690,
+    "excluded/valid": 96,
+    "supplement/train": 43470,
+    "supplement/valid": 6048,
+    "excluded/supplement": 63,
+    "supplement/supplement": 1953,
+    "held/train": 13800,
+    "held/valid": 1920,
+    "excluded/held": 20,
+    "held/supplement": 1260,
+    "held/held": 190
+  },
+  "keep_together": {
+    "bugs/inat-photo-224690670": "bugs/inat-photo-224689794",
+    "bugs/inat-photo-224690721": "bugs/inat-photo-224689794",
+    "bugs/inat-photo-694202054": "bugs/inat-photo-694201844",
+    "bugs/inat-photo-720927366": "bugs/inat-407564596",
+    "bugs/inat-photo-773136422": "bugs/inat-photo-773136415",
+    "bugs/larva-robot-0121": "bugs/larva-robot-0033",
+    "bugs/larva-robot-0213": "bugs/larva-robot-0033",
+    "bugs/larva-robot-0304": "bugs/larva-robot-0033",
+    "pet/0f731adcd7458c2b": "bugs/petneg-0f731adcd7458c2b",
+    "pet/533f1c7a8f8f6a8e": "bugs/petneg-533f1c7a8f8f6a8e",
+    "pet/70d084caffbe49bb": "bugs/petneg-70d084caffbe49bb",
+    "pet/87939b8b25ebdf29": "bugs/petneg-87939b8b25ebdf29",
+    "pet/bdd827df4ebaa702": "bugs/petneg-bdd827df4ebaa702",
+    "pet/df547ecbec4313ca": "bugs/petneg-df547ecbec4313ca",
+    "room/2ebea253f54ba55f": "plant/2ebea253f54ba55f",
+    "room/coco-286553": "plant/e78db8c474e6faf1",
+    "room/commons-104812612": "plant/commons-104812612",
+    "room/e456b97c9d61ff57": "plant/e456b97c9d61ff57",
+    "room/f7e5307116d5c3a7": "plant/f7e5307116d5c3a7",
+    "room/occlusion-10192288": "plant/held-10191718",
+    "statue/cma-1924-1046": "statue/cma-1915-334-1",
+    "statue/cma-1948-220": "statue/cma-1915-334-1",
+    "statue/cma-1962-28": "statue/cma-1915-334-1",
+    "statue/cma-1964-369": "statue/cma-1915-334-1",
+    "statue/cma-1966-26": "statue/cma-1915-334-1",
+    "statue/cma-1968-212": "statue/cma-1915-334-1",
+    "statue/cma-1970-63": "statue/cma-1915-334-1",
+    "statue/cma-1972-167": "statue/cma-1915-334-1",
+    "statue/cma-1973-238": "statue/cma-1915-334-1",
+    "statue/cma-1983-77": "statue/cma-1915-334-1",
+    "statue/cma-1986-242": "statue/cma-1915-334-1",
+    "statue/cma-2009-9": "statue/cma-1915-334-1",
+    "statue/cma-2022-41-2": "statue/cma-1915-334-1",
+    "statue/commons-101302262": "statue/commons-101302261",
+    "statue/commons-31216981": "statue/commons-20059983",
+    "statue/commons-4300068": "statue/commons-101302261",
+    "statue/geo-3084637": "statue/commons-35617038",
+    "statue/geo-8393766": "statue/geo-8338992",
+    "statue/met-253573": "statue/met-253510",
+    "statue/met-255371": "statue/met-253510",
+    "statue/met-255392": "statue/met-253510",
+    "statue/met-255398": "statue/met-253510",
+    "statue/met-255656": "statue/met-253510",
+    "statue/met-329998": "statue/met-253510",
+    "statue/met-44319": "statue/met-253510",
+    "statue/met-46888": "statue/met-253510",
+    "tree/geo-4442089": "statue/geograph-2281500",
+    "bugs/inat-photo-224690710": "bugs/inat-photo-224689794"
+  },
+  "review_pairs": [
+    {
+      "a": "bugs/inat-photo-759942165",
+      "b": "bugs/inat-photo-710617067",
+      "kind": "near_mirror",
+      "pair": "train/valid",
+      "same_group": false
+    },
+    {
+      "a": "bugs/larva-robot-0121",
+      "b": "bugs/larva-robot-0033",
+      "kind": "near_normal",
+      "pair": "train/train",
+      "same_group": true
+    },
+    {
+      "a": "bugs/larva-robot-0213",
+      "b": "bugs/larva-robot-0033",
+      "kind": "near_normal",
+      "pair": "train/train",
+      "same_group": true
+    },
+    {
+      "a": "bugs/larva-robot-0213",
+      "b": "bugs/larva-robot-0121",
+      "kind": "near_normal",
+      "pair": "train/train",
+      "same_group": true
+    },
+    {
+      "a": "bugs/larva-robot-0304",
+      "b": "bugs/larva-robot-0033",
+      "kind": "near_normal",
+      "pair": "train/train",
+      "same_group": true
+    },
+    {
+      "a": "bugs/larva-robot-0304",
+      "b": "bugs/larva-robot-0121",
+      "kind": "near_normal",
+      "pair": "train/train",
+      "same_group": true
+    },
+    {
+      "a": "bugs/larva-robot-0304",
+      "b": "bugs/larva-robot-0213",
+      "kind": "near_normal",
+      "pair": "train/train",
+      "same_group": true
+    },
+    {
+      "a": "pet/0f731adcd7458c2b",
+      "b": "bugs/petneg-0f731adcd7458c2b",
+      "kind": "near_normal",
+      "pair": "train/train",
+      "same_group": true
+    },
+    {
+      "a": "pet/533f1c7a8f8f6a8e",
+      "b": "bugs/petneg-533f1c7a8f8f6a8e",
+      "kind": "near_normal",
+      "pair": "train/train",
+      "same_group": true
+    },
+    {
+      "a": "pet/70d084caffbe49bb",
+      "b": "bugs/petneg-70d084caffbe49bb",
+      "kind": "near_normal",
+      "pair": "train/train",
+      "same_group": true
+    },
+    {
+      "a": "pet/87939b8b25ebdf29",
+      "b": "bugs/petneg-87939b8b25ebdf29",
+      "kind": "near_normal",
+      "pair": "train/train",
+      "same_group": true
+    },
+    {
+      "a": "pet/bdd827df4ebaa702",
+      "b": "bugs/petneg-bdd827df4ebaa702",
+      "kind": "near_normal",
+      "pair": "train/train",
+      "same_group": true
+    },
+    {
+      "a": "pet/df547ecbec4313ca",
+      "b": "bugs/petneg-df547ecbec4313ca",
+      "kind": "near_normal",
+      "pair": "train/train",
+      "same_group": true
+    },
+    {
+      "a": "room/2ebea253f54ba55f",
+      "b": "plant/2ebea253f54ba55f",
+      "kind": "identical_bytes",
+      "pair": "train/train",
+      "same_group": true
+    },
+    {
+      "a": "room/commons-104812612",
+      "b": "plant/commons-104812612",
+      "kind": "identical_bytes",
+      "pair": "train/train",
+      "same_group": true
+    },
+    {
+      "a": "room/e456b97c9d61ff57",
+      "b": "plant/e456b97c9d61ff57",
+      "kind": "identical_bytes",
+      "pair": "train/train",
+      "same_group": true
+    },
+    {
+      "a": "room/f7e5307116d5c3a7",
+      "b": "plant/f7e5307116d5c3a7",
+      "kind": "identical_bytes",
+      "pair": "train/train",
+      "same_group": true
+    }
+  ],
+  "training_approved": false,
+  "split_assigned": false,
+  "device_verified": false,
+  "test_pixels_used": false,
+  "coverage": {
+    "profiles": {
+      "plant": {
+        "train": {
+          "images": 62,
+          "empty": 16,
+          "classes": {
+            "PottedPlant": 92
+          }
+        },
+        "valid": {
+          "images": 11,
+          "empty": 1,
+          "classes": {
+            "PottedPlant": 15
+          }
+        }
+      },
+      "bugs": {
+        "train": {
+          "images": 245,
+          "empty": 50,
+          "classes": {
+            "Spider": 115,
+            "Cockroach": 88
+          }
+        },
+        "valid": {
+          "images": 16,
+          "empty": 1,
+          "classes": {
+            "Cockroach": 8,
+            "Spider": 7
+          }
+        }
+      },
+      "room": {
+        "train": {
+          "images": 96,
+          "empty": 3,
+          "classes": {
+            "couch": 30,
+            "chair": 176,
+            "dining table": 37,
+            "bed": 34
+          }
+        },
+        "valid": {
+          "images": 25,
+          "empty": 2,
+          "classes": {
+            "dining table": 7,
+            "chair": 28,
+            "bed": 8,
+            "couch": 9
+          }
+        }
+      },
+      "statue": {
+        "train": {
+          "images": 119,
+          "empty": 21,
+          "classes": {
+            "Statue": 63,
+            "BronzeBeast": 70
+          }
+        },
+        "valid": {
+          "images": 20,
+          "empty": 2,
+          "classes": {
+            "Statue": 12,
+            "BronzeBeast": 6
+          }
+        }
+      },
+      "tree": {
+        "train": {
+          "images": 60,
+          "empty": 13,
+          "classes": {
+            "Tree": 49
+          }
+        },
+        "valid": {
+          "images": 8,
+          "empty": 2,
+          "classes": {
+            "Tree": 7
+          }
+        }
+      },
+      "pet": {
+        "train": {
+          "images": 108,
+          "empty": 18,
+          "classes": {
+            "Dog": 51,
+            "Cat": 67
+          }
+        },
+        "valid": {
+          "images": 16,
+          "empty": 2,
+          "classes": {
+            "Cat": 15,
+            "Dog": 13
+          }
+        }
+      }
+    },
+    "active": {
+      "train": 690,
+      "valid": 96
+    },
+    "active_unique": 782,
+    "screened": {
+      "train": 690,
+      "valid": 96,
+      "excluded": 1,
+      "supplement": 63,
+      "held": 20
+    },
+    "blind_hashes": 110
+  }
+}
