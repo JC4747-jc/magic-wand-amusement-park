@@ -75,6 +75,7 @@ namespace MagicMR
         public float growthTime = .45f;
         public Vector3 windDirection = Vector3.right;
         public float windStrength = .2f;
+        bool autumnGust;
         public string Feedback { get; private set; } = "Ready";
         public bool Busy => motion != null || (roomPortalMode&&roomPortals&&roomPortals.IsTravelling);
         public bool IsExiting {get;private set;}
@@ -489,6 +490,7 @@ namespace MagicMR
             if(scenario==ParkScenario.Tree && kind!=ParkAction.Wind)particleCount=Mathf.Min(particleCount,6);
             if(scenario==ParkScenario.Statue && kind==ParkAction.Awaken)particleCount=Mathf.Min(particleCount,6);
             int windSeason=(int)(Mathf.Repeat(seasonTime,1)*4)%4;
+            autumnGust=scenario==ParkScenario.Tree && !magicTree && kind==ParkAction.Wind && windSeason==2;
             if(scenario==ParkScenario.Tree && kind==ParkAction.Wind && windSeason==3)particleCount=0;
             for(int i=0;i<particleCount;i++) {
                 var shape=ParkFeedbackShape.Star; var color=Color.yellow;
@@ -502,7 +504,7 @@ namespace MagicMR
                     color=i%3==0?new Color(1,.56f,.72f):i%3==1?new Color(.45f,.94f,1):new Color(1,.81f,.42f);
                 }
                 if(scenario==ParkScenario.Tree && kind==ParkAction.Wind) { shape=magicTree&&windSeason==0?ParkFeedbackShape.Petal:ParkFeedbackShape.Leaf;color=SeasonColors[windSeason]; }
-                if(scenario==ParkScenario.Tree && !magicTree && kind==ParkAction.Wind && windSeason==2) {
+                if(autumnGust) {
                     shape=ParkFeedbackShape.Ginkgo;
                     color=Color.Lerp(new Color(.94f,.29f,.035f),new Color(1,.78f,.15f),(i*7%17)/16f);
                 }
@@ -747,6 +749,19 @@ namespace MagicMR
             float strength=float.IsFinite(windStrength)?Mathf.Clamp01(windStrength):0;
             float downwind=radius*Mathf.Cos(seed)+(.18f+.12f*strength)*t*(2-t);
             float lateral=radius*Mathf.Sin(seed)+.077f*t*Mathf.Sin(flutter);
+            if(autumnGust){
+                // A shared rotating updraft gathers the inner leaves before the gust fans out.
+                float gather=Mathf.SmoothStep(0,1,(age-.18f)/.66f);
+                float release=Mathf.SmoothStep(0,1,(age-.91f)/.88f);
+                float spin=Mathf.SmoothStep(0,1,(age-.12f)/1.8f);
+                bool outer=i%4==0;
+                float orbit=outer?(i/4)*Mathf.PI/3:seed;
+                orbit+=spin*(outer?4.3f:6.6f+.52f*Mathf.Sin(seed));
+                float reach=outer?.25f+.04f*release:radius*(1-.62f*gather+.97f*release);
+                float drift=Mathf.SmoothStep(0,1,age/.91f)*(.28f+.08f*strength);
+                downwind=drift+reach*Mathf.Cos(orbit)+release*t*(.034f+.03f*Mathf.Cos(seed));
+                lateral=reach*Mathf.Sin(orbit)+.046f*t*Mathf.Sin(flutter);
+            }
             float drop=(.6f+.27f*(i*11%23)/22f)*(1-t*(.32f+.68f*t));
             Vector3 offset=wind*downwind+across*lateral+Vector3.up*(drop+.018f*Mathf.Sin(flutter)*t);
             p.position=ConfirmedBottomWorld+offset*(height*representationFit.lossyScale.y);
