@@ -1183,12 +1183,35 @@ public static partial class CalibratedRoomMagicChainChecks
                 room.SetWindow(opening);
                 Require(transfer.LiveParticles==(transfer.Running && transfer.Elapsed>=.2f?RoomPhotoTransfer.ParticleBudget:0),
                     "Flight particle count changed");
-                camera.Render();
-                RenderTexture.active=rt;
-                var pixels=new Texture2D(640,480,TextureFormat.RGBA32,false);
-                stagedPhotoCaptures.Add($"flight-{n:D2}.png",pixels);
-                pixels.ReadPixels(new Rect(0,0,640,480),0,0);
-                pixels.Apply();
+                void Record(string name)
+                {
+                    camera.Render();
+                    RenderTexture.active=rt;
+                    var pixels=new Texture2D(640,480,TextureFormat.RGBA32,false);
+                    stagedPhotoCaptures.Add(name,pixels);
+                    pixels.ReadPixels(new Rect(0,0,640,480),0,0,false);
+                }
+                Record($"flight-{n:D2}.png");
+                if(n>=31 && n<=37)
+                {
+                    var view=new Pose(camera.transform.position,camera.transform.rotation);
+                    try
+                    {
+                        camera.cullingMask=1<<30;
+                        cloud.gameObject.layer=0;
+                        Record($"clear-{n:D2}.png");
+                        camera.transform.position=aim+anchor.rotation*new Vector3(-.65f,.13f,-1)*distance;
+                        camera.transform.LookAt(aim,anchor.up);
+                        Record($"side-clear-{n:D2}.png");
+                        cloud.gameObject.layer=30;
+                        Record($"side-{n:D2}.png");
+                    }
+                    finally
+                    {
+                        cloud.gameObject.layer=30;
+                        camera.transform.SetPositionAndRotation(view.position,view.rotation);
+                    }
+                }
             }
             Require(!transfer.Running && previous==1,"Flight did not settle");
             Require(maxStep<=.01876f && travel>.14f && jitter<.002f,"Palm filter outside motion bounds");

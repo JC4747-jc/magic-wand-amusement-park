@@ -173,6 +173,9 @@ namespace MagicMR
                 releaseAxis=Vector3.Cross(flight,side).normalized;
             }
             float opening=lake && releasing?Reveal:0;
+            // Carry the last sparks to the widening banks while the swans emerge.
+            float clearing=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.21f,.60f,opening));
+            float soften=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.025f,.31f,opening));
             for (int i = 0; i < ParticleBudget; i++)
             {
                 float angle = i * 2.399963f;
@@ -196,6 +199,7 @@ namespace MagicMR
                 Vector3 position;
                 float travel = release;
                 float envelope = 0;
+                float bank = 0;
                 if (releasing)
                 {
                     var target = wall.MultiplyPoint3x4(origin + scenePoints[i]);
@@ -216,6 +220,16 @@ namespace MagicMR
                         // scattering across the entire wall before it opens.
                         float fan=unfold*(.26f+.74f*opening);
                         var destination=Vector3.Lerp(landing,target,fan);
+                        if(clearing>0){
+                            // Work in window coordinates so an oblique wall keeps its own rim.
+                            float x=imagePoints[i].x*10, y=imagePoints[i].y*(2/.325f);
+                            float edge=Mathf.Sqrt(x*x+y*y);
+                            float approach=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.42f,.86f,travel));
+                            bank=clearing*approach*(1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.83f,1,opening)));
+                            float reach=(.81f+.18f*seed)/Mathf.Max(.18f,edge);
+                            var shore=RoomWindowLandscape.LakePoint(.5f+.5f*x*reach,.5f+.5f*y*reach);
+                            destination=Vector3.Lerp(destination,wall.MultiplyPoint3x4(origin+shore),bank);
+                        }
                         position=Vector3.Lerp(held,destination,travel)+bend*radius
                             +releaseAxis*(.115f*envelope);
                         // Break up the sampling lattice while it fans out, then
@@ -256,8 +270,8 @@ namespace MagicMR
                     float spark=glimmer*glimmer*envelope;
                     color=Color32.Lerp(color,new Color32(255,252,223,255),spark*.66f);
                     float fade=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.74f,1,travel));
-                    color.a=(byte)(255*(1-fade*opening));
-                    size = Mathf.Lerp(.0065f,.004f,travel)*(1-.70f*(1-travel))*(1+spark);
+                    color.a=(byte)(255*(1-fade*opening)*(1-.81f*soften+.37f*bank*bank));
+                    size = Mathf.Lerp(.0065f,.004f,travel)*(1-.70f*(1-travel))*(1+spark)*(1-.47f*soften+.24f*bank*bank);
                 }
                 else color.a = alpha;
                 buffer[i].position = position;
