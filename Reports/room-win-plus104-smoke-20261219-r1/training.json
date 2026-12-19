@@ -1,0 +1,178 @@
+{
+  "status": "CANDIDATE_TRAINED_DEVELOPMENT_ONLY",
+  "accepted_for_deployment": false,
+  "experiment": "room-plus104-smoke",
+  "run_id": "room-win-plus104-smoke-20261219-r1",
+  "runner": "322cec92821f90224a1bd1a39f24cdd06ad880cb14f7c3dd27543fc9fe62c4f0",
+  "policy": "a3b06d96751d7d67b0cabfd0aff141afbc215198fad6b6624fd93cf2150514a0",
+  "dataset_helper": "cc8cf223b9afcac3b807fa4049fe358499ae7866a616fcb80b08f2704a24dbdb",
+  "source": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+  "dev": "7f41556a89b323eedeb0da4606689d82d4a8540a8ac1804d99359d596d92b588",
+  "names": [
+    "chair",
+    "couch",
+    "bed",
+    "dining table"
+  ],
+  "splits": {
+    "train": {
+      "classes": {
+        "bed": 42,
+        "chair": 181,
+        "couch": 30,
+        "dining table": 37
+      },
+      "empty": 3,
+      "images": 104
+    },
+    "valid": {
+      "classes": {
+        "bed": 8,
+        "chair": 28,
+        "couch": 9,
+        "dining table": 7
+      },
+      "empty": 2,
+      "images": 25
+    }
+  },
+  "stats": {
+    "batches": 26,
+    "optimizer_steps": 26,
+    "parameter_changed": true,
+    "epochs": [
+      {
+        "epoch": 1,
+        "losses": {
+          "box_loss": 1.4510548114776611,
+          "cls_loss": 2.0728652477264404,
+          "dfl_loss": 1.65473210811615
+        }
+      }
+    ]
+  },
+  "options": {
+    "epochs": 1,
+    "patience": 1,
+    "batch": 4,
+    "workers": 0,
+    "device": 0,
+    "cache": false,
+    "name": "train",
+    "exist_ok": false,
+    "save": true,
+    "save_period": -1,
+    "plots": false,
+    "amp": false,
+    "optimizer": "AdamW",
+    "nbs": 4,
+    "seed": 42,
+    "deterministic": true,
+    "mosaic": 0,
+    "mixup": 0,
+    "copy_paste": 0,
+    "close_mosaic": 0,
+    "compile": false,
+    "verbose": false,
+    "imgsz": 640,
+    "freeze": 10,
+    "lr0": 0.0005,
+    "warmup_epochs": 1
+  },
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "torch": "2.14.1+cu126",
+  "ultralytics": "8.4.212",
+  "loaded": {
+    "train": {
+      "images": 104,
+      "classes": {
+        "bed": 42,
+        "chair": 181,
+        "dining table": 37,
+        "couch": 30
+      }
+    },
+    "valid": {
+      "images": 25,
+      "classes": {
+        "couch": 9,
+        "bed": 8,
+        "chair": 28,
+        "dining table": 7
+      }
+    }
+  },
+  "best": "26341d3f32dfd4eb886d4dbf43f1fb5ff58e1a9d9dd3e53c430ce5ea7107486b",
+  "metrics": [
+    {
+      "epoch": "1",
+      "time": "2.57944",
+      "train/box_loss": "1.45105",
+      "train/cls_loss": "2.07287",
+      "train/dfl_loss": "1.65473",
+      "metrics/precision(B)": "0.26188",
+      "metrics/recall(B)": "0.56845",
+      "metrics/mAP50(B)": "0.33546",
+      "metrics/mAP50-95(B)": "0.13277",
+      "val/box_loss": "1.8412",
+      "val/cls_loss": "9.64769",
+      "val/dfl_loss": "2.56776",
+      "lr/pg0": "0.0005",
+      "lr/pg1": "0.0005",
+      "lr/pg2": "0.0005"
+    }
+  ],
+  "peak_allocated": 461490176,
+  "samples": [
+    {
+      "elapsed_s": 0.0,
+      "host_free_bytes": 7376302080,
+      "process_rss_bytes": 660062208,
+      "gpu_free_bytes": 5326766080,
+      "run_bytes": 594,
+      "artifact_bytes": 0,
+      "torch_allocated_bytes": 0,
+      "torch_reserved_bytes": 0
+    },
+    {
+      "elapsed_s": 1.359,
+      "host_free_bytes": 7222263808,
+      "process_rss_bytes": 823865344,
+      "gpu_free_bytes": 5280628736,
+      "run_bytes": 2610,
+      "artifact_bytes": 0,
+      "torch_allocated_bytes": 25352192,
+      "torch_reserved_bytes": 46137344
+    },
+    {
+      "elapsed_s": 3.703,
+      "host_free_bytes": 6164938752,
+      "process_rss_bytes": 1881657344,
+      "gpu_free_bytes": 4743757824,
+      "run_bytes": 2610,
+      "artifact_bytes": 0,
+      "torch_allocated_bytes": 113242624,
+      "torch_reserved_bytes": 526385152
+    },
+    {
+      "elapsed_s": 4.328,
+      "host_free_bytes": 6061826048,
+      "process_rss_bytes": 1941876736,
+      "gpu_free_bytes": 4399824896,
+      "run_bytes": 43059580,
+      "artifact_bytes": 0,
+      "torch_allocated_bytes": 113329152,
+      "torch_reserved_bytes": 870318080
+    },
+    {
+      "elapsed_s": 4.891,
+      "host_free_bytes": 6004199424,
+      "process_rss_bytes": 2012008448,
+      "gpu_free_bytes": 5127536640,
+      "run_bytes": 12982454,
+      "artifact_bytes": 6489770,
+      "torch_allocated_bytes": 74003968,
+      "torch_reserved_bytes": 142606336
+    }
+  ]
+}
