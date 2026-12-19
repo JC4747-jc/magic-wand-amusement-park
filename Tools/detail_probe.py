@@ -14,6 +14,7 @@ def main():
     parser.add_argument('--epochs',type=int,required=True)
     parser.add_argument('--seats17',action='store_true')
     parser.add_argument('--seats960',action='store_true')
+    parser.add_argument('--native-seats',action='store_true')
     args = parser.parse_args()
     if not __debug__: raise RuntimeError('Assertions required')
     receipt = load_admission(args.admission,args.run_id,args.nonce,os.getpid(),digest(__file__))
@@ -74,6 +75,23 @@ def main():
                 label=z.read(r['member'])
                 assert sha256(label).hexdigest()==r['label']
                 verify(label,r)
+        if args.native_seats:
+            assert args.seats960 and args.seats17
+            native=ROOT/'Reports/lounge-20261219/native960.json'
+            report['native']=digest(native)
+            assert report['native']=='6c1e2490e7844641b302b8fd1c3b3ec4fff4a0fefc632937bab7035a8881ef8a'
+            original={r['key']:r for r in doc['records']}
+            doc=json.loads(native.read_bytes())
+            assert len(doc['records'])==4 and not doc['training_approved'] and not doc['independent_test']
+            for row in doc['records']:
+                old=original[row['key']]
+                assert old['image']==row['original'] and old['profile']==row['profile']=='room'
+                a,b=old['size']
+                w,h=row['size']
+                assert w==960 and abs(h-b*w/a)<=1
+                assert row['gt']==[[n,[round(x*w/a),round(y*h/b),round(X*w/a),round(Y*h/b)]]
+                                   for n,(x,y,X,Y) in old['gt']]
+            sizes={'room':4}
         models=[
             ('tree','tree-win-716-fit-20261219','83ba1296c7d9f78deb463634f8d17c07cce164cf1e83c5a9c623eb5a32aeae24'),
             ('statue','statue-win-pose-20261218','ecf65a2cc7b72431dc492b31a07ec1c3ec810ce76f694da4e176db0c0448bc32'),
