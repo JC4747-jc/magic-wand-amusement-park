@@ -3,7 +3,7 @@ from materialize_six_candidates import template,PAGE,verify,CLASSES
 from PIL import ImageDraw
 dest=root/'sofa-field-20261219'
 out=Path('Reports')/dest.name
-def sources(dining=False):
+def sources(dining=False,*,additional=()):
  _,seen,skip=next(candidates())
  for t in json.loads(pinned(Path('Reports/bronze-field-20261219/binding.json'),'6308b5de58fd84a569c783fc3ac7a5db85c078977e9194f1778cb0f2a786f6b3'))['records']:
   seen.update(aliases([t['source']['author'],t['source']['page'],t['sha256']]))
@@ -15,6 +15,7 @@ def sources(dining=False):
  found={}
  cached={p.name for p in root.glob('*/wiki-*.jpg')}
  categories=['dining'] if dining else ['couches','living rooms','sofa beds']
+ categories.extend(additional)
  for name in (['room-dine-20261218'] if dining else [])+['room-home-20261218','room-eval-20261218','room-test-20261217','room-more-20261217']:
   folder=root/name
   cats=json.loads((folder/'categories.json').read_bytes())
@@ -34,8 +35,12 @@ def sources(dining=False):
     u=t.get('thumburl','').split('?')[0]
     if not u.startswith(('https://thumb.wikimedia.org/','https://upload.wikimedia.org/')) or not u.lower().endswith(('.jpg','.jpeg')):continue
     cf=folder/(cat+'.json')
-    if not cf.exists():continue
-    require(any(m['pageid']==i and m['title']==e['title'] for m in json.loads(cf.read_bytes())['query']['categorymembers']),i)
+    if not cf.exists():
+     if cat.lower() not in additional:continue
+     cf=folder/'categories.json'
+     require(json.loads(cf.read_bytes())[str(i)]==cat and t['descriptionurl'].startswith('https://commons.wikimedia.org/wiki/File:'),i)
+    else:
+     require(any(m['pageid']==i and m['title']==e['title'] for m in json.loads(cf.read_bytes())['query']['categorymembers']),i)
     found[i]=dict(id=i,profile=name.split('-')[0],category=cat,categoryHash=digest(cf),meta=p.as_posix(),metadataHash=digest(p),title=e['title'],author=a,page=page,license=l,url=u)
  return found,seen,skip
 
