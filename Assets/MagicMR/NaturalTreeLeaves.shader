@@ -62,7 +62,9 @@ Shader "MagicMR/NaturalTreeLeaves"
                 colour=_Style<1?lerp(colour,wash,saturate(_Style)):lerp(wash,pixel,saturate(_Style-1));
                 // A silver-green fill keeps narrow, unlit fronds visible in the dark variant.
                 half grazing=1-saturate(abs(dot(normal,GetWorldSpaceNormalizeViewDir(input.positionWS))));
-                colour+=half3(.045,.095,.074)*_WillowNightFill*(.48+.52*grazing*grazing);
+                // Preserve the authored variation in the fronds even on the unlit side.
+                half silver=lerp(.68,1.0,saturate(luminance*2))*(.55+.45*grazing*grazing);
+                colour+=half3(.105,.245,.194)*(_WillowNightFill*silver);
                 half3 celAlbedo=lerp(half3(.24,.42,.14),_SeasonTint.rgb,_SeasonMix)*lerp(1,clamp(luminance*2,.55,1.2),.25);
                 half celDiffuse=saturate(dot(normalize(input.normalWS)*IS_FRONT_VFACE(front,1,-1),light.direction));
                 half celShade=celDiffuse>.65?.95:celDiffuse>.25?.68:.4;
