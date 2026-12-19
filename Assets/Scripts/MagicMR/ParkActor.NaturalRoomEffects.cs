@@ -32,10 +32,15 @@ namespace MagicMR
             float lift=.029f*Mathf.Sin(stroke)+.006f*Mathf.Sin(2*stroke);
             float drift=time*.48f;
             float forward=Mathf.Cos(2*drift),right=Mathf.Cos(drift);
-            jellyfish.localPosition=Vector3.up*.6f+fade*new Vector3(
+            // Follow a curved ascent on summon and retrace it when dismissed.
+            // Offset and speed both settle before the free swim takes over.
+            float entry=1-fade;
+            float curl=4*fade*entry;
+            var arrival=new Vector3(.038f*curl,-.145f*entry,.022f*curl);
+            jellyfish.localPosition=Vector3.up*.6f+arrival+fade*new Vector3(
                 .07f*Mathf.Sin(drift),lift+.009f*Mathf.Sin(time*.8f),.035f*Mathf.Sin(2*drift));
             float lean=fade*(5f+1.5f*Mathf.Cos(stroke));
-            jellyfish.localRotation=Quaternion.Euler(lean*forward,0,-lean*right);
+            jellyfish.localRotation=Quaternion.Euler(lean*forward+6*curl,0,-lean*right-12*curl);
         }
     }
 }

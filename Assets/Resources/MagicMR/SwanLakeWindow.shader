@@ -66,7 +66,14 @@ Shader "MagicMR/SwanLakeWindow"
                 float edge=pow(pow(q.x,5)+pow(q.y,5),.2);
                 float grain=Hash(floor(uv*float2(230,350)));
                 float scallop=.021*sin(uv.y*92+uv.x*45)+.012*sin(uv.x*119-uv.y*59);
-                float coverage=_Opening*(.98+scallop)-edge-.055*grain;
+                // Start on the waterline. A broad current reaches the banks
+                // before the sky clears. Preserve the final irregular silhouette.
+                float spread=1-(1-_Opening)*(1-_Opening);
+                float2 delta=uv-float2(.52,.51);
+                float sweep=length(delta*float2(1.22,1.70));
+                float front=1.34*_Opening-sweep+.034*sin(uv.x*25+spread*9);
+                float rim=spread*(.98+scallop)-edge;
+                float coverage=min(rim,front)-.055*grain;
                 clip(coverage);
                 half3 color=SAMPLE_TEXTURE2D(_BaseMap,sampler_BaseMap,uv+i.wave.zw).rgb;
                 half crest=smoothstep(.52,1.12,i.wave.x);
@@ -74,6 +81,8 @@ Shader "MagicMR/SwanLakeWindow"
                 color+=half3(.09,.17,.23)*crest*crest*i.wave.y;
                 float glint=(1-smoothstep(0,.026,coverage))*smoothstep(.79,.99,grain);
                 color+=half3(.34,.19,.08)*glint;
+                half foam=(1-smoothstep(0,.085,coverage))*(1-smoothstep(.72,1,_Opening));
+                color+=half3(.12,.38,.49)*foam*(.42+.58*grain);
                 return half4(color,1);
             }
             ENDHLSL

@@ -823,6 +823,12 @@ public static partial class CalibratedRoomMagicChainChecks
         lake.GetPropertyBlock(original);
         lake.GetPropertyBlock(state);
         try {
+            foreach(int percent in new[]{12,25,37,50,62,75,87,100}){
+                state.SetFloat("_Opening",percent*.01f);
+                lake.SetPropertyBlock(state);
+                Capture($"ripple-open-{percent}.png");
+            }
+            state.SetFloat("_Opening",original.GetFloat("_Opening"));
             int index=0;
             foreach(float phase in new[]{0f,.18f,.36f,2*Mathf.PI}){
                 state.SetFloat("_LandscapePhase",phase);
@@ -847,7 +853,16 @@ public static partial class CalibratedRoomMagicChainChecks
         var mount=jelly.transform.parent;
         Require(step!=null && jelly.Surface.enabled && jelly.Surface.gameObject.activeInHierarchy,"Missing active jellyfish");
         float low=1,high=0;
+        float initial=jelly.Visibility;
         try {
+            jelly.SetVisibility(0);
+            float previous=.44f;
+            for(int n=1;n<=8;n++){
+                step.Invoke(target,new object[]{.04375f,.04375f*n});
+                Require(mount.localPosition.y>previous,"Lamp did not rise during summon");
+                previous=mount.localPosition.y;
+                Capture($"lamp-entry-{n}.png");
+            }
             for(int n=0;n<4;n++){
                 step.Invoke(target,new object[]{0f,n*.7f});
                 var p=mount.localPosition;
@@ -861,7 +876,7 @@ public static partial class CalibratedRoomMagicChainChecks
             }
             Require(high-low>.045f,"No upward stroke on contraction");
         }
-        finally { step.Invoke(target,new object[]{0f,Time.unscaledTime}); }
+        finally { jelly.SetVisibility(initial); step.Invoke(target,new object[]{0f,Time.unscaledTime}); }
     }
 
     static float PanelExtent(Camera camera)
@@ -1007,8 +1022,8 @@ public static partial class CalibratedRoomMagicChainChecks
             target.GetComponentInChildren<NaturalJellyfish>(true).Surface : null;
         if(lamp){
             var basis=lamp.transform.parent.parent;
-            camera.transform.position=basis.TransformPoint(new Vector3(.2f,.62f,-.74f));
-            camera.transform.LookAt(basis.TransformPoint(new Vector3(0,.52f,0)),basis.up);
+            camera.transform.position=basis.TransformPoint(new Vector3(.2f,.58f,-.82f));
+            camera.transform.LookAt(basis.TransformPoint(new Vector3(0,.47f,0)),basis.up);
             priorLayer=lamp.gameObject.layer;
             camera.cullingMask=1<<30;
         }
