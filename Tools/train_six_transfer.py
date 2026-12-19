@@ -33,8 +33,9 @@ def main():
     if not __debug__: raise RuntimeError('Assertions required')
     receipt = load_admission(args.admission,args.run_id,args.nonce,os.getpid(),digest(__file__))
     experiment = args.experiment.removesuffix('-smoke')
-    candidate = experiment.endswith('-716')
-    profile = experiment.removesuffix('-716')
+    indoor=experiment.endswith('-indoor')
+    candidate = experiment.endswith('-716') or indoor
+    profile = experiment.removesuffix('-716').removesuffix('-indoor')
     assert profile in ('bugs','tree','pet','plant','room','statue') and args.run_id.startswith(profile+'-win-')
     assert receipt['experiment']==args.experiment and args.epochs==receipt['requested_epochs']==(1 if args.experiment.endswith('-smoke') else 20)
     run = RUNS/args.run_id
@@ -46,7 +47,11 @@ def main():
     try:
         source = ROOT/'object-detection-demo/yolov8n.pt'
         assert digest(source)=='f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36'
-        data,names,result = prepare_716(profile) if candidate else prepare(profile)
+        load_data=prepare_716 if candidate else prepare
+        if indoor:
+            from indoor_dataset import prepare_indoor as load_data
+            report['dataset_helper']=digest(ROOT/'Tools/indoor_dataset.py')
+        data,names,result = load_data(profile)
         report.update(source=digest(source),dev=result['dev_sha256'],names=names,splits=result['profiles'][profile])
         assert host_memory() >= 6*1024**3, 'Need 6 GiB host RAM before CUDA imports/warmup'
         os.environ['YOLO_OFFLINE'] = 'true'
@@ -85,7 +90,19 @@ def main():
                     callback(self)
         class LocalTrainer(LocalCallbacks, DetectionTrainer):
             def get_dataloader(self,*args,**kwargs):
-                loader=super().get_dataloader(*args,**kwargs);loader.pin_memory=False;return loader
+                loader=super().get_dataloader(*args,**kwargs)
+                loader.pin_memory=False
+                if indoor:
+                    from collections import Counter
+                    images=[Path(s).resolve() for s in loader.dataset.im_files]
+                    split='train' if any('/train/' in p.as_posix() for p in images) else 'valid'
+                    folders=[prepare_716(profile)[0].parent/split/'images']
+                    if split=='train':folders.append(data.parent/'images')
+                    assert sorted(images)==sorted(p.resolve() for folder in folders for p in folder.iterdir())
+                    counts=Counter(names[int(c)] for label in loader.dataset.labels for c in label['cls'].flatten())
+                    assert counts==report['splits'][split]['classes']
+                    report.setdefault('loaded',{})[split]=dict(images=len(images),classes=counts)
+                return loader
         torch.set_num_threads(1); torch.set_num_interop_threads(1)
         assert torch.cuda.is_available()
         torch.cuda.set_per_process_memory_fraction(.55, 0); torch.cuda.reset_peak_memory_stats()
@@ -121,7 +138,8 @@ def main():
         report.update(options=options,gpu=torch.cuda.get_device_name(),torch=torch.__version__,ultralytics=ultralytics.__version__)
         model.train(trainer=LocalTrainer,data=str(data),project=str(run),**options)
         if candidate:
-            assert prepare_716(profile)==(data,names,result)
+            assert load_data(profile)==(data,names,result)
+            if indoor:assert set(report['loaded'])=={'train','valid'}
         assert stats['batches']==math.ceil(report['splits']['train']['images']/4)*args.epochs
         assert len(stats['epochs'])==args.epochs and stats['optimizer_steps'] and stats['parameter_changed']
         best = run/'train/weights/best.pt'

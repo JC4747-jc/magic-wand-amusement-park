@@ -63,6 +63,14 @@ def main():
         sources = {p.name:digest(p) for p in [prod,ROOT/'Tools/score_six_boxes.py',
             *[service/(m+'.py') for m in ('tcp_server','detector_config','scene_protocol','scene_router','discovery','model_artifact')]]}
         base=workspace.parent
+        if args.run_id.startswith('six-win-compare-seat-extended-'):
+            from indoor_comparison import validate
+            report.update(inputs=sources,settings=vars(cfg),helper=digest(ROOT/'Tools/indoor_comparison.py'),
+                          torch=torch.__version__,ultralytics=ultralytics.__version__)
+            validate(report,base,run,guard)
+            guard.check(force=True)
+            report.update(status='COMPARED_DEVELOPMENT_ONLY',samples=list(guard.samples))
+            return
         if args.run_id.startswith('six-win-compare-seat-indoor-'):
             from indoor_router import evaluate
             report.update(inputs=sources,settings=vars(cfg),helper=digest(ROOT/'Tools/indoor_router.py'),
