@@ -7,8 +7,10 @@ param([Parameter(Mandatory=$true)][ValidatePattern('^six-win-compare-[a-z0-9-]{4
       [switch]$DenseAudit,
       [switch]$PlantTargets,
       [switch]$RoomScale,
+      [switch]$DiningFit,
       [switch]$CheckOnly)
 $ErrorActionPreference='Stop'
+if($DiningFit -and !$RoomScale){throw 'DiningFit requires RoomScale'}
 if($RoomScale -and ($PetPair -or $BugAudit -or $TrainAudit)){throw 'Choose one comparison worker'}
 if($PlantTargets -and !$DenseAudit){throw 'PlantTargets requires DenseAudit'}
 if($LimitAudit -and !$TrainAudit){throw 'LimitAudit requires TrainAudit'}
@@ -51,6 +53,7 @@ try {
     if($LimitAudit){$taskArgs+='--limit-audit'}
     if($DenseAudit){$taskArgs+='--dense-audit'}
     if($PlantTargets){$taskArgs+='--plant-targets'}
+    if($DiningFit){$taskArgs+='--dining-fit'}
     $taskP=Start-Process -FilePath $taskPython -ArgumentList $taskArgs -WorkingDirectory $taskRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $taskReport 'stdout.txt') -RedirectStandardError (Join-Path $taskReport 'stderr.txt')
     $taskJob=[MagicMRBuildJob]::Attach($taskP)
     if(!$taskJob.Contains($taskP)){throw 'Worker Job membership not established; do not issue admission'}

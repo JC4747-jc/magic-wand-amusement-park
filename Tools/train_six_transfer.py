@@ -33,9 +33,10 @@ def main():
     if not __debug__: raise RuntimeError('Assertions required')
     receipt = load_admission(args.admission,args.run_id,args.nonce,os.getpid(),digest(__file__))
     experiment = args.experiment.removesuffix('-smoke')
-    indoor=experiment.endswith('-indoor')
+    dining=experiment=='room-dining'
+    indoor=experiment.endswith('-indoor') or dining
     candidate = experiment.endswith('-716') or indoor
-    profile = experiment.removesuffix('-716').removesuffix('-indoor')
+    profile = 'room' if dining else experiment.removesuffix('-716').removesuffix('-indoor')
     assert profile in ('bugs','tree','pet','plant','room','statue') and args.run_id.startswith(profile+'-win-')
     assert receipt['experiment']==args.experiment and args.epochs==receipt['requested_epochs']==(1 if args.experiment.endswith('-smoke') else 20)
     run = RUNS/args.run_id
@@ -48,7 +49,10 @@ def main():
         source = ROOT/'object-detection-demo/yolov8n.pt'
         assert digest(source)=='f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36'
         load_data=prepare_716 if candidate else prepare
-        if indoor:
+        if dining:
+            from dining_fit import prepare_dining as load_data, indoor as indoor_dir
+            report['dataset_helper']=digest(ROOT/'Tools/dining_fit.py')
+        elif indoor:
             from indoor_dataset import prepare_indoor as load_data
             report['dataset_helper']=digest(ROOT/'Tools/indoor_dataset.py')
         data,names,result = load_data(profile)
@@ -98,6 +102,7 @@ def main():
                     split='train' if any('/train/' in p.as_posix() for p in images) else 'valid'
                     folders=[prepare_716(profile)[0].parent/split/'images']
                     if split=='train':folders.append(data.parent/'images')
+                    if dining and split=='train':folders.append(indoor_dir/profile/'images')
                     assert sorted(images)==sorted(p.resolve() for folder in folders for p in folder.iterdir())
                     counts=Counter(names[int(c)] for label in loader.dataset.labels for c in label['cls'].flatten())
                     assert counts==report['splits'][split]['classes']

@@ -8,6 +8,7 @@ from pathlib import Path
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument('--dining-fit',action='store_true')
     for arg in ('run-id','experiment','nonce','admission'):
         parser.add_argument('--'+arg,required=True)
     parser.add_argument('--epochs',type=int,required=True)
@@ -81,6 +82,31 @@ def main():
             assert digest(p)==reference[p.stem]['image']
         inputs={k:digest((ROOT/'Tools' if k=='score_six_boxes.py' else service)/k) for k in room['router']['inputs']}
         assert inputs==room['router']['inputs']
+        if args.dining_fit:
+            from dining_fit import prepare_dining
+            from compare_candidates_716 import replay
+            _,classes,binding=prepare_dining('room')
+            name='room-win-dining-fit-20261219-1'
+            current=workspace.parent/name
+            fit=json.loads((current/'report.json').read_bytes())
+            candidate=current/'best.pt'
+            assert fit['run_id']==name and fit['experiment']=='room-dining'
+            assert fit['status']=='CANDIDATE_TRAINED_DEVELOPMENT_ONLY' and not fit['accepted_for_deployment']
+            assert fit['best']==digest(candidate)==digest(RUNS/name/'train/weights/best.pt')
+            assert classes==names and fit['dev']==binding['dev_sha256'] and fit['splits']==binding['profiles']['room']
+            assert fit['dataset_helper']==digest(ROOT/'Tools/dining_fit.py') and fit['runner']==digest(ROOT/'Tools/train_six_transfer.py')
+            assert len(fit['metrics'])==20 and fit['stats']['batches']==480 and fit['stats']['parameter_changed']
+            result=replay('room',folder.parent/'data.yaml',names,candidate,run,guard,reference)
+            assert result['inputs']==inputs and result['max_det']==8
+            changed=[]
+            for k,f in result['frames'].items():
+                assert f['image']==reference[k]['image'] and f['truth']==reference[k]['truth']
+                if f['counts']!=reference[k]['counts']:changed.append(k)
+            report.update(status='COMPARED_DEVELOPMENT_ONLY',samples=list(guard.samples),room=result,
+                          prior=digest(previous),best=fit['best'],trainingRun=name,manifest=fit['dev'],
+                          changed=changed,helper=digest(ROOT/'Tools/compare_candidates_716.py'),
+                          torch=torch.__version__,ultralytics=ultralytics.__version__)
+            return
         report.update(previous=digest(previous),best=digest(best),manifest=digest(manifest),inputs=inputs,
                       profiles={},torch=torch.__version__,ultralytics=ultralytics.__version__,training_started=False)
         for scale in [640,480,800,960]:
