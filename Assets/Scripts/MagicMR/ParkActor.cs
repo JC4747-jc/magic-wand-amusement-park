@@ -715,6 +715,10 @@ namespace MagicMR
                 bool candyRain=scenario==ParkScenario.Room && state.rewarded && particleKind==ParkAction.Reward && confirmedPlane && environmentAnchor;
                 float particleAge=age;
                 bool on=i<particleCount && (candyRain || age<(seasonGust?2.4f:1.6f)); var p=pool[i]; p.gameObject.SetActive(on); if(!on)continue;
+                if(scenario==ParkScenario.Bugs && (particleKind==ParkAction.Wind || particleKind==ParkAction.Reward)){
+                    PoseBugFeedback(p,i,age,particleKind==ParkAction.Reward);
+                    continue;
+                }
                 if(seasonGust) {
                     PoseSeasonLeaf(p,i,age);
                     continue;
@@ -731,6 +735,44 @@ namespace MagicMR
             }
             ApplyVisibility();
             if(label) { label.text=scenario+" / "+(virtualTarget?"VIRTUAL TEST":"STEREO TRANSLATION")+"\n"+(StatueNarrativeVisible?"Story scroll open; swipe to replay":Feedback)+"\n"+(scenario==ParkScenario.Plant?"Moisture: DEMO 55% | no sensor":scenario==ParkScenario.Pet?"Affection (virtual): "+state.affection+" | head "+(reliableHeadPose?"tracked":"approximate"):"Local effects")+"\nOrientation: "+(orientationConfirmed?"manually confirmed":"UNCONFIRMED")+" | "+(sizeConfirmed?"MANUAL nominal height/bottom":"virtual size; bottom uncalibrated"); if(Camera.main)label.transform.rotation=Quaternion.LookRotation(label.transform.position-Camera.main.transform.position); }
+        }
+
+        void PoseBugFeedback(Transform p,int i,float age,bool reward)
+        {
+            float fade=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(1.24f,1.6f,age));
+            if(!reward){
+                // Eight comets in the spinning insect's local frame.
+                int tail=i/8;
+                float t=Mathf.Max(0,age-.026f*tail);
+                float rise=Mathf.SmoothStep(0,1,t/.23f);
+                float angle=(i%8)*Mathf.PI*.25f+t*2.7f-tail*.13f;
+                float radius=.056f+.083f*rise;
+                p.localPosition=new Vector3(radius*Mathf.Cos(angle),.13f+.115f*rise+.023f*Mathf.Sin(2*angle+t*3),radius*Mathf.Sin(angle));
+                // Let the orbit inherit the spin without turning the flat stars edge-on.
+                p.localRotation=Quaternion.Inverse(visual.localRotation)*Quaternion.Euler(25,0,95*t+i*31);
+                p.localScale=Vector3.one*((tail==0?.052f:tail==1?.019f:.011f)*rise*fade);
+                return;
+            }
+
+            // Match the first eight fragment slots assigned in Emit.
+            bool shard=i<8;
+            int index=shard?i:i-8;
+            float variation=(index*7%11)*.1f;
+            float time=Mathf.Max(0,age-(shard?0:.09f*variation));
+            float azimuth=index*(shard?.7853982f:.3926991f)+(shard?.18f:0);
+            float reach=(shard?.18f+.085f*variation:.16f+.055f*(index%2))*(1-Mathf.Exp(-3*time));
+            float height;
+            if(shard){
+                height=Mathf.Max(.022f,.065f+time*(.18f+.12f*variation-.48f*time));
+                float tumble=Mathf.Min(time,.78f);
+                p.localRotation=Quaternion.Euler(260*tumble,index*67,345*tumble);
+            }else{
+                float speed=.57f+.13f*variation+.12f*(index%2);
+                height=.07f+time*(speed-.47f*time);
+                p.localRotation=Quaternion.Euler(28+15*Mathf.Sin(5*time+index),time*280+index*47,12);
+            }
+            p.localPosition=new Vector3(reach*Mathf.Cos(azimuth),Mathf.Max(.022f,height),reach*Mathf.Sin(azimuth));
+            p.localScale=Vector3.one*((shard?.024f:.048f)*Mathf.SmoothStep(0,1,time/.12f)*fade);
         }
 
         void PoseSeasonLeaf(Transform p,int i,float age)

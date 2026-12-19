@@ -109,6 +109,33 @@ public static class HciBugOutcomeChecks
         camera.orthographicSize=radius*1.05f;camera.transform.position=center+new Vector3(.15f,.20f,-.25f).normalized*2;camera.transform.LookAt(center);
         results.Add(Species+": fixed render radius="+radius.ToString("F4",CultureInfo.InvariantCulture));
     }
+    static void CheckSpread(bool reward)
+    {
+        int large=0,small=0;
+        float low=float.PositiveInfinity,high=float.NegativeInfinity;
+        foreach(var mesh in pool){
+            if(!mesh.gameObject.activeInHierarchy)continue;
+            var item=mesh.transform;
+            if(reward){
+                if(mesh.sharedMesh.name=="ParkFeedback_Coin"){
+                    large++;
+                    low=Mathf.Min(low,item.localPosition.y);
+                }else{
+                    small++;
+                    high=Mathf.Max(high,item.localPosition.y);
+                }
+            }else{
+                Require(Vector3.Dot(actor.visual.localRotation*item.localRotation*Vector3.forward,Vector3.forward)>.85f,"Star face inherited spin");
+                if(item.localScale.x>.03f)large++;else small++;
+                float radius=new Vector2(item.localPosition.x,item.localPosition.z).magnitude;
+                low=Mathf.Min(low,radius);
+                high=Mathf.Max(high,radius);
+            }
+        }
+        if(reward) Require(large==16 && small==8 && low-high>.06f,"Coin and debris bands merged");
+        else Require(large==8 && small==16 && low>.12f,"Star trails crowded");
+        results.Add(string.Format(CultureInfo.InvariantCulture,"{0}: {1} large={2} small={3} low={4:F4} high={5:F4}",Species,reward?"D min coin / max shard height":"C orbit radii",large,small,low,high));
+    }
     static void Capture(string name)
     {
         var rt=RenderTexture.GetTemporary(960,640,24);var old=RenderTexture.active;var target=camera.targetTexture;Texture2D image=null;
@@ -149,14 +176,14 @@ public static class HciBugOutcomeChecks
             else if(phase==5)
             {
                 if(trace!=null)return;
-                if(!capturedC&&travel>180&&actor.Busy){Require(Feedback("Star")>0,"C has no star feedback");Capture("01-C-live");capturedC=true;}
+                if(!capturedC&&travel>180&&actor.Busy){Require(Feedback("Star")>0,"C has no star feedback");CheckSpread(false);Capture("01-C-live");capturedC=true;}
                 if(actor.Busy)return;Require(capturedC&&travel>650&&travel<800,"C spin travel missing/incorrect: "+travel);Require(Quaternion.Angle(actor.visual.localRotation,Quaternion.identity)<.1f,"C did not restore orientation");
                 results.Add(Species+": C rotationTravelDegrees="+travel.ToString("F3",CultureInfo.InvariantCulture)+"; stars present; anchor preserved");watchC=false;watchD=true;capturedD=false;rewardVisibleAt=-1;Cast(EditDimension.Deconstruction);Later(6,0);
             }
             else if(phase==6)
             {
                 if(trace!=null)return;
-                if(!capturedD&&rewardVisibleAt>=0&&Time.unscaledTime-rewardVisibleAt>=1.05f&&actor.VirtualScore==100&&!rig.Skin.enabled&&Feedback("Coin")>0){Require(Feedback("Coin")==16&&Feedback()==24,"D must emit 16 coins and 8 fragments from existing pool");Require(actor.gameObject.activeInHierarchy&&actor.tracked,"D deleted/untracked the selected anchor");Capture("02-D-coins");capturedD=true;}
+                if(!capturedD&&rewardVisibleAt>=0&&Time.unscaledTime-rewardVisibleAt>=1.05f&&actor.VirtualScore==100&&!rig.Skin.enabled&&Feedback("Coin")>0){Require(Feedback("Coin")==16&&Feedback()==24,"D must emit 16 coins and 8 fragments from existing pool");Require(actor.gameObject.activeInHierarchy&&actor.tracked,"D deleted/untracked the selected anchor");CheckSpread(true);Capture("02-D-coins");capturedD=true;}
                 if(actor.Busy||Feedback()>0)return;Require(capturedD&&actor.VirtualScore==100&&!rig.Skin.enabled,"D final state missing");watchD=false;duplicateRevision=actor.Revision;Cast(EditDimension.Deconstruction,true,false);Later(7,0);
             }
             else if(phase==7)
