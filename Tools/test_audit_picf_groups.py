@@ -172,6 +172,41 @@ class Checks(unittest.TestCase):
         self.assertEqual(report['images'],874)
         self.assertFalse(report['training_approved'] or report['device_verified'])
 
+    @unittest.skipUnless(os.environ.get('PICF_DEV786'),'combined profile paths required')
+    def test_legacy45(self):
+        from legacy45 import out,root,sha,verify,read
+        with self.assertRaisesRegex(ValueError,'requires dev786'):
+            run([],legacy45=True)
+        inputs={}
+        rows=read(inputs)
+        index=json.loads((out/'index.json').read_bytes())
+        self.assertEqual(index['inputs'],inputs)
+        self.assertEqual(set(rows),set(index['rows']))
+        boxes=0
+        for key,r in index['rows'].items():
+            draft=r.pop('proposal',None)
+            self.assertEqual(rows[key],r)
+            if draft:
+                profile=r['source']['profile']
+                label=(out/'drafts'/profile/(key+'.txt')).read_bytes()
+                self.assertEqual(sha(label),draft['label'])
+                verify(label,dict(profile=profile,size=r['size'],gt=draft['gt']))
+                boxes+=len(draft['gt'])
+        self.assertEqual(boxes,4)
+        key='commons-70751657'
+        raw=(root/rows[key]['local']).read_bytes()
+        buf=io.BytesIO()
+        with Image.open(io.BytesIO(raw)) as im:
+            ImageOps.mirror(im).save(buf,'JPEG',quality=90)
+        a=self.fixture('loft-copy','site-a',raw)
+        b=self.fixture('loft-flip','site-b',buf.getvalue())
+        doc=run([a,b],dev786=Path(os.environ['PICF_DEV786']),legacy45=True)
+        self.assertEqual(doc['images'],917)
+        self.assertEqual(sum(doc['comparisons'].values()),917*916//2)
+        hits={(p['a'].split('/')[0],p['kind']) for p in doc['review_pairs'] if p['b']=='legacy/'+key}
+        self.assertEqual(hits,{('loft-copy','identical_bytes'),('loft-flip','near_mirror')})
+        self.assertFalse(doc['training_approved'] or doc['device_verified'] or doc['test_pixels_used'])
+
     def test_tamper(self):
         for case in ['jpeg','receipt','txt','manifest','extra']:
             item=self.fixture('take-'+case,'room-test',pattern())
