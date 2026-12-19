@@ -7,6 +7,10 @@ def verify_router(profile,c,artifacts):
     from score_six_boxes import score
     names=c['names']
     tags={'prior','candidate'}
+    if profile=='pet':
+        tags.add('occlusion')
+    if profile=='statue':
+        tags.update(('rider','pack'))
     if profile in ('room','tree'):
         tags.add('r2')
     if profile in ('tree','plant'):
@@ -45,6 +49,8 @@ def collect(profile,comparison):
     reports={}
     for kind,name in [('smoke',profile+'-win-716-smoke-20261219'),
                       ('fit',profile+'-win-716-fit-20261219'),('comparison',comparison)]:
+        if profile=='statue' and kind!='comparison':
+            continue
         folder=Path('Reports')/name
         resources=json.loads((folder/'resources.json').read_text('utf-8-sig'))
         run=artifacts/name
@@ -65,8 +71,14 @@ def collect(profile,comparison):
         else:
             require(report['status']=='VALIDATED_DEVELOPMENT_ONLY' and report['helper']==digest(ROOT/'Tools/compare_candidates_716.py'),kind)
             c=report['comparison']
-            require(c['dev']==reports['fit']['dev']==reports['smoke']['dev'],kind)
-            require(c['runs']['candidate']['best']==reports['fit']['best'],kind)
+            if profile=='statue':
+                from compare_candidates_716 import verify_pose,prepare_716
+                data,_,meta=prepare_716(profile)
+                require(c['dev']==meta['dev_sha256'] and c['reuse']==verify_pose(data,artifacts.parent/'statue-pose-dev-20261218.zip'),kind)
+                require(c['runs']['candidate']['trainingRun']=='statue-win-pose-20261218',kind)
+            else:
+                require(c['dev']==reports['fit']['dev']==reports['smoke']['dev'],kind)
+                require(c['runs']['candidate']['best']==reports['fit']['best'],kind)
             if 'router' in c['runs']['candidate']:
                 verify_router(profile,c,artifacts)
             for value in c['runs'].values():

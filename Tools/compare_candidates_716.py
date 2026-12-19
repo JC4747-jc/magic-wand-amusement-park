@@ -2,6 +2,28 @@
 from train_six_transfer import prepare_716, ROOT, digest, json, math
 from pathlib import Path
 
+def verify_pose(data, archive):
+    from zipfile import ZipFile
+    from hashlib import sha256
+    pin='2e5b59364d198ac5ef99ac08fb4120ac4e767c6882f8437b15f1a2413d6aa0f5'
+    assert digest(archive)==pin
+    counts={}
+    with ZipFile(archive) as z:
+        for split,count in [('train',106),('valid',20)]:
+            files=sorted((data.parent/split/'images').glob('*'))
+            keys=[p.relative_to(data.parent.parent).as_posix() for p in files]
+            assert len(keys)==count and keys==sorted(k for k in z.namelist() if k.startswith('statue/'+split+'/images/'))
+            for p,key in zip(files,keys):
+                assert digest(p)==sha256(z.read(key)).hexdigest()
+                label=Path(key.replace('/images/','/labels/')).with_suffix('.txt')
+                def rows(content):
+                    return sorted(tuple(map(float,line.split())) for line in content.splitlines())
+                old,new=rows(z.read(label.as_posix())),rows((data.parent.parent/label).read_bytes())
+                assert len(old)==len(new)
+                assert all(len(a)==len(b)==5 and all(abs(x-y)<=1e-6 for x,y in zip(a,b)) for a,b in zip(old,new))
+            counts[split]=count
+    return dict(archive=pin,counts=counts,tolerance=1e-6)
+
 def replay(profile, data, names, best, run, guard, expected):
     import cv2, sys
     from types import SimpleNamespace
@@ -67,12 +89,19 @@ def compare(profile,artifacts,run,guard,YOLO,validator):
         'tree':'e5bd1fb249efc881e5788f8d7e4d46e629956de0eb2a03988d19f81d882c5432',
     }
     historical={
+        'pet':{'occlusion':'1d46bd0234f6e8394934c111da0d683296fceade8a66b38ac39bfd4264267fa0'},
+        'statue':{'rider':'806bb93af41e8201ae9d19d798c4b1c566eac4962deaf21786c52ffbe9c878aa',
+                  'pack':'15c86fc92424361a262bab3ea11e8a963f516e442ce490bd980b0f81eb739ce2'},
         'tree':{'confusers':'e5c3d3e1444d07a58bb3535901fc74a3eabf5c50d6611f15e88102d2f224e70d'},
         'plant':{'confusers':'57ee2a816bd820885ba8ea8d99683630879efa9ccb91bd503a7e1204cc2e1b8c',
                  'interior':'c63b5896562d99de51a53a5a486a7c6c6de84f09ee70e05e3e0260a9b074750f'}
     }.get(profile,{})
     checkpoints=[('prior','transfer-20261218'),('candidate','716-fit-20261219')]
-    checkpoints.extend((tag,tag+'-20261218-1') for tag in historical)
+    reuse=None
+    if profile=='statue':
+        reuse=verify_pose(data,artifacts.parent/'statue-pose-dev-20261218.zip')
+        checkpoints[1]=('candidate','pose-20261218')
+    checkpoints.extend((tag,tag+('-20261218' if reuse else '-20261218-1')) for tag in historical)
     if profile in r2:
         checkpoints.append(('r2','r2-20261218-1'))
     for tag,suffix in checkpoints:
@@ -83,6 +112,9 @@ def compare(profile,artifacts,run,guard,YOLO,validator):
         if tag=='prior':
             assert fit['best']==previous[profile]
             baseline=fit
+        elif tag=='candidate' and reuse:
+            assert fit['best']=='ecf65a2cc7b72431dc492b31a07ec1c3ec810ce76f694da4e176db0c0448bc32'
+            assert fit['dev']==reuse['archive'] and fit['options']==baseline['options'] and fit['source']==baseline['source']
         elif tag in historical:
             assert fit['best']==historical[tag]
             assert fit['options']==baseline['options'] and fit['source']==baseline['source']
@@ -128,6 +160,6 @@ def compare(profile,artifacts,run,guard,YOLO,validator):
         guard.check(force=True)
     assert all(v['byImage'].keys()==runs['candidate']['byImage'].keys() for v in runs.values())
     assert prepare_716(profile)==(data,names,result)
-    return dict(names=names,dev=result['dev_sha256'],valid=valid,runs=runs,confidence=threshold,
+    return dict(names=names,dev=result['dev_sha256'],valid=valid,runs=runs,confidence=threshold,reuse=reuse,
                 match_iou=.5,nms_iou=.7,ap_conf=.001,axis='predicted rows, true columns, background last')
 
