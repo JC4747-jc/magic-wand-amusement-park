@@ -101,6 +101,41 @@ class Checks(unittest.TestCase):
         self.assertIn(('chair-flip','room/oi-cfbec9a293d2ee73','near_mirror'),hits)
         self.assertFalse(any(doc[k] for k in ('training_approved','device_verified','split_assigned','test_pixels_used')))
 
+    @unittest.skipUnless(os.environ.get('PICF_DEV828'),'four insect batches required')
+    def test_bug_candidates(self):
+        root=Path(os.environ['PICF_DEV828'])
+        with self.assertRaisesRegex(ValueError,'choose one'):
+            run([],dev794=root,dev828=root)
+        from picf_bug_candidates import out,collect
+        from picf_inventory import cache,sha
+        manifest,blob=collect()
+        self.assertEqual(blob,(out/'bugs34.zip').read_bytes())
+        self.assertEqual(manifest['held_same_group'],{'inat-observer-1361567':['inat-photo-224690710']})
+        self.assertCountEqual(manifest['groups']['inat-observer-1361567'],
+                              ['inat-photo-224689794','inat-photo-224690721','inat-photo-224690670'])
+        with ZipFile(io.BytesIO(blob)) as z:
+            self.assertEqual(len(z.namelist()),35)
+            self.assertEqual(json.loads(z.read('manifest.json')),manifest)
+            for r in manifest['records']:
+                label=z.read(r['member'])
+                self.assertEqual(sha(label),r['label'])
+                self.assertEqual(len(label.splitlines()),len(r['classes']))
+        photo=cache/'bugs-roach-groups-20261219/frames/inat-photo-694796954.jpg'
+        a=self.fixture('copy-bug','site-a',photo.read_bytes())
+        with Image.open(photo) as im:
+            buf=io.BytesIO()
+            ImageOps.mirror(im).save(buf,'JPEG',quality=90)
+        b=self.fixture('mirror-bug','site-b',buf.getvalue())
+        doc=run([a,b],dev828=root)
+        self.assertEqual(doc['inputs']['bugs34'],sha(blob))
+        self.assertEqual(doc['comparisons']['bugs34/unassigned'],68)
+        self.assertEqual(doc['images'],830)
+        self.assertEqual(doc['coverage']['unique']['bugs34'],34)
+        hits={(p['a'].split('/')[0],p['kind']) for p in doc['review_pairs']
+              if p['b']=='bugs/inat-photo-694796954'}
+        self.assertEqual(hits,{('copy-bug','identical_bytes'),('mirror-bug','near_mirror')})
+        self.assertFalse(any(doc[k] for k in ('training_approved','device_verified','split_assigned','test_pixels_used')))
+
     def test_tamper(self):
         for case in ['jpeg','receipt','txt','manifest','extra']:
             item=self.fixture('take-'+case,'room-test',pattern())
