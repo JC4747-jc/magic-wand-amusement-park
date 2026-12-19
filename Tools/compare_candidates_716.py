@@ -2,6 +2,47 @@
 from train_six_transfer import prepare_716, ROOT, digest, json, math
 from pathlib import Path
 
+def replay(profile, data, names, best, run, guard, expected):
+    import cv2, sys
+    from types import SimpleNamespace
+    from score_six_boxes import score
+    service=ROOT/'object-detection-demo'
+    if str(service) not in sys.path:
+        sys.path.insert(0,str(service))
+    import tcp_server as server
+    cfg=server.InferenceConfig('cuda:0',False,server.DEFAULT_IMGSZ,server.DEFAULT_CONF,server.DEFAULT_IOU,1)
+    assert (cfg.imgsz,cfg.conf,cfg.iou)==(640,.399,.7)
+    prod=service/'scene_profiles.json'
+    settings=json.loads(prod.read_bytes())[profile]
+    temp=run/(best.parent.name+'.json')
+    temp.write_text(json.dumps({profile:dict(settings,weights=str(best),validation='DEV_ONLY')}))
+    router=server.SceneRouter(None,run/'inactive.pt',temp,server.run_yolo_predict,
+                              server.detections_from_result,cfg,cfg.device)
+    frames={}
+    totals={n:dict(tp=0,fp=0,fn=0) for n in names}
+    for i,p in enumerate(sorted((data.parent/'valid/images').iterdir())):
+        assert p.stem in expected and p.stem not in frames
+        im=cv2.imread(str(p))
+        h,w=im.shape[:2]
+        truth=[]
+        for line in (data.parent/'valid/labels'/(p.stem+'.txt')).read_text().splitlines():
+            c,x,y,a,b=map(float,line.split())
+            truth.append([names[int(c)],[(x-a/2)*w,(y-b/2)*h,(x+a/2)*w,(y+b/2)*h]])
+        response,_=router.infer(SimpleNamespace(image=im,scene=profile,frame_id=i+1))
+        assert response['status']=='OK' and response['weights_sha256']==digest(best)
+        pred=[[d['class'],d['confidence'],d['bbox']] for d in response['detections']]
+        assert len(pred)<=settings['max_det'] and all(n in names and cfg.conf<=s<=1 for n,s,_ in pred)
+        counts=score(names,truth,pred)
+        for n in names:
+            for k,v in counts[n].items():
+                totals[n][k]+=v
+        frames[p.stem]=dict(image=digest(p),truth=truth,detections=pred,counts=counts)
+        guard.check()
+    assert frames.keys()==expected.keys()
+    return dict(frames=frames,classes=totals,max_det=settings['max_det'],inputs={p.name:digest(p) for p in
+        [prod,Path(__file__).with_name('score_six_boxes.py'),*[service/(m+'.py') for m in
+        ('tcp_server','detector_config','scene_protocol','scene_router','discovery','model_artifact')]]})
+
 previous={
     "pet": "ecb38437e6fd5827a6f486607b60b8ab4c5d0ae422597b3b7e73d1a7c038e968",
     "room": "12ff2f078326713f441e79d355c2afb50c1d071df68f176d3da28428227c5902",
@@ -21,7 +62,14 @@ def compare(profile,artifacts,run,guard,YOLO,validator):
     valid=result['profiles'][profile]['valid']
     threshold=.399
     runs={}
-    for tag,suffix in [('prior','transfer-20261218'),('candidate','716-fit-20261219')]:
+    r2={
+        'room':'2195c32295a09153d8502c250c0f9e26d8754cf43cfe38cfc6224b5baeb47b91',
+        'tree':'e5bd1fb249efc881e5788f8d7e4d46e629956de0eb2a03988d19f81d882c5432',
+    }
+    checkpoints=[('prior','transfer-20261218'),('candidate','716-fit-20261219')]
+    if profile in r2:
+        checkpoints.append(('r2','r2-20261218-1'))
+    for tag,suffix in checkpoints:
         folder=artifacts/(profile+'-win-'+suffix)
         fit=json.loads((folder/'report.json').read_bytes())
         best=folder/'best.pt'
@@ -29,6 +77,9 @@ def compare(profile,artifacts,run,guard,YOLO,validator):
         if tag=='prior':
             assert fit['best']==previous[profile]
             baseline=fit
+        elif tag=='r2':
+            assert fit['best']==r2[profile] and fit['dev']=='50396e610b11a5aa6faeac3f51e99eecffe7ec4acc645d3128776f836a15d6be'
+            assert fit['options']==baseline['options'] and fit['source']==baseline['source']
         else:
             assert fit['runner']==digest(ROOT/'Tools/train_six_transfer.py')
             assert fit['dev']==result['dev_sha256'] and fit['experiment']==profile+'-716'
@@ -60,10 +111,13 @@ def compare(profile,artifacts,run,guard,YOLO,validator):
             values=list(map(float,metrics.class_result(i)))
             assert len(values)==4 and all(math.isfinite(v) and 0<=v<=1 for v in values)
             classes[n]=dict(zip(('precision','recall','map50','map50_95'),values))
-        runs[tag]=dict(best=digest(best),classes=classes,confusion=matrix.tolist(),byImage=changes,
+        runs[tag]=dict(best=digest(best),trainingReport=digest(folder/'report.json'),trainingRun=folder.name,
+                       classes=classes,confusion=matrix.tolist(),byImage=changes,
                        speed_ms=metrics.speed,mean=list(map(float,metrics.mean_results())))
+        del model
+        runs[tag]['router']=replay(profile,data,names,best,run,guard,changes)
         guard.check(force=True)
-    assert runs['prior']['byImage'].keys()==runs['candidate']['byImage'].keys()
+    assert all(v['byImage'].keys()==runs['candidate']['byImage'].keys() for v in runs.values())
     assert prepare_716(profile)==(data,names,result)
     return dict(names=names,dev=result['dev_sha256'],valid=valid,runs=runs,confidence=threshold,
                 match_iou=.5,nms_iou=.7,ap_conf=.001,axis='predicted rows, true columns, background last')

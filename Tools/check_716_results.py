@@ -3,6 +3,37 @@ from windows_statue_training_policy import ROOT,RUNS,digest
 from six_inventory import canonical,save,require,json,Path,Counter
 import sys,math
 
+def verify_router(profile,c,artifacts):
+    from score_six_boxes import score
+    names=c['names']
+    tags={'prior','candidate'}
+    if profile in ('room','tree'):
+        tags.add('r2')
+    require(set(c['runs'])==tags,'baseline coverage')
+    reference=c['runs']['candidate']['router']['frames']
+    for tag,v in c['runs'].items():
+        fit=artifacts/v['trainingRun']
+        require(digest(fit/'report.json')==v['trainingReport'] and digest(fit/'best.pt')==v['best'],tag)
+        router=v['router']
+        frames=router['frames']
+        require(frames.keys()==reference.keys()==v['byImage'].keys(),tag)
+        totals={n:Counter() for n in names}
+        for key,f in frames.items():
+            require(all(f[k]==reference[key][k] for k in ('image','truth')),key)
+            counts=score(names,f['truth'],f['detections'])
+            require(counts==f['counts'] and len(f['detections'])<=router['max_det'],key)
+            for n in names:
+                totals[n].update(counts[n])
+        require(totals==router['classes'],tag)
+        for n,t in totals.items():
+            require(t['tp']+t['fn']==c['valid']['classes'][n],n)
+        if profile=='room' and tag=='r2':
+            old=json.loads((ROOT/'Reports/six-r2-groups-20261218/paired.json').read_bytes())['replay']['profiles']['room']['r2']
+            require(old['sha256']==v['best'] and old['classes']==totals,'historical R2')
+            for key,f in old['frames'].items():
+                now=frames[Path(key).stem]
+                require(f['image']==now['image'] and f['counts']==now['counts'],key)
+
 def collect(profile,comparison):
     dest=Path('Reports')/(profile+'-716-results-20261219')
     artifacts=ROOT/'.codex-tmp/yolo-training/artifacts'
@@ -31,6 +62,8 @@ def collect(profile,comparison):
             c=report['comparison']
             require(c['dev']==reports['fit']['dev']==reports['smoke']['dev'],kind)
             require(c['runs']['candidate']['best']==reports['fit']['best'],kind)
+            if 'router' in c['runs']['candidate']:
+                verify_router(profile,c,artifacts)
             for value in c['runs'].values():
                 matrix=value['confusion']
                 for i,row in enumerate(matrix):
