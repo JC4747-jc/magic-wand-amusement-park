@@ -207,6 +207,27 @@ class Checks(unittest.TestCase):
         self.assertEqual(hits,{('loft-copy','identical_bytes'),('loft-flip','near_mirror')})
         self.assertFalse(doc['training_approved'] or doc['device_verified'] or doc['test_pixels_used'])
 
+    @unittest.skipUnless(os.environ.get('PICF_DEV802'),'combined profile paths required')
+    def test_extended(self):
+        from six802 import cache,out,sha,canonical
+        root=Path(os.environ['PICF_DEV802'])
+        with self.assertRaisesRegex(ValueError,'choose one'):
+            run([],dev802=root,dev786=root)
+        a=self.fixture('bed-copy','site-a',(cache/'indoor-mix-20261219/74088171.jpg').read_bytes())
+        b=self.fixture('vessel-copy','site-b',(cache/'bronze-animals-20261219/35142238.jpg').read_bytes())
+        doc=run([a,b],dev802=root)
+        self.assertEqual(doc['images'],941)
+        self.assertEqual(sum(doc['comparisons'].values()),941*940//2)
+        manifest=json.loads((out/'manifest.json').read_bytes())
+        self.assertEqual(doc['inputs']['active_records'],sha(canonical(manifest['records'])))
+        new={(p['b'],p['pair']) for p in doc['review_pairs']
+             if 'unassigned' in p['pair'] and p['kind']=='identical_bytes'}
+        self.assertEqual(new,{('room/commons-74088171','train/unassigned'),
+                              ('statue/commons-35142238','held/unassigned')})
+        old=json.loads((out.parent/'legacy45-20261219/scan.json').read_bytes())
+        self.assertEqual([p for p in doc['review_pairs'] if 'unassigned' not in p['pair']],old['review_pairs'])
+        self.assertFalse(doc['training_approved'] or doc['device_verified'] or doc['test_pixels_used'])
+
     def test_tamper(self):
         for case in ['jpeg','receipt','txt','manifest','extra']:
             item=self.fixture('take-'+case,'room-test',pattern())
