@@ -1,4 +1,4 @@
-"""Offline development probe on detail18, seats17 or wood8. Never access blind queues."""
+"""Offline development probes. Never access blind queues."""
 from train_six_dev import ROOT, RUNS, TrainingGuard, digest, load_admission, host_memory
 import sys, gc
 from zipfile import ZipFile
@@ -14,6 +14,7 @@ def main():
     parser.add_argument('--epochs',type=int,required=True)
     parser.add_argument('--seats17',action='store_true')
     parser.add_argument('--wood8',action='store_true')
+    parser.add_argument('--table9',action='store_true')
     parser.add_argument('--seats960',action='store_true')
     parser.add_argument('--native-seats',action='store_true')
     args = parser.parse_args()
@@ -59,7 +60,12 @@ def main():
         sys.path.insert(0,str(service))
         import tcp_server as server
         cv2.setNumThreads(1)
-        if args.wood8:
+        if args.table9:
+            assert not (args.wood8 or args.seats17 or args.seats960 or args.native_seats)
+            archive=ROOT/'Reports/table-pair-20261219/supplement52.zip'
+            assert digest(archive)=='fa754ecd1343b44c70ce3d7d905390a1bc1e1bb9610099d17a158f6c3139f650'
+            sizes={'room':9}
+        elif args.wood8:
             assert not (args.seats17 or args.seats960 or args.native_seats)
             archive=ROOT/'Reports/wood-20261219/supplement43.zip'
             assert digest(archive)=='36f8c1e1b178448c0fea08b4025cd332d722ea4026e566f8dda82fc54703ffc7'
@@ -76,6 +82,10 @@ def main():
         from hashlib import sha256
         with ZipFile(archive) as z:
             doc=json.loads(z.read('index.json'))
+            if args.table9:
+                assert len(doc['records'])==52
+                doc['records']=[r for r in doc['records'] if r['local'].startswith('table-pair-20261219/')]
+                assert sorted(r['key'] for r in doc['records'] if not r['gt'])==['oi-238450f5d97b2d2b','oi-96cf8b51e360e98e']
             if args.wood8:
                 assert len(doc['records'])==43
                 doc['records']=[r for r in doc['records'] if r['local'].startswith('wood-20261219/')]
@@ -142,7 +152,7 @@ def main():
             router=server.SceneRouter(None,run/'inactive.pt',config,server.run_yolo_predict,
                                       server.detections_from_result,cfg,cfg.device)
             frames={}
-            if args.seats17 or args.wood8:assert settings['max_det']==8
+            if args.seats17 or args.wood8 or args.table9:assert settings['max_det']==8
             total={n:dict(tp=0,fp=0,fn=0) for n in names}
             for r in doc['records']:
                 if r['profile']!=profile:continue
