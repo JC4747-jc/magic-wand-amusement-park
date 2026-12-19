@@ -848,8 +848,41 @@ public static partial class CalibratedRoomMagicChainChecks
             card.layer=surface.gameObject.layer=cloud.gameObject.layer=30;
             room.BeginPhotoScene(palm);
             float previous=0;
+            float maxStep=0,jitter=0,travel=0;
+            var releaseAnchor=palm;
+            var cloudPoints=new ParticleSystem.Particle[RoomPhotoTransfer.ParticleBudget];
+            float sampleStart=Time.unscaledTime-1.9f;
             for(int n=1;n<=38;n++){
-                transfer.Step(.05f);
+                for(int sub=1;sub<=4;sub++){
+                    int k=(n-1)*4+sub;
+                    float t=k*.0125f;
+                    float sweep=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.24f,.73f,t));
+                    var ideal=palm+new Vector3(-.14f*sweep,.065f*sweep,0);
+                    var hand=ideal-Vector3.up*.025f+Vector3.right*(k%2==0?.004f:-.004f);
+                    if(t>1.04f)hand+=Vector3.right*.28f;
+                    bool missing=k>=46 && k<=51;
+                    var before=transfer.ParticleAnchor;
+                    var finger=hand+Vector3.up*.03f;
+                    var sample=TabletopHandSample.Create(sampleStart+t,hand,finger,
+                        finger+Vector3.right*.08f,hand,Vector4.one*.75f,Vector3.right,.08f);
+                    if(!missing)Require(controller.ProcessHandSample(sample,true)==EditDimension.None,
+                        "Palm motion triggered a second spell");
+                    transfer.Step(.0125f);
+                    var after=transfer.ParticleAnchor;
+                    maxStep=Mathf.Max(maxStep,Vector3.Distance(before,after));
+                    if(missing)Require(before==after,"Sample gap moved the particles");
+                    if(k>=70 && k<=80)jitter=Mathf.Max(jitter,Vector3.Distance(after,ideal));
+                    if(k==80){
+                        travel=Vector3.Distance(after,palm);
+                        int count=cloud.GetParticles(cloudPoints);
+                        Vector3 mean=Vector3.zero;
+                        for(int i=0;i<count;i++)mean+=cloudPoints[i].position;
+                        Require(count==cloudPoints.Length && Vector3.Distance(mean/count,ideal)<.05f,
+                            "Held cloud did not reach the moving palm");
+                    }
+                    if(k==82)releaseAnchor=after;
+                    if(k>82)Require(after==releaseAnchor,"Released cloud chased the hand");
+                }
                 float opening=transfer.Reveal;
                 Require(opening>=previous,"Lake contracted during release");
                 previous=opening;
@@ -864,6 +897,8 @@ public static partial class CalibratedRoomMagicChainChecks
                 pixels.Apply();
             }
             Require(!transfer.Running && previous==1,"Flight did not settle");
+            Require(maxStep<=.01876f && travel>.14f && jitter<.002f,"Palm filter outside motion bounds");
+            transitions.Add(FormattableString.Invariant($"Palm visual: travel={travel:R} maxStep={maxStep:R} heldError={jitter:R} gap=6 samples"));
             transitions.Add($"Fixed view flight: palm={palm} lake={center} distance={distance}");
         }
         finally{
@@ -1173,6 +1208,16 @@ public static partial class CalibratedRoomMagicChainChecks
         Require(target.RoomStyle == 1,
             "A fresh shared A gesture did not apply to the recovered Room.");
         transitions.Add("Fresh A changed the recovered Room style; old B/C/D and the manual plane remained cleared.");
+        // Test the destructive hand-loss path only after the full coexistence and expiry checks.
+        if(!Live){
+            var interrupted=target.GetComponent<RoomPhotoTransfer>();
+            interrupted.Begin(heldHand.gesture.palm);
+            for(int n=0;n<5;n++)interrupted.Step(.08f);
+            Require(interrupted.Running && interrupted.LiveParticles>0,"Missing interruptible particles");
+            controller.ProcessHandSample(default,false);
+            Require(!interrupted.Running && interrupted.LiveParticles==0,"Tracking loss did not clear flight");
+            transitions.Add("Explicit stale hand interrupted the second transfer and cleared particles.");
+        }
         Finish(0,Live
             ? "PASS: saved BridgeStereoFusion sent live Room PICF, rendered four effects, and reacquired the same target."
             : "PASS: saved BridgeStereoFusion acknowledged Room, routed to ParkRoom, replayed PICF over saved TCP, and verified four tracked effects, expiry and same-instance recovery.");

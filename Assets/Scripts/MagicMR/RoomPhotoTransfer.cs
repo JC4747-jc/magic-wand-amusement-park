@@ -13,12 +13,14 @@ namespace MagicMR
         public const float Duration=1.85f;
         public bool Running { get; private set; }
         public float Elapsed { get; private set; }
-        public string Stage=>!Running?"idle":Elapsed<.2f?"photo":Elapsed<.85f?"gather":Elapsed<1.02f?"held":"release";
+        public string Stage=>!Running?"idle":Elapsed<.2f?"photo":Elapsed<.85f?"gather":Elapsed<ReleaseAt?"held":"release";
         // Wait for the first strand to reach the wall before exposing lake pixels.
         public float Reveal=>Running?Mathf.SmoothStep(0,1,Mathf.InverseLerp(lakeArtwork?1.49f:1.18f,Duration,Elapsed)):1;
         public int LiveParticles=>particles?particles.particleCount:0;
         public Texture2D Photo=>photo;
         public Vector3 Focus=>focus;
+        public Vector3 ParticleAnchor=>particleAnchor;
+        const float ReleaseAt=1.02f;
         Transform window,card;
         Renderer landscape;
         ParticleSystem particles;
@@ -27,7 +29,8 @@ namespace MagicMR
         Color32[] colors;
         Texture2D photo, lakeArtwork;
         Material photoMaterial,particleMaterial;
-        Vector3 focus,cardOrigin;
+        Vector3 focus,particleAnchor,cardOrigin;
+        bool freshPalm;
         Quaternion cardRotation;
         float sceneScale;
 
@@ -36,8 +39,10 @@ namespace MagicMR
 
         internal void FollowPalm(Vector3 palm)
         {
-            if(lakeArtwork && Running && Elapsed<1.02f && TabletopHandSample.Finite(palm))
+            if(lakeArtwork && Running && Elapsed<ReleaseAt && TabletopHandSample.Finite(palm)){
                 focus=palm+Vector3.up*.025f;
+                freshPalm=true;
+            }
         }
 
         void Prepare()
@@ -104,7 +109,7 @@ namespace MagicMR
         public void Begin(Vector3 hand)
         {
             if(!TabletopHandSample.Finite(hand)||!window||!landscape)return;
-            Prepare();Cancel();focus=hand;Elapsed=0;Running=true;
+            Prepare();Cancel();particleAnchor=focus=hand;Elapsed=0;Running=true;
             sceneScale=lakeArtwork?1:Mathf.Clamp(window.parent.lossyScale.y,.1f,3);
             var mainCamera=Camera.main;
             var right=mainCamera?mainCamera.transform.right:window.parent.right;
@@ -119,7 +124,17 @@ namespace MagicMR
         public void Step(float dt)
         {
             if(!Running||!float.IsFinite(dt)||dt<0)return;
-            Elapsed=Mathf.Min(Duration,Elapsed+Mathf.Min(dt,.1f));Draw();
+            float step=Mathf.Min(dt,.1f);
+            if(freshPalm && step>0){
+                // Only smooth the visual attachment. Never extrapolate a lost
+                // hand or carry corrections across the start of the flight.
+                float follow=Mathf.Min(step,Mathf.Max(0,ReleaseAt-Elapsed));
+                var error=focus-particleAnchor;
+                float rate=Mathf.Lerp(15f,48f,Mathf.InverseLerp(.008f,.05f,error.magnitude));
+                particleAnchor+=Vector3.ClampMagnitude(error*(1-Mathf.Exp(-rate*follow)),1.5f*follow);
+                freshPalm=false;
+            }
+            Elapsed=Mathf.Min(Duration,Elapsed+step);Draw();
             if(Elapsed>=Duration){Running=false;card.gameObject.SetActive(false);particles.Clear();}
         }
         static float PeelDelay(int i)=>.004f*(i%Columns)+.002f*(i/Columns)+.09f*((i*37)%101)/100;
@@ -129,8 +144,8 @@ namespace MagicMR
             if(lakeArtwork && card.gameObject.activeSelf)photoMaterial.SetFloat("_Peel",Elapsed-.2f);
             if(Elapsed<.2f){particles.Clear();return;}
             float commonGather=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.2f,.85f,Elapsed));
-            float release=Mathf.SmoothStep(0,1,Mathf.InverseLerp(1.02f,Duration,Elapsed));
-            bool releasing = Elapsed >= 1.02f;
+            float release=Mathf.SmoothStep(0,1,Mathf.InverseLerp(ReleaseAt,Duration,Elapsed));
+            bool releasing = Elapsed >= ReleaseAt;
             bool lake = lakeArtwork;
             float arc = Mathf.Sin(Mathf.PI * (releasing ? release : commonGather));
             float scatter = arc * .025f * sceneScale;
@@ -150,7 +165,7 @@ namespace MagicMR
                 ? wall.MultiplyPoint3x4(origin + RoomWindowLandscape.LakePoint(.52f,.51f))
                 : Vector3.zero;
             // Bend around the direction of flight even when the wall is off-axis.
-            var flight = landing-focus;
+            var flight = landing-particleAnchor;
             var side = cardRotation*Vector3.right;
             if(lake && releasing && flight.sqrMagnitude>.0001f){
                 var lateral=Vector3.Cross(releaseAxis,flight);
@@ -169,7 +184,7 @@ namespace MagicMR
                     float h = imagePoints[i].y / .325f;
                     float spiral = angle + 6 * h + Elapsed * 7;
                     float radius = .004f + .012f * (1 - 4 * h * h);
-                    held = focus + cardRotation * new Vector3(radius * Mathf.Cos(spiral) + .018f * h,
+                    held = particleAnchor + cardRotation * new Vector3(radius * Mathf.Cos(spiral) + .018f * h,
                         .095f * h + .04f, radius * Mathf.Sin(spiral));
                 }
                 else
@@ -188,7 +203,7 @@ namespace MagicMR
                         int stream=i%3;
                         float seed=((i*37)%101)/100f;
                         float delay=.035f*stream+.22f*(.5f-imagePoints[i].y/.325f)+.047f*seed;
-                        travel=Mathf.SmoothStep(0,1,Mathf.InverseLerp(1.02f+delay,Duration,Elapsed));
+                        travel=Mathf.SmoothStep(0,1,Mathf.InverseLerp(ReleaseAt+delay,Duration,Elapsed));
                         envelope=4*travel*(1-travel);
                         // Each mote advances around the path at its own flight time.
                         float turn=stream*2.0943951f+travel*5.8f+.28f*(seed-.5f);
@@ -253,7 +268,7 @@ namespace MagicMR
             }
             particles.SetParticles(buffer,ParticleBudget);
         }
-        public void Cancel(){Running=false;Elapsed=0;if(card)card.gameObject.SetActive(false);if(particles)particles.Clear();}
+        public void Cancel(){Running=false;freshPalm=false;Elapsed=0;if(card)card.gameObject.SetActive(false);if(particles)particles.Clear();}
         void OnDisable(){Cancel();}
         void OnDestroy(){if(card)Destroy(card.gameObject);if(particles)Destroy(particles.gameObject);if(photo && !lakeArtwork)Destroy(photo);if(photoMaterial)Destroy(photoMaterial);if(particleMaterial)Destroy(particleMaterial);}
     }

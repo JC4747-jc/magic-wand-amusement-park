@@ -154,6 +154,7 @@ namespace MagicMR
         {
             if(!WallPlaced)return;
             WallPlaced=false;
+            if(!windowLayout || !windowLayoutHome || !window)return;
             windowLayout.SetParent(windowLayoutHome,false);
             windowLayout.localPosition=Vector3.zero;
             windowLayout.localRotation=Quaternion.identity;
