@@ -12,7 +12,7 @@ from score_six_boxes import iou
 run='six-win-compare-seats17-20261219-1'
 out=Path('Reports')/run
 zooms={}
-def build(run=run,pin='569999ad6f08c38523c5bd02e61253cf9ec6ed120fc908a402daa7ab1a25ea8d',native=False):
+def build(run=run,pin='569999ad6f08c38523c5bd02e61253cf9ec6ed120fc908a402daa7ab1a25ea8d',native=False,wood=False):
     out=Path('Reports')/run
     f=out/'comparison.json'
     raw=pinned(f if f.exists() else root/'artifacts'/run/'report.json',pin)
@@ -25,9 +25,17 @@ def build(run=run,pin='569999ad6f08c38523c5bd02e61253cf9ec6ed120fc908a402daa7ab1
     service=Path('object-detection-demo')
     for name,h in doc['inputs'].items():
         pinned((Path('Tools') if name=='score_six_boxes.py' else service)/name,h)
-    require(doc['archive']=='988d7c3b9edabb501e17de10f98c8cf66b67c308bcfe421d766dbdf2fec39634','archive')
-    with ZipFile(BytesIO(pinned(Path('Reports/lounge-20261219/seats17.zip'),doc['archive']))) as z:
+    if wood:
+        require(not native and doc['archive']=='36f8c1e1b178448c0fea08b4025cd332d722ea4026e566f8dda82fc54703ffc7','archive')
+        archive=Path('Reports/wood-20261219/supplement43.zip')
+    else:
+        require(doc['archive']=='988d7c3b9edabb501e17de10f98c8cf66b67c308bcfe421d766dbdf2fec39634','archive')
+        archive=Path('Reports/lounge-20261219/seats17.zip')
+    with ZipFile(BytesIO(pinned(archive,doc['archive']))) as z:
         rows=json.loads(z.read('index.json'))['records']
+    if wood:
+        rows=[r for r in rows if r['local'].startswith('wood-20261219/')]
+        require(len(rows)==8 and sum(not r['gt'] for r in rows)==1,'wood')
     if native:
         rows=json.loads(pinned(Path('Reports/lounge-20261219/native960.json'),doc['native']))['records']
     sheet=Image.new('RGB',(1000,4600),'#191919')
@@ -55,7 +63,7 @@ def build(run=run,pin='569999ad6f08c38523c5bd02e61253cf9ec6ed120fc908a402daa7ab1
                     del remaining[j]
                     hits.append([j,ov])
                 else:
-                    nearest=max((iou(b,v),i) for i,(_,v) in enumerate(r['gt']))
+                    nearest=max(((iou(b,v),i) for i,(_,v) in enumerate(r['gt'])),default=None)
                     false.append([n,c,nearest])
             tally=Counter(tp=len(hits),fp=len(false),fn=len(remaining))
             require(all(sum(v[k] for v in frame['counts'].values())==tally[k] for k in tally),key)
@@ -72,7 +80,7 @@ def build(run=run,pin='569999ad6f08c38523c5bd02e61253cf9ec6ed120fc908a402daa7ab1
             issues.append(dict(tag=tag,key=key,hits=hits,unmatched=false,missed=list(remaining)))
         require(all(sum(v[k] for v in model['totals'].values())==total[k] for k in total),tag)
         counts[tag]=dict(total)
-        for group in ('78836084','office','lounge'):
+        for group in (('wood',) if wood else ('78836084','office','lounge')):
             keys=[k for k,r in items.items() if (k if k=='78836084' else r['local'].split('-')[0])==group]
             print(idx,group,len(keys),[sum(v[m] for k in keys for v in model['frames'][k]['counts'].values()) for m in ('tp','fp','fn')])
     require(len(counts)==4 and 0<len(issues)<=68,'coverage')

@@ -1,4 +1,4 @@
-"""Offline development probe on detail18 or seats17. Never access the blind queues."""
+"""Offline development probe on detail18, seats17 or wood8. Never access blind queues."""
 from train_six_dev import ROOT, RUNS, TrainingGuard, digest, load_admission, host_memory
 import sys, gc
 from zipfile import ZipFile
@@ -13,6 +13,7 @@ def main():
         parser.add_argument('--'+arg,required=True)
     parser.add_argument('--epochs',type=int,required=True)
     parser.add_argument('--seats17',action='store_true')
+    parser.add_argument('--wood8',action='store_true')
     parser.add_argument('--seats960',action='store_true')
     parser.add_argument('--native-seats',action='store_true')
     args = parser.parse_args()
@@ -58,7 +59,12 @@ def main():
         sys.path.insert(0,str(service))
         import tcp_server as server
         cv2.setNumThreads(1)
-        if args.seats17:
+        if args.wood8:
+            assert not (args.seats17 or args.seats960 or args.native_seats)
+            archive=ROOT/'Reports/wood-20261219/supplement43.zip'
+            assert digest(archive)=='36f8c1e1b178448c0fea08b4025cd332d722ea4026e566f8dda82fc54703ffc7'
+            sizes={'room':8}
+        elif args.seats17:
             archive=ROOT/'Reports/lounge-20261219/seats17.zip'
             assert digest(archive)=='988d7c3b9edabb501e17de10f98c8cf66b67c308bcfe421d766dbdf2fec39634'
             sizes={'room':17}
@@ -70,6 +76,10 @@ def main():
         from hashlib import sha256
         with ZipFile(archive) as z:
             doc=json.loads(z.read('index.json'))
+            if args.wood8:
+                assert len(doc['records'])==43
+                doc['records']=[r for r in doc['records'] if r['local'].startswith('wood-20261219/')]
+                assert [r['key'] for r in doc['records'] if not r['gt']]==['oi-d7d3cd41bacca7b5']
             assert len(doc['records'])==sum(sizes.values()) and not doc['independent_test'] and not doc['training_approved']
             for r in doc['records']:
                 label=z.read(r['member'])
@@ -132,7 +142,7 @@ def main():
             router=server.SceneRouter(None,run/'inactive.pt',config,server.run_yolo_predict,
                                       server.detections_from_result,cfg,cfg.device)
             frames={}
-            if args.seats17:assert settings['max_det']==8
+            if args.seats17 or args.wood8:assert settings['max_det']==8
             total={n:dict(tp=0,fp=0,fn=0) for n in names}
             for r in doc['records']:
                 if r['profile']!=profile:continue

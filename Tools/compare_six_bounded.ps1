@@ -10,11 +10,13 @@ param([Parameter(Mandatory=$true)][ValidatePattern('^six-win-compare-[a-z0-9-]{4
       [switch]$DiningFit,
       [switch]$Detail18,
       [switch]$Seats17,
+      [switch]$Wood8,
       [switch]$Seats960,
       [switch]$NativeSeats,
       [switch]$CheckOnly)
 $ErrorActionPreference='Stop'
 if($Seats960 -and !$Seats17){throw 'Seats960 requires Seats17'}
+if($Wood8 -and ($Detail18 -or $Seats17 -or $RoomScale -or $PetPair -or $BugAudit -or $TrainAudit)){throw 'Choose one comparison worker'}
 if($NativeSeats -and !$Seats960){throw 'NativeSeats requires Seats960'}
 if(($Detail18 -and $Seats17) -or (($Detail18 -or $Seats17) -and ($RoomScale -or $PetPair -or $BugAudit -or $TrainAudit))){throw 'Choose one comparison worker'}
 if($DiningFit -and !$RoomScale){throw 'DiningFit requires RoomScale'}
@@ -49,7 +51,7 @@ $taskLockFolder=Join-Path $taskRoot '.codex-tmp/yolo-training'
 $taskLock=[IO.File]::Open((Join-Path $taskLockFolder 'statue-training.lock'),[IO.FileMode]::OpenOrCreate,[IO.FileAccess]::ReadWrite,[IO.FileShare]::None)
 . (Join-Path $taskRoot 'Tools/build_process_job.ps1')
 $taskRelative=if($RoomScale){'Tools/room_scale_dev.py'}elseif($PetPair){'Tools/compare_pet_dev.py'}elseif($BugAudit){'Tools/compare_bug_dev.py'}elseif($TrainAudit){'Tools/compare_train_dev.py'}else{'Tools/compare_six_dev.py'}
-if($Detail18 -or $Seats17){$taskRelative='Tools/detail_probe.py'}
+if($Detail18 -or $Seats17 -or $Wood8){$taskRelative='Tools/detail_probe.py'}
 $taskRunner=Join-Path $taskRoot $taskRelative
 $taskRunnerHash=(Get-FileHash -LiteralPath $taskRunner).Hash.ToLowerInvariant()
 $taskAdmission=Join-Path $taskReport 'admission.json'
@@ -60,6 +62,7 @@ try {
     $taskArgs=@('-B',$taskRelative,'--run-id',$RunId,'--epochs',$taskEpochs,'--admission',('"'+$taskAdmission+'"'),'--nonce',$taskNonce,'--experiment',$Experiment)
     if($LimitAudit){$taskArgs+='--limit-audit'}
     if($Seats17){$taskArgs+='--seats17'}
+    if($Wood8){$taskArgs+='--wood8'}
     if($Seats960){$taskArgs+='--seats960'}
     if($NativeSeats){$taskArgs+='--native-seats'}
     if($DenseAudit){$taskArgs+='--dense-audit'}
