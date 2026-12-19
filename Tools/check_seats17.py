@@ -12,8 +12,8 @@ from score_six_boxes import iou
 run='six-win-compare-seats17-20261219-1'
 out=Path('Reports')/run
 zooms={}
-def build():
-    pin='569999ad6f08c38523c5bd02e61253cf9ec6ed120fc908a402daa7ab1a25ea8d'
+def build(run=run,pin='569999ad6f08c38523c5bd02e61253cf9ec6ed120fc908a402daa7ab1a25ea8d',native=False):
+    out=Path('Reports')/run
     f=out/'comparison.json'
     raw=pinned(f if f.exists() else root/'artifacts'/run/'report.json',pin)
     doc=json.loads(raw)
@@ -28,6 +28,8 @@ def build():
     require(doc['archive']=='988d7c3b9edabb501e17de10f98c8cf66b67c308bcfe421d766dbdf2fec39634','archive')
     with ZipFile(BytesIO(pinned(Path('Reports/lounge-20261219/seats17.zip'),doc['archive']))) as z:
         rows=json.loads(z.read('index.json'))['records']
+    if native:
+        rows=json.loads(pinned(Path('Reports/lounge-20261219/native960.json'),doc['native']))['records']
     sheet=Image.new('RGB',(1000,4600),'#191919')
     issues=[]
     counts={}

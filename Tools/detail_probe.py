@@ -13,6 +13,7 @@ def main():
         parser.add_argument('--'+arg,required=True)
     parser.add_argument('--epochs',type=int,required=True)
     parser.add_argument('--seats17',action='store_true')
+    parser.add_argument('--seats960',action='store_true')
     args = parser.parse_args()
     if not __debug__: raise RuntimeError('Assertions required')
     receipt = load_admission(args.admission,args.run_id,args.nonce,os.getpid(),digest(__file__))
@@ -82,6 +83,10 @@ def main():
             ('room','room-win-dining-fit-20261219-1','304af27eb17d64bb0f0d911fd6795d98e42aa5a45af4903e0895a7546659f120')]
         cfg=server.InferenceConfig('cuda:0',False,server.DEFAULT_IMGSZ,server.DEFAULT_CONF,server.DEFAULT_IOU,1)
         assert (cfg.imgsz,cfg.conf,cfg.iou)==(640,.399,.7)
+        if args.seats960:
+            from dataclasses import replace
+            assert args.seats17
+            cfg=replace(cfg,imgsz=960)
         prod=service/'scene_profiles.json'
         profiles=json.loads(prod.read_bytes())
         inputs=[prod,ROOT/'Tools/score_six_boxes.py',*[service/(k+'.py') for k in
@@ -109,6 +114,7 @@ def main():
             router=server.SceneRouter(None,run/'inactive.pt',config,server.run_yolo_predict,
                                       server.detections_from_result,cfg,cfg.device)
             frames={}
+            if args.seats17:assert settings['max_det']==8
             total={n:dict(tp=0,fp=0,fn=0) for n in names}
             for r in doc['records']:
                 if r['profile']!=profile:continue
@@ -127,7 +133,7 @@ def main():
                     for k,v in result[n].items():total[n][k]+=v
                 frames[r['key']]=dict(image=r['image'],truth=r['gt'],detections=pred,counts=result)
             assert len(frames)==sizes[profile] and digest(best)==h
-            report['models'][tag]=dict(profile=profile,best=h,trainingReport=fit_hash,frames=frames,totals=total)
+            report['models'][tag]=dict(profile=profile,best=h,trainingReport=fit_hash,frames=frames,totals=total,max_det=settings['max_det'])
             del router
             gc.collect()
             torch.cuda.empty_cache()

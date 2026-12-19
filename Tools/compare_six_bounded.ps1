@@ -10,8 +10,10 @@ param([Parameter(Mandatory=$true)][ValidatePattern('^six-win-compare-[a-z0-9-]{4
       [switch]$DiningFit,
       [switch]$Detail18,
       [switch]$Seats17,
+      [switch]$Seats960,
       [switch]$CheckOnly)
 $ErrorActionPreference='Stop'
+if($Seats960 -and !$Seats17){throw 'Seats960 requires Seats17'}
 if(($Detail18 -and $Seats17) -or (($Detail18 -or $Seats17) -and ($RoomScale -or $PetPair -or $BugAudit -or $TrainAudit))){throw 'Choose one comparison worker'}
 if($DiningFit -and !$RoomScale){throw 'DiningFit requires RoomScale'}
 if($RoomScale -and ($PetPair -or $BugAudit -or $TrainAudit)){throw 'Choose one comparison worker'}
@@ -56,6 +58,7 @@ try {
     $taskArgs=@('-B',$taskRelative,'--run-id',$RunId,'--epochs',$taskEpochs,'--admission',('"'+$taskAdmission+'"'),'--nonce',$taskNonce,'--experiment',$Experiment)
     if($LimitAudit){$taskArgs+='--limit-audit'}
     if($Seats17){$taskArgs+='--seats17'}
+    if($Seats960){$taskArgs+='--seats960'}
     if($DenseAudit){$taskArgs+='--dense-audit'}
     if($PlantTargets){$taskArgs+='--plant-targets'}
     if($DiningFit){$taskArgs+='--dining-fit'}
