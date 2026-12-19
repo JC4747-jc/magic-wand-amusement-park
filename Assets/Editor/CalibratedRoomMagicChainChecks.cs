@@ -242,6 +242,7 @@ public static partial class CalibratedRoomMagicChainChecks
         var rotation = !Variants ? Quaternion.Euler(180,0,0) : Quaternion.identity;
         CalibratedParkReplayChecks.Set(receiver, "cameraPose", new Pose(new Vector3(.03f,.01f,0), rotation));
         replyIndex = 1; // Cold request excluded; use the measured warm ages.
+        if(Plant && Live && FromBridge)WarmPlantCapture();
         started = nextReply = Time.unscaledTime;
         initialized = true;
     }
@@ -262,6 +263,8 @@ public static partial class CalibratedRoomMagicChainChecks
             Require(now-liveSentAt < (liveWarmed ? 1.5f : 8f), "The live detector did not answer the pending PICF frame.");
             return;
         }
+        // Avoid starting a new location request just before synchronous GPU readback.
+        if (PlantReadbackDue(now)) return;
         if (!receiver.sender.TrySendTexture(livePhoto,respectSenderRateLimit:false)) return;
         liveSentAt=now;
         liveWaiting=true;
@@ -271,6 +274,33 @@ public static partial class CalibratedRoomMagicChainChecks
         CalibratedParkReplayChecks.Set(receiver, "capturePoseValid", true);
         CalibratedParkReplayChecks.Set(receiver, "headTracked", true);
         nextReply=now+.14f;
+    }
+
+    static void WarmPlantCapture()
+    {
+        // Pay the first offscreen render and readback cost before any timed PICF request.
+        var camera=Camera.main;
+        var prior=camera.targetTexture;
+        var active=RenderTexture.active;
+        var surface=RenderTexture.GetTemporary(1024,1024,24);
+        var probe=new Texture2D(1,1,TextureFormat.RGBA32,false);
+        try{
+            camera.targetTexture=surface;
+            camera.Render();
+            RenderTexture.active=surface;
+            probe.ReadPixels(new Rect(0,0,1,1),0,0);
+        }finally{
+            camera.targetTexture=prior;
+            RenderTexture.active=active;
+            RenderTexture.ReleaseTemporary(surface);
+            UnityEngine.Object.DestroyImmediate(probe);
+        }
+    }
+
+    static bool PlantReadbackDue(float now)
+    {
+        return Plant && Live && FromBridge && selectedByPinch && target && !target.Busy &&
+               now>=readyAt && (shapeStage==10 || (shapeStage==0 && !pointFlower && spellIndex==0));
     }
 
     static void ReceiveLive(string raw)
@@ -969,12 +999,85 @@ public static partial class CalibratedRoomMagicChainChecks
             }
             Require(peak>.12f && landing<.03f && Quaternion.Angle(held,node.localRotation)>12,"Motion envelope failed");
             transitions.Add($"{label} paused, resumed and regrouped 2048 points. Peak {peak:F4}, landing {landing:F4}");
+            if(label=="flower")CheckMovingBrush(cloud,sample,camera,surface,crop);
         }finally{
             camera.targetTexture=prior;
             camera.ResetAspect();
             RenderTexture.active=active;
             RenderTexture.ReleaseTemporary(surface);
         }
+    }
+
+    static void CheckMovingBrush(ParticleSystem cloud,ParticleSystem.Particle[] sample,
+        Camera camera,RenderTexture surface,Rect crop)
+    {
+        pointFlower.ResetCloud();
+        var node=cloud.transform;
+        var contact=pointFlower.CurrentPoints[0];
+        for(int i=0;i<4;i++){
+            pointFlower.ObserveHand(node.TransformPoint(contact));
+            pointFlower.Step(.05f);
+        }
+        Require(cloud.GetParticles(sample)==sample.Length &&
+            Vector3.Distance(sample[0].position,contact)<.0001f && sample[0].startSize>.009f,
+            "Centered brush must glow without kicking the particle upwards.");
+        float jump=0;
+        var last=sample[0].position;
+        for(int i=-4;i<=4;i++){
+            pointFlower.ObserveHand(node.TransformPoint(contact+Vector3.right*(i*.0005f)));
+            pointFlower.Step(.025f);
+            cloud.GetParticles(sample);
+            jump=Mathf.Max(jump,Vector3.Distance(last,sample[0].position));
+            last=sample[0].position;
+        }
+        Require(jump<.004f && last.x<contact.x,"Brush crossing discontinuity");
+
+        // Repeat the identical interrupted morph with and without a moving hand.
+        const int frames=36;
+        var reference=new ParticleSystem.Particle[frames*sample.Length];
+        int touchedFrames=0,overlap=0,lit=0;
+        float maximum=0;
+        for(int pass=0;pass<2;pass++){
+            pointFlower.ResetCloud();
+            for(int n=0;n<frames;n++){
+                if(n==3 || n==12)Require(pointFlower.TryAction(ParkAction.Wind),"Morph rejected");
+                if(n==7)Require(pointFlower.TryAction(ParkAction.Reward),"Scatter rejected");
+                if(pass==1 && n<26){
+                    var tip=new Vector3(.075f*Mathf.Sin((n-4)*.3f),.08f+.052f*Mathf.Sin((n-7)*.18f),.02f);
+                    pointFlower.ObserveHand(node.TransformPoint(tip));
+                }
+                pointFlower.Step(.05f);
+                Require(cloud.GetParticles(sample)==sample.Length,"Brush particle loss");
+                if(pass==0){
+                    Array.Copy(sample,0,reference,n*sample.Length,sample.Length);
+                    continue;
+                }
+                int moved=0;
+                for(int i=0;i<sample.Length;i++){
+                    var rest=reference[n*sample.Length+i];
+                    float distance=Vector3.Distance(sample[i].position,rest.position);
+                    Require(distance<=.0351f,"Brush exceeded displacement limit");
+                    maximum=Mathf.Max(maximum,distance);
+                    if(distance>.0001f)moved++;
+                    if(sample[i].startSize>rest.startSize)lit++;
+                    if(n>=33)Require(distance<.0001f && sample[i].startSize==rest.startSize &&
+                        sample[i].startColor.Equals(rest.startColor),"Stopped brush left a residual");
+                }
+                if(moved>0){
+                    touchedFrames++;
+                    if(pointFlower.BurstRemaining>0 && pointFlower.Transition<1)overlap++;
+                }
+                camera.Render();
+                RenderTexture.active=surface;
+                var tex=new Texture2D(320,320,TextureFormat.RGBA32,false);
+                stagedPhotoCaptures.Add($"brush-{n:D2}.png",tex);
+                tex.ReadPixels(crop,0,0);
+                tex.Apply();
+            }
+        }
+        Require(pointFlower.Shape==2 && pointFlower.Transition==1 && pointFlower.BurstRemaining==0 &&
+            maximum>.01f && lit>0 && overlap>=5 && touchedFrames>=15,"Insufficient brush overlap");
+        transitions.Add($"Moving brush: jump={jump:F5}, maximum={maximum:F5}, touched={touchedFrames}, overlap={overlap}, lit={lit}, restored=2048");
     }
 
     static void CheckXrCamera()
@@ -1503,6 +1606,7 @@ public static partial class CalibratedRoomMagicChainChecks
             }
             if (handTrace != null) { AdvanceHand(now); return; }
             if (now < readyAt || target.Busy) { MaintainHand(now); return; }
+            if (liveWaiting && PlantReadbackDue(now)) return;
             if (Variants)
             {
                 CheckRoomVariants(now);

@@ -11,6 +11,7 @@ namespace MagicMR
         public const int PointBudget=2048;
         const float BrushRadius=.075f;
         const float BrushPush=.035f;
+        const float BrushCore=.012f;
         const float HandSampleLifetime=.16f;
         public int Shape {get;private set;}
         public int Palette {get;private set;}
@@ -119,8 +120,10 @@ namespace MagicMR
                     {
                         float distance=Mathf.Sqrt(squared);
                         float falloff=1-distance/BrushRadius;
-                        var direction=distance>.001f?delta/distance:Vector3.up;
-                        p+=direction*(BrushPush*brushWeight*falloff*falloff);
+                        // Soft core keeps the displacement continuous as a point crosses the fingertip.
+                        float contact=brushWeight*falloff*falloff;
+                        p+=delta*(BrushPush*contact/Mathf.Max(distance,BrushCore));
+                        glint=Mathf.Max(glint,contact);
                     }
                 }
                 particles[i].position=p;particles[i].startSize=.0055f+.005f*glint;var color=flowerColors[i];
