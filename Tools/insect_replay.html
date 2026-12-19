@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>虫类 · 开发回放</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:22px;max-width:1450px;background:#10181c;color:#ebf3ef;font:15px/1.6 system-ui}
+h1{font-size:23px;margin:0 0 12px}header,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}
+button,select,a{background:#223137;border:1px solid #456069;padding:8px 12px;border-radius:7px;color:inherit;font:inherit;cursor:pointer}
+main{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}article{padding:10px;background:#1b282e;border-radius:9px}
+svg{display:block;width:100%;margin:8px 0;cursor:zoom-in}article.full{grid-column:1/-1;grid-row:1}article.full svg{cursor:zoom-out;max-height:75vh}
+b{color:#7ff3b7}em{font-style:normal;color:#ffb564}p,small{color:#c0ced1}strong{font-size:17px}a{text-decoration:none}input{accent-color:#70deae}
+@media(max-width:850px){main{grid-template-columns:1fr}}
+</style>
+<header><h1>虫类识别 · 六帧对照</h1><small>开发初标　/　仅本地回放</small></header>
+<nav><select aria-label="样本" id="sample"></select><select aria-label="模式" id="mode">
+<option value="raw">补边帧 · 640</option><option value="filtered">补边帧 · 离线去重</option>
+<option value="probe">补边帧 · 阈值 0.05</option><option value="up960">补边帧 · 960</option>
+<option value="original640">原图 · 640</option><option value="original960">原图 · 960</option></select>
+<label><input type="checkbox" checked id="truth"><b>初标</b></label>
+<label><input type="checkbox" checked id="predict"><em>预测</em></label><a id="source" target="_blank" rel="noopener">看原图 ↗</a></nav>
+<p id="note"></p><main></main>
+<small>点击图片放大或还原。除低阈值模式外均为 0.399，按同类框 IoU ≥ 0.5 匹配。原图模式将预测框映射回补边帧，便于对照。衣鱼不属于目标类别。</small>
+<script>
+const data=/*DATA*/null
+const el=id=>document.getElementById(id)
+const titles={prior:'早期迁移',candidate:'716 版',isolated:'同源隔离版'}
+for(const [key,t] of Object.entries(data.items)){
+ el('sample').add(new Option((t.gt.length?t.gt.length+' 只蜘蛛':'衣鱼')+' · '+key.slice(11),key))
+}
+let focusTag=''
+function render(){
+ const key=el('sample').value,t=data.items[key],mode=el('mode').value
+ el('note').textContent=t.note
+ el('source').href=key+'.jpg'
+ const area=document.querySelector('main')
+ area.replaceChildren()
+ for(const [tag,title] of Object.entries(titles)){
+  const row=data.models[tag].rows[key],counts=Object.values(row.counts[mode])
+  const total=s=>counts.reduce((v,n)=>v+n[s],0)
+  let marks=''
+  function rect([x,y,X,Y],c,label){
+   marks+='<rect x="'+x+'" y="'+y+'" width="'+(X-x)+'" height="'+(Y-y)+'" fill="none" stroke="'+c+'" stroke-width="3" '+(label?'stroke-dasharray="8 4"':'')+'/>'
+   if(label){
+    const px=Math.min(x,510),py=y<30?y+24:y-4
+    marks+='<rect x="'+px+'" y="'+(py-22)+'" width="126" height="27" fill="#10181c"/><text x="'+(px+4)+'" y="'+py+'" fill="'+c+'" font-size="20">'+label+'</text>'
+   }
+  }
+  if(el('truth').checked) for(const [,b] of t.gt)rect(b,'#41ff97','')
+  if(el('predict').checked) for(const [n,v,b] of row[mode])rect(b,'#ffac3d',(n==='Spider'?'蜘蛛':'蟑螂')+' '+v.toFixed(3))
+  const card=document.createElement('article')
+  card.innerHTML='<strong>'+title+'</strong><svg viewBox="0 0 640 480"><image href="frames/'+key+'.jpg" width="640" height="480"/>'+marks+'</svg>命中 '+total('tp')+'　误检 '+total('fp')+'　漏检 '+total('fn')
+  if(focusTag===tag)card.className='full'
+  card.querySelector('svg').onclick=()=>{focusTag=focusTag===tag?'':tag;render()}
+  area.append(card)
+ }
+}
+for(const id of ['sample','mode','truth','predict'])el(id).onchange=render
+render()
+</script></html>
