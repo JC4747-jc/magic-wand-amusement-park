@@ -1,0 +1,1351 @@
+{
+  "sourceBase": "fd009bad83844d12d7665e14e17d637067015ca4",
+  "inputs": {
+    "pet_head_bridge.py": "eb0d0dba612ad4ebfb61f5ca312f7658cf7d45f565b81468de0c16e9964759c6",
+    "pet_head_geometry.py": "7c96cdd5ae0fc94eaa381138ccc9d8ce0030b0de5338097de973f73833573fc9",
+    "pose_bridge.py": "4344a1121e91de64898d861d2d60acae33ccfe09851d4d8d3153cf1f23be43cb",
+    "tcp_server.py": "10607c9a6a03bfb4e8875b3107f85608e382b90415e232dace093b2bf678acdd",
+    "detector_config.py": "b047405f41cd10523d6e51ab25ee8a1673a8219de8ce4ece7a684277b2f5640b",
+    "pose_availability.py": "10eef6f52a4ae9afca8b16e51be2179b83c0a30d1b498ac98cd969d0129367ee",
+    "scene_protocol.py": "34470897e578a1caa9a63541cf2ed6e895416da94e520a4cc2d45dbaafab9ee6",
+    "scene_router.py": "40cd347bdf06a58266be18b7d0a1915554137c3412e4215c4675a16040737743",
+    "scene_profiles.json": "4c3a776c4133c60ff9be810630c1aa7002775230f98a03bb3fdfa020d78f8781",
+    "discovery.py": "5b3eca0f82f5f728286538a1306a0cbc8cd0aa809c931bc9a51dad467a8aa679",
+    "model_artifact.py": "521b330e8b38ee6a93fe6475e168d8dc90aa9a6bcad035db8d17e07ee1060cab",
+    "test_scene_router.py": "f8da16c2d92ca8eefaf64a54f8dd4b2734fc0955bb8d86c516eec23f4574ede1",
+    "yolov8n.pt": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+    "weights/best_yolo26n_assgn2_v6_50e.pt": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a"
+  },
+  "testLogSha256": "4017ac0786805a68773e58f3b52620452fe9e72de1752ac28709a88d0359c606",
+  "serviceLogSha256": "1d6c1786099ebf6745412c139d99deac4628379341fdd7cc6155628ad0f8a87e",
+  "samples": [
+    {
+      "elapsed": 0.0,
+      "freeRAMGiB": 7.163,
+      "serviceRSSMiB": 7.94
+    },
+    {
+      "elapsed": 0.422,
+      "freeRAMGiB": 7.065,
+      "serviceRSSMiB": 88.06
+    },
+    {
+      "elapsed": 0.828,
+      "freeRAMGiB": 6.966,
+      "serviceRSSMiB": 224.4
+    },
+    {
+      "elapsed": 1.25,
+      "freeRAMGiB": 6.813,
+      "serviceRSSMiB": 349.86
+    },
+    {
+      "elapsed": 1.656,
+      "freeRAMGiB": 6.732,
+      "serviceRSSMiB": 440.77
+    },
+    {
+      "elapsed": 2.063,
+      "freeRAMGiB": 6.685,
+      "serviceRSSMiB": 480.4
+    },
+    {
+      "elapsed": 2.469,
+      "freeRAMGiB": 6.659,
+      "serviceRSSMiB": 505.98
+    },
+    {
+      "elapsed": 2.875,
+      "freeRAMGiB": 6.568,
+      "serviceRSSMiB": 591.67
+    },
+    {
+      "elapsed": 3.281,
+      "freeRAMGiB": 6.529,
+      "serviceRSSMiB": 623.12
+    },
+    {
+      "elapsed": 3.703,
+      "freeRAMGiB": 6.448,
+      "serviceRSSMiB": 645.75
+    },
+    {
+      "elapsed": 4.109,
+      "freeRAMGiB": 6.42,
+      "serviceRSSMiB": 670.91
+    },
+    {
+      "elapsed": 4.516,
+      "freeRAMGiB": 6.344,
+      "serviceRSSMiB": 766.54
+    },
+    {
+      "elapsed": 4.922,
+      "freeRAMGiB": 6.333,
+      "serviceRSSMiB": 783.07
+    },
+    {
+      "elapsed": 5.328,
+      "freeRAMGiB": 6.341,
+      "serviceRSSMiB": 783.19
+    },
+    {
+      "elapsed": 5.75,
+      "freeRAMGiB": 6.333,
+      "serviceRSSMiB": 783.19
+    },
+    {
+      "elapsed": 6.156,
+      "freeRAMGiB": 6.295,
+      "serviceRSSMiB": 783.19
+    },
+    {
+      "elapsed": 6.563,
+      "freeRAMGiB": 6.349,
+      "serviceRSSMiB": 783.19
+    },
+    {
+      "elapsed": 6.969,
+      "freeRAMGiB": 6.356,
+      "serviceRSSMiB": 783.19
+    },
+    {
+      "elapsed": 7.391,
+      "freeRAMGiB": 6.365,
+      "serviceRSSMiB": 783.19
+    },
+    {
+      "elapsed": 7.797,
+      "freeRAMGiB": 6.371,
+      "serviceRSSMiB": 783.2
+    },
+    {
+      "elapsed": 8.203,
+      "freeRAMGiB": 6.362,
+      "serviceRSSMiB": 783.2
+    },
+    {
+      "elapsed": 8.609,
+      "freeRAMGiB": 6.371,
+      "serviceRSSMiB": 783.2
+    },
+    {
+      "elapsed": 9.016,
+      "freeRAMGiB": 6.377,
+      "serviceRSSMiB": 783.2
+    },
+    {
+      "elapsed": 9.438,
+      "freeRAMGiB": 6.328,
+      "serviceRSSMiB": 783.2
+    },
+    {
+      "elapsed": 9.844,
+      "freeRAMGiB": 6.391,
+      "serviceRSSMiB": 783.2
+    },
+    {
+      "elapsed": 10.266,
+      "freeRAMGiB": 6.403,
+      "serviceRSSMiB": 783.2
+    }
+  ],
+  "guardStops": [],
+  "nativeExit": 0,
+  "rows": [
+    {
+      "frame_id": 1,
+      "timestamp": 100,
+      "width": 500,
+      "height": 333,
+      "scene": "bugs",
+      "status": "SCENE_NOT_CONFIGURED: validated weights required for bugs",
+      "detections": [],
+      "pose_available": false,
+      "pose_model_ready": false,
+      "phase": "default",
+      "image": "commons-123049918.jpg",
+      "sha256": "fe7e1551d81e8d245d44595a660e12cc47e3ec595f5e76f5e8c73042b906276f",
+      "labels": null,
+      "receivedSec": 4.25
+    },
+    {
+      "frame_id": 2,
+      "timestamp": 200,
+      "width": 500,
+      "height": 333,
+      "scene": "bugs",
+      "status": "OK",
+      "detections": [
+        {
+          "class": "Cockroach",
+          "class_id": 0,
+          "confidence": 0.7989229559898376,
+          "centerX": 313.5598678588867,
+          "centerY": 186.7402000427246,
+          "x1": 240.3302764892578,
+          "y1": 107.00154876708984,
+          "x2": 386.7894592285156,
+          "y2": 266.4788513183594,
+          "class_name": "Cockroach",
+          "bbox": [
+            240.3302764892578,
+            107.00154876708984,
+            386.7894592285156,
+            266.4788513183594
+          ],
+          "instance_id": "69df11fde935:left:1",
+          "track_scope": "session:left:temporal_iou",
+          "target_scene": "bugs"
+        }
+      ],
+      "weights_sha256": "005097ff9bbf0657600b7f936a879d851b6fb9c7145e95c005d2f7f619dc8bbe",
+      "model_validation": "UNVALIDATED",
+      "discovery_model_budget": 1,
+      "resident_model_limit": 2,
+      "pose_available": false,
+      "pose_model_ready": false,
+      "phase": "dev",
+      "image": "commons-123049918.jpg",
+      "sha256": "fe7e1551d81e8d245d44595a660e12cc47e3ec595f5e76f5e8c73042b906276f",
+      "labels": [
+        "0 0.63400000000 0.52702702700 0.28400000000 0.48348348300"
+      ],
+      "receivedSec": 4.391
+    },
+    {
+      "frame_id": 3,
+      "timestamp": 300,
+      "width": 500,
+      "height": 375,
+      "scene": "bugs",
+      "status": "OK",
+      "detections": [
+        {
+          "class": "Spider",
+          "class_id": 1,
+          "confidence": 0.4725123345851898,
+          "centerX": 235.9272232055664,
+          "centerY": 212.35367965698242,
+          "x1": 120.95637512207031,
+          "y1": 65.36202239990234,
+          "x2": 350.8980712890625,
+          "y2": 359.3453369140625,
+          "class_name": "Spider",
+          "bbox": [
+            120.95637512207031,
+            65.36202239990234,
+            350.8980712890625,
+            359.3453369140625
+          ],
+          "instance_id": "69df11fde935:left:2",
+          "track_scope": "session:left:temporal_iou",
+          "target_scene": "bugs"
+        }
+      ],
+      "weights_sha256": "005097ff9bbf0657600b7f936a879d851b6fb9c7145e95c005d2f7f619dc8bbe",
+      "model_validation": "UNVALIDATED",
+      "discovery_model_budget": 1,
+      "resident_model_limit": 2,
+      "pose_available": false,
+      "pose_model_ready": false,
+      "phase": "dev",
+      "image": "commons-15772326.jpg",
+      "sha256": "4b2a8d6aed9b6d71a34dcf6e6c705f03bc0fab604cf2b8c10aadcd63e4a62078",
+      "labels": [
+        "1 0.47800000000 0.52666666700 0.46000000000 0.85066666700"
+      ],
+      "receivedSec": 4.422
+    },
+    {
+      "frame_id": 4,
+      "timestamp": 400,
+      "width": 500,
+      "height": 333,
+      "scene": "bugs",
+      "status": "OK",
+      "detections": [
+        {
+          "class": "Cockroach",
+          "class_id": 0,
+          "confidence": 0.9835470914840698,
+          "centerX": 284.41649627685547,
+          "centerY": 164.69227600097656,
+          "x1": 142.2179412841797,
+          "y1": 76.73109436035156,
+          "x2": 426.61505126953125,
+          "y2": 252.65345764160156,
+          "class_name": "Cockroach",
+          "bbox": [
+            142.2179412841797,
+            76.73109436035156,
+            426.61505126953125,
+            252.65345764160156
+          ],
+          "instance_id": "69df11fde935:left:1",
+          "track_scope": "session:left:temporal_iou",
+          "target_scene": "bugs"
+        }
+      ],
+      "weights_sha256": "005097ff9bbf0657600b7f936a879d851b6fb9c7145e95c005d2f7f619dc8bbe",
+      "model_validation": "UNVALIDATED",
+      "discovery_model_budget": 1,
+      "resident_model_limit": 2,
+      "pose_available": false,
+      "pose_model_ready": false,
+      "phase": "dev",
+      "image": "commons-199481539.jpg",
+      "sha256": "274fce792983806b97c2e8b7dfd67bd81354c65f3776e2a2eed23d0a82943b99",
+      "labels": [
+        "0 0.56800000000 0.49099099100 0.54000000000 0.52552552600"
+      ],
+      "receivedSec": 4.453
+    },
+    {
+      "frame_id": 5,
+      "timestamp": 500,
+      "width": 500,
+      "height": 375,
+      "scene": "bugs",
+      "status": "OK",
+      "detections": [
+        {
+          "class": "Spider",
+          "class_id": 1,
+          "confidence": 0.6820400953292847,
+          "centerX": 246.23337078094482,
+          "centerY": 191.22257614135742,
+          "x1": 22.9611873626709,
+          "y1": 66.70732879638672,
+          "x2": 469.50555419921875,
+          "y2": 315.7378234863281,
+          "class_name": "Spider",
+          "bbox": [
+            22.9611873626709,
+            66.70732879638672,
+            469.50555419921875,
+            315.7378234863281
+          ],
+          "instance_id": "69df11fde935:left:2",
+          "track_scope": "session:left:temporal_iou",
+          "target_scene": "bugs"
+        }
+      ],
+      "weights_sha256": "005097ff9bbf0657600b7f936a879d851b6fb9c7145e95c005d2f7f619dc8bbe",
+      "model_validation": "UNVALIDATED",
+      "discovery_model_budget": 1,
+      "resident_model_limit": 2,
+      "pose_available": false,
+      "pose_model_ready": false,
+      "phase": "dev",
+      "image": "commons-4393116.jpg",
+      "sha256": "8c6fe255d607fbc753d1c47154b0c33dd854addadf90ea897973b0f055186f40",
+      "labels": [
+        "1 0.49800000000 0.52933333300 0.96400000000 0.60533333300"
+      ],
+      "receivedSec": 4.484
+    },
+    {
+      "frame_id": 6,
+      "timestamp": 600,
+      "width": 500,
+      "height": 334,
+      "scene": "bugs",
+      "status": "OK",
+      "detections": [
+        {
+          "class": "Cockroach",
+          "class_id": 0,
+          "confidence": 0.9500610828399658,
+          "centerX": 293.06834411621094,
+          "centerY": 179.83733367919922,
+          "x1": 130.53622436523438,
+          "y1": 98.72850036621094,
+          "x2": 455.6004638671875,
+          "y2": 260.9461669921875,
+          "class_name": "Cockroach",
+          "bbox": [
+            130.53622436523438,
+            98.72850036621094,
+            455.6004638671875,
+            260.9461669921875
+          ],
+          "instance_id": "69df11fde935:left:1",
+          "track_scope": "session:left:temporal_iou",
+          "target_scene": "bugs"
+        }
+      ],
+      "weights_sha256": "005097ff9bbf0657600b7f936a879d851b6fb9c7145e95c005d2f7f619dc8bbe",
+      "model_validation": "UNVALIDATED",
+      "discovery_model_budget": 1,
+      "resident_model_limit": 2,
+      "pose_available": false,
+      "pose_model_ready": false,
+      "phase": "dev",
+      "image": "commons-4907153.jpg",
+      "sha256": "f9fbbf9be39877b00a4212991c21499e5a379f296c4cc6e2a6f2bfa04e6c452d",
+      "labels": [
+        "0 0.64000000000 0.54041916200 0.50400000000 0.42814371300"
+      ],
+      "receivedSec": 4.516
+    },
+    {
+      "frame_id": 7,
+      "timestamp": 700,
+      "width": 500,
+      "height": 387,
+      "scene": "bugs",
+      "status": "OK",
+      "detections": [
+        {
+          "class": "Spider",
+          "class_id": 1,
+          "confidence": 0.5268749594688416,
+          "centerX": 272.49727630615234,
+          "centerY": 190.38754558563232,
+          "x1": 110.40458679199219,
+          "y1": 18.23749351501465,
+          "x2": 434.5899658203125,
+          "y2": 362.53759765625,
+          "class_name": "Spider",
+          "bbox": [
+            110.40458679199219,
+            18.23749351501465,
+            434.5899658203125,
+            362.53759765625
+          ],
+          "instance_id": "69df11fde935:left:2",
+          "track_scope": "session:left:temporal_iou",
+          "target_scene": "bugs"
+        }
+      ],
+      "weights_sha256": "005097ff9bbf0657600b7f936a879d851b6fb9c7145e95c005d2f7f619dc8bbe",
+      "model_validation": "UNVALIDATED",
+      "discovery_model_budget": 1,
+      "resident_model_limit": 2,
+      "pose_available": false,
+      "pose_model_ready": false,
+      "phase": "dev",
+      "image": "commons-53923584.jpg",
+      "sha256": "ce9e22a3dbf8a0a9a3087fbbe1a89430c874e8db4feaee09f6682e718204430b",
+      "labels": [
+        "1 0.47900000000 0.47803617600 0.71000000000 0.86304909600"
+      ],
+      "receivedSec": 4.547
+    },
+    {
+      "frame_id": 8,
+      "timestamp": 800,
+      "width": 500,
+      "height": 500,
+      "scene": "bugs",
+      "status": "OK",
+      "detections": [],
+      "weights_sha256": "005097ff9bbf0657600b7f936a879d851b6fb9c7145e95c005d2f7f619dc8bbe",
+      "model_validation": "UNVALIDATED",
+      "discovery_model_budget": 1,
+      "resident_model_limit": 2,
+      "pose_available": false,
+      "pose_model_ready": false,
+      "phase": "dev",
+      "image": "commons-63872375.jpg",
+      "sha256": "8871cc0cc6bcea433af46eb86732cc9a70fe47ad44f6dfcdac03c6931da17157",
+      "labels": [
+        "1 0.50200000000 0.49600000000 0.52800000000 0.78800000000"
+      ],
+      "receivedSec": 4.625
+    },
+    {
+      "frame_id": 9,
+      "timestamp": 900,
+      "width": 500,
+      "height": 334,
+      "scene": "bugs",
+      "status": "OK",
+      "detections": [
+        {
+          "class": "Cockroach",
+          "class_id": 0,
+          "confidence": 0.8105002641677856,
+          "centerX": 335.63307189941406,
+          "centerY": 196.55454635620117,
+          "x1": 206.66961669921875,
+          "y1": 124.3873519897461,
+          "x2": 464.5965270996094,
+          "y2": 268.72174072265625,
+          "class_name": "Cockroach",
+          "bbox": [
+            206.66961669921875,
+            124.3873519897461,
+            464.5965270996094,
+            268.72174072265625
+          ],
+          "instance_id": "69df11fde935:left:1",
+          "track_scope": "session:left:temporal_iou",
+          "target_scene": "bugs"
+        }
+      ],
+      "weights_sha256": "005097ff9bbf0657600b7f936a879d851b6fb9c7145e95c005d2f7f619dc8bbe",
+      "model_validation": "UNVALIDATED",
+      "discovery_model_budget": 1,
+      "resident_model_limit": 2,
+      "pose_available": false,
+      "pose_model_ready": false,
+      "phase": "dev",
+      "image": "commons-75614126.jpg",
+      "sha256": "87b97957e201ba1a522c1f4ae1252793c51a798989d64da6b3e21dbfd8a0bb43",
+      "labels": [
+        "0 0.67000000000 0.59880239500 0.49200000000 0.32934131700"
+      ],
+      "receivedSec": 4.656
+    },
+    {
+      "frame_id": 10,
+      "timestamp": 1000,
+      "width": 500,
+      "height": 375,
+      "scene": "bugs",
+      "status": "OK",
+      "detections": [
+        {
+          "class": "Cockroach",
+          "class_id": 0,
+          "confidence": 0.9667675495147705,
+          "centerX": 253.12854766845703,
+          "centerY": 199.2710723876953,
+          "x1": 162.1803436279297,
+          "y1": 121.38323974609375,
+          "x2": 344.0767517089844,
+          "y2": 277.1589050292969,
+          "class_name": "Cockroach",
+          "bbox": [
+            162.1803436279297,
+            121.38323974609375,
+            344.0767517089844,
+            277.1589050292969
+          ],
+          "instance_id": "69df11fde935:left:1",
+          "track_scope": "session:left:temporal_iou",
+          "target_scene": "bugs"
+        }
+      ],
+      "weights_sha256": "005097ff9bbf0657600b7f936a879d851b6fb9c7145e95c005d2f7f619dc8bbe",
+      "model_validation": "UNVALIDATED",
+      "discovery_model_budget": 1,
+      "resident_model_limit": 2,
+      "pose_available": false,
+      "pose_model_ready": false,
+      "phase": "dev",
+      "image": "commons-93975100.jpg",
+      "sha256": "56d88cbcc0a48dedc12a34fdd808ff46902d329ee091396416914166e0ba6b37",
+      "labels": [
+        "0 0.51100000000 0.53200000000 0.34200000000 0.39200000000"
+      ],
+      "receivedSec": 4.688
+    },
+    {
+      "frame_id": 11,
+      "timestamp": 1100,
+      "width": 640,
+      "height": 480,
+      "scene": "bugs",
+      "status": "OK",
+      "detections": [
+        {
+          "class": "Cockroach",
+          "class_id": 0,
+          "confidence": 0.5656973123550415,
+          "centerX": 314.267578125,
+          "centerY": 226.13613891601562,
+          "x1": 265.1944580078125,
+          "y1": 170.6715087890625,
+          "x2": 363.3406982421875,
+          "y2": 281.60076904296875,
+          "class_name": "Cockroach",
+          "bbox": [
+            265.1944580078125,
+            170.6715087890625,
+            363.3406982421875,
+            281.60076904296875
+          ],
+          "instance_id": "69df11fde935:left:1",
+          "track_scope": "session:left:temporal_iou",
+          "target_scene": "bugs"
+        }
+      ],
+      "weights_sha256": "005097ff9bbf0657600b7f936a879d851b6fb9c7145e95c005d2f7f619dc8bbe",
+      "model_validation": "UNVALIDATED",
+      "discovery_model_budget": 1,
+      "resident_model_limit": 2,
+      "pose_available": false,
+      "pose_model_ready": false,
+      "phase": "dev",
+      "image": "inat-photo-665739413.jpg",
+      "sha256": "07cdb33c7c6cd189e90b6207be3ef6d67d530c9873ab421dc76c0ecb4785b1a6",
+      "labels": [
+        "0 0.49218750000 0.47083333300 0.17812500000 0.30833333300"
+      ],
+      "receivedSec": 4.719
+    },
+    {
+      "frame_id": 12,
+      "timestamp": 1200,
+      "width": 640,
+      "height": 480,
+      "scene": "bugs",
+      "status": "OK",
+      "detections": [
+        {
+          "class": "Spider",
+          "class_id": 1,
+          "confidence": 0.8159890174865723,
+          "centerX": 301.7309265136719,
+          "centerY": 217.62826538085938,
+          "x1": 165.31491088867188,
+          "y1": 52.169464111328125,
+          "x2": 438.1469421386719,
+          "y2": 383.0870666503906,
+          "class_name": "Spider",
+          "bbox": [
+            165.31491088867188,
+            52.169464111328125,
+            438.1469421386719,
+            383.0870666503906
+          ],
+          "instance_id": "69df11fde935:left:2",
+          "track_scope": "session:left:temporal_iou",
+          "target_scene": "bugs"
+        }
+      ],
+      "weights_sha256": "005097ff9bbf0657600b7f936a879d851b6fb9c7145e95c005d2f7f619dc8bbe",
+      "model_validation": "UNVALIDATED",
+      "discovery_model_budget": 1,
+      "resident_model_limit": 2,
+      "pose_available": false,
+      "pose_model_ready": false,
+      "phase": "dev",
+      "image": "inat-photo-700644731.jpg",
+      "sha256": "daf0bddcf7fd8f7a4fbcf9b4dc22de718c13c90039a23748f9ecdea534a3185b",
+      "labels": [
+        "1 0.48125000000 0.50416666700 0.41875000000 0.78333333300"
+      ],
+      "receivedSec": 4.75
+    },
+    {
+      "frame_id": 13,
+      "timestamp": 1300,
+      "width": 640,
+      "height": 480,
+      "scene": "bugs",
+      "status": "OK",
+      "detections": [
+        {
+          "class": "Spider",
+          "class_id": 1,
+          "confidence": 0.7275968194007874,
+          "centerX": 316.51526641845703,
+          "centerY": 317.0733337402344,
+          "x1": 215.25636291503906,
+          "y1": 186.31399536132812,
+          "x2": 417.774169921875,
+          "y2": 447.8326721191406,
+          "class_name": "Spider",
+          "bbox": [
+            215.25636291503906,
+            186.31399536132812,
+            417.774169921875,
+            447.8326721191406
+          ],
+          "instance_id": "69df11fde935:left:2",
+          "track_scope": "session:left:temporal_iou",
+          "target_scene": "bugs"
+        },
+        {
+          "class": "Cockroach",
+          "class_id": 0,
+          "confidence": 0.6446833610534668,
+          "centerX": 338.1540832519531,
+          "centerY": 265.68431854248047,
+          "x1": 280.9131774902344,
+          "y1": 193.74156188964844,
+          "x2": 395.3949890136719,
+          "y2": 337.6270751953125,
+          "class_name": "Cockroach",
+          "bbox": [
+            280.9131774902344,
+            193.74156188964844,
+            395.3949890136719,
+            337.6270751953125
+          ],
+          "instance_id": "69df11fde935:left:1",
+          "track_scope": "session:left:temporal_iou",
+          "target_scene": "bugs"
+        }
+      ],
+      "weights_sha256": "005097ff9bbf0657600b7f936a879d851b6fb9c7145e95c005d2f7f619dc8bbe",
+      "model_validation": "UNVALIDATED",
+      "discovery_model_budget": 1,
+      "resident_model_limit": 2,
+      "pose_available": false,
+      "pose_model_ready": false,
+      "phase": "dev",
+      "image": "inat-photo-710617067.jpg",
+      "sha256": "363522078e6d28a0d36424a6a8cc64359930dc607ea169e00ac5641753d6a428",
+      "labels": [],
+      "receivedSec": 4.781
+    },
+    {
+      "frame_id": 14,
+      "timestamp": 1400,
+      "width": 640,
+      "height": 480,
+      "scene": "bugs",
+      "status": "OK",
+      "detections": [
+        {
+          "class": "Spider",
+          "class_id": 1,
+          "confidence": 0.848292887210846,
+          "centerX": 306.8855895996094,
+          "centerY": 285.3451232910156,
+          "x1": 180.22824096679688,
+          "y1": 109.72943115234375,
+          "x2": 433.5429382324219,
+          "y2": 460.9608154296875,
+          "class_name": "Spider",
+          "bbox": [
+            180.22824096679688,
+            109.72943115234375,
+            433.5429382324219,
+            460.9608154296875
+          ],
+          "instance_id": "69df11fde935:left:2",
+          "track_scope": "session:left:temporal_iou",
+          "target_scene": "bugs"
+        }
+      ],
+      "weights_sha256": "005097ff9bbf0657600b7f936a879d851b6fb9c7145e95c005d2f7f619dc8bbe",
+      "model_validation": "UNVALIDATED",
+      "discovery_model_budget": 1,
+      "resident_model_limit": 2,
+      "pose_available": false,
+      "pose_model_ready": false,
+      "phase": "dev",
+      "image": "inat-photo-716303119.jpg",
+      "sha256": "659be0b8bb793af89ca5d210a4b1a56cca2ab706ed7bf3b31ac68a7f02e48a6b",
+      "labels": [
+        "1 0.47343750000 0.60000000000 0.39062500000 0.75000000000"
+      ],
+      "receivedSec": 4.797
+    },
+    {
+      "frame_id": 15,
+      "timestamp": 1500,
+      "width": 640,
+      "height": 480,
+      "scene": "bugs",
+      "status": "OK",
+      "detections": [
+        {
+          "class": "Cockroach",
+          "class_id": 0,
+          "confidence": 0.7049147486686707,
+          "centerX": 360.8995056152344,
+          "centerY": 202.854736328125,
+          "x1": 179.82318115234375,
+          "y1": 105.8955078125,
+          "x2": 541.975830078125,
+          "y2": 299.81396484375,
+          "class_name": "Cockroach",
+          "bbox": [
+            179.82318115234375,
+            105.8955078125,
+            541.975830078125,
+            299.81396484375
+          ],
+          "instance_id": "69df11fde935:left:3",
+          "track_scope": "session:left:temporal_iou",
+          "target_scene": "bugs"
+        }
+      ],
+      "weights_sha256": "005097ff9bbf0657600b7f936a879d851b6fb9c7145e95c005d2f7f619dc8bbe",
+      "model_validation": "UNVALIDATED",
+      "discovery_model_budget": 1,
+      "resident_model_limit": 2,
+      "pose_available": false,
+      "pose_model_ready": false,
+      "phase": "dev",
+      "image": "inat-photo-766251363.jpg",
+      "sha256": "f2792a2b9463862f011d989dd846de41a543da4ed0b6c1273faff6aa21472477",
+      "labels": [
+        "0 0.60312500000 0.42291666700 0.47500000000 0.28750000000"
+      ],
+      "receivedSec": 4.844
+    },
+    {
+      "frame_id": 16,
+      "timestamp": 1600,
+      "width": 640,
+      "height": 480,
+      "scene": "bugs",
+      "status": "OK",
+      "detections": [
+        {
+          "class": "Spider",
+          "class_id": 1,
+          "confidence": 0.8222770094871521,
+          "centerX": 293.2976608276367,
+          "centerY": 236.91468811035156,
+          "x1": 166.7308807373047,
+          "y1": 42.871978759765625,
+          "x2": 419.86444091796875,
+          "y2": 430.9573974609375,
+          "class_name": "Spider",
+          "bbox": [
+            166.7308807373047,
+            42.871978759765625,
+            419.86444091796875,
+            430.9573974609375
+          ],
+          "instance_id": "69df11fde935:left:4",
+          "track_scope": "session:left:temporal_iou",
+          "target_scene": "bugs"
+        },
+        {
+          "class": "Spider",
+          "class_id": 1,
+          "confidence": 0.4222762882709503,
+          "centerX": 312.58399200439453,
+          "centerY": 271.72955322265625,
+          "x1": 158.37648010253906,
+          "y1": 104.180908203125,
+          "x2": 466.79150390625,
+          "y2": 439.2781982421875,
+          "class_name": "Spider",
+          "bbox": [
+            158.37648010253906,
+            104.180908203125,
+            466.79150390625,
+            439.2781982421875
+          ],
+          "instance_id": "69df11fde935:left:5",
+          "track_scope": "session:left:temporal_iou",
+          "target_scene": "bugs"
+        }
+      ],
+      "weights_sha256": "005097ff9bbf0657600b7f936a879d851b6fb9c7145e95c005d2f7f619dc8bbe",
+      "model_validation": "UNVALIDATED",
+      "discovery_model_budget": 1,
+      "resident_model_limit": 2,
+      "pose_available": false,
+      "pose_model_ready": false,
+      "phase": "dev",
+      "image": "inat-photo-767115733.jpg",
+      "sha256": "ac62bf4cd782864ac250fba7f240bd9ee0c90dbc12b3ac5eba4bc0e68e225998",
+      "labels": [
+        "1 0.44062500000 0.53958333300 0.39375000000 0.74583333300"
+      ],
+      "receivedSec": 4.859
+    },
+    {
+      "frame_id": 17,
+      "timestamp": 1700,
+      "width": 640,
+      "height": 480,
+      "scene": "bugs",
+      "status": "OK",
+      "detections": [
+        {
+          "class": "Cockroach",
+          "class_id": 0,
+          "confidence": 0.9676680564880371,
+          "centerX": 324.972900390625,
+          "centerY": 268.57788848876953,
+          "x1": 216.28179931640625,
+          "y1": 149.3421173095703,
+          "x2": 433.66400146484375,
+          "y2": 387.81365966796875,
+          "class_name": "Cockroach",
+          "bbox": [
+            216.28179931640625,
+            149.3421173095703,
+            433.66400146484375,
+            387.81365966796875
+          ],
+          "instance_id": "69df11fde935:left:6",
+          "track_scope": "session:left:temporal_iou",
+          "target_scene": "bugs"
+        }
+      ],
+      "weights_sha256": "005097ff9bbf0657600b7f936a879d851b6fb9c7145e95c005d2f7f619dc8bbe",
+      "model_validation": "UNVALIDATED",
+      "discovery_model_budget": 1,
+      "resident_model_limit": 2,
+      "pose_available": false,
+      "pose_model_ready": false,
+      "phase": "dev",
+      "image": "inat-photo-773551260.jpg",
+      "sha256": "e926e3d52fe183fa8d1c4034e60efc54f32af2abe6f5233f438d2481ce839cac",
+      "labels": [
+        "0 0.51250000000 0.56041666700 0.32500000000 0.49583333300"
+      ],
+      "receivedSec": 4.891
+    },
+    {
+      "frame_id": 18,
+      "timestamp": 1800,
+      "width": 500,
+      "height": 333,
+      "scene": "bugs",
+      "status": "OK",
+      "detections": [
+        {
+          "class": "Cockroach",
+          "class_id": 0,
+          "confidence": 0.7989229559898376,
+          "centerX": 313.5598678588867,
+          "centerY": 186.7402000427246,
+          "x1": 240.3302764892578,
+          "y1": 107.00154876708984,
+          "x2": 386.7894592285156,
+          "y2": 266.4788513183594,
+          "class_name": "Cockroach",
+          "bbox": [
+            240.3302764892578,
+            107.00154876708984,
+            386.7894592285156,
+            266.4788513183594
+          ],
+          "instance_id": "69df11fde935:left:7",
+          "track_scope": "session:left:temporal_iou",
+          "target_scene": "bugs"
+        }
+      ],
+      "weights_sha256": "005097ff9bbf0657600b7f936a879d851b6fb9c7145e95c005d2f7f619dc8bbe",
+      "model_validation": "UNVALIDATED",
+      "discovery_model_budget": 1,
+      "resident_model_limit": 2,
+      "pose_available": false,
+      "pose_model_ready": false,
+      "phase": "lock",
+      "image": "commons-123049918.jpg",
+      "sha256": "fe7e1551d81e8d245d44595a660e12cc47e3ec595f5e76f5e8c73042b906276f",
+      "labels": null,
+      "receivedSec": 4.922
+    },
+    {
+      "frame_id": 19,
+      "timestamp": 1900,
+      "width": 500,
+      "height": 333,
+      "scene": "bugs",
+      "status": "OK",
+      "detections": [
+        {
+          "class": "Cockroach",
+          "class_id": 0,
+          "confidence": 0.7989229559898376,
+          "centerX": 313.5598678588867,
+          "centerY": 186.7402000427246,
+          "x1": 240.3302764892578,
+          "y1": 107.00154876708984,
+          "x2": 386.7894592285156,
+          "y2": 266.4788513183594,
+          "class_name": "Cockroach",
+          "bbox": [
+            240.3302764892578,
+            107.00154876708984,
+            386.7894592285156,
+            266.4788513183594
+          ],
+          "instance_id": "69df11fde935:left:7",
+          "track_scope": "session:left:temporal_iou",
+          "target_scene": "bugs"
+        }
+      ],
+      "weights_sha256": "005097ff9bbf0657600b7f936a879d851b6fb9c7145e95c005d2f7f619dc8bbe",
+      "model_validation": "UNVALIDATED",
+      "discovery_model_budget": 1,
+      "resident_model_limit": 2,
+      "pose_available": false,
+      "pose_model_ready": false,
+      "phase": "repeat",
+      "image": "commons-123049918.jpg",
+      "sha256": "fe7e1551d81e8d245d44595a660e12cc47e3ec595f5e76f5e8c73042b906276f",
+      "labels": null,
+      "receivedSec": 4.953
+    },
+    {
+      "frame_id": 20,
+      "timestamp": 2000,
+      "width": 500,
+      "height": 375,
+      "scene": "bugs",
+      "status": "OK",
+      "detections": [],
+      "weights_sha256": "005097ff9bbf0657600b7f936a879d851b6fb9c7145e95c005d2f7f619dc8bbe",
+      "model_validation": "UNVALIDATED",
+      "discovery_model_budget": 1,
+      "resident_model_limit": 2,
+      "pose_available": false,
+      "pose_model_ready": false,
+      "phase": "loss",
+      "image": "commons-115691381.jpg",
+      "sha256": "45f5c57a1a4658666dc83558535dac4bf9dd5a17b2f388f0f5f6727b33eb2f8d",
+      "labels": null,
+      "receivedSec": 4.984
+    },
+    {
+      "frame_id": 21,
+      "timestamp": 2100,
+      "width": 500,
+      "height": 333,
+      "scene": "bugs",
+      "status": "OK",
+      "detections": [
+        {
+          "class": "Cockroach",
+          "class_id": 0,
+          "confidence": 0.7989229559898376,
+          "centerX": 313.5598678588867,
+          "centerY": 186.7402000427246,
+          "x1": 240.3302764892578,
+          "y1": 107.00154876708984,
+          "x2": 386.7894592285156,
+          "y2": 266.4788513183594,
+          "class_name": "Cockroach",
+          "bbox": [
+            240.3302764892578,
+            107.00154876708984,
+            386.7894592285156,
+            266.4788513183594
+          ],
+          "instance_id": "69df11fde935:left:7",
+          "track_scope": "session:left:temporal_iou",
+          "target_scene": "bugs"
+        }
+      ],
+      "weights_sha256": "005097ff9bbf0657600b7f936a879d851b6fb9c7145e95c005d2f7f619dc8bbe",
+      "model_validation": "UNVALIDATED",
+      "discovery_model_budget": 1,
+      "resident_model_limit": 2,
+      "pose_available": false,
+      "pose_model_ready": false,
+      "phase": "shortReturn",
+      "image": "commons-123049918.jpg",
+      "sha256": "fe7e1551d81e8d245d44595a660e12cc47e3ec595f5e76f5e8c73042b906276f",
+      "labels": null,
+      "receivedSec": 5.875
+    },
+    {
+      "frame_id": 22,
+      "timestamp": 2200,
+      "width": 500,
+      "height": 375,
+      "scene": "bugs",
+      "status": "OK",
+      "detections": [],
+      "weights_sha256": "005097ff9bbf0657600b7f936a879d851b6fb9c7145e95c005d2f7f619dc8bbe",
+      "model_validation": "UNVALIDATED",
+      "discovery_model_budget": 1,
+      "resident_model_limit": 2,
+      "pose_available": false,
+      "pose_model_ready": false,
+      "phase": "away",
+      "image": "commons-115691381.jpg",
+      "sha256": "45f5c57a1a4658666dc83558535dac4bf9dd5a17b2f388f0f5f6727b33eb2f8d",
+      "labels": null,
+      "receivedSec": 5.906
+    },
+    {
+      "frame_id": 23,
+      "timestamp": 2300,
+      "width": 500,
+      "height": 375,
+      "scene": "bugs",
+      "status": "OK",
+      "detections": [],
+      "weights_sha256": "005097ff9bbf0657600b7f936a879d851b6fb9c7145e95c005d2f7f619dc8bbe",
+      "model_validation": "UNVALIDATED",
+      "discovery_model_budget": 1,
+      "resident_model_limit": 2,
+      "pose_available": false,
+      "pose_model_ready": false,
+      "phase": "expiry",
+      "image": "commons-115691381.jpg",
+      "sha256": "45f5c57a1a4658666dc83558535dac4bf9dd5a17b2f388f0f5f6727b33eb2f8d",
+      "labels": null,
+      "receivedSec": 7.734
+    },
+    {
+      "frame_id": 24,
+      "timestamp": 2400,
+      "width": 500,
+      "height": 333,
+      "scene": "bugs",
+      "status": "OK",
+      "detections": [
+        {
+          "class": "Cockroach",
+          "class_id": 0,
+          "confidence": 0.7989229559898376,
+          "centerX": 313.5598678588867,
+          "centerY": 186.7402000427246,
+          "x1": 240.3302764892578,
+          "y1": 107.00154876708984,
+          "x2": 386.7894592285156,
+          "y2": 266.4788513183594,
+          "class_name": "Cockroach",
+          "bbox": [
+            240.3302764892578,
+            107.00154876708984,
+            386.7894592285156,
+            266.4788513183594
+          ],
+          "instance_id": "69df11fde935:left:8",
+          "track_scope": "session:left:temporal_iou",
+          "target_scene": "bugs"
+        }
+      ],
+      "weights_sha256": "005097ff9bbf0657600b7f936a879d851b6fb9c7145e95c005d2f7f619dc8bbe",
+      "model_validation": "UNVALIDATED",
+      "discovery_model_budget": 1,
+      "resident_model_limit": 2,
+      "pose_available": false,
+      "pose_model_ready": false,
+      "phase": "reacquire",
+      "image": "commons-123049918.jpg",
+      "sha256": "fe7e1551d81e8d245d44595a660e12cc47e3ec595f5e76f5e8c73042b906276f",
+      "labels": null,
+      "receivedSec": 7.766
+    },
+    {
+      "frame_id": 25,
+      "timestamp": 2500,
+      "width": 500,
+      "height": 375,
+      "scene": "bugs",
+      "status": "OK",
+      "detections": [
+        {
+          "class": "Spider",
+          "class_id": 1,
+          "confidence": 0.4725123345851898,
+          "centerX": 235.9272232055664,
+          "centerY": 212.35367965698242,
+          "x1": 120.95637512207031,
+          "y1": 65.36202239990234,
+          "x2": 350.8980712890625,
+          "y2": 359.3453369140625,
+          "class_name": "Spider",
+          "bbox": [
+            120.95637512207031,
+            65.36202239990234,
+            350.8980712890625,
+            359.3453369140625
+          ],
+          "instance_id": "69df11fde935:left:9",
+          "track_scope": "session:left:temporal_iou",
+          "target_scene": "bugs"
+        }
+      ],
+      "weights_sha256": "005097ff9bbf0657600b7f936a879d851b6fb9c7145e95c005d2f7f619dc8bbe",
+      "model_validation": "UNVALIDATED",
+      "discovery_model_budget": 1,
+      "resident_model_limit": 2,
+      "pose_available": false,
+      "pose_model_ready": false,
+      "phase": "lock",
+      "image": "commons-15772326.jpg",
+      "sha256": "4b2a8d6aed9b6d71a34dcf6e6c705f03bc0fab604cf2b8c10aadcd63e4a62078",
+      "labels": null,
+      "receivedSec": 7.797
+    },
+    {
+      "frame_id": 26,
+      "timestamp": 2600,
+      "width": 500,
+      "height": 375,
+      "scene": "bugs",
+      "status": "OK",
+      "detections": [
+        {
+          "class": "Spider",
+          "class_id": 1,
+          "confidence": 0.4725123345851898,
+          "centerX": 235.9272232055664,
+          "centerY": 212.35367965698242,
+          "x1": 120.95637512207031,
+          "y1": 65.36202239990234,
+          "x2": 350.8980712890625,
+          "y2": 359.3453369140625,
+          "class_name": "Spider",
+          "bbox": [
+            120.95637512207031,
+            65.36202239990234,
+            350.8980712890625,
+            359.3453369140625
+          ],
+          "instance_id": "69df11fde935:left:9",
+          "track_scope": "session:left:temporal_iou",
+          "target_scene": "bugs"
+        }
+      ],
+      "weights_sha256": "005097ff9bbf0657600b7f936a879d851b6fb9c7145e95c005d2f7f619dc8bbe",
+      "model_validation": "UNVALIDATED",
+      "discovery_model_budget": 1,
+      "resident_model_limit": 2,
+      "pose_available": false,
+      "pose_model_ready": false,
+      "phase": "repeat",
+      "image": "commons-15772326.jpg",
+      "sha256": "4b2a8d6aed9b6d71a34dcf6e6c705f03bc0fab604cf2b8c10aadcd63e4a62078",
+      "labels": null,
+      "receivedSec": 7.828
+    },
+    {
+      "frame_id": 27,
+      "timestamp": 2700,
+      "width": 500,
+      "height": 375,
+      "scene": "bugs",
+      "status": "OK",
+      "detections": [],
+      "weights_sha256": "005097ff9bbf0657600b7f936a879d851b6fb9c7145e95c005d2f7f619dc8bbe",
+      "model_validation": "UNVALIDATED",
+      "discovery_model_budget": 1,
+      "resident_model_limit": 2,
+      "pose_available": false,
+      "pose_model_ready": false,
+      "phase": "loss",
+      "image": "commons-115691381.jpg",
+      "sha256": "45f5c57a1a4658666dc83558535dac4bf9dd5a17b2f388f0f5f6727b33eb2f8d",
+      "labels": null,
+      "receivedSec": 7.844
+    },
+    {
+      "frame_id": 28,
+      "timestamp": 2800,
+      "width": 500,
+      "height": 375,
+      "scene": "bugs",
+      "status": "OK",
+      "detections": [
+        {
+          "class": "Spider",
+          "class_id": 1,
+          "confidence": 0.4725123345851898,
+          "centerX": 235.9272232055664,
+          "centerY": 212.35367965698242,
+          "x1": 120.95637512207031,
+          "y1": 65.36202239990234,
+          "x2": 350.8980712890625,
+          "y2": 359.3453369140625,
+          "class_name": "Spider",
+          "bbox": [
+            120.95637512207031,
+            65.36202239990234,
+            350.8980712890625,
+            359.3453369140625
+          ],
+          "instance_id": "69df11fde935:left:9",
+          "track_scope": "session:left:temporal_iou",
+          "target_scene": "bugs"
+        }
+      ],
+      "weights_sha256": "005097ff9bbf0657600b7f936a879d851b6fb9c7145e95c005d2f7f619dc8bbe",
+      "model_validation": "UNVALIDATED",
+      "discovery_model_budget": 1,
+      "resident_model_limit": 2,
+      "pose_available": false,
+      "pose_model_ready": false,
+      "phase": "shortReturn",
+      "image": "commons-15772326.jpg",
+      "sha256": "4b2a8d6aed9b6d71a34dcf6e6c705f03bc0fab604cf2b8c10aadcd63e4a62078",
+      "labels": null,
+      "receivedSec": 8.734
+    },
+    {
+      "frame_id": 29,
+      "timestamp": 2900,
+      "width": 500,
+      "height": 375,
+      "scene": "bugs",
+      "status": "OK",
+      "detections": [],
+      "weights_sha256": "005097ff9bbf0657600b7f936a879d851b6fb9c7145e95c005d2f7f619dc8bbe",
+      "model_validation": "UNVALIDATED",
+      "discovery_model_budget": 1,
+      "resident_model_limit": 2,
+      "pose_available": false,
+      "pose_model_ready": false,
+      "phase": "away",
+      "image": "commons-115691381.jpg",
+      "sha256": "45f5c57a1a4658666dc83558535dac4bf9dd5a17b2f388f0f5f6727b33eb2f8d",
+      "labels": null,
+      "receivedSec": 8.766
+    },
+    {
+      "frame_id": 30,
+      "timestamp": 3000,
+      "width": 500,
+      "height": 375,
+      "scene": "bugs",
+      "status": "OK",
+      "detections": [],
+      "weights_sha256": "005097ff9bbf0657600b7f936a879d851b6fb9c7145e95c005d2f7f619dc8bbe",
+      "model_validation": "UNVALIDATED",
+      "discovery_model_budget": 1,
+      "resident_model_limit": 2,
+      "pose_available": false,
+      "pose_model_ready": false,
+      "phase": "expiry",
+      "image": "commons-115691381.jpg",
+      "sha256": "45f5c57a1a4658666dc83558535dac4bf9dd5a17b2f388f0f5f6727b33eb2f8d",
+      "labels": null,
+      "receivedSec": 10.594
+    },
+    {
+      "frame_id": 31,
+      "timestamp": 3100,
+      "width": 500,
+      "height": 375,
+      "scene": "bugs",
+      "status": "OK",
+      "detections": [
+        {
+          "class": "Spider",
+          "class_id": 1,
+          "confidence": 0.4725123345851898,
+          "centerX": 235.9272232055664,
+          "centerY": 212.35367965698242,
+          "x1": 120.95637512207031,
+          "y1": 65.36202239990234,
+          "x2": 350.8980712890625,
+          "y2": 359.3453369140625,
+          "class_name": "Spider",
+          "bbox": [
+            120.95637512207031,
+            65.36202239990234,
+            350.8980712890625,
+            359.3453369140625
+          ],
+          "instance_id": "69df11fde935:left:10",
+          "track_scope": "session:left:temporal_iou",
+          "target_scene": "bugs"
+        }
+      ],
+      "weights_sha256": "005097ff9bbf0657600b7f936a879d851b6fb9c7145e95c005d2f7f619dc8bbe",
+      "model_validation": "UNVALIDATED",
+      "discovery_model_budget": 1,
+      "resident_model_limit": 2,
+      "pose_available": false,
+      "pose_model_ready": false,
+      "phase": "reacquire",
+      "image": "commons-15772326.jpg",
+      "sha256": "4b2a8d6aed9b6d71a34dcf6e6c705f03bc0fab604cf2b8c10aadcd63e4a62078",
+      "labels": null,
+      "receivedSec": 10.625
+    }
+  ]
+}
