@@ -57,7 +57,7 @@ def check_package(folder,group,receipt,archive):
                   and z.read(item)==data,'export differs from source receipt')
     return info,sha(raw)
 
-def development_725(root, inputs, links):
+def development_725(root, inputs, links, record=None):
     """Read the two immutable manifests. Ignore old machine-specific YAML paths."""
     reports=Path(__file__).resolve().parents[1]/'Reports'
     def manifest(name,pin):
@@ -78,7 +78,9 @@ def development_725(root, inputs, links):
             check(sha(data)==files[rel],'changed '+rel)
             return data
         image=verified(name,8*1024**2)
-        verified(Path(name.replace('/images/','/labels/')).with_suffix('.txt').as_posix(),65536)
+        label=verified(Path(name.replace('/images/','/labels/')).with_suffix('.txt').as_posix(),65536)
+        if record:
+            record(key,group,side,sha(image),label,base['classes'])
         check(sides.setdefault(group,side)==side,'source group crosses splits')
         if group in groups:
             links[key]=groups[group]
@@ -93,13 +95,17 @@ def development_725(root, inputs, links):
             name=profile+'/images/'+t['group']+'.jpg'
             yield item('indoor-extra-61b8e9fa31b6',extra['files'],name,profile+'/'+t['group'],t['group'],'train')
 
-def run(packages,dev=None,dev725=None):
-    check(not (dev and dev725),'choose one development set')
+def run(packages,dev=None,dev725=None,dev794=None):
+    check(sum(x is not None for x in (dev,dev725,dev794))<=1,'choose one development set')
     groups=defaultdict(list)
     fingerprints=[]
     inputs={}
     links={}
     counts=Counter()
+    extra={}
+    if dev794:
+        from picf_inventory import inventory
+        extra['coverage']=inventory(dev794,inputs,links,fingerprints,development_725,fingerprint)
     if dev725:
         fingerprints.extend(development_725(dev725,inputs,links))
         check(Counter(f['split'] for f in fingerprints)=={'train':629,'valid':96}
@@ -141,7 +147,7 @@ def run(packages,dev=None,dev725=None):
             b=fingerprints[j]
             pair='/'.join(sorted([a['split'],b['split']]))
             counts[pair]+=1
-            kind=('shared_source' if not dev725 and (links.get(a['key'])==b['key'] or links.get(b['key'])==a['key'])
+            kind=('shared_source' if dev and (links.get(a['key'])==b['key'] or links.get(b['key'])==a['key'])
                   else match(a,b))
             if kind:
                 check(len(matches)<5000,'too many similar frames, review smaller batches')
@@ -149,7 +155,7 @@ def run(packages,dev=None,dev725=None):
                                     same_group=a['group']==b['group']))
     return dict(inputs=inputs,groups=groups,images=len(fingerprints),comparisons=counts,keep_together=links,
                 review_pairs=matches,training_approved=False,split_assigned=False,
-                device_verified=False,test_pixels_used=False)
+                device_verified=False,test_pixels_used=False,**extra)
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
@@ -157,10 +163,11 @@ if __name__=='__main__':
     source=p.add_mutually_exclusive_group()
     source.add_argument('--dev',type=Path)
     source.add_argument('--dev725',type=Path,help='parent directory of both development dataset trees')
+    source.add_argument('--dev794',type=Path,help='parent of four dataset trees, plus local supplemental cache')
     p.add_argument('--out',type=Path,required=True)
     args=p.parse_args()
-    check(args.dev or args.dev725 or args.capture,'no inputs')
-    report=run([(Path(f),g,Path(r),Path(z)) for f,g,r,z in args.capture],args.dev,args.dev725)
+    check(args.dev or args.dev725 or args.dev794 or args.capture,'no inputs')
+    report=run([(Path(f),g,Path(r),Path(z)) for f,g,r,z in args.capture],args.dev,args.dev725,args.dev794)
     with args.out.open('x',encoding='utf8') as f:
         json.dump(report,f,ensure_ascii=False,indent=2)
     print(report['images'],report['comparisons'],len(report['review_pairs']))

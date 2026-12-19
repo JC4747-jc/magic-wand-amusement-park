@@ -1,0 +1,410 @@
+{
+  "inputs": {
+    "six-blind-queue-20261218/queue.json": "ff2ed430f5a9e9e128f1321b05be5526151014e2f2c9bba2bcfd69af7f296c9b",
+    "field-groups-20261219/queue.json": "ced27880592624053e435e4334bd65d609dfc4d83096eb157fe3a69e1395bbda",
+    "sofa-field-20261219/queue.json": "263b05585fcd7f2040c06390a4203d490164faa7d36b86eedcc4325bf47390ad",
+    "chair-review-20261219/loader.json": "c92213903fd2247511ccb5e85608d9a3b0f75b6e471ae826dc51e5c453a2e7ab",
+    "six-ready-20261219": "287c8aa77798cd06fea0233c560ed9235346205f5d7466e160918f691270c318",
+    "indoor-fit-20261219": "b041a407b0738050cbedb20ce4f1d9cd10a0f92a92e2cf6f13c85951ff8906ab",
+    "dining-fit-20261219/manifest.json": "ea75e3b3970cf4354389db50e98a49d9e3795949a5fd33d11e4d876158f931b6",
+    "chair-review-20261219/manifest.json": "b1ead4999fb4a842bf801a31f3f8f2b1d9e2b3810441268d9a0f4d2538404673",
+    "edge-chair-20261219/supplement63.zip": "f6945b7c12db9d6dffc3337a4da115b0d2f8b65e0f157e5468ed1d68cee99152"
+  },
+  "groups": {
+    "demo-1218": [
+      {
+        "session": "six-loop-1218",
+        "source": "editor_synthetic",
+        "profile": "tree",
+        "package_sha256": "cd0426bd3ca7f9776bd20d51a4abb9b8e0ae32597f21c58fbd8481dd58b91cf7",
+        "session_sha256": "37e192bddc98ed8934d838451e5ffef5cf49e09db44a738690ae577922d73dc9",
+        "frames": 2
+      }
+    ]
+  },
+  "images": 796,
+  "comparisons": {
+    "train/valid": 60960,
+    "valid/valid": 4560,
+    "train/train": 201295,
+    "supplement/train": 40005,
+    "supplement/valid": 6048,
+    "supplement/supplement": 1953,
+    "train/unassigned": 1270,
+    "unassigned/valid": 192,
+    "supplement/unassigned": 126,
+    "unassigned/unassigned": 1
+  },
+  "keep_together": {
+    "bugs/inat-photo-720927366": "bugs/inat-407564596",
+    "bugs/larva-robot-0121": "bugs/larva-robot-0033",
+    "bugs/larva-robot-0213": "bugs/larva-robot-0033",
+    "bugs/larva-robot-0304": "bugs/larva-robot-0033",
+    "pet/0f731adcd7458c2b": "bugs/petneg-0f731adcd7458c2b",
+    "pet/533f1c7a8f8f6a8e": "bugs/petneg-533f1c7a8f8f6a8e",
+    "pet/70d084caffbe49bb": "bugs/petneg-70d084caffbe49bb",
+    "pet/87939b8b25ebdf29": "bugs/petneg-87939b8b25ebdf29",
+    "pet/bdd827df4ebaa702": "bugs/petneg-bdd827df4ebaa702",
+    "pet/df547ecbec4313ca": "bugs/petneg-df547ecbec4313ca",
+    "room/2ebea253f54ba55f": "plant/2ebea253f54ba55f",
+    "room/coco-286553": "plant/e78db8c474e6faf1",
+    "room/e456b97c9d61ff57": "plant/e456b97c9d61ff57",
+    "room/f7e5307116d5c3a7": "plant/f7e5307116d5c3a7",
+    "room/occlusion-10192288": "plant/held-10191718",
+    "statue/cma-1924-1046": "statue/cma-1915-334-1",
+    "statue/cma-1948-220": "statue/cma-1915-334-1",
+    "statue/cma-1962-28": "statue/cma-1915-334-1",
+    "statue/cma-1964-369": "statue/cma-1915-334-1",
+    "statue/cma-1966-26": "statue/cma-1915-334-1",
+    "statue/cma-1968-212": "statue/cma-1915-334-1",
+    "statue/cma-1970-63": "statue/cma-1915-334-1",
+    "statue/cma-1972-167": "statue/cma-1915-334-1",
+    "statue/cma-1973-238": "statue/cma-1915-334-1",
+    "statue/cma-1983-77": "statue/cma-1915-334-1",
+    "statue/cma-1986-242": "statue/cma-1915-334-1",
+    "statue/cma-2009-9": "statue/cma-1915-334-1",
+    "statue/cma-2022-41-2": "statue/cma-1915-334-1",
+    "statue/commons-101302262": "statue/commons-101302261",
+    "statue/commons-31216981": "statue/commons-20059983",
+    "statue/commons-4300068": "statue/commons-101302261",
+    "statue/geo-8393766": "statue/geo-8338992",
+    "statue/met-253573": "statue/met-253510",
+    "statue/met-255371": "statue/met-253510",
+    "statue/met-255392": "statue/met-253510",
+    "statue/met-255398": "statue/met-253510",
+    "statue/met-255656": "statue/met-253510",
+    "statue/met-329998": "statue/met-253510",
+    "statue/met-44319": "statue/met-253510",
+    "statue/met-46888": "statue/met-253510",
+    "tree/geo-4442089": "statue/geograph-2281500",
+    "room/commons-104812612": "plant/commons-104812612"
+  },
+  "review_pairs": [
+    {
+      "a": "bugs/inat-photo-759942165",
+      "b": "bugs/inat-photo-710617067",
+      "kind": "near_mirror",
+      "pair": "train/valid",
+      "same_group": false
+    },
+    {
+      "a": "bugs/larva-robot-0121",
+      "b": "bugs/larva-robot-0033",
+      "kind": "near_normal",
+      "pair": "train/train",
+      "same_group": true
+    },
+    {
+      "a": "bugs/larva-robot-0213",
+      "b": "bugs/larva-robot-0033",
+      "kind": "near_normal",
+      "pair": "train/train",
+      "same_group": true
+    },
+    {
+      "a": "bugs/larva-robot-0213",
+      "b": "bugs/larva-robot-0121",
+      "kind": "near_normal",
+      "pair": "train/train",
+      "same_group": true
+    },
+    {
+      "a": "bugs/larva-robot-0304",
+      "b": "bugs/larva-robot-0033",
+      "kind": "near_normal",
+      "pair": "train/train",
+      "same_group": true
+    },
+    {
+      "a": "bugs/larva-robot-0304",
+      "b": "bugs/larva-robot-0121",
+      "kind": "near_normal",
+      "pair": "train/train",
+      "same_group": true
+    },
+    {
+      "a": "bugs/larva-robot-0304",
+      "b": "bugs/larva-robot-0213",
+      "kind": "near_normal",
+      "pair": "train/train",
+      "same_group": true
+    },
+    {
+      "a": "pet/0f731adcd7458c2b",
+      "b": "bugs/petneg-0f731adcd7458c2b",
+      "kind": "near_normal",
+      "pair": "train/train",
+      "same_group": true
+    },
+    {
+      "a": "pet/533f1c7a8f8f6a8e",
+      "b": "bugs/petneg-533f1c7a8f8f6a8e",
+      "kind": "near_normal",
+      "pair": "train/train",
+      "same_group": true
+    },
+    {
+      "a": "pet/70d084caffbe49bb",
+      "b": "bugs/petneg-70d084caffbe49bb",
+      "kind": "near_normal",
+      "pair": "train/train",
+      "same_group": true
+    },
+    {
+      "a": "pet/87939b8b25ebdf29",
+      "b": "bugs/petneg-87939b8b25ebdf29",
+      "kind": "near_normal",
+      "pair": "train/train",
+      "same_group": true
+    },
+    {
+      "a": "pet/bdd827df4ebaa702",
+      "b": "bugs/petneg-bdd827df4ebaa702",
+      "kind": "near_normal",
+      "pair": "train/train",
+      "same_group": true
+    },
+    {
+      "a": "pet/df547ecbec4313ca",
+      "b": "bugs/petneg-df547ecbec4313ca",
+      "kind": "near_normal",
+      "pair": "train/train",
+      "same_group": true
+    },
+    {
+      "a": "room/2ebea253f54ba55f",
+      "b": "plant/2ebea253f54ba55f",
+      "kind": "identical_bytes",
+      "pair": "train/train",
+      "same_group": true
+    },
+    {
+      "a": "room/e456b97c9d61ff57",
+      "b": "plant/e456b97c9d61ff57",
+      "kind": "identical_bytes",
+      "pair": "train/train",
+      "same_group": true
+    },
+    {
+      "a": "room/f7e5307116d5c3a7",
+      "b": "plant/f7e5307116d5c3a7",
+      "kind": "identical_bytes",
+      "pair": "train/train",
+      "same_group": true
+    },
+    {
+      "a": "room/commons-104812612",
+      "b": "plant/commons-104812612",
+      "kind": "identical_bytes",
+      "pair": "train/train",
+      "same_group": true
+    }
+  ],
+  "training_approved": false,
+  "split_assigned": false,
+  "device_verified": false,
+  "test_pixels_used": false,
+  "coverage": {
+    "profiles": {
+      "bugs": {
+        "train": {
+          "images": 212,
+          "empty": 48,
+          "classes": {
+            "Spider": 96,
+            "Cockroach": 68
+          },
+          "positive_images": {
+            "Spider": 96,
+            "Cockroach": 68
+          }
+        },
+        "valid": {
+          "images": 16,
+          "empty": 1,
+          "classes": {
+            "Cockroach": 8,
+            "Spider": 7
+          },
+          "positive_images": {
+            "Cockroach": 8,
+            "Spider": 7
+          }
+        }
+      },
+      "pet": {
+        "train": {
+          "images": 108,
+          "empty": 18,
+          "classes": {
+            "Dog": 51,
+            "Cat": 67
+          },
+          "positive_images": {
+            "Dog": 48,
+            "Cat": 61
+          }
+        },
+        "valid": {
+          "images": 16,
+          "empty": 2,
+          "classes": {
+            "Cat": 15,
+            "Dog": 13
+          },
+          "positive_images": {
+            "Cat": 11,
+            "Dog": 11
+          }
+        }
+      },
+      "plant": {
+        "train": {
+          "images": 62,
+          "empty": 16,
+          "classes": {
+            "PottedPlant": 92
+          },
+          "positive_images": {
+            "PottedPlant": 46
+          }
+        },
+        "valid": {
+          "images": 11,
+          "empty": 1,
+          "classes": {
+            "PottedPlant": 15
+          },
+          "positive_images": {
+            "PottedPlant": 10
+          }
+        }
+      },
+      "room": {
+        "train": {
+          "images": 96,
+          "empty": 3,
+          "classes": {
+            "couch": 30,
+            "chair": 176,
+            "dining table": 37,
+            "bed": 34
+          },
+          "positive_images": {
+            "couch": 26,
+            "chair": 47,
+            "dining table": 37,
+            "bed": 28
+          }
+        },
+        "valid": {
+          "images": 25,
+          "empty": 2,
+          "classes": {
+            "dining table": 7,
+            "chair": 28,
+            "bed": 8,
+            "couch": 9
+          },
+          "positive_images": {
+            "dining table": 7,
+            "chair": 10,
+            "bed": 8,
+            "couch": 9
+          }
+        },
+        "supplement": {
+          "images": 53,
+          "empty": 3,
+          "classes": {
+            "couch": 24,
+            "chair": 61,
+            "dining table": 2,
+            "bed": 3
+          },
+          "positive_images": {
+            "couch": 20,
+            "chair": 33,
+            "dining table": 2,
+            "bed": 3
+          }
+        }
+      },
+      "statue": {
+        "train": {
+          "images": 106,
+          "empty": 21,
+          "classes": {
+            "Statue": 57,
+            "BronzeBeast": 62
+          },
+          "positive_images": {
+            "Statue": 53,
+            "BronzeBeast": 53
+          }
+        },
+        "valid": {
+          "images": 20,
+          "empty": 2,
+          "classes": {
+            "Statue": 12,
+            "BronzeBeast": 6
+          },
+          "positive_images": {
+            "Statue": 12,
+            "BronzeBeast": 6
+          }
+        },
+        "supplement": {
+          "images": 3,
+          "empty": 0,
+          "classes": {
+            "BronzeBeast": 4
+          },
+          "positive_images": {
+            "BronzeBeast": 3
+          }
+        }
+      },
+      "tree": {
+        "train": {
+          "images": 51,
+          "empty": 13,
+          "classes": {
+            "Tree": 40
+          },
+          "positive_images": {
+            "Tree": 38
+          }
+        },
+        "valid": {
+          "images": 8,
+          "empty": 2,
+          "classes": {
+            "Tree": 7
+          },
+          "positive_images": {
+            "Tree": 6
+          }
+        },
+        "supplement": {
+          "images": 7,
+          "empty": 0,
+          "classes": {
+            "Tree": 7
+          },
+          "positive_images": {
+            "Tree": 7
+          }
+        }
+      }
+    },
+    "unique": {
+      "train": 631,
+      "valid": 96,
+      "supplement": 63
+    },
+    "held": 45,
+    "blind_hashes": 110
+  }
+}

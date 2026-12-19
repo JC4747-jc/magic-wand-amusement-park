@@ -80,6 +80,27 @@ class Checks(unittest.TestCase):
             self.assertCountEqual(hits,['room/'+name,'plant/'+name])
         self.assertFalse(report['split_assigned'] or report['training_approved'] or report['device_verified'])
 
+    @unittest.skipUnless(os.environ.get('PICF_DEV794'),'expanded data and local supplement required')
+    def test_expanded_collision(self):
+        root=Path(os.environ['PICF_DEV794'])
+        with self.assertRaisesRegex(ValueError,'choose one'):
+            run([],dev725=root,dev794=root)
+        from picf_inventory import cache
+        photo=root/'chair-extra-r1/images/commons-102126742.jpg'
+        a=self.fixture('chair-copy','site-a',photo.read_bytes())
+        with Image.open(cache/'edge-chair-20261219/cfbec9a293d2ee73.jpg') as im:
+            buf=io.BytesIO()
+            ImageOps.mirror(im).save(buf,'JPEG',quality=90)
+        b=self.fixture('chair-flip','site-b',buf.getvalue())
+        doc=run([a,b],dev794=root)
+        self.assertEqual(doc['coverage']['unique'],dict(train=631,valid=96,supplement=63))
+        self.assertEqual(doc['comparisons']['supplement/unassigned'],126)
+        self.assertEqual(doc['comparisons']['train/valid'],635*96)
+        hits={(p['a'].split('/')[0],p['b'],p['kind']) for p in doc['review_pairs'] if 'unassigned' in p['pair']}
+        self.assertIn(('chair-copy','room/commons-102126742','identical_bytes'),hits)
+        self.assertIn(('chair-flip','room/oi-cfbec9a293d2ee73','near_mirror'),hits)
+        self.assertFalse(any(doc[k] for k in ('training_approved','device_verified','split_assigned','test_pixels_used')))
+
     def test_tamper(self):
         for case in ['jpeg','receipt','txt','manifest','extra']:
             item=self.fixture('take-'+case,'room-test',pattern())
