@@ -9,12 +9,15 @@ class Checks(unittest.TestCase):
   cls.queues,cls.labels,cls.stats=summary()
 
  def test_membership(self):
-  self.assertEqual(len(self.labels),104)
+  self.assertEqual(len(self.labels),110)
   self.assertEqual(len(self.stats['coverage']),12)
   self.assertEqual(len(self.stats['unknown']),4)
   self.assertEqual(len(self.stats['background']),10)
   self.assertFalse(self.stats['source_hits'] or self.stats['within'])
-  self.assertEqual(sum(t['boxes'] for t in self.stats['coverage'].values()),241)
+  self.assertEqual(sum(t['boxes'] for t in self.stats['coverage'].values()),248)
+  self.assertEqual(self.stats['coverage']['couch']['room_extra'],7)
+  self.assertEqual(self.stats['coverage']['couch']['images'],12)
+  self.assertEqual(len(self.labels['room/commons-32817739']),2)
 
  def test_matching(self):
   a=['chair',0,0,10,10]
@@ -31,9 +34,9 @@ class Checks(unittest.TestCase):
   self.assertEqual(compare([],answer())['status'],'same_coordinates')
   self.assertEqual(compare(None,answer())['status'],'new_annotation')
   self.assertEqual(compare([a],answer())['status'],'adjudicate')
-  self.assertEqual(compare([a],dict(status='hold',boxes=[a])),dict(status='hold'))
+  self.assertEqual(compare([a],dict(status='hold',boxes=[a])),dict(status='hold',submitted=[a]))
 
- def test_both(self):
+ def test_three_queues(self):
   with TemporaryDirectory() as d:
    files=[]
    for q in self.queues:
@@ -42,10 +45,22 @@ class Checks(unittest.TestCase):
     f.write_bytes(canonical(doc))
     files.append(f)
    run=lambda paths:reconcile(self.queues,self.labels,paths)
-   self.assertEqual(len(run(files[:1])['pending']),1)
-   both=run(files)
-   self.assertFalse(both['pending'] or both['approved'])
-   self.assertEqual(sum(v['counts']['hold'] for v in both['results'].values()),104)
+   for mask in range(8):
+    selected=[p for i,p in enumerate(files) if mask&(1<<i)]
+    result=run(selected[::-1])
+    self.assertEqual(result['pending'],[p.name for p in files if p not in selected])
+    self.assertFalse(result['approved'])
+    self.assertEqual(sum(v['counts']['hold'] for v in result['results'].values()),
+                     sum(n for i,n in enumerate([92,12,6]) if mask&(1<<i)))
+   answer=doc['answers'][self.queues[2]['mapping'][0]['hash']]
+   answer.update(status='positive',boxes=[['couch',1,1,20,20]])
+   f.write_bytes(canonical(doc))
+   self.assertEqual(run([f])['results'][f.name]['counts']['adjudicate'],1)
+   answer['boxes'][0][0]='Tree'
+   f.write_bytes(canonical(doc))
+   with self.assertRaises(ValueError):run([f])
+   answer['boxes'][0][0]='couch'
+   f.write_bytes(canonical(doc))
    with self.assertRaises(ValueError):run(files+files)
    doc['answers'].popitem()
    f.write_bytes(canonical(doc))

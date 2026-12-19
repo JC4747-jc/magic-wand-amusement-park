@@ -1,4 +1,4 @@
-"""Audit both independent queues using metadata and label files only."""
+"""Audit three independent queues using metadata and label files only."""
 from collections import Counter,defaultdict
 import json,sys
 from io import BytesIO
@@ -8,7 +8,7 @@ from check_blind_return import check,unique
 from audit_review_sources import aliases
 from score_six_boxes import iou
 root=Path('.codex-tmp/yolo-training')
-out=Path('Reports/field-coverage-20261219')
+out=Path('Reports/field-110-20261219')
 def read(p,h):
  return json.loads(pinned(Path('Reports')/p,h),object_pairs_hook=unique)
 
@@ -30,8 +30,12 @@ def inventory():
  lock=read('six-test-lock-20261218/test.json','69b4bdbef29eeb62f759198e234a93f6e4bba2eaa1e387122b87ac224208e41a')
  scope=read('six-evaluation-scope-20261218/plan.json','67967adf5b647cb62d43e7c464c1b100ee5c5da7cb3159e50ddcc4730e676b3a')
  require(CLASSES==lock['names'] and all(CLASSES[p]==v for p,v in new['names'].items()),'class order')
- queue={t['key']:t for q in (old,new) for t in q['mapping']}
- require(len(queue)==len({t['hash'] for t in queue.values()})==104 and not set(queue)&set(scope['excluded']),'scope')
+ extra=read('sofa-field-20261219/queue.json','263b05585fcd7f2040c06390a4203d490164faa7d36b86eedcc4325bf47390ad')
+ require(extra['names']=={'room':CLASSES['room']},'room class order')
+ queues=(old,new,extra)
+ require(len({q['version'] for q in queues})==3 and [len(q['mapping']) for q in queues]==[92,12,6],'queues')
+ queue={t['key']:t for q in queues for t in q['mapping']}
+ require(len(queue)==len({t['hash'] for t in queue.values()})==110 and not set(queue)&set(scope['excluded']),'scope')
  labels={}
  tokens={}
  groups={}
@@ -67,9 +71,21 @@ def inventory():
  with ZipFile(BytesIO(pinned(Path('Reports/field-groups-20261219/pending-labels.zip'),field['labels']))) as z:
   for k,r in field['groups'].items():
    add(k,r,r['image'],z.read(k.replace('/','/labels/')+'.txt'),'field')
+ sofa=read('sofa-field-20261219/binding.json','9a935e0a60b64bea0f9b9a6ba48ebfcc7d43a2269df8ddd370a0655dddb6109b')
+ require(sofa['split'] is None and not sofa['training_approved'],'room quarantine')
+ for r in sofa['records']:
+  if 'hold' in r:continue
+  s=r['source']
+  k='room/commons-'+str(s['id'])
+  require(s['profile']=='room' and r['size']==queue[k]['size'] and r['status']=='pending-review',k)
+  raw=(Path('Reports/sofa-field-20261219/labels/room')/(k.split('/')[1]+'.txt')).read_bytes()
+  add(k,dict(s,label=r['label']),r['sha256'],raw,'room_extra')
+  for b,(name,xyxy) in zip(labels[k],r['gt'],strict=True):
+   require(b[0]==name and max(abs(x-y) for x,y in zip(b[1:],xyxy,strict=True))<.0001,k)
+ require({t['key'] for t in extra['mapping']}=={k for k,g in groups.items() if g=='room_extra'},'room boundary')
  require(labels.keys()==queue.keys(),'membership')
  require({t['key'] for t in new['mapping']}==field['groups'].keys(),'queue boundary')
- return (old,new),labels,tokens,groups
+ return queues,labels,tokens,groups
 
 def summary():
  queues,labels,tokens,groups=inventory()
@@ -98,9 +114,8 @@ def summary():
    versions=[q['version'] for q in queues],inference_approved=False,independent_review_verified=False)
  return queues,labels,stats
 
-from score_six_boxes import iou
 def compare(reference,answer):
- if answer['status']=='hold':return dict(status='hold')
+ if answer['status']=='hold':return dict(status='hold',submitted=answer['boxes'])
  if reference is None:return dict(status='new_annotation',submitted=answer['boxes'])
  boxes=answer['boxes']
  edges=[]
