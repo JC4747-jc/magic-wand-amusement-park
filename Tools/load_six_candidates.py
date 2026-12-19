@@ -1,0 +1,80 @@
+"""Bounded, offline Ultralytics data readback. No weights, optimizer, or training."""
+from windows_statue_training_policy import ROOT,RUNS,TrainingGuard,digest,load_admission,host_memory
+from collections import Counter
+import argparse,json,os,socket
+
+def main():
+    parser=argparse.ArgumentParser()
+    for name in ['run-id','nonce','admission','experiment','epochs']:
+        parser.add_argument('--'+name,required=True)
+    a=parser.parse_args()
+    if not __debug__:raise ValueError('Assertions required')
+    receipt=load_admission(a.admission,a.run_id,a.nonce,os.getpid(),digest(__file__))
+    assert a.experiment==receipt['experiment']=='six-data' and a.epochs=='0' and receipt['requested_epochs']==0
+    assert a.run_id.startswith('six-win-val-') and host_memory()>=6*1024**3
+    run=RUNS/a.run_id
+    work=ROOT/'.codex-tmp/yolo-training/artifacts'/a.run_id
+    run.mkdir()
+    work.mkdir(parents=True)
+    os.environ.update(YOLO_OFFLINE='true',YOLO_CONFIG_DIR=str(run/'config'),TORCH_HOME=str(run/'torch-home'),
+                      OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',YOLO_VERBOSE='false')
+    def offline(*args,**kwargs):raise RuntimeError('Offline dataset audit')
+    socket.create_connection=socket.socket.connect=socket.socket.connect_ex=offline
+    from materialize_six_candidates import target,report
+    manifest=report/'manifest.json'
+    pin=digest(manifest)
+    assert pin=='287c8aa77798cd06fea0233c560ed9235346205f5d7466e160918f691270c318'
+    m=json.loads(manifest.read_bytes())
+    def verify_files():
+        assert {p.relative_to(target).as_posix() for p in target.rglob('*') if p.is_file()}==set(m['files'])
+        for name,h in m['files'].items():
+            assert digest(target/name)==h,name
+    verify_files()
+    import cv2,torch,psutil,ultralytics
+    from ultralytics.data import dataset,utils
+    from ultralytics.utils import events
+    events.events.enabled=False
+    torch.set_num_threads(1)
+    cv2.setNumThreads(1)
+    assert ultralytics.__version__=='8.4.212' and torch.__version__=='2.14.1+cu126'
+    guard=TrainingGuard(run,work,torch,psutil)
+    guard.check(force=True)
+    # Suppress font fetching and disk caches. Force a new scan of the isolated tree.
+    utils.check_font=lambda *a,**kw:None
+    dataset.NUM_THREADS=1
+    def memory_cache(prefix,path,cache,version):
+        cache['version']=version
+    dataset.save_dataset_cache_file=memory_cache
+    results={}
+    for p,names in m['classes'].items():
+        config=utils.check_det_dataset(str(target/p/'data.yaml'),autodownload=False)
+        assert config['names']==dict(enumerate(names))
+        results[p]={}
+        for side,key in [('train','train'),('valid','val')]:
+            truth={str(target/t['path']):t['boxes'] for t in m['records'] if t['side']==side and t['key'].startswith(p+'/')}
+            assert config[key]==str(target/p/side/'images')
+            ds=dataset.YOLODataset(img_path=config[key],data=config,augment=False,cache=False,
+                                   imgsz=640,batch_size=1,task='detect')
+            assert len(ds)==len(truth) and set(ds.im_files)==set(truth)
+            count=Counter()
+            empty=0
+            for i in range(len(ds)):
+                guard.check()
+                b=ds[i]
+                n=truth[b['im_file']]
+                assert tuple(b['img'].shape)==(3,640,640) and b['img'].dtype==torch.uint8
+                assert tuple(b['bboxes'].shape)==(n,4) and b['cls'].numel()==n
+                assert torch.isfinite(b['bboxes']).all() and (b['bboxes'][:,2:]>0).all()
+                count.update(names[int(j)] for j in b['cls'].flatten().tolist())
+                empty+=int(n==0)
+            actual=dict(images=len(ds),classes=dict(count),empty=empty)
+            assert actual==m['stats'][p][side],(p,side,actual)
+            results[p][side]=actual
+            del ds
+        guard.check(force=True)
+    verify_files()
+    result=dict(status='DATASET_READ_ONLY_CHECKED',accepted_for_deployment=False,training_started=False,
+                manifest=pin,runner=digest(__file__),run=a.run_id,torch=torch.__version__,
+                ultralytics=ultralytics.__version__,profiles=results,samples=list(guard.samples))
+    (work/'report.json').write_text(json.dumps(result,indent=2),encoding='utf8')
+if __name__=='__main__':main()

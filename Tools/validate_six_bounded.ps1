@@ -1,8 +1,8 @@
 [CmdletBinding()]
 param([Parameter(Mandatory=$true)][ValidatePattern('^six-win-val-[a-z0-9-]{4,48}$')][string]$RunId,
-      [switch]$CheckOnly)
+      [switch]$CheckOnly,[switch]$DatasetOnly)
 $ErrorActionPreference='Stop'
-$Experiment='six-valid'
+$Experiment=if($DatasetOnly){'six-data'}else{'six-valid'}
 $taskEpochs=0
 $taskRoot=Split-Path $PSScriptRoot -Parent
 $taskPython='D:/MagicMRTraining/yolo-cuda-20261118/venv/Scripts/python.exe'
@@ -27,14 +27,15 @@ $taskLockFolder=Join-Path $taskRoot '.codex-tmp/yolo-training'
 [void][IO.Directory]::CreateDirectory($taskLockFolder)
 $taskLock=[IO.File]::Open((Join-Path $taskLockFolder 'statue-training.lock'),[IO.FileMode]::OpenOrCreate,[IO.FileAccess]::ReadWrite,[IO.FileShare]::None)
 . (Join-Path $taskRoot 'Tools/build_process_job.ps1')
-$taskRunner=Join-Path $taskRoot 'Tools/validate_six_dev.py'
+$workerFile=if($DatasetOnly){'Tools/load_six_candidates.py'}else{'Tools/validate_six_dev.py'}
+$taskRunner=Join-Path $taskRoot $workerFile
 $taskRunnerHash=(Get-FileHash -LiteralPath $taskRunner).Hash.ToLowerInvariant()
 $taskAdmission=Join-Path $taskReport 'admission.json'
 $taskNonce=[guid]::NewGuid().ToString('N')
 $taskP=$null;$taskJob=$null;$taskStop=$null;$taskExit=$null;$taskReceiptIssued=$false;$taskClock=[Diagnostics.Stopwatch]::StartNew();$taskSamples=[Collections.Generic.List[object]]::new()
 try {
 
-    $taskArgs=@('-B','Tools/validate_six_dev.py','--run-id',$RunId,'--epochs',$taskEpochs,'--admission',('"'+$taskAdmission+'"'),'--nonce',$taskNonce,'--experiment',$Experiment)
+    $taskArgs=@('-B',$workerFile,'--run-id',$RunId,'--epochs',$taskEpochs,'--admission',('"'+$taskAdmission+'"'),'--nonce',$taskNonce,'--experiment',$Experiment)
     $taskP=Start-Process -FilePath $taskPython -ArgumentList $taskArgs -WorkingDirectory $taskRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $taskReport 'stdout.txt') -RedirectStandardError (Join-Path $taskReport 'stderr.txt')
     $taskJob=[MagicMRBuildJob]::Attach($taskP)
     if(!$taskJob.Contains($taskP)){throw 'Worker Job membership not established; do not issue admission'}
@@ -82,8 +83,9 @@ try {
 }
 if($taskStop -or $taskExit -ne 0){throw 'Training failed/stopped; preserve run/checkpoints/logs and inspect before choosing new parameters or retrying'}
 $taskResult=Get-Content -LiteralPath (Join-Path $taskArtifacts 'report.json') -Raw -Encoding utf8|ConvertFrom-Json
-$taskExpectedStatus='VALIDATED_DEVELOPMENT_ONLY'
+$taskExpectedStatus=if($DatasetOnly){'DATASET_READ_ONLY_CHECKED'}else{'VALIDATED_DEVELOPMENT_ONLY'}
 if($taskResult.status -ne $taskExpectedStatus -or $taskResult.accepted_for_deployment){throw 'Unexpected candidate status; no deployment approval'}
-Write-Output 'Fixed Windows validation experiment completed; candidate only, no device/deployment acceptance.'
+if($DatasetOnly){Write-Output 'Dataset readback completed. No model loaded or trained.'}
+else{Write-Output 'Fixed Windows validation experiment completed; candidate only, no device/deployment acceptance.'}
 
 
