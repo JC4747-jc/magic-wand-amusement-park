@@ -5,13 +5,16 @@ import argparse,json,os,socket
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-def portable_configs(root,base,extra,classes,probe=False):
-    folder=root/'portable-725'
+room_additions=('dining-3520883efcf4','chair-extra-r1')
+
+def portable_configs(root,base,extra,classes,probe=False,expanded=False):
+    source='chair-review-20261219/portable-731' if expanded else 'portable-725-20261219/portable-725'
+    folder=root/Path(source).name
     folder.mkdir(exist_ok=True)
     assert folder.resolve()==folder
     configs={}
     for p in classes:
-        src=ROOT/'Reports/portable-725-20261219/portable-725'/(p+'.yaml')
+        src=ROOT/'Reports'/source/(p+'.yaml')
         dst=folder/src.name
         assert dst.resolve()==dst
         if not dst.exists():
@@ -19,24 +22,29 @@ def portable_configs(root,base,extra,classes,probe=False):
                 out.write(src.read_bytes())
         assert digest(dst)==digest(src)
         if probe:
-            for path in expected_paths(root,base,extra,p).values():
+            for path in expected_paths(root,base,extra,p,expanded).values():
                 for item in path if isinstance(path,list) else [path]:
                     Path(item).mkdir(parents=True)
         configs[p]=dst
     return configs
 
-def expected_paths(root,base,extra,p):
+def expected_paths(root,base,extra,p,expanded=False):
     train=str(root/base/p/'train/images')
     if p in ('room','plant'):
         train=[train,str(root/extra/p/'images')]
+    if expanded:
+        if p=='room':train.extend(str(root/d/'images') for d in room_additions)
+        if isinstance(train,str):train=[train]
     return dict(train=train,val=str(root/base/p/'valid/images'))
 
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--portable',action='store_true')
+    parser.add_argument('--expanded',action='store_true')
     for name in ['run-id','nonce','admission','experiment','epochs']:
         parser.add_argument('--'+name,required=True)
     a=parser.parse_args()
+    if a.expanded and not a.portable:parser.error('--expanded requires --portable')
     if not __debug__:raise ValueError('Assertions required')
     receipt=load_admission(a.admission,a.run_id,a.nonce,os.getpid(),digest(__file__))
     assert a.experiment==receipt['experiment']=='six-data' and a.epochs=='0' and receipt['requested_epochs']==0
@@ -70,8 +78,28 @@ def main():
                 m['records'].append(dict(key=name,path=str(extra/name),side='train',
                                          boxes=len(label.read_bytes().splitlines())))
         assert len(m['records'])==725
-        configs=portable_configs(target.parent,target.name,extra.name,m['classes'])
+        configs=portable_configs(target.parent,target.name,extra.name,m['classes'],expanded=a.expanded)
         audit=dict(extraManifest=overlay_pin,configs={p:digest(f) for p,f in configs.items()})
+        if a.expanded:
+            audit['roomManifests']={}
+            for folder,batch,h in zip(room_additions,('dining-fit','chair-review'),
+                    ('ea75e3b3970cf4354389db50e98a49d9e3795949a5fd33d11e4d876158f931b6',
+                     'b1ead4999fb4a842bf801a31f3f8f2b1d9e2b3810441268d9a0f4d2538404673'),strict=True):
+                file=ROOT/'Reports'/(batch+'-20261219')/'manifest.json'
+                assert digest(file)==h
+                audit['roomManifests'][batch]=h
+                layer=json.loads(file.read_bytes())
+                directory=target.parent/folder
+                trees[directory]=layer['files']
+                for name in layer['files']:
+                    if name.startswith('images/'):
+                        label=(directory/'labels'/Path(name).name).with_suffix('.txt')
+                        m['records'].append(dict(key='room/'+name,path=str(directory/name),side='train',
+                                                 boxes=len(label.read_bytes().splitlines())))
+            assert len(m['records'])==731 and audit['configs']==layer['configs']
+            assert m['stats']['room']['valid']==layer['profiles']['room']['valid']
+            m['stats']['room']=layer['profiles']['room']
+            assert m['stats']==layer['profiles']
     def verify_files():
         for tree,files in trees.items():
             assert {p.relative_to(tree).as_posix() for p in tree.rglob('*') if p.is_file()}==set(files)
@@ -98,10 +126,10 @@ def main():
     if a.portable:
         with TemporaryDirectory(dir=run,prefix='path probe ') as temp:
             root=Path(temp)
-            for p,f in portable_configs(root,target.name,extra.name,m['classes'],True).items():
+            for p,f in portable_configs(root,target.name,extra.name,m['classes'],True,a.expanded).items():
                 test=utils.check_det_dataset(str(f),autodownload=False)
                 assert digest(f)==audit['configs'][p]
-                for key,value in expected_paths(root,target.name,extra.name,p).items():
+                for key,value in expected_paths(root,target.name,extra.name,p,a.expanded).items():
                     assert test[key]==value,(p,key,test[key],value)
             audit['relocation']='six configs resolved in separate empty directory tree with spaces'
     results={}
@@ -111,7 +139,7 @@ def main():
         results[p]={}
         for side,key in [('train','train'),('valid','val')]:
             truth={str(target/t['path']):t['boxes'] for t in m['records'] if t['side']==side and t['key'].startswith(p+'/')}
-            expected=expected_paths(target.parent,target.name,extra.name,p)[key] if a.portable else str(target/p/side/'images')
+            expected=expected_paths(target.parent,target.name,extra.name,p,a.expanded)[key] if a.portable else str(target/p/side/'images')
             assert config[key]==expected
             ds=dataset.YOLODataset(img_path=config[key],data=config,augment=False,cache=False,
                                    imgsz=640,batch_size=1,task='detect')

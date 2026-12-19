@@ -1,8 +1,9 @@
 [CmdletBinding()]
 param([Parameter(Mandatory=$true)][ValidatePattern('^six-win-val-[a-z0-9-]{4,48}$')][string]$RunId,
-      [switch]$CheckOnly,[switch]$DatasetOnly,[switch]$Portable,
+      [switch]$CheckOnly,[switch]$DatasetOnly,[switch]$Portable,[switch]$Expanded,
       [ValidateSet('bugs','pet','plant','statue','room','tree')][string]$Compare716)
 $ErrorActionPreference='Stop'
+if($Expanded -and !$Portable){throw 'Expanded requires Portable'}
 if($Portable -and !$DatasetOnly){throw 'Portable requires DatasetOnly'}
 if($DatasetOnly -and $Compare716){throw 'Select one validation mode'}
 $Experiment=if($DatasetOnly){'six-data'}elseif($Compare716){'compare716-'+$Compare716}else{'six-valid'}
@@ -40,6 +41,7 @@ try {
 
     $taskArgs=@('-B',$workerFile,'--run-id',$RunId,'--epochs',$taskEpochs,'--admission',('"'+$taskAdmission+'"'),'--nonce',$taskNonce,'--experiment',$Experiment)
     if($Portable){$taskArgs+='--portable'}
+    if($Expanded){$taskArgs+='--expanded'}
     $taskP=Start-Process -FilePath $taskPython -ArgumentList $taskArgs -WorkingDirectory $taskRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $taskReport 'stdout.txt') -RedirectStandardError (Join-Path $taskReport 'stderr.txt')
     $taskJob=[MagicMRBuildJob]::Attach($taskP)
     if(!$taskJob.Contains($taskP)){throw 'Worker Job membership not established; do not issue admission'}
