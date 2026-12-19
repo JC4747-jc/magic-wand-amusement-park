@@ -14,7 +14,7 @@ namespace MagicMR
         Mesh landscapeMesh;Renderer landscapeRenderer;MaterialPropertyBlock landscapeProperties;
         GameObject styleOverlay;
         Material styleOverlayMaterial;
-        float styleProgress;
+        float styleProgress, cyberMix;
         public int Style=>style;
         public float WindowProgress=>opening;
         public Transform Window=>window;
@@ -106,8 +106,12 @@ namespace MagicMR
             value=Mathf.Clamp(value,0,2);if(surfaces==null||style==value)return;style=value;
             if(styleOverlay)
             {
-                styleProgress=0;
-                styleOverlayMaterial.SetFloat("_Reveal",0);
+                if(value==0 || !styleOverlay.activeSelf){
+                    styleProgress=0;
+                    cyberMix=value==2?1:0;
+                    styleOverlayMaterial.SetFloat("_Reveal",0);
+                    styleOverlayMaterial.SetFloat("_CyberMix",cyberMix);
+                }
                 styleOverlayMaterial.SetFloat("_RoomStyle",value);
                 styleOverlay.SetActive(value>0);
             }
@@ -120,6 +124,8 @@ namespace MagicMR
             if(styleOverlay&&style>0)
             {
                 styleProgress=Mathf.MoveTowards(styleProgress,1,step/.55f);
+                cyberMix=Mathf.MoveTowards(cyberMix,style==2?1:0,step/.6f);
+                styleOverlayMaterial.SetFloat("_CyberMix",cyberMix);
                 styleOverlayMaterial.SetFloat("_Reveal",styleProgress);
             }
             if(PhotoTransfer&&PhotoTransfer.Running){

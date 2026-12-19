@@ -601,6 +601,63 @@ public static partial class CalibratedRoomMagicChainChecks
         Require(pool.Count == 32 && pool.Count(x => x.gameObject.activeSelf) == 24 && target.confirmedPlane,
             "Ceiling-gated reward pool was not active.");
         if(FromBridge && !Live)CaptureCandyRain(pool,jelly);
+        if(FromBridge && !Live)CaptureStyleSwitch(room,overlay,overlayMaterial);
+    }
+
+    static void CaptureStyleSwitch(RoomMagicVisual room,Transform overlay,Material mat)
+    {
+        var go=new GameObject("Style sweep inspection");
+        var camera=go.AddComponent<Camera>();
+        camera.enabled=false;
+        camera.transform.position=overlay.TransformPoint(new Vector3(0,-.65f,-1.13f));
+        camera.transform.LookAt(overlay.position,overlay.up);
+        camera.fieldOfView=55;
+        camera.nearClipPlane=.01f;
+        camera.clearFlags=CameraClearFlags.SolidColor;
+        camera.backgroundColor=Color.clear;
+        camera.cullingMask=1<<30;
+        int layer=overlay.gameObject.layer;
+        var prior=RenderTexture.active;
+        var rt=RenderTexture.GetTemporary(480,360,24);
+        try{
+            camera.targetTexture=rt;
+            overlay.gameObject.layer=30;
+            room.SetStyle(0);
+            Require(!overlay.gameObject.activeSelf && mat.GetFloat("_Reveal")==0,"Style reset failed");
+            room.SetStyle(1);
+            for(int n=1;n<=36;n++){
+                if(n==13 || n==25){
+                    room.SetStyle(n==13?2:1);
+                    Require(mat.GetFloat("_Reveal")==1 && Mathf.Abs(mat.GetFloat("_CyberMix")-(n==13?0:1))<.001f,
+                        "Style jumped on switch");
+                }
+                room.Step(.05f,true);
+                float expected=Mathf.Clamp01(1-Mathf.Abs(n-24)/12f);
+                Require(Mathf.Abs(mat.GetFloat("_CyberMix")-expected)<.001f && overlay.gameObject.activeInHierarchy &&
+                    Mathf.Abs(mat.GetFloat("_Reveal")-Mathf.Min(1,n/11f))<.001f,"Style sweep interrupted");
+                camera.Render();
+                RenderTexture.active=rt;
+                var tex=new Texture2D(rt.width,rt.height,TextureFormat.RGBA32,false);
+                stagedPhotoCaptures.Add($"style-{n:D2}.png",tex);
+                tex.ReadPixels(new Rect(0,0,rt.width,rt.height),0,0);
+                tex.Apply();
+            }
+            room.SetStyle(2);
+            room.Step(.1f,true);
+            float mix=mat.GetFloat("_CyberMix");
+            room.SetStyle(1);
+            Require(mix>0 && mix<1 && mat.GetFloat("_CyberMix")==mix,"Reversal jumped");
+            room.Step(.1f,true);
+            Require(mat.GetFloat("_CyberMix")<.001f,"Reversal incomplete");
+            transitions.Add("Style 36 frames: reveal, cyber sweep, watercolor return and partial reversal passed");
+        }
+        finally{
+            overlay.gameObject.layer=layer;
+            camera.targetTexture=null;
+            RenderTexture.active=prior;
+            RenderTexture.ReleaseTemporary(rt);
+            UnityEngine.Object.DestroyImmediate(go);
+        }
     }
 
     static void CaptureCandyRain(List<Transform> pool,NaturalJellyfish jelly)

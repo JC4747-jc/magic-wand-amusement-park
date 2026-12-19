@@ -4,6 +4,7 @@ Shader "MagicMR/RoomPassthroughStyle"
     {
         _RoomStyle("Watercolor / cyber",Float)=1
         _Reveal("Reveal",Range(0,1))=0
+        _CyberMix("Cyber sweep",Range(0,1))=0
     }
     SubShader
     {
@@ -22,6 +23,7 @@ Shader "MagicMR/RoomPassthroughStyle"
             CBUFFER_START(UnityPerMaterial)
             float _RoomStyle;
             float _Reveal;
+            float _CyberMix;
             CBUFFER_END
 
             struct Attributes
@@ -51,18 +53,25 @@ Shader "MagicMR/RoomPassthroughStyle"
                 float2 p = input.uv;
                 float radius = length(p);
                 float time = _Time.y;
-                float fade = 1 - smoothstep(.42, 1, radius);
+                float fade = 1 - smoothstep(.59, .99, radius);
                 float reveal = 1 - smoothstep(0, .16, radius - 1.1 * _Reveal);
                 float wash = sin(p.x*8 + sin(p.y*7 - time*.9) + time) * .5 + .5;
                 float3 tint = lerp(float3(.15,.65,.68), float3(.95,.52,.29), wash);
-                float opacity = .26 * fade * lerp(.45,1,wash);
-                if (_RoomStyle > 1.5)
+                float pool = radius + .067*sin(9*p.y+wash*4+time*.6) + .055*wash;
+                float rim = 1-smoothstep(.006,.032,abs(pool-.61));
+                tint = lerp(tint,float3(1,.81,.44),rim);
+                float opacity = fade * (.10 + .16*wash + .28*rim);
+                if (_CyberMix > 0)
                 {
+                    float edge = .66*saturate(pool)+.02;
+                    float blend = smoothstep(edge,edge+.30,_CyberMix);
                     float2 cell = abs(frac(p*6 + float2(0,time*.22)) - .5);
                     float lines = smoothstep(.43,.48,max(cell.x,cell.y));
                     float pulse = .6 + .4 * sin(radius*20 - time*3);
-                    tint = lerp(float3(.16,.9,1),float3(.82,.22,.72),pulse);
-                    opacity = fade * (.06 + lines * .42 * pulse);
+                    float ring = 1-smoothstep(.005,.022,abs(radius-.66));
+                    float3 neon = lerp(float3(.16,.9,1),float3(.92,.22,.79),pulse);
+                    tint = lerp(tint,lerp(neon,float3(.64,1,1),ring),blend);
+                    opacity = lerp(opacity,fade*(.055+max(lines*.42*pulse,ring*.55)),blend);
                 }
                 return half4(tint, opacity * reveal * _Reveal);
             }
