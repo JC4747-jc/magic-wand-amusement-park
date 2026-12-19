@@ -600,6 +600,84 @@ public static partial class CalibratedRoomMagicChainChecks
             System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(target);
         Require(pool.Count == 32 && pool.Count(x => x.gameObject.activeSelf) == 24 && target.confirmedPlane,
             "Ceiling-gated reward pool was not active.");
+        if(FromBridge && !Live)CaptureCandyRain(pool,jelly);
+    }
+
+    static void CaptureCandyRain(List<Transform> pool,NaturalJellyfish jelly)
+    {
+        const System.Reflection.BindingFlags flags=System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance;
+        var pose=typeof(ParkActor).GetMethod("PoseCandy",flags);
+        var swim=typeof(ParkActor).GetMethod("StepRoomJellyfish",flags);
+        var pieces=pool.Take(24).ToArray();
+        var nodes=pieces.Concat(new[]{jelly.Surface.transform}).ToArray();
+        var layers=nodes.Select(p=>p.gameObject.layer).ToArray();
+        var held=pieces.Select(p=>(p.position,p.rotation,p.localScale)).ToArray();
+        var ceiling=target.environmentAnchor;
+        var origin=ceiling.position;
+        var right=Vector3.ProjectOnPlane(target.transform.right,Vector3.up).normalized;
+        var forward=Vector3.Cross(right,Vector3.up);
+        var go=new GameObject("Ceiling rain inspection");
+        var camera=go.AddComponent<Camera>();
+        camera.enabled=false;
+        camera.transform.position=origin-forward*.96f-Vector3.up*.36f;
+        camera.transform.LookAt(origin-Vector3.up*.36f,Vector3.up);
+        camera.fieldOfView=47;
+        camera.nearClipPlane=.01f;
+        camera.clearFlags=CameraClearFlags.SolidColor;
+        camera.backgroundColor=Color.clear;
+        camera.cullingMask=1<<30;
+        var prior=RenderTexture.active;
+        var rt=RenderTexture.GetTemporary(576,600,24);
+        int wraps=0,peak=0;
+        var last=new float[24];
+        try{
+            camera.targetTexture=rt;
+            foreach(var p in nodes)p.gameObject.layer=30;
+            for(int n=0;n<=48;n++){
+                float age=n*.05f;
+                swim.Invoke(target,new object[]{0f,age});
+                int visible=0;
+                for(int i=0;i<24;i++){
+                    var p=pieces[i];
+                    pose.Invoke(target,new object[]{p,i,age});
+                    var delta=p.position-origin;
+                    float fall=-delta.y;
+                    float width=p.lossyScale.x;
+                    Require(fall>.019f && fall<.31f && Mathf.Abs(Vector3.Dot(right,delta))>.15f,
+                        "Candy left the ceiling bounds or crossed the central lane");
+                    Require(width<=.0491f && width>=0,"Candy world size outside bounds");
+                    if(width>.001f)visible++;
+                    if(fall<last[i]-.01f){
+                        Require(width<.025f,"Candy reappeared at full size");
+                        wraps++;
+                    }
+                    last[i]=fall;
+                }
+                if(n==0)Require(visible==0,"Rain started mid-fall");
+                peak=Mathf.Max(peak,visible);
+                if(n==0)continue;
+                camera.Render();
+                RenderTexture.active=rt;
+                var tex=new Texture2D(rt.width,rt.height,TextureFormat.RGBA32,false);
+                stagedPhotoCaptures.Add($"candy-{n:D2}.png",tex);
+                tex.ReadPixels(new Rect(0,0,rt.width,rt.height),0,0);
+                tex.Apply();
+            }
+            Require(peak>=20 && wraps>=16,"Not enough sustained rain");
+            transitions.Add($"Candy 48 frames: peak={peak}, returns={wraps}, ceiling={origin}");
+        }
+        finally{
+            for(int i=0;i<nodes.Length;i++)nodes[i].gameObject.layer=layers[i];
+            for(int i=0;i<24;i++){
+                pieces[i].SetPositionAndRotation(held[i].position,held[i].rotation);
+                pieces[i].localScale=held[i].localScale;
+            }
+            swim.Invoke(target,new object[]{0f,Time.unscaledTime});
+            camera.targetTexture=null;
+            RenderTexture.active=prior;
+            RenderTexture.ReleaseTemporary(rt);
+            UnityEngine.Object.DestroyImmediate(go);
+        }
     }
 
     static void CheckPlantBeforeNextSpell()

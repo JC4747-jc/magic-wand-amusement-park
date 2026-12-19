@@ -759,18 +759,27 @@ namespace MagicMR
         {
             // Keep a clear central lane above the jellyfish, independent of head movement.
             float side=i%2==0?-1:1;
-            float phase=i*2.39996f;
-            float t=Mathf.Repeat(age/1.6f+i*7f/24f,1);
+            // Emit from the ceiling over time. Each wrapper takes a slightly
+            // different time to fall and enters a new lane on its next pass.
+            float period=1.18f+.028f*((i*7)%13);
+            float turns=Mathf.Max(0,age-.048f*((i*7)%24))/period;
+            float cycle=Mathf.Floor(turns);
+            float t=turns-cycle;
+            float phase=i*2.39996f+cycle*1.618f;
             float drift=Mathf.Sin(phase+5*t);
-            float x=side*(.212f+.05f*Mathf.Sin(phase)+.013f*drift);
-            float z=.064f*Mathf.Cos(phase)+.012f*Mathf.Sin(phase-4*t);
+            float fan=Mathf.SmoothStep(0,1,t/.8f);
+            float x=side*(.218f+.048f*Mathf.Sin(phase)+.018f*drift+.026f*fan);
+            float z=.070f*Mathf.Cos(phase)+.023f*Mathf.Sin(phase-4*t);
             var right=Vector3.ProjectOnPlane(transform.right,Vector3.up).normalized;
             if(right.sqrMagnitude<.5f)right=Vector3.right;
             var forward=Vector3.Cross(right,Vector3.up);
-            p.position=environmentAnchor.position+right*x+forward*z-Vector3.up*(.02f+t*(.11f+.18f*t));
-            p.rotation=Quaternion.LookRotation(forward)*Quaternion.Euler(i*31+side*t*230,28*drift,55*Mathf.Sin(phase+t*3));
-            float envelope=Mathf.SmoothStep(0,1,t/.12f)*Mathf.SmoothStep(0,1,(1-t)/.18f);
-            p.localScale=Vector3.one*((.038f+.005f*Mathf.Cos(phase))*envelope);
+            p.position=environmentAnchor.position+right*x+forward*z-Vector3.up*(.028f+t*(.045f+.232f*t));
+            float roll=side*(t*(185+13*(i%9))+18*drift);
+            p.rotation=Quaternion.LookRotation(forward)*Quaternion.Euler(i*31+roll,22*drift,47*Mathf.Sin(phase+t*4));
+            float envelope=Mathf.SmoothStep(0,1,t/.095f)*Mathf.SmoothStep(0,1,(1-t)/.16f);
+            // Keep the wrapper size in world units when a user refits the room.
+            float scale=Mathf.Max(.01f,Mathf.Abs(p.parent.lossyScale.x));
+            p.localScale=Vector3.one*((.044f+.005f*Mathf.Cos(phase))*envelope/scale);
         }
     }
 }
