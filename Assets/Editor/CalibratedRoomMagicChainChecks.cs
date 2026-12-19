@@ -585,6 +585,7 @@ public static partial class CalibratedRoomMagicChainChecks
         if(FromBridge && !Live){
             CheckLampStroke(jelly);
             CheckLakeMotion(room.LandscapeRenderer);
+            CaptureLakeFlight(room);
         }
         CheckPassthroughRoom();
         Require(target.RoomWindowWallPlaced && room.Window.position==wallWindowPosition &&
@@ -814,6 +815,68 @@ public static partial class CalibratedRoomMagicChainChecks
         Require(body.Count==0 && !target.transform.Find("MR room miniature") &&
                 !target.visual.Find("Plaster walls") && !target.visual.Find("ReadingChair"),
             "The recognized Room added a virtual room shell or furnishings over passthrough.");
+    }
+
+    static void CaptureLakeFlight(RoomMagicVisual room)
+    {
+        var transfer=room.PhotoTransfer;
+        var surface=room.LandscapeRenderer;
+        var cloud=target.GetComponentsInChildren<ParticleSystem>(true).Single(p=>p.name=="Room photo particles - bounded");
+        var anchor=surface.transform;
+        var palm=transfer.Focus;
+        var card=transfer.transform.Find("Room photo card").gameObject;
+        int cardLayer=card.layer;
+        var center=anchor.TransformPoint(new Vector3(0,.26f,.018f));
+        var aim=Vector3.Lerp(center,palm,.30f);
+        float distance=Mathf.Max(.88f*anchor.lossyScale.y,Vector3.Distance(center,palm)*1.5f);
+        var go=new GameObject("Fixed flight inspection");
+        var camera=go.AddComponent<Camera>();
+        camera.enabled=false;
+        camera.transform.position=aim+anchor.rotation*new Vector3(.36f,.13f,-1)*distance;
+        camera.transform.LookAt(aim,anchor.up);
+        camera.fieldOfView=48;
+        camera.nearClipPlane=.01f;
+        camera.clearFlags=CameraClearFlags.SolidColor;
+        camera.backgroundColor=Color.clear;
+        camera.cullingMask=1<<30;
+        int wallLayer=surface.gameObject.layer,particleLayer=cloud.gameObject.layer;
+        var prior=RenderTexture.active;
+        var rt=RenderTexture.GetTemporary(640,480,24);
+        float original=room.WindowProgress;
+        try{
+            camera.targetTexture=rt;
+            card.layer=surface.gameObject.layer=cloud.gameObject.layer=30;
+            room.BeginPhotoScene(palm);
+            float previous=0;
+            for(int n=1;n<=38;n++){
+                transfer.Step(.05f);
+                float opening=transfer.Reveal;
+                Require(opening>=previous,"Lake contracted during release");
+                previous=opening;
+                room.SetWindow(opening);
+                Require(transfer.LiveParticles==(transfer.Running && transfer.Elapsed>=.2f?RoomPhotoTransfer.ParticleBudget:0),
+                    "Flight particle count changed");
+                camera.Render();
+                RenderTexture.active=rt;
+                var pixels=new Texture2D(640,480,TextureFormat.RGBA32,false);
+                stagedPhotoCaptures.Add($"flight-{n:D2}.png",pixels);
+                pixels.ReadPixels(new Rect(0,0,640,480),0,0);
+                pixels.Apply();
+            }
+            Require(!transfer.Running && previous==1,"Flight did not settle");
+            transitions.Add($"Fixed view flight: palm={palm} lake={center} distance={distance}");
+        }
+        finally{
+            room.CancelPhotoScene();
+            room.SetWindow(original);
+            surface.gameObject.layer=wallLayer;
+            cloud.gameObject.layer=particleLayer;
+            card.layer=cardLayer;
+            camera.targetTexture=null;
+            RenderTexture.active=prior;
+            RenderTexture.ReleaseTemporary(rt);
+            UnityEngine.Object.DestroyImmediate(go);
+        }
     }
 
     static void CheckLakeMotion(Renderer lake)

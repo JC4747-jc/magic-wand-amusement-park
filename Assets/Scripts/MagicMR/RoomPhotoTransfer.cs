@@ -122,19 +122,20 @@ namespace MagicMR
             Elapsed=Mathf.Min(Duration,Elapsed+Mathf.Min(dt,.1f));Draw();
             if(Elapsed>=Duration){Running=false;card.gameObject.SetActive(false);particles.Clear();}
         }
+        static float PeelDelay(int i)=>.004f*(i%Columns)+.002f*(i/Columns)+.09f*((i*37)%101)/100;
         void Draw()
         {
-            card.gameObject.SetActive(Elapsed<.2f);
+            card.gameObject.SetActive(Elapsed<(lakeArtwork?.51f:.2f));
+            if(lakeArtwork && card.gameObject.activeSelf)photoMaterial.SetFloat("_Peel",Elapsed-.2f);
             if(Elapsed<.2f){particles.Clear();return;}
-            float gather=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.2f,.85f,Elapsed));
+            float commonGather=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.2f,.85f,Elapsed));
             float release=Mathf.SmoothStep(0,1,Mathf.InverseLerp(1.02f,Duration,Elapsed));
             bool releasing = Elapsed >= 1.02f;
             bool lake = lakeArtwork;
-            float arc = Mathf.Sin(Mathf.PI * (releasing ? release : gather));
+            float arc = Mathf.Sin(Mathf.PI * (releasing ? release : commonGather));
             float scatter = arc * .025f * sceneScale;
-            float highlight = gather * (1 - release);
+            float highlight = commonGather * (1 - release);
             float size = Mathf.Lerp(.0065f, .004f, release) * Mathf.Min(sceneScale, 1.5f);
-            if (lake) size *= 1 - .70f * gather * (1 - release);
             byte alpha = (byte)(255 * (1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.65f, 1, release))));
 
             // The wall can move between frames. Snapshot its transform only during release.
@@ -146,11 +147,22 @@ namespace MagicMR
             float spread = .084f * Mathf.Clamp(sceneScale, .65f, 1.4f);
             var releaseAxis = cardRotation * Vector3.up;
             var landing = lake && releasing
-                ? wall.MultiplyPoint3x4(origin + RoomWindowLandscape.LakePoint(.5f,.5f))
+                ? wall.MultiplyPoint3x4(origin + RoomWindowLandscape.LakePoint(.52f,.51f))
                 : Vector3.zero;
+            // Bend around the direction of flight even when the wall is off-axis.
+            var flight = landing-focus;
+            var side = cardRotation*Vector3.right;
+            if(lake && releasing && flight.sqrMagnitude>.0001f){
+                var lateral=Vector3.Cross(releaseAxis,flight);
+                if(lateral.sqrMagnitude>.00001f)side=lateral.normalized;
+                releaseAxis=Vector3.Cross(flight,side).normalized;
+            }
+            float opening=lake && releasing?Reveal:0;
             for (int i = 0; i < ParticleBudget; i++)
             {
                 float angle = i * 2.399963f;
+                float start=lake && !releasing?.2f+PeelDelay(i):.2f;
+                float gather=lake && !releasing?Mathf.SmoothStep(0,1,Mathf.InverseLerp(start,.85f,Elapsed)):commonGather;
                 Vector3 held;
                 if (lake)
                 {
@@ -181,12 +193,15 @@ namespace MagicMR
                         // Each mote advances around the path at its own flight time.
                         float turn=stream*2.0943951f+travel*5.8f+.28f*(seed-.5f);
                         float radius=spread*envelope*(.72f+.28f*seed);
-                        var bend=new Vector3(Mathf.Cos(turn),.68f*Mathf.Sin(turn),-.34f);
+                        var bend=side*Mathf.Cos(turn)+releaseAxis*(.68f*Mathf.Sin(turn));
                         // Keep the stream narrow in flight. Unfold into the
                         // wall only on approach so the photo grid stays hidden.
                         float unfold=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.58f,1,travel));
-                        var destination=Vector3.Lerp(landing,target,.055f+.945f*unfold);
-                        position=Vector3.Lerp(held,destination,travel)+cardRotation*bend*radius
+                        // The late motes skim the widening edge instead of
+                        // scattering across the entire wall before it opens.
+                        float fan=unfold*(.26f+.74f*opening);
+                        var destination=Vector3.Lerp(landing,target,fan);
+                        position=Vector3.Lerp(held,destination,travel)+bend*radius
                             +releaseAxis*(.115f*envelope);
                         // Break up the sampling lattice while it fans out, then
                         // settle each point back onto its own lake texel.
@@ -212,7 +227,8 @@ namespace MagicMR
                 {
                     float phase = angle + Elapsed * 8;
                     position += cardRotation * new Vector3(Mathf.Cos(phase) * .035f,
-                        .07f + .02f * Mathf.Sin(phase), 0) * arc;
+                        .07f + .02f * Mathf.Sin(phase), 0) * (4*gather*(1-gather));
+                    size=Elapsed<start?0:Mathf.Lerp(.009f,.00195f,gather);
                 }
 
                 var color = colors[i];
@@ -221,7 +237,12 @@ namespace MagicMR
                 if(lake && releasing){
                     var tint=i%3==1?new Color32(255,199,126,255):new Color32(164,234,255,255);
                     color=Color32.Lerp(color,tint,.91f*envelope);
-                    color.a=(byte)(255*(1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.72f,1,travel))));
+                    float glimmer=.5f+.5f*Mathf.Sin(angle+travel*19);
+                    float spark=glimmer*glimmer*envelope;
+                    color=Color32.Lerp(color,new Color32(255,252,223,255),spark*.66f);
+                    float fade=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.74f,1,travel));
+                    color.a=(byte)(255*(1-fade*opening));
+                    size = Mathf.Lerp(.0065f,.004f,travel)*(1-.70f*(1-travel))*(1+spark);
                 }
                 else color.a = alpha;
                 buffer[i].position = position;
