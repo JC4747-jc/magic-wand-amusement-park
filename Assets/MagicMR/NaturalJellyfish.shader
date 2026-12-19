@@ -94,6 +94,19 @@ Shader "MagicMR/NaturalJellyfish"
                            +glow*(.25+.5*crest+edge*(.32+.38*crest));
                 }
                 if(input.role>2.5)colour+=glow*(.46+.65*pulse);
+                // A pair of luminous crests climbs the bell on summon.
+                // Driven by visibility so an interrupted dismissal retraces the same path.
+                if(input.role<.5 && _Opacity<1)
+                {
+                    half t=saturate(_Opacity);
+                    half crest=1.48-1.85*t+.085*sin(input.uv.x*12.56637+t*5);
+                    half distanceToCrest=abs(input.uv.y-crest);
+                    half arc=1-smoothstep(.018,.095,distanceToCrest);
+                    half haze=1-smoothstep(.04,.29,distanceToCrest);
+                    half energy=4*t*(1-t);
+                    colour+=energy*(arc*half3(.85,.98,1)+haze*half3(.35,.14,.52));
+                    alpha=lerp(alpha,1,energy*(.44*arc+.16*haze)*IS_FRONT_VFACE(front,1,.22));
+                }
                 return half4(colour*alpha,alpha);
             }
             ENDHLSL

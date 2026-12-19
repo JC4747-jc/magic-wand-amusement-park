@@ -1357,6 +1357,36 @@ public static partial class CalibratedRoomMagicChainChecks
             Require(visible>5000 && pixels.GetPixel(1000,1000).a<.02f, "Room effects missing or passthrough blocked");
             transitions.Add($"Room pixels outside menu at alpha >30: {visible}");
             File.WriteAllBytes(Path.Combine(Output,"room-main.png"),pixels.EncodeToPNG());
+            if(FromBridge && !Live)
+            {
+                var lamp=target.GetComponentInChildren<NaturalJellyfish>(true).Surface;
+                var lake=target.GetComponentInChildren<RoomMagicVisual>(true).LandscapeRenderer;
+                bool lampOn=lamp.enabled, lakeOn=lake.enabled;
+                try
+                {
+                    Require(lampOn && lakeOn,"Expected both room surfaces");
+                    foreach(int side in new[]{-1,0,1})
+                    {
+                        camera.transform.position=pose.position+camera.transform.right*(side*.18f);
+                        foreach(string layer in new[]{"full","no-lamp","no-lake"})
+                        {
+                            lamp.enabled=layer!="no-lamp";
+                            lake.enabled=layer!="no-lake";
+                            camera.Render();
+                            RenderTexture.active=surface;
+                            var shot=new Texture2D(1024,1024,TextureFormat.RGBA32,false);
+                            shot.ReadPixels(new Rect(0,0,1024,1024),0,0,false);
+                            stagedPhotoCaptures.Add($"view-{side}-{layer}.png",shot);
+                        }
+                    }
+                }
+                finally
+                {
+                    lamp.enabled=lampOn;
+                    lake.enabled=lakeOn;
+                    camera.transform.SetPositionAndRotation(pose.position,pose.rotation);
+                }
+            }
         }
         finally
         {
