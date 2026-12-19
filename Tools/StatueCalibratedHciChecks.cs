@@ -48,7 +48,7 @@ public static class StatueCalibratedHciChecks
     static string[] replies;
     static float began, nextPacket, sentAt, nextHand, readyAt;
     static int accepted, sent, checkedReplies, handIndex, events, unityFrame = -1;
-    static int renders, errors;
+    static int renders, errors, stretchFrame;
     static bool routeRequested, sampledStretch, showingMissing, holdValid;
     static TabletopHandSample held;
     static Vector3 initialAnchor, ground;
@@ -276,6 +276,20 @@ public static class StatueCalibratedHciChecks
                 break;
             case Phase.Return:
                 maximumHandRise = Mathf.Max(maximumHandRise, restBones[0].position.y - restHandY);
+                if(stretchFrame<5 && stretch.Progress>=.10f+.17f*stretchFrame){
+                    var stars=actor.visual.GetComponentsInChildren<Transform>()
+                        .Where(t=>t.name.StartsWith("Pooled feedback ",StringComparison.Ordinal)).ToArray();
+                    Trace.Add(FormattableString.Invariant($"Stretch {stretchFrame} progress={stretch.Progress:F4} count={stars.Length}"));
+                    if(stretchFrame==1){
+                        Trace.Add(FormattableString.Invariant($"Clip seconds={stretch.Duration:F3}, minScale={stars.Min(t=>t.localScale.x):F4}, facing={stars.Min(t=>Vector3.Dot(t.forward,Camera.main.transform.forward)):F4}"));
+                        Require(stars.Length==6 && stars.All(t=>t.localScale.x>.001f && Vector3.Dot(t.forward,Camera.main.transform.forward)>.99f),
+                            "Missing or edge-on stretch stars");
+                        Require(stars.Max(t=>t.position.y)-stars.Min(t=>t.position.y)>.025f,"Flat stretch trail");
+                    }
+                    if(stretchFrame>=3)Require(stars.Length==0,"Stretch stars remained during return");
+                    Capture("rise-"+stretchFrame,actor.transform.position+Vector3.up*.27f);
+                    stretchFrame++;
+                }
                 if (!sampledStretch && stretch.Progress > .27f && stretch.Progress < .78f)
                 {
                     Capture("B-stretch", actor.transform.position + Vector3.up * .27f);
@@ -354,7 +368,7 @@ public static class StatueCalibratedHciChecks
                 break;
             case Phase.Finish:
                 if (checkedReplies != replies.Length) return;
-                Require(renders == 6 && actor.tracked && controller.selected == actor, "Incomplete visuals or lost recovered selection");
+                Require(stretchFrame==5 && renders == 11 && actor.tracked && controller.selected == actor, "Incomplete visuals or lost recovered selection");
                 End(0, "PASS: original Bridge Statue PICF A/B/C/D, loss and fresh re-selection.");
                 break;
         }

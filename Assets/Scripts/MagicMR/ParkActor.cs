@@ -512,7 +512,10 @@ namespace MagicMR
                 var shape=ParkFeedbackShape.Star; var color=Color.yellow;
                 if(scenario==ParkScenario.Room && kind==ParkAction.Wind){shape=ParkFeedbackShape.Mote;color=new Color(.68f,.80f,.85f);}
                 if(scenario==ParkScenario.Tree && kind!=ParkAction.Wind){shape=ParkFeedbackShape.Mote;color=new Color(.70f,.59f,.40f);}
-                if(scenario==ParkScenario.Statue && kind==ParkAction.Awaken){shape=ParkFeedbackShape.Mote;color=new Color(.62f,.53f,.37f);}
+                if(scenario==ParkScenario.Statue && kind==ParkAction.Awaken){
+                    if(naturalStatueStretch)color=Color.Lerp(new Color(1,.58f,.16f),new Color(1,.95f,.65f),1-i/2*.4f);
+                    else {shape=ParkFeedbackShape.Mote;color=new Color(.62f,.53f,.37f);}
+                }
                 if(scenario==ParkScenario.Bugs && kind==ParkAction.Reward)shape=ParkFeedbackShape.Coin;
                 if(scenario==ParkScenario.Pet && (kind==ParkAction.Feed || kind==ParkAction.Reward)) {
                     shape=ParkFeedbackShape.Heart;
@@ -730,11 +733,19 @@ namespace MagicMR
             if(environmentAnchor && confirmedPlane) { environment.position=environmentAnchor.position; environment.rotation=environmentAnchor.rotation; environment.localScale=Vector3.one*Mathf.Clamp(environmentRadius,.1f,2); }
             float age=Time.unscaledTime-particleStart;
             bool seasonGust=scenario==ParkScenario.Tree && !magicTree && particleKind==ParkAction.Wind;
+            bool risingStars=naturalStatueStretch && particleKind==ParkAction.Awaken && particleCount>0;
+            // Synchronize with the arm lift even when the imported clip duration changes.
+            if(risingStars)age=1.6f*naturalStatueStretch.Progress/.52f;
+            var starCamera=risingStars && age<1.6f ? Camera.main : null;
             for(int i=0;i<pool.Count;i++) {
                 // Reuse the existing bounded pool for sustained candy rain. No per-frame spawning.
                 bool candyRain=scenario==ParkScenario.Room && state.rewarded && particleKind==ParkAction.Reward && confirmedPlane && environmentAnchor;
                 float particleAge=age;
                 bool on=i<particleCount && (candyRain || age<(seasonGust?2.4f:1.6f)); var p=pool[i]; p.gameObject.SetActive(on); if(!on)continue;
+                if(risingStars){
+                    PoseStatueStar(p,i,age,starCamera);
+                    continue;
+                }
                 if(scenario==ParkScenario.Pet && (particleKind==ParkAction.Awaken || dreamPop)){
                     PoseDreamStar(p,i,age);
                     continue;
@@ -767,6 +778,25 @@ namespace MagicMR
 
         // Eight staggered hearts, each followed by two smaller echoes. Reuse the
         // dream's viewing plane; neither tracking nor the fitted pet turns with it.
+        void PoseStatueStar(Transform p,int i,float age,Camera viewer)
+        {
+            // Keep the rising trails outside the torso, independent of the animated skin.
+            int rank=i/2;
+            float side=i%2==0 ? -1 : 1;
+            float t=Mathf.Clamp01((age-.12f*rank-.04f*(i%2))/1.3f);
+            float height=neutralBounds.size.y;
+            var origin=representationFit.TransformPoint(neutralBounds.center);
+            var facing=viewer ? viewer.transform.rotation : representationFit.rotation;
+            var axis=Vector3.ProjectOnPlane(facing*Vector3.right,representationFit.up);
+            if(axis.sqrMagnitude<.001f)axis=representationFit.right;
+            float reach=.27f+.14f*Mathf.Sin(t*Mathf.PI)+.012f*rank;
+            p.position=origin+(axis.normalized*(side*reach)+representationFit.up*(.75f*t-.37f))*
+                (height*representationFit.lossyScale.y);
+            p.rotation=facing*Quaternion.AngleAxis(side*(t*125+rank*29),Vector3.forward);
+            float pulse=Mathf.SmoothStep(0,1,t/.15f)*Mathf.SmoothStep(0,1,(1-t)/.23f);
+            p.localScale=Vector3.one*(height*(.061f-.015f*rank)*pulse);
+        }
+
         void PoseDreamStar(Transform p,int i,float age)
         {
             // Pair a bright star with a delayed spark. Only the opening follows the head.
