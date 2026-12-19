@@ -26,7 +26,7 @@ namespace MagicMR
         Transform root;ParticleSystem cloud;Material material;
         ParticleSystem.Particle[] particles;Vector3[] current,starts;Vector3[][] targets;Color[] flowerColors;
         struct State {public int shape,palette;public bool alive;public float burst;}
-        float phase,burst,tilt;readonly State[] history=new State[12];int historyCount;
+        float phase,burst,tilt,motion;readonly State[] history=new State[12];int historyCount;
         Vector3 fingertip, brushWorld;
         float handRemaining, brushWeight;
         static float Sample(uint value){value^=value>>16;value*=0x7feb352d;value^=value>>15;value*=0x846ca68b;value^=value>>16;return (value&0x00ffffff)/16777216f;}
@@ -67,7 +67,7 @@ namespace MagicMR
         }
         void Remember(){if(historyCount==history.Length){Array.Copy(history,1,history,0,history.Length-1);historyCount--;}history[historyCount++]=new State{shape=Shape,palette=Palette,alive=Alive,burst=burst};}
         public void SetActive(bool value){Active=value;if(root)root.gameObject.SetActive(value);ResetCloud();}
-        public void ResetCloud(){Shape=Palette=0;Alive=false;Transition=1;phase=burst=tilt=0;historyCount=0;handRemaining=brushWeight=0;if(root){root.localRotation=Quaternion.identity;root.localScale=Vector3.one;}if(current!=null){Array.Copy(targets[0],current,PointBudget);Draw();}}
+        public void ResetCloud(){Shape=Palette=0;Alive=false;Transition=1;phase=burst=tilt=motion=0;historyCount=0;handRemaining=brushWeight=0;if(root){root.localRotation=Quaternion.identity;root.localScale=Vector3.one;}if(current!=null){Array.Copy(targets[0],current,PointBudget);Draw();}}
         public void ObserveHand(Vector3 indexTip)
         {
             if(!Active||!root||!TabletopHandSample.Finite(indexTip)||
@@ -94,6 +94,8 @@ namespace MagicMR
             var brush=brushWeight>0?root.InverseTransformPoint(brushWorld):Vector3.zero;
             // Displace only the rendered cloud so morphs retain their exact targets.
             float pulse=burst>0 && burst<1?Mathf.Sin(burst*Mathf.PI):0;
+            // Feather the departure and landing without changing the peak spread.
+            pulse=Mathf.SmoothStep(0,1,pulse);
             float twist=(1-2*burst)*pulse;
             for(int i=0;i<PointBudget;i++){
                 var p=current[i];
@@ -101,7 +103,8 @@ namespace MagicMR
                 if(pulse>0){
                     var seed=drift[i];
                     float wave=pulse*(1+(seed.z-.5f)*twist);
-                    var radial=p.normalized;
+                    // The stem crosses the origin during a morph. Avoid a direction flip there.
+                    var radial=p/Mathf.Max(.014f,p.magnitude);
                     var tangent=new Vector3(-radial.z,0,radial.x);
                     p+=radial*((.018f+.14f*seed.x)*wave)
                        +tangent*((.06f+.08f*seed.z)*twist)
@@ -129,7 +132,10 @@ namespace MagicMR
         }
         public void Step(float dt)
         {
-            if(!Active||!root||!root.gameObject.activeInHierarchy||!float.IsFinite(dt)||dt<0)return;dt=Mathf.Min(dt,.1f);phase+=dt;
+            if(!Active||!root||!root.gameObject.activeInHierarchy||!float.IsFinite(dt)||dt<0)return;dt=Mathf.Min(dt,.1f);
+            float previousMotion=motion;
+            motion=Mathf.MoveTowards(motion,Alive?1:0,dt*4);
+            phase+=dt*(previousMotion+motion)*.5f;
             Transition=Mathf.MoveTowards(Transition,1,dt/.85f);float t=Mathf.SmoothStep(0,1,Transition);
             for(int i=0;i<PointBudget;i++)current[i]=Vector3.Lerp(starts[i],targets[Shape][i],t);
             burst=Mathf.MoveTowards(burst,0,dt/.9f);
@@ -138,8 +144,8 @@ namespace MagicMR
             if(handRemaining>0)brushWorld=Vector3.Lerp(brushWorld,fingertip,1-Mathf.Exp(-24*dt));
             // Show the ring opening and the cube's top face at eye level.
             tilt=Mathf.MoveTowards(tilt,Shape==3?52f:Shape==2?18f:0f,dt*80f);
-            root.localRotation=Quaternion.AngleAxis(tilt,Vector3.right)*Quaternion.AngleAxis(Alive?phase*20:0,Vector3.up);
-            root.localScale=Vector3.one*(Alive?1+.035f*Mathf.Sin(phase*2.4f):1);Draw();
+            root.localRotation=Quaternion.AngleAxis(tilt,Vector3.right)*Quaternion.AngleAxis(phase*20,Vector3.up);
+            root.localScale=Vector3.one*(1+.035f*motion*Mathf.Sin(phase*2.4f));Draw();
         }
         void Update(){Step(Time.unscaledDeltaTime);}
         void OnDisable(){handRemaining=brushWeight=0;if(cloud)cloud.Clear();}

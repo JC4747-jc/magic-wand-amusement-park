@@ -919,6 +919,62 @@ public static partial class CalibratedRoomMagicChainChecks
                 "Particle position, color or size drift after undo.");
         CapturePlantMain(shapeNames[shape]+"-undo.png");
         transitions.Add(shapeNames[shape]+": all 2048 positions, colors and sizes restored.");
+        CheckFlowerMotion(cloud,sample,shapeNames[shape]);
+    }
+
+    static void CheckFlowerMotion(ParticleSystem cloud,ParticleSystem.Particle[] sample,string label)
+    {
+        var node=cloud.transform;
+        var start=node.localRotation;
+        Require(pointFlower.TryAction(ParkAction.Awaken),"Cannot pause flower");
+        pointFlower.Step(0);
+        Require(Quaternion.Angle(start,node.localRotation)<.1f,"Pause snapped heading");
+        for(int i=0;i<5;i++)pointFlower.Step(.05f);
+        var held=node.localRotation;
+        for(int i=0;i<10;i++)pointFlower.Step(.1f);
+        Require(Quaternion.Angle(held,node.localRotation)<.1f && node.localScale==Vector3.one,"Rest drifted");
+        Require(pointFlower.TryAction(ParkAction.Awaken),"Cannot resume flower");
+        pointFlower.Step(.05f);
+        Require(Quaternion.Angle(held,node.localRotation)<.25f,"Resume snapped heading");
+        Require(pointFlower.TryAction(ParkAction.Reward),"Cannot scatter flower");
+        var camera=Camera.main;
+        var prior=camera.targetTexture;
+        var active=RenderTexture.active;
+        var surface=RenderTexture.GetTemporary(1024,1024,24);
+        float peak=0,landing=0;
+        try{
+            camera.targetTexture=surface;
+            camera.aspect=1;
+            var center=camera.WorldToScreenPoint(node.position);
+            var crop=new Rect(Mathf.Clamp(Mathf.Round(center.x)-160,0,704),
+                              Mathf.Clamp(Mathf.Round(center.y)-128,0,704),320,320);
+            for(int n=0;n<=19;n++){
+                pointFlower.Step(n==0?0:.05f);
+                Require(cloud.GetParticles(sample)==sample.Length,"Lost particles");
+                float spread=0;
+                for(int i=0;i<sample.Length;i++){
+                    spread=Mathf.Max(spread,Vector3.Distance(sample[i].position,beforeBurst[i].position));
+                    if(n==19)Require(sample[i].startColor.Equals(beforeBurst[i].startColor) &&
+                        sample[i].startSize==beforeBurst[i].startSize,"Regroup appearance drift");
+                }
+                if(n==9)peak=spread;
+                if(n==17)landing=spread;
+                if(n==19)Require(spread<.0001f && pointFlower.BurstRemaining==0,"Regroup drift");
+                camera.Render();
+                RenderTexture.active=surface;
+                var tex=new Texture2D(320,320,TextureFormat.RGBA32,false);
+                stagedPhotoCaptures.Add($"{label}-flow-{n:D2}.png",tex);
+                tex.ReadPixels(crop,0,0);
+                tex.Apply();
+            }
+            Require(peak>.12f && landing<.03f && Quaternion.Angle(held,node.localRotation)>12,"Motion envelope failed");
+            transitions.Add($"{label} paused, resumed and regrouped 2048 points. Peak {peak:F4}, landing {landing:F4}");
+        }finally{
+            camera.targetTexture=prior;
+            camera.ResetAspect();
+            RenderTexture.active=active;
+            RenderTexture.ReleaseTemporary(surface);
+        }
     }
 
     static void CheckXrCamera()
