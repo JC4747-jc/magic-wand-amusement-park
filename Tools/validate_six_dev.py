@@ -11,7 +11,9 @@ def main():
     args = parser.parse_args()
     if not __debug__: raise RuntimeError('Assertions required')
     receipt = load_admission(args.admission,args.run_id,args.nonce,os.getpid(),digest(__file__))
-    assert args.experiment==receipt['experiment']=='six-valid' and args.epochs==receipt['requested_epochs']==0
+    assert args.experiment==receipt['experiment'] and args.epochs==receipt['requested_epochs']==0
+    pair=args.experiment.removeprefix('compare716-')
+    assert args.experiment=='six-valid' or (pair!=args.experiment and pair in ('bugs','pet','plant','statue','room','tree'))
     assert args.run_id.startswith('six-win-val-')
     run = RUNS/args.run_id
     workspace = ROOT/'.codex-tmp/yolo-training/artifacts'/args.run_id
@@ -56,6 +58,12 @@ def main():
         torch.cuda.set_per_process_memory_fraction(.55, 0); torch.cuda.reset_peak_memory_stats()
         guard = TrainingGuard(run, workspace, torch, psutil); guard.check(force=True)
         assert torch.cuda.mem_get_info()[0] >= 4*1024**3
+        if args.experiment!='six-valid':
+            from compare_candidates_716 import compare
+            report['comparison']=compare(pair,workspace.parent,run,guard,YOLO,LocalValidator)
+            report.update(status='VALIDATED_DEVELOPMENT_ONLY',samples=list(guard.samples),
+                          helper=digest(ROOT/'Tools/compare_candidates_716.py'))
+            return
         report['profiles'] = {}
         for profile in ('bugs','plant','tree','room','pet','statue'):
             fit = workspace.parent/(profile+'-win-six-fit-20261218')

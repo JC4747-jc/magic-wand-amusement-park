@@ -2,7 +2,7 @@
 param(
     [Parameter(Mandatory=$true)][ValidatePattern('^(statue|pet|bugs|room|plant|tree)-win-[a-z0-9-]{4,48}$')][string]$RunId,
     [switch]$CheckOnly,
-    [Parameter(Mandatory=$true)][ValidatePattern('^(statue|pet|bugs|room|plant|tree)(-smoke)?$')][string]$Experiment
+    [Parameter(Mandatory=$true)][ValidatePattern('^(statue|pet|bugs|room|plant|tree)(-716)?(-smoke)?$')][string]$Experiment
 )
 $ErrorActionPreference='Stop'
 if(!$RunId.StartsWith(($Experiment.Split('-')[0]+'-win-'))){throw 'Profile mismatch'}

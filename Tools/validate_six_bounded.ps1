@@ -1,8 +1,10 @@
 [CmdletBinding()]
 param([Parameter(Mandatory=$true)][ValidatePattern('^six-win-val-[a-z0-9-]{4,48}$')][string]$RunId,
-      [switch]$CheckOnly,[switch]$DatasetOnly)
+      [switch]$CheckOnly,[switch]$DatasetOnly,
+      [ValidateSet('bugs','pet','plant','statue','room','tree')][string]$Compare716)
 $ErrorActionPreference='Stop'
-$Experiment=if($DatasetOnly){'six-data'}else{'six-valid'}
+if($DatasetOnly -and $Compare716){throw 'Select one validation mode'}
+$Experiment=if($DatasetOnly){'six-data'}elseif($Compare716){'compare716-'+$Compare716}else{'six-valid'}
 $taskEpochs=0
 $taskRoot=Split-Path $PSScriptRoot -Parent
 $taskPython='D:/MagicMRTraining/yolo-cuda-20261118/venv/Scripts/python.exe'

@@ -7,6 +7,23 @@ from windows_statue_training_policy import TrainingGuard, RUNS, digest, host_mem
 from train_six_dev import prepare
 
 
+def prepare_716(profile):
+    manifest=ROOT/'Reports/six-ready-20261219/manifest.json'
+    loader=manifest.with_name('loader.json')
+    pin='287c8aa77798cd06fea0233c560ed9235346205f5d7466e160918f691270c318'
+    assert digest(manifest)==pin and digest(loader)=='88fcac811d1c2b4e7d0ddb54402512cd3d96ca9a54170cf4e4ecb72fa60bb025'
+    m=json.loads(manifest.read_bytes())
+    validation=json.loads(loader.read_bytes())
+    assert validation['manifest']==pin and validation['profiles']==m['stats']
+    assert validation['status']=='DATASET_READ_ONLY_CHECKED' and not m['approved']
+    folder=RUNS.parent/'datasets'/'six-candidate-dc27bb2691f4'/profile
+    assert folder.resolve()==folder
+    expected={k:v for k,v in m['files'].items() if k.startswith(profile+'/')}
+    actual={p.relative_to(folder.parent).as_posix():digest(p) for p in folder.rglob('*') if p.is_file()}
+    assert expected==actual and expected,'Dataset changed or contains stale caches'
+    return folder/'data.yaml',m['classes'][profile],dict(dev_sha256=pin,profiles=m['stats'])
+
+
 def main():
     parser = argparse.ArgumentParser()
     for arg in ('run-id','experiment','nonce','admission'):
@@ -15,7 +32,9 @@ def main():
     args = parser.parse_args()
     if not __debug__: raise RuntimeError('Assertions required')
     receipt = load_admission(args.admission,args.run_id,args.nonce,os.getpid(),digest(__file__))
-    profile = args.experiment.removesuffix('-smoke')
+    experiment = args.experiment.removesuffix('-smoke')
+    candidate = experiment.endswith('-716')
+    profile = experiment.removesuffix('-716')
     assert profile in ('bugs','tree','pet','plant','room','statue') and args.run_id.startswith(profile+'-win-')
     assert receipt['experiment']==args.experiment and args.epochs==receipt['requested_epochs']==(1 if args.experiment.endswith('-smoke') else 20)
     run = RUNS/args.run_id
@@ -27,7 +46,7 @@ def main():
     try:
         source = ROOT/'object-detection-demo/yolov8n.pt'
         assert digest(source)=='f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36'
-        data,names,result = prepare(profile)
+        data,names,result = prepare_716(profile) if candidate else prepare(profile)
         report.update(source=digest(source),dev=result['dev_sha256'],names=names,splits=result['profiles'][profile])
         assert host_memory() >= 6*1024**3, 'Need 6 GiB host RAM before CUDA imports/warmup'
         os.environ['YOLO_OFFLINE'] = 'true'
@@ -51,6 +70,12 @@ def main():
         assert torch.__version__ == '2.14.1+cu126' and ultralytics.__version__ == '8.4.212'
         settings.update({k: False for k in ('sync','clearml','comet','dvc','mlflow','raytune','tensorboard','wandb') if k in settings})
         events.events.enabled = False
+        if candidate:
+            from ultralytics.data import dataset
+            dataset.NUM_THREADS=1
+            def memory_cache(prefix,path,cache,version):
+                cache['version']=version
+            dataset.save_dataset_cache_file=memory_cache
         class LocalCallbacks:
             def run_callbacks(self, event):
                 for callback in self.callbacks.get(event, []):
@@ -95,6 +120,8 @@ def main():
             verbose=False,imgsz=640,freeze=10,lr0=.0005,warmup_epochs=1)
         report.update(options=options,gpu=torch.cuda.get_device_name(),torch=torch.__version__,ultralytics=ultralytics.__version__)
         model.train(trainer=LocalTrainer,data=str(data),project=str(run),**options)
+        if candidate:
+            assert prepare_716(profile)==(data,names,result)
         assert stats['batches']==math.ceil(report['splits']['train']['images']/4)*args.epochs
         assert len(stats['epochs'])==args.epochs and stats['optimizer_steps'] and stats['parameter_changed']
         best = run/'train/weights/best.pt'
