@@ -1,5 +1,5 @@
-"""In-memory patterns and temporary synthetic sessions only."""
-import io,json,tempfile,unittest
+"""Temporary synthetic sessions. PICF_DEV725 enables the local development-image test."""
+import io,json,os,tempfile,unittest
 from pathlib import Path
 from zipfile import ZipFile
 from PIL import Image,ImageOps
@@ -23,7 +23,8 @@ class Checks(unittest.TestCase):
     def fixture(self,name,group,jpeg):
         folder=self.root/name
         cap=CaptureSession(folder,name,'room','editor_synthetic')
-        cap.accept_frame((1,1,160,120,jpeg,'room'),1,'127.0.0.1')
+        with Image.open(io.BytesIO(jpeg)) as pic:
+            cap.accept_frame((1,1,*pic.size,jpeg,'room'),1,'127.0.0.1')
         cap.stop_reason='selftest_peer_disconnected'
         cap.persist()
         info=session(folder,group)
@@ -51,6 +52,33 @@ class Checks(unittest.TestCase):
         fp=lambda b:fingerprint(b,'test','site','unassigned')
         self.assertEqual(match(fp(data),fp(data+b'padding')),'identical_pixels')
         self.assertEqual(match(fp(data),fp(pattern(90,True))),'near_mirror')
+
+    def test_single_development_source(self):
+        with self.assertRaisesRegex(ValueError,'choose one'):
+            run([],self.root,self.root)
+        with self.assertRaises(FileNotFoundError):
+            run([],dev725=self.root)
+
+    @unittest.skipUnless(os.environ.get('PICF_DEV725'),'local development trees required')
+    def test_development_capture_collision(self):
+        root=Path(os.environ['PICF_DEV725'])
+        name='commons-104812612'
+        jpg=(root/'indoor-extra-61b8e9fa31b6/room/images'/(name+'.jpg')).read_bytes()
+        with Image.open(io.BytesIO(jpg)) as im:
+            buf=io.BytesIO()
+            ImageOps.mirror(im).save(buf,'JPEG',quality=90)
+        a=self.fixture('copy-room','site-a',jpg)
+        b=self.fixture('mirror-room','site-b',buf.getvalue())
+        report=run([a,b],dev725=root)
+        self.assertEqual(report['images'],727)
+        self.assertEqual(report['comparisons']['train/valid'],629*96)
+        self.assertEqual(report['comparisons']['train/unassigned'],629*2)
+        self.assertEqual(report['comparisons']['unassigned/valid'],96*2)
+        for session_id,kind in [('copy-room','identical_bytes'),('mirror-room','near_mirror')]:
+            hits=[p['b'] for p in report['review_pairs'] if p['a'].startswith(session_id+'/')
+                  and p['kind']==kind and p['pair']=='train/unassigned']
+            self.assertCountEqual(hits,['room/'+name,'plant/'+name])
+        self.assertFalse(report['split_assigned'] or report['training_approved'] or report['device_verified'])
 
     def test_tamper(self):
         for case in ['jpeg','receipt','txt','manifest','extra']:

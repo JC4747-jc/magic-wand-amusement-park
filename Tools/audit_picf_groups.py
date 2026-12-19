@@ -57,12 +57,53 @@ def check_package(folder,group,receipt,archive):
                   and z.read(item)==data,'export differs from source receipt')
     return info,sha(raw)
 
-def run(packages,dev=None):
+def development_725(root, inputs, links):
+    """Read the two immutable manifests. Ignore old machine-specific YAML paths."""
+    reports=Path(__file__).resolve().parents[1]/'Reports'
+    def manifest(name,pin):
+        data=read(reports/name/'manifest.json',2*1024**2)
+        check(sha(data)==pin,name+' changed')
+        inputs[name]=pin
+        return json.loads(data)
+    base=manifest('six-ready-20261219','287c8aa77798cd06fea0233c560ed9235346205f5d7466e160918f691270c318')
+    extra=manifest('indoor-fit-20261219','b041a407b0738050cbedb20ce4f1d9cd10a0f92a92e2cf6f13c85951ff8906ab')
+    root=root.resolve(strict=True)
+    groups={}
+    sides={}
+    def item(folder,files,name,key,group,side):
+        def verified(rel,cap):
+            path=root/folder/rel
+            check(path.resolve(strict=True)==path,'redirected path '+rel)
+            data=read(path,cap)
+            check(sha(data)==files[rel],'changed '+rel)
+            return data
+        image=verified(name,8*1024**2)
+        verified(Path(name.replace('/images/','/labels/')).with_suffix('.txt').as_posix(),65536)
+        check(sides.setdefault(group,side)==side,'source group crosses splits')
+        if group in groups:
+            links[key]=groups[group]
+        else:
+            groups[group]=key
+        return fingerprint(image,key,group,side)
+    for t in base['records']:
+        yield item('six-candidate-dc27bb2691f4',base['files'],t['path'],t['key'],t['group'],t['side'])
+    for t in extra['groups']:
+        check(t['side']=='dev-train','unexpected overlay split')
+        for profile in t['profiles']:
+            name=profile+'/images/'+t['group']+'.jpg'
+            yield item('indoor-extra-61b8e9fa31b6',extra['files'],name,profile+'/'+t['group'],t['group'],'train')
+
+def run(packages,dev=None,dev725=None):
+    check(not (dev and dev725),'choose one development set')
     groups=defaultdict(list)
     fingerprints=[]
     inputs={}
     links={}
     counts=Counter()
+    if dev725:
+        fingerprints.extend(development_725(dev725,inputs,links))
+        check(Counter(f['split'] for f in fingerprints)=={'train':629,'valid':96}
+              and len({f['key'] for f in fingerprints})==725,'development coverage')
     if dev:
         cat,_=inspect_archive(dev)
         inputs['dev_sha256']=cat['archive']
@@ -100,7 +141,7 @@ def run(packages,dev=None):
             b=fingerprints[j]
             pair='/'.join(sorted([a['split'],b['split']]))
             counts[pair]+=1
-            kind=('shared_source' if links.get(a['key'])==b['key'] or links.get(b['key'])==a['key']
+            kind=('shared_source' if not dev725 and (links.get(a['key'])==b['key'] or links.get(b['key'])==a['key'])
                   else match(a,b))
             if kind:
                 check(len(matches)<5000,'too many similar frames, review smaller batches')
@@ -113,11 +154,13 @@ def run(packages,dev=None):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--capture',nargs=4,action='append',default=[],metavar=('SESSION_DIR','GROUP','JSON','ZIP'))
-    p.add_argument('--dev',type=Path)
+    source=p.add_mutually_exclusive_group()
+    source.add_argument('--dev',type=Path)
+    source.add_argument('--dev725',type=Path,help='parent directory of both development dataset trees')
     p.add_argument('--out',type=Path,required=True)
     args=p.parse_args()
-    check(args.dev or args.capture,'no inputs')
-    report=run([(Path(f),g,Path(r),Path(z)) for f,g,r,z in args.capture],args.dev)
+    check(args.dev or args.dev725 or args.capture,'no inputs')
+    report=run([(Path(f),g,Path(r),Path(z)) for f,g,r,z in args.capture],args.dev,args.dev725)
     with args.out.open('x',encoding='utf8') as f:
         json.dump(report,f,ensure_ascii=False,indent=2)
     print(report['images'],report['comparisons'],len(report['review_pairs']))
