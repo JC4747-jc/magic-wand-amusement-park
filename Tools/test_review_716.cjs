@@ -1,0 +1,45 @@
+const {chromium}=require('playwright'), assert=require('node:assert/strict'), path=require('path'),fs=require('fs'),{pathToFileURL}=require('url')
+;(async()=>{
+ const root=path.resolve('.codex-tmp/yolo-training')
+ const b=await chromium.launch({channel:'msedge',headless:true,args:['--disable-gpu']})
+ try{
+  const p=await b.newPage({viewport:{width:1120,height:800}})
+  p.setDefaultTimeout(5000)
+  const errors=[],dialogs=[]
+  p.on('pageerror',e=>errors.push(String(e)))
+  p.on('dialog',async d=>{dialogs.push(d.message());await d.dismiss()})
+  await p.goto(pathToFileURL(path.join(root,'six-review-716.html')).href)
+  const count=()=>p.locator('#jump option').count()
+  assert.equal(await count(),716)
+  for(const [mode,size] of [['train',620],['valid',96],['pending',716],['errors',40]]){
+   await p.selectOption('#mode',mode)
+   assert.equal(await count(),size)
+  }
+  for(const profile of ['room','plant','tree','statue','pet','bugs']){
+   await p.selectOption('#profile',profile)
+   assert.ok(await count()>0)
+   await p.evaluate(async()=>{const i=new Image();i.src=document.querySelector('#view image').getAttribute('href');await i.decode()})
+   assert.equal(await p.isDisabled('#layer'),true)
+  }
+  await p.screenshot({path:path.join(root,'716-page.png')})
+  await p.selectOption('#decision','unsure')
+  await p.fill('#note','TEST')
+  await p.selectOption('#layer','raw')
+  assert.ok(await p.isDisabled('#decision'))
+  assert.equal(await p.locator('#boxes button.pred').count(),await p.evaluate(()=>replay[list[idx].key].raw.length))
+  await p.screenshot({path:path.join(root,'716-replay.png')})
+  const [dl]=await Promise.all([p.waitForEvent('download'),p.click('#save')])
+  const file=await dl.path()
+  const doc=JSON.parse(fs.readFileSync(file))
+  assert.equal(Object.keys(doc.entries).length,1)
+  await p.evaluate(()=>localStorage.clear())
+  await p.reload()
+  await p.setInputFiles('#file',file)
+  await p.waitForFunction(()=>Object.values(entries)[0]?.note==='TEST')
+  await p.setInputFiles('#file',{name:'invalid.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({...doc,pin:'wrong'}))})
+  await p.waitForFunction(()=>document.querySelector('#file').value==='')
+  assert.equal(dialogs.length,1)
+  assert.deepEqual(errors,[])
+  console.log('PASS synthetic decisions in disposable browser only')
+ } finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})
