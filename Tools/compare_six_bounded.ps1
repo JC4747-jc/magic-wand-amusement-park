@@ -6,8 +6,10 @@ param([Parameter(Mandatory=$true)][ValidatePattern('^six-win-compare-[a-z0-9-]{4
       [switch]$LimitAudit,
       [switch]$DenseAudit,
       [switch]$PlantTargets,
+      [switch]$RoomScale,
       [switch]$CheckOnly)
 $ErrorActionPreference='Stop'
+if($RoomScale -and ($PetPair -or $BugAudit -or $TrainAudit)){throw 'Choose one comparison worker'}
 if($PlantTargets -and !$DenseAudit){throw 'PlantTargets requires DenseAudit'}
 if($LimitAudit -and !$TrainAudit){throw 'LimitAudit requires TrainAudit'}
 if($DenseAudit -and (!$TrainAudit -or $LimitAudit)){throw 'DenseAudit requires TrainAudit alone'}
@@ -37,7 +39,7 @@ $taskLockFolder=Join-Path $taskRoot '.codex-tmp/yolo-training'
 [void][IO.Directory]::CreateDirectory($taskLockFolder)
 $taskLock=[IO.File]::Open((Join-Path $taskLockFolder 'statue-training.lock'),[IO.FileMode]::OpenOrCreate,[IO.FileAccess]::ReadWrite,[IO.FileShare]::None)
 . (Join-Path $taskRoot 'Tools/build_process_job.ps1')
-$taskRelative=if($PetPair){'Tools/compare_pet_dev.py'}elseif($BugAudit){'Tools/compare_bug_dev.py'}elseif($TrainAudit){'Tools/compare_train_dev.py'}else{'Tools/compare_six_dev.py'}
+$taskRelative=if($RoomScale){'Tools/room_scale_dev.py'}elseif($PetPair){'Tools/compare_pet_dev.py'}elseif($BugAudit){'Tools/compare_bug_dev.py'}elseif($TrainAudit){'Tools/compare_train_dev.py'}else{'Tools/compare_six_dev.py'}
 $taskRunner=Join-Path $taskRoot $taskRelative
 $taskRunnerHash=(Get-FileHash -LiteralPath $taskRunner).Hash.ToLowerInvariant()
 $taskAdmission=Join-Path $taskReport 'admission.json'
