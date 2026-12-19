@@ -323,8 +323,11 @@ namespace MagicMR
             if(simulation || !Allows(cls))return;
             if(float.IsNaN(point.x)||float.IsNaN(point.y)||float.IsNaN(point.z)||float.IsInfinity(point.x)||float.IsInfinity(point.y)||float.IsInfinity(point.z))return;
             if(!actors.TryGetValue(id,out var actor)) { if(actors.Count>=maxInstances)return; actor=Create(id,cls,point,false); }
+            // The receiver can run before Update after a slow frame. Expire the previous
+            // observation before overwriting its time, even during depth confirmation.
+            if(Time.unscaledTime-seen[id]>lostAfter) LoseObservation(actor);
             // Large jumps require re-selection rather than animating a false tracked path.
-            if(Vector3.Distance(actor.transform.position,point)>.45f) { actor.SetTracked(false); confirmations[id]=0; status="Depth jump rejected; select a newly verified target"; return; }
+            if(Vector3.Distance(actor.transform.position,point)>.45f) { LoseObservation(actor); status="Depth jump rejected; select a newly verified target"; return; }
             if(!actor.tracked) {
                 if(Vector3.Distance(actor.transform.position,point)>.12f)confirmations[id]=0;
                 actor.transform.position=point; seen[id]=Time.unscaledTime;
@@ -343,7 +346,14 @@ namespace MagicMR
                 (selected && selected.instanceId != id)) return null;
             return actors.TryGetValue(id, out var actor) && actor && !actor.virtualTarget ? actor : null;
         }
-        public void ExpirePhysicalTargets() { foreach(var pair in actors)if(!pair.Value.virtualTarget) { pair.Value.SetTracked(false);ReleaseSurface(pair.Value);confirmations[pair.Key]=0; } }
+        void LoseObservation(ParkActor actor) {
+            // SetTracked(false) handles actor-specific cleanup, including pet state.
+            if(actor.tracked && actor==selected) ResetHandState(false);
+            actor.SetTracked(false);
+            ReleaseSurface(actor);
+            confirmations[actor.instanceId]=0;
+        }
+        public void ExpirePhysicalTargets() { foreach(var actor in actors.Values)if(!actor.virtualTarget)LoseObservation(actor); }
         public bool RequestFit() {
             if(!selected || !selected.tracked || selected.Busy)return false;
             bool oriented=selected.orientationConfirmed;float yaw=selected.transform.eulerAngles.y;
@@ -519,7 +529,7 @@ namespace MagicMR
         {
             if(planeTarget && (planeTarget!=selected || !planeTarget.tracked))CancelSurfaceRequest();
             if(fitTarget && (fitTarget!=selected || !fitTarget.tracked)) { fitTarget=null;fitHasBottom=false; }
-            expired.Clear(); foreach(var pair in actors)if(!pair.Value.virtualTarget && Time.unscaledTime-seen[pair.Key]>lostAfter) { pair.Value.SetTracked(false);ReleaseSurface(pair.Value);confirmations[pair.Key]=0; if(Time.unscaledTime-seen[pair.Key]>5)expired.Add(pair.Key); }
+            expired.Clear(); foreach(var pair in actors)if(!pair.Value.virtualTarget && Time.unscaledTime-seen[pair.Key]>lostAfter) { LoseObservation(pair.Value); if(Time.unscaledTime-seen[pair.Key]>5)expired.Add(pair.Key); }
             foreach(var id in expired) { if(selected==actors[id]) {ResetHandInteraction();selected=null;} Destroy(actors[id].gameObject); actors.Remove(id); seen.Remove(id); confirmations.Remove(id); }
             foreach(var actor in actors.Values)
                 actor.SetHighlighted(actor==selected || actor==pointingTarget);

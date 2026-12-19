@@ -48,7 +48,7 @@ public static class HciBugOutcomeChecks
     {
         Require(Application.isBatchMode,"Bounded isolated editor required");SessionState.SetBool(Key+".Pixel",pixel);Directory.CreateDirectory(Output);
         File.WriteAllText(Output+"/result.txt","RUNNING\n");SessionState.SetBool(Key,true);SessionState.SetBool(Key+".Done",false);
-        EditorSceneManager.OpenScene("Assets/Scenes/ParkBugs.unity",OpenSceneMode.Single);EditorApplication.EnterPlaymode();
+        EditorSceneManager.OpenScene("Assets/Scenes/BridgeStereoFusion.unity",OpenSceneMode.Single);EditorApplication.EnterPlaymode();
     }
     static void Require(bool ok,string message){if(!ok)throw new Exception(message);}
     static void Later(int value,double delay=.1){phase=value;next=EditorApplication.timeSinceStartup+delay;}
@@ -67,7 +67,9 @@ public static class HciBugOutcomeChecks
         controller.ProcessHandSample(default,false);holdValid=false;traceIndex=rawEvents=actualEvents=0;sampleAt=Time.unscaledTime;
         expected=dimension;allow=targetAllowed;accept=expectedAcceptance;reference=new TabletopGestureRules();trace=new List<TabletopHandSample>{Frame("open"),Frame("open")};
         if(dimension==EditDimension.Appearance){for(int n=0;n<8;n++)trace.Add(Frame("open",.02f));trace.Add(Frame("open"));}
-        else if(dimension==EditDimension.Rule){for(int n=1;n<=8;n++)trace.Add(Frame("open",.08f,Vector3.right*n*.02f));}
+        // Bridge can render at 24 Hz. Complete the 16 cm sweep in six samples
+        // (0.64 m/s at 24 Hz), then hold for two samples to catch repeated casts.
+        else if(dimension==EditDimension.Rule){for(int n=1;n<=8;n++)trace.Add(Frame("open",.08f,Vector3.right*(Mathf.Min(n,6)*(.16f/6))));}
         else{for(int n=0;n<6;n++)trace.Add(Frame("fist",.02f));trace.Add(Frame("open"));}
     }
     public static void Sample()
@@ -146,6 +148,59 @@ public static class HciBugOutcomeChecks
     {
         travel=0;previousRotation=actor.visual.localRotation;watchC=true;capturedC=false;Cast(EditDimension.Rule);Later(value,0);
     }
+    // Desktop-only observations at the receiver/controller boundary. The saved
+    // Bridge menu is exercised, but stereo depth and selection are test inputs.
+    static ParkActor observed;
+    static float observedAt;
+    static readonly Vector3 point=new Vector3(0,1,1);
+    static void ObserveBug()=>controller.Observe("test-"+Species,Species,point);
+    static void BeginObservation()
+    {
+        controller=UnityEngine.Object.FindFirstObjectByType<ParkController>();
+        Require(controller&&controller.scenario==ParkScenario.Bugs&&controller.receiver,"Bridge Bugs route");
+        controller.receiver.enabled=false;
+        controller.simulation=false;controller.ResetScene();
+        ObserveBug();ObserveBug();
+        observed=GameObject.Find("Anchor_test-"+Species).GetComponent<ParkActor>();
+        Require(!observed.virtualTarget&&!observed.tracked,"Premature depth acceptance");
+        ObserveBug();Require(observed.tracked,"Third observation missed");
+        controller.selected=observed;
+        anchor=point;
+        Require(observed.ConfirmOrientation(0)&&observed.FitRepresentation(point,point+Vector3.up*.08f,true),"Observed fit");
+        var open=Frame("open");open.gesture.time=Time.unscaledTime;
+        controller.ProcessMagicSample(open,true);
+        Require(controller.DispatchDimension(EditDimension.Rule,point,true)&&observed.Busy,"Observed C did not start");
+        observedAt=Time.unscaledTime;
+    }
+    static void CheckObservation()
+    {
+        float gap=Time.unscaledTime-observedAt;
+        Require(gap>controller.lostAfter&&gap<1.5f,"Outside same-ID window: "+gap);
+        Require(!observed.tracked&&!observed.Busy&&!observed.visual.gameObject.activeSelf&&!observed.orientationConfirmed,"Lost C survived timeout");
+        ObserveBug();ObserveBug();Require(!observed.tracked,"Lost confirmations retained");
+        ObserveBug();Require(observed.tracked&&controller.selected==observed&&observed.VirtualScore==0,"Same-ID restore");
+        var flags=System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance;
+        var type=typeof(ParkController);
+        var gate=type.GetField("requireGestureRelease",flags);
+        Require((bool)gate.GetValue(controller),"Loss did not require open hand");
+        var fist=Frame("fist",.02f);fist.gesture.time=Time.unscaledTime;
+        Require(controller.ProcessMagicSample(fist,true)==EditDimension.None&&(bool)gate.GetValue(controller),"Held fist rearmed");
+        var open=Frame("open");open.gesture.time=Time.unscaledTime;
+        Require(controller.ProcessMagicSample(open,true)==EditDimension.None&&!(bool)gate.GetValue(controller),"Neutral release failed");
+        // Simulate a receiver callback arriving before the controller's Update.
+        var seen=(Dictionary<string,float>)type.GetField("seen",flags).GetValue(controller);
+        seen[observed.instanceId]=Time.unscaledTime-.91f;
+        ObserveBug();Require(!observed.tracked&&(bool)gate.GetValue(controller),"Stale ID refreshed before expiry");
+        ObserveBug();Require(!observed.tracked,"Stale ID confirmed early");
+        ObserveBug();Require(observed.tracked&&!observed.Busy,"Reconfirmation failed");
+        controller.Observe(observed.instanceId,Species,point+Vector3.right);
+        Require(!observed.tracked,"Depth jump retained target");
+        ObserveBug();ObserveBug();controller.ExpirePhysicalTargets();
+        ObserveBug();Require(!observed.tracked,"Explicit expiry retained partial confirmations");
+        ObserveBug();ObserveBug();Require(observed.tracked,"Explicit expiry recovery failed");
+        results.Add(Species+": Bridge Bugs synthetic depth, gap="+gap.ToString("F3",CultureInfo.InvariantCulture)+"s; interrupted C, held fist blocked, open rearmed, depth jump, explicit expiry and receiver-first reconfirmation passed");
+        controller.ResetScene();
+    }
     static void Tick()
     {
         if(!SessionState.GetBool(Key,false))return;EditorApplication.QueuePlayerLoopUpdate();
@@ -155,6 +210,23 @@ public static class HciBugOutcomeChecks
             if(phase==0)
             {
                 started=EditorApplication.timeSinceStartup;QualitySettings.vSyncCount=0;Application.targetFrameRate=60;
+                Later(-1,.3);return;
+            }
+            if(phase<0) {
+                Require(EditorApplication.timeSinceStartup-started<25,"Bridge entry timeout");
+                if(EditorApplication.timeSinceStartup<next)return;
+                if(phase==-1){
+                    var button=UnityEngine.Object.FindObjectsByType<UnityEngine.UI.Button>(FindObjectsSortMode.None).SingleOrDefault(b=>b.name=="Bugs");
+                    if(!button)return;
+                    button.onClick.Invoke();Later(-2,.6);return;
+                }
+                if(phase==-2){
+                    if(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name!="ParkBugs")return;
+                    BeginObservation();Later(-3,.92);return;
+                }
+                CheckObservation();
+                if(species++==0){Later(-2,.6);return;}
+                species=0;
                 new GameObject("Synthetic insect hand observer").AddComponent<HciBugOutcomeProbe>();
                 camera=new GameObject("Insect C D evidence camera").AddComponent<Camera>();camera.enabled=false;camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=new Color(.16f,.18f,.21f);camera.cullingMask=1<<31;Later(1,.6);return;
             }
