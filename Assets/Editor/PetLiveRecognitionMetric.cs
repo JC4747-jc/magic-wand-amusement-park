@@ -294,6 +294,18 @@ public static partial class PetLiveRecognitionChecks
             .Count(r => r.name == "Manga silhouette" && r.enabled) : 0;
         CaptureMetric(label);
         CapturePetView(label);
+        if(completed==1 || completed==2){
+            var stars=metricActor.visual.GetComponentsInChildren<MeshFilter>()
+                .Where(m=>m.name.StartsWith("Pooled feedback ") && m.transform.localScale.x>.003f)
+                .Select(m=>m.transform).ToArray();
+            Require(stars.Length==(completed==1?16:20),"Dream star count changed.");
+            // After the pop the tracked head moves independently of the expanding ring.
+            var center=completed==1 ? dream.position : stars.Aggregate(Vector3.zero,(sum,s)=>sum+s.position)/stars.Length;
+            float radius=stars.Min(s=>Vector3.Distance(s.position,center))/metricActor.visual.lossyScale.x;
+            float facing=stars.Min(s=>Vector3.Dot(s.forward,dream.forward));
+            Require(radius>(completed==1?.115f:.09f) && facing>.99f,"Dream stars crossed the center or turned edge-on.");
+            trace.Add(FormattableString.Invariant($"Dream stars {completed}: count={stars.Length}, radius={radius:F4}, facing={facing:F4}."));
+        }
         if(completed==3){
             var pool=metricActor.visual.GetComponentsInChildren<MeshFilter>(true)
                 .Where(m=>m.name.StartsWith("Pooled feedback ")).ToArray();

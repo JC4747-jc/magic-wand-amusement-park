@@ -173,6 +173,8 @@ namespace MagicMR
         Color targetColor = new Color(.2f,.65f,.35f), currentColor;
         int particleCount;
         Quaternion rewardPlane=Quaternion.identity;
+        Vector3 dreamPopOrigin;
+        bool dreamPop;
         float particleStart;
         ParkAction particleKind;
         bool built;
@@ -454,7 +456,13 @@ namespace MagicMR
                     if(scenario==ParkScenario.Plant) {targetGrowth=targetGrowth>.5f?0:1;Feedback=targetGrowth>.5f?"Plant growing":"Plant returning to seedling";break;}
                     // HCI MangaPet C is a remote spell on the bubble, not a physical head poke.
                     // Keep Poke/Feed's verified-head gates for direct-touch interactions.
-                    if(scenario==ParkScenario.Pet) { state.bubble=false; Emit(ParkAction.Poke,20); Feedback="Dream popped"; break; }
+                    if(scenario==ParkScenario.Pet) {
+                        state.bubble=false;
+                        Emit(ParkAction.Poke,20);
+                        dreamPop=true;
+                        dreamPopOrigin=bubble.position;
+                        Feedback="Dream popped"; break;
+                    }
                     state.wind=true;
                     windDirection=(hand-transform.position).sqrMagnitude>.001f?(transform.position-hand).normalized:Vector3.right;
                     Emit(ParkAction.Wind,24); if(scenario==ParkScenario.Statue) { Feedback=story+"\nSource: "+storySource; StartStatueNarrative(); } break;
@@ -487,6 +495,7 @@ namespace MagicMR
             // The continuous D rain owns the shared pool; C may still turn on its lamp.
             if(scenario==ParkScenario.Room&&kind==ParkAction.Wind&&state.rewarded)return;
             particleKind=kind; particleCount=Mathf.Min(count,pool.Count); particleStart=Time.unscaledTime;
+            dreamPop=false;
             if(scenario==ParkScenario.Pet && kind==ParkAction.Reward){
                 // Freeze the spread direction at the cast so a head turn won't drag the hearts.
                 var forward=Vector3.ProjectOnPlane(bubble.forward,Vector3.up);
@@ -726,6 +735,10 @@ namespace MagicMR
                 bool candyRain=scenario==ParkScenario.Room && state.rewarded && particleKind==ParkAction.Reward && confirmedPlane && environmentAnchor;
                 float particleAge=age;
                 bool on=i<particleCount && (candyRain || age<(seasonGust?2.4f:1.6f)); var p=pool[i]; p.gameObject.SetActive(on); if(!on)continue;
+                if(scenario==ParkScenario.Pet && (particleKind==ParkAction.Awaken || dreamPop)){
+                    PoseDreamStar(p,i,age);
+                    continue;
+                }
                 if(scenario==ParkScenario.Pet && particleKind==ParkAction.Reward){
                     PosePetHeart(p,i,age);
                     continue;
@@ -754,6 +767,21 @@ namespace MagicMR
 
         // Eight staggered hearts, each followed by two smaller echoes. Reuse the
         // dream's viewing plane; neither tracking nor the fitted pet turns with it.
+        void PoseDreamStar(Transform p,int i,float age)
+        {
+            // Pair a bright star with a delayed spark. Only the opening follows the head.
+            int ray=i/2, echo=i%2;
+            float t=Mathf.Clamp01((age-.09f*echo-.025f*(ray%3))/1.45f);
+            float angle=ray*4f*Mathf.PI/particleCount+(dreamPop?.24f:1.35f)*t;
+            float radius=dreamPop ? .055f+(.063f+.009f*(ray%5))*t*(2-t) :
+                .128f+.009f*Mathf.Sin(5*t+ray);
+            Vector3 offset=new Vector3(radius*Mathf.Cos(angle),radius*Mathf.Sin(angle),0);
+            if(dreamPop)offset.y+=.045f*t-.06f*t*t;
+            p.position=(dreamPop?dreamPopOrigin:bubble.position)+bubble.rotation*(offset*visual.lossyScale.x);
+            p.rotation=bubble.rotation*Quaternion.AngleAxis(110*t+ray*37,Vector3.forward);
+            float pulse=Mathf.SmoothStep(0,1,t/.15f)*Mathf.SmoothStep(0,1,(1-t)/.35f);
+            p.localScale=Vector3.one*((echo==0?.027f:.011f)*pulse);
+        }
         void PosePetHeart(Transform p,int i,float age)
         {
             int lane=i/3, echo=i%3, rank=lane/2;
