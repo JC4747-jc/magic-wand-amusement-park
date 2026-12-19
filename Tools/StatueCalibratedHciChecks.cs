@@ -33,7 +33,7 @@ public static class StatueCalibratedHciChecks
         public string firstId, secondId;
     }
 
-    enum Phase { Select, A, B, Return, C, D, ReopenStory, Loss, Retained, RetainedCast, LongLoss, Recovery, Recast, Finish }
+    enum Phase { Select, A, B, Return, C, D, ReopenStory, Loss, Retained, RetainedCast, LongLoss, Recovery, Recast, RecastStory, Finish }
     static Phase phase;
     static Config config;
     static ParkController controller;
@@ -290,8 +290,7 @@ public static class StatueCalibratedHciChecks
                 break;
             case Phase.C:
                 if (actor.Busy) return;
-                Require(actor.StatueNarrativeVisible && actor.StatueNarrativePage == 0 && actor.StatueNarrativePageCount > 1,
-                    "C did not open the first chapter of the story");
+                CheckFirstChapter();
                 Capture("C-story", actor.transform.position + Vector3.right * .16f + Vector3.up * .24f);
                 Capture("C-story-detail", actor.transform.position);
                 controller.ProcessHandSample(default, false);
@@ -343,14 +342,37 @@ public static class StatueCalibratedHciChecks
             case Phase.Recast:
                 if (actor.Busy) return;
                 Require(actor.StatueCartoon, "Recovered target rejected A");
+                BeginCast(EditDimension.Rule, Phase.RecastStory, now);
+                break;
+            case Phase.RecastStory:
+                if (actor.Busy) return;
+                CheckFirstChapter();
+                Require(actor.StatueCartoon && !actor.confirmedPlane && !garden.gameObject.activeInHierarchy,
+                    "Repeated story lost style or inherited D");
+                Capture("C-recast-detail", actor.transform.position);
                 phase = Phase.Finish;
                 break;
             case Phase.Finish:
                 if (checkedReplies != replies.Length) return;
-                Require(renders == 5 && actor.tracked && controller.selected == actor, "Incomplete visuals or lost recovered selection");
+                Require(renders == 6 && actor.tracked && controller.selected == actor, "Incomplete visuals or lost recovered selection");
                 End(0, "PASS: original Bridge Statue PICF A/B/C/D, loss and fresh re-selection.");
                 break;
         }
+    }
+
+    static void CheckFirstChapter()
+    {
+        Require(actor.StatueNarrativeVisible && actor.StatueNarrativePage == 0 && actor.StatueNarrativePageCount > 1,
+            "C did not open the first chapter of the story");
+        var sheet = actor.GetComponentsInChildren<Transform>().Single(t=>t.name=="Unfolding parchment");
+        var labels = sheet.GetComponentsInChildren<TextMesh>();
+        foreach (var name in new[]{"Chapter","Narrative","Source"})
+        {
+            var label = labels.Single(t=>t.name==name);
+            Require(label.color.a>.99f && !string.IsNullOrWhiteSpace(label.text) && label.GetComponent<Renderer>().enabled,
+                "Incomplete story ink: "+name);
+        }
+        Trace.Add($"Chapter ready at {checkedReplies} on {actor.instanceId}: {labels.Single(t=>t.name=="Chapter").text}");
     }
 
     static void DriveHand()
@@ -440,7 +462,8 @@ public static class StatueCalibratedHciChecks
         held = sample;
         holdValid = true;
         Hands.Clear();
-        readyAt = now + (phase == Phase.C ? .66f : phase == Phase.A ? .70f : phase == Phase.B ? .45f : .15f);
+        // Allow the .30 s cast to arrive before timing the .50 s reveal and .24 s ink fade.
+        readyAt = now + (phase == Phase.C || phase == Phase.RecastStory ? 1.20f : phase == Phase.A ? .70f : phase == Phase.B ? .45f : .15f);
     }
 
     static void Capture(string name, Vector3 center)
@@ -487,7 +510,7 @@ public static class StatueCalibratedHciChecks
             .Single(item => item.name == "Statue C - anchored narrative scroll");
         var effectRenderers = effect.GetComponentsInChildren<Renderer>();
         Require(effectRenderers.Length > 0, "Could not frame the visible effect");
-        var renderers = name == "C-story-detail" ? effectRenderers.AsEnumerable()
+        var renderers = name.EndsWith("-detail", StringComparison.Ordinal) ? effectRenderers.AsEnumerable()
             : effectRenderers.Concat(stretch.GetComponentsInChildren<SkinnedMeshRenderer>());
         Bounds bounds = effectRenderers[0].bounds;
         foreach (var renderer in renderers) bounds.Encapsulate(renderer.bounds);
