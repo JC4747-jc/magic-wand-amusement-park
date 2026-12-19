@@ -1,66 +1,71 @@
-"""Extend the frozen review queue without modifying its records or local storage."""
-from six_review import base,cache,out,sha,read,Path,json,ZipFile
-from urllib.request import url2pathname
-from urllib.parse import urlsplit
+from review_roach import (PAGE as BASE,OUT as PRIOR,ROOT,pinned,require,template,digest,
+    canonical,sha,save,intake,Path,json,sys,CLASSES,parse,ZipFile,components,guard_split)
+from select_roach_distance import dest,out,selection,full,prior,signature,tags
+OUT=Path('Reports/review-distance-20261219')
+PAGE=ROOT/'six-review-distance-757.html'
+binding='740d128d8b535a68fd252e8eabf43408b1a17d4d6bff638659f1946f3214c7b6'
+def reserved_sources():
+    seen,known=prior()
+    for r in json.loads(pinned(dest/'all-screen.json','675d624235e8f309ee8f377f836c367ebfa59d52551bcd0816ba55989cb2c8dc'))['records']:
+        require(not tags(r)&seen,r['key'])
+        seen.update(tags(r))
+    for r in json.loads(pinned(out/'binding.json',binding))['records']:
+        known.append(signature(pinned(dest/(r['key']+'.jpg'),r['image'])))
+    require(len(known)==884,'photos')
+    return seen,known
 
-def main():
-    if not __debug__:raise RuntimeError("Assertions required")
-    previous='0ea4559af62f369185b38510fb5e6086d7161fcb0fc70a99f80002a312f03f12'
-    page=(base/'six-review-614.html').read_bytes()
-    assert sha(page)=='f353f39886d74ab08bb283a91bacb16154aea982c16f50e3ab69770d6bb29c54'
-    old=json.JSONDecoder().raw_decode(page.decode().split('const data=',1)[1])[0]
-    assert old['pin']==previous
-    rows=old['rows']
-    notes=old['notes']
-    urls={}
-    for r in rows:
-        url=urlsplit(r.pop('url'))
-        assert url.scheme=='file' and not url.netloc
-        path=Path(url2pathname(url.path)).resolve()
-        assert path.is_relative_to(base.resolve()) or path.is_relative_to(cache.resolve())
-        assert sha(path.read_bytes())==r['image']
-        urls[r['key']]=path.as_uri()
-    parent=Path('Reports/distance-20261218')
-    audit=read(parent/'audit.json','2f04decb6738f54b6210e560a21ef9db254aef19ade664b1e13f916f7d683ec3')
-    assert not audit['conflicts'] and not audit['training_approved']
-    labels=parent/'labels.zip'
-    assert sha(labels.read_bytes())==audit['labels']
-    new=[]
-    with ZipFile(labels) as z:
-        manifest=z.read('distance-20261218.json')
-        assert sha(manifest)==audit['manifest']
-        for r in json.loads(manifest)['records']:
-            n=r['profile']
-            key=n+'/distance-'+r['id']
-            image=Path(r['path']).resolve()
-            assert sha(image.read_bytes())==r['sha256']
-            urls[key]=image.as_uri()
-            names=json.loads(z.read(n+'/data.yaml').decode().split('names: ')[1])
-            label=z.read(n+'/train/labels/distance-'+r['id']+'.txt')
-            gt=[]
-            w,h=r['size']
-            for line in label.splitlines():
-                c,x,y,a,b=map(float,line.split())
-                gt.append([names[int(c)],[round((x-a/2)*w),round((y-b/2)*h),round((x+a/2)*w),round((y+b/2)*h)]])
-            assert [[c,*b] for c,b in gt]==r['boxes']
-            new.append(dict(key=key,profile=n,split='candidate',batch='distance',image=r['sha256'],label=sha(label),
-                            source=r['author'],size=r['size'],gt=gt,pred=[],fp=0,fn=0))
-    rows=new+rows
-    assert len(urls)==len(rows)==len({r['image'] for r in rows})==624 and sum(len(r['gt']) for r in rows)==758
-    assert all(r['split'] in ('train','candidate','valid') for r in rows)
-    report=Path('Reports/distance-20261218')
-    report.mkdir(exist_ok=True)
-    delta=(json.dumps(dict(previous=previous,added=new,independent_review=False),ensure_ascii=False,indent=2)+'\n').encode()
-    (report/'delta.json').write_bytes(delta)
-    for r in new:
-        notes[r['key']]=dict(check=True,text='核对树冠、根部和远景枝条。' if r['profile']=='tree' else '核对花盆个数、垂枝及边缘截断。')
-    payload=dict(pin=sha(delta),previous=previous,rows=[dict(r,url=urls[r['key']]) for r in rows],notes=notes)
-    template=Path('Tools/six_review.html').read_bytes()
-    assert sha(template)=='bca1c21964d1b6f274dc8bbdd0573027bce60539929dda2c1ec82b0885dec8fe'
-    template=template.decode().replace("'occlusion',true,true","'occlusion'").replace('let entries=',"""el('mode').add(new Option('远景盆栽与树','distance',true,true));
-let entries=""").replace("if(m==='occlusion')","if(m==='distance')list=data.rows.filter(r=>(!n||r.profile===n)&&r.batch==='distance');\n if(m==='occlusion')").replace("old&&r?.batch==='occlusion'","old&&r?.batch==='distance'")
-    page=template.replace('/*DATA*/',json.dumps(payload).replace('<',r'\u003c'))
-    (base/'six-review-624.html').write_bytes(page.encode())
-    print(sha(delta),sha(page.encode()))
-if __name__=='__main__':main()
+def build():
+    doc=json.loads(pinned(PRIOR/'groups.json','8de67e1654f84e9e546a05dea2b423376f37bc1b79f82e6023c4ed17ae1ca357'))
+    require(digest(BASE)==doc['page'],'base')
+    h,d,t=template(BASE)
+    rows=d['rows']
+    old=d['pin']
+    require(old==doc['pin'] and len(rows)==749,'base')
+    d['membership'][old]=sorted(r['key'] for r in rows)
+    meta=json.loads(pinned(out/'binding.json',binding))
+    require(not meta['approved'] and digest(out/'labels.zip')==meta['labels'],'labels')
+    used=[]
+    with ZipFile(out/'labels.zip') as z:
+        for s,r in zip(full(selection),meta['records'],strict=True):
+            k=s['key']
+            path=dest/(k+'.jpg')
+            key='bugs/'+k
+            require(k==r['key'] and s['sha256']==r['image'],k)
+            g=dict(group=s['group'],batch=dest.name,image=r['image'],keys=[],excluded=r['status']=='hold')
+            doc['groups'].append(g)
+            if g['excluded']:
+                require('member' not in r,k)
+                continue
+            require(s==r['source'] and r['status']=='held-review',k)
+            member='bugs/labels/'+k+'.txt'
+            raw=z.read(member)
+            gt=parse(raw,CLASSES['bugs'],s['size'])
+            require(r['member']==member and sha(raw)==r['label'] and gt==r['gt'] and gt,k)
+            used.append(member)
+            g['keys'].append(key)
+            prompt=r['note']
+            label=sha(canonical([key,g['group'],r['image'],sha(raw),gt,prompt]))
+            rows.append(dict(key=key,profile='bugs',split='held',role='linked',change='distance',
+                source=' | '.join([g['group'],s['login'],s['author']]),gt=gt,image=r['image'],
+                annotation=sha(raw),label=label,size=s['size'],url=path.resolve().as_uri(),
+                original=path.resolve().as_uri(),pred=[],fp=0,fn=0,group=g['group'],prompt=prompt,paired=False))
+            doc['assignment'][key]=doc['splits'][key]='held'
+        require(sorted(used)==sorted(z.namelist()),'inventory')
+    require(len(rows)==len(set(r['key'] for r in rows))==757 and len(set(r['image'] for r in rows))==754,'photos')
+    d['pin']=sha(canonical([old,doc['groups'],[r['label'] for r in rows[749:]]]))
+    h=h.replace('复核 · 749','复核 · 757').replace('746 张','754 张').replace('86 条','94 条').replace('联合复核 · 48','联合复核 · 56')
+    h=h.replace('<option value="roach">','<option value="distance">环境中的蟑螂 · 8 条</option><option value="roach">')
+    t=t.replace("m==='all'||","m==='all'||(m==='distance'&&r.change==='distance')||").replace('six-review-roach-749.json','six-review-distance-757.json')
+    page=(h+'const data='+json.dumps(d).replace('<',r'\u003c')+t).encode()
+    doc.update(pin=d['pin'],base=old,page=sha(page),components=components(rows))
+    guard_split(doc,doc['splits'])
+    return d,page,doc
+
+if __name__=='__main__':
+    reserved_sources()
+    d,page,doc=build()
+    save(PAGE,page)
+    save(OUT/'groups.json',canonical(doc))
+    print(doc['page'],len(doc['components']))
+    print(dict(intake(d,list(map(Path,sys.argv[1:])))['counts']['bugs/linked']))
 
