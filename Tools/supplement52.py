@@ -13,7 +13,7 @@ extra={
  'office':('office-20261219','21f29a6903d48435e2a4b3a75794693178c9c653d0d327632028f67d8b8f7945'),
  'lounge':('lounge-20261219','a7bc1829e56f6781b602ef22c259cc5a823eed5b6b457d3a1087fab514f462a1'),
  'wood':('wood-20261219','fe409106ee1ec7656bcbed97d3a0f0ba46b6950cbe5cdf2e3fecf229638561eb')}
-def build():
+def build(extra=extra,output=report/'supplement52.zip',expected=(52,41,49,23)):
     seen,blind=quarantine()
     existing=json.loads(pinned(Path('Reports/chair-review-20261219/loader.json'),'c92213903fd2247511ccb5e85608d9a3b0f75b6e471ae826dc51e5c453a2e7ab'))
     images=set()
@@ -59,7 +59,8 @@ def build():
             labels[member]=label
             entries.append(dict(key=key,profile=p,local=rel,image=row['sha256'],member=member,
                                 label=row['label'],gt=row['gt'],size=row['size'],page=s['page'],author=s['author'],license=s['license']))
-    require(len(entries)==len(labels)==52 and len(holds)==41 and counts=={'chair':49,'couch':23,'dining table':2,'bed':3,'Tree':7,'BronzeBeast':4},counts)
+    total,held,chairs,couches=expected
+    require(len(entries)==len(labels)==total and len(holds)==held and counts=={'chair':chairs,'couch':couches,'dining table':2,'bed':3,'Tree':7,'BronzeBeast':4},counts)
     require(sorted(r['key'] for r in entries if not r['gt'])==['oi-238450f5d97b2d2b','oi-96cf8b51e360e98e','oi-d7d3cd41bacca7b5'],'control')
     info=dict(use='supplemental-development-only',training_approved=False,independent_test=False,
               inputs=batches|extra,classes={p:CLASSES[p] for p in batches},records=entries,held=holds,counts=counts)
@@ -69,7 +70,7 @@ def build():
         for k,v in sorted(labels.items()):z.writestr(ZipInfo(k),v)
     with ZipFile(BytesIO(buf.getvalue())) as z:
         require(z.testzip() is None and {k:z.read(k) for k in z.namelist()}==labels,'archive')
-    save(report/'supplement52.zip',buf.getvalue())
+    save(output,buf.getvalue())
     print(counts,len(entries),len(holds),sha(buf.getvalue()),sha(labels['index.json']))
 if __name__=='__main__':build()
 

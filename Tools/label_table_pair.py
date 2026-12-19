@@ -28,7 +28,8 @@ holds={
  '11f411d10708dbb0':'drink obscures rear seats and tables',
  '0b050a6f79e6b255':'gift display, dining function unknown',
 }
-def build():
+def build(collect=collect,ids=ids,dest=dest,boxes=boxes,holds=holds,pair=None):
+    out=Path('Reports')/dest.name
     seen,blind=quarantine()
     rows=collect()
     require([r['source']['id'] for r in rows]==ids and set(ids)==boxes.keys()|holds.keys() and not boxes.keys()&holds.keys(),'coverage')
@@ -58,8 +59,12 @@ def build():
     for r in json.loads(pinned(Path('Reports/wood-20261219/binding.json'),wood))['records']:
         k=str(r['source']['id'])
         known.append(fingerprint(pinned(root/'wood-20261219'/(k+'.jpg'),r['sha256']),k,k,'wood'))
+    if pair:
+        for r in json.loads(pinned(Path('Reports/table-pair-20261219/binding.json'),pair))['records']:
+            k=str(r['source']['id'])
+            known.append(fingerprint(pinned(root/'table-pair-20261219'/(k+'.jpg'),r['sha256']),k,k,'table_pair'))
     pairs=Counter()
-    sheet=Image.new('RGB',(1000,3000))
+    sheet=Image.new('RGB',(1000,4000 if pair else 3000))
     offset=[0,0]
     for r in rows:
         s=r['source']
@@ -68,7 +73,7 @@ def build():
         require(not keys&seen and r['sha256'] not in blind,i)
         seen.update(keys)
         raw=pinned(dest/f'{i}.jpg',r['sha256'])
-        fp=fingerprint(raw,str(i),str(i),'table_pair')
+        fp=fingerprint(raw,str(i),str(i),'edge_chair' if pair else 'table_pair')
         for t in known:
             require(not match(fp,t),(i,t['key']))
             pairs[t['split']]+=1
@@ -104,6 +109,7 @@ def build():
     save(dest/'review.jpg',buf.getvalue())
     doc=dict(records=rows,inputs=inputs,tree=tree,bronze=bronze,sofa=sofa,office=office,lounge=lounge,wood=wood,metadata=pins,pairs=pairs,blindHashes=len(blind),classes={'room':CLASSES['room']},
              review=sha(buf.getvalue()),split=None,training_approved=False,independent_review_verified=False)
+    if pair:doc['table_pair']=pair
     save(out/'binding.json',canonical(doc))
     print(sum(t['bytes'] for t in rows),pairs,sha(canonical(doc)),doc['review'])
 if __name__=='__main__':build()
