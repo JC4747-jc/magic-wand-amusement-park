@@ -242,7 +242,7 @@ public static partial class CalibratedRoomMagicChainChecks
         var rotation = !Variants ? Quaternion.Euler(180,0,0) : Quaternion.identity;
         CalibratedParkReplayChecks.Set(receiver, "cameraPose", new Pose(new Vector3(.03f,.01f,0), rotation));
         replyIndex = 1; // Cold request excluded; use the measured warm ages.
-        if(Plant && Live && FromBridge)WarmPlantCapture();
+        if(Live && FromBridge)WarmBridgeCapture();
         started = nextReply = Time.unscaledTime;
         initialized = true;
     }
@@ -264,7 +264,7 @@ public static partial class CalibratedRoomMagicChainChecks
             return;
         }
         // Avoid starting a new location request just before synchronous GPU readback.
-        if (PlantReadbackDue(now)) return;
+        if (PlantReadbackDue(now) || (!Plant && needsRoomWall && Time.unscaledTime>=readyAt)) return;
         if (!receiver.sender.TrySendTexture(livePhoto,respectSenderRateLimit:false)) return;
         liveSentAt=now;
         liveWaiting=true;
@@ -276,7 +276,7 @@ public static partial class CalibratedRoomMagicChainChecks
         nextReply=now+.14f;
     }
 
-    static void WarmPlantCapture()
+    static void WarmBridgeCapture()
     {
         // Pay the first offscreen render and readback cost before any timed PICF request.
         var camera=Camera.main;
@@ -299,7 +299,8 @@ public static partial class CalibratedRoomMagicChainChecks
 
     static bool PlantReadbackDue(float now)
     {
-        return Plant && Live && FromBridge && selectedByPinch && target && !target.Busy &&
+        // Stage 10's last capture has finished once we start reacquisition.
+        return Plant && recoveryReplyCount<0 && Live && FromBridge && selectedByPinch && target && !target.Busy &&
                now>=readyAt && (shapeStage==10 || (shapeStage==0 && !pointFlower && spellIndex==0));
     }
 
@@ -1518,6 +1519,37 @@ public static partial class CalibratedRoomMagicChainChecks
     }
 
 
+    static void CheckPlantRecovery(float now)
+    {
+        Require(target && !target.virtualTarget && controller.selected==target &&
+                Vector3.Distance(target.transform.position,anchor)<.001f,"Plant switched during recovery.");
+        int count=recognized-recoveryReplyCount;
+        if(count<3){
+            Require(!target.tracked,"Plant reappeared before three confirmations.");
+            MaintainHand(now);
+            return;
+        }
+        Require(target.tracked && !target.PointFlowerMode && !pointFlower.Active &&
+                !target.PlantBloomVisible && !target.sizeConfirmed && !target.orientationConfirmed,
+            "Recovered plant retained expired flower or calibration.");
+        if(!recoveryCasting){
+            Require(!target.PlantVoiceActive,"Playback restarted without a gesture.");
+            if(roomDetectionPanel.activeInHierarchy){MaintainHand(now);return;}
+            transitions.Add($"Restored Plant {target.instanceId} after {count} acknowledged replies; previous playback and calibration cleared.");
+            recoveryCasting=true;
+            maximumMouth=0;
+            spellIndex=1;
+            StartSpell(now);
+            return;
+        }
+        if(handTrace!=null){AdvanceHand(now);return;}
+        MaintainHand(now);
+        if(now<readyAt)return;
+        CheckPlantBeforeNextSpell();
+        transitions.Add("Fresh B restarted voice on the same recovered plant.");
+        Finish(0,"PASS: saved BridgeStereoFusion sent live Plant PICF, verified point flower, expiry and same-instance recovery.");
+    }
+
     static void CheckRoomRecovery(float now)
     {
         Require(target && !target.virtualTarget && controller.selected == target &&
@@ -1600,7 +1632,10 @@ public static partial class CalibratedRoomMagicChainChecks
             }
             Require(errors == 0 && now-started < (shapeStage>0?40f:30f), "Room chain reported runtime errors or timed out.");
             PumpRecognition(now);
-            if (recoveryReplyCount >= 0) { CheckRoomRecovery(now); return; }
+            if (recoveryReplyCount >= 0) {
+                if(Plant)CheckPlantRecovery(now);else CheckRoomRecovery(now);
+                return;
+            }
             if (!selectedByPinch)
             {
                 if (target && target.tracked) SelectAndCalibrate();
@@ -1608,7 +1643,7 @@ public static partial class CalibratedRoomMagicChainChecks
             }
             if (needsRoomWall)
             {
-                if (Time.unscaledTime>=readyAt) CalibrateRoomWall();
+                if (Time.unscaledTime>=readyAt && !liveWaiting) CalibrateRoomWall();
                 return;
             }
             if (withholdingReplies)
@@ -1626,6 +1661,11 @@ public static partial class CalibratedRoomMagicChainChecks
                     if (FromBridge && !roomDetectionPanel.activeInHierarchy) { MaintainHand(now); return; }
                     if (FromBridge) transitions.Add("Plant preview returned after expiry.");
                     transitions.Add("Withheld replies; tracked plant expired.");
+                    if(Live && FromBridge){
+                        recoveryReplyCount=recognized;
+                        withholdingReplies=false;
+                        return;
+                    }
                     Finish(0,Live
                         ? "PASS: saved BridgeStereoFusion sent live Plant PICF, verified point flower and target expiry."
                         : "PASS: saved ParkPlant actual PICF and stereo replay selected one tracked plant, verified shared A/B/C/D and target expiry.");
