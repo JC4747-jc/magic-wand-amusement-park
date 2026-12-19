@@ -46,7 +46,7 @@ namespace MagicMR
             text.transform.SetParent(narrativeSheet,false);
             text.transform.localPosition=new Vector3(0,y,-.014f);
             text.fontSize=48;text.characterSize=size;text.anchor=TextAnchor.MiddleCenter;
-            text.alignment=TextAlignment.Center;text.color=new Color(.14f,.10f,.055f);
+            text.alignment=TextAlignment.Center;text.color=new Color(.018f,.009f,.004f);
             return text;
         }
 
@@ -105,6 +105,11 @@ namespace MagicMR
         {
             if(!StatueNarrativeVisible)return;
             float age=Time.unscaledTime-narrativeStarted;
+            PoseNarrative(age);
+        }
+
+        void PoseNarrative(float age)
+        {
             int page=Mathf.Min(narrativePages.Length-1,Mathf.Max(0,Mathf.FloorToInt((age-.6f)/4)));
             if(page!=narrativePage && page>=0)
             {
@@ -117,6 +122,16 @@ namespace MagicMR
             narrativeRoot.localScale=Vector3.one*narrativeScale;
             narrativeSheet.localScale=new Vector3(Mathf.Lerp(.04f,1,Mathf.SmoothStep(0,1,age/.6f)),1,1);
             bool readable=age>=.5f;
+            // Change chapters at zero ink opacity without fading the attribution.
+            float inTime=page==0 ? age-.5f : age-(.6f+page*4);
+            float opacity=Mathf.SmoothStep(0,1,inTime/.24f);
+            if(page+1<narrativePages.Length)
+                opacity*=Mathf.SmoothStep(0,1,(.6f+(page+1)*4-age)/.18f);
+            var ink=narrativeText.color;
+            if(Mathf.Abs(ink.a-opacity)>.001f){
+                ink.a=opacity;
+                narrativeTitle.color=narrativeText.color=ink;
+            }
             narrativeTitle.gameObject.SetActive(readable);narrativeText.gameObject.SetActive(readable);narrativeCredit.gameObject.SetActive(readable);
         }
 

@@ -74,6 +74,23 @@ public static class HciStatueNarrativeChecks
         try{camera.targetTexture=rt;camera.Render();RenderTexture.active=rt;pixels.ReadPixels(new Rect(0,0,size,size),0,0);pixels.Apply();File.WriteAllBytes(Output+"/"+actor.species+"-"+name+".png",pixels.EncodeToPNG());return pixels.GetPixels32();}
         finally{camera.targetTexture=oldTarget;RenderTexture.active=old;UnityEngine.Object.DestroyImmediate(rt);UnityEngine.Object.DestroyImmediate(pixels);}
     }
+    static void InspectInk(){
+        var pose=typeof(ParkActor).GetMethod("PoseNarrative",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
+        var labels=actor.GetComponentsInChildren<TextMesh>(true);
+        var body=labels.Single(t=>t.name=="Narrative");
+        var title=labels.Single(t=>t.name=="Chapter");
+        var source=labels.Single(t=>t.name=="Source");
+        var attribution=source.text;
+        var times=new[]{.5f,.62f,.74f,4.42f,4.51f,4.6f,4.72f,4.84f,12.72f,16.59f};
+        float[] opacity={0,.5f,1,1,.5f,0,.5f,1,.5f,1};
+        for(int i=0;i<times.Length;i++){
+            pose.Invoke(actor,new object[]{times[i]});
+            Require(Mathf.Abs(body.color.a-opacity[i])<.01f && title.color==body.color,"Unexpected chapter ink");
+            Require(source.text==attribution && source.color.a==1 && source.gameObject.activeInHierarchy,"Source faded");
+            Require(actor.StatueNarrativePage==(i<5?0:i<8?1:3),"Incorrect page during fade");
+            if(i>=3 && i<=7)Capture("ink-"+i,1200);
+        }
+    }
     static string ViewName=>new[]{"front","left","right","perspective"}[readingView];
     static void SetReadingView(){
         var target=actor.ConfirmedBottomWorld+Vector3.up*.20f;
@@ -103,7 +120,10 @@ public static class HciStatueNarrativeChecks
         var scene=UnityEngine.Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None);var enabled=scene.Select(r=>r.enabled).ToArray();
         var background=reviewCamera.backgroundColor;var shader=Shader.Find("Unlit/Color");Require(shader,"Missing independent geometry-mask shader");
         Color32[] bodyPixels,panelPixels;
+        // World-space CanvasRenderers bypass the Renderer mask and can touch the frame edge.
+        var overlays=UnityEngine.Object.FindObjectsByType<Canvas>(FindObjectsSortMode.None).Where(c=>c.enabled).ToArray();
         try{
+            foreach(var overlay in overlays)overlay.enabled=false;
             reviewCamera.backgroundColor=Color.black;reviewCamera.SetReplacementShader(shader,"");
             var selected=new HashSet<Renderer>(bodies);
             for(int i=0;i<scene.Length;i++)scene[i].enabled=enabled[i]&&selected.Contains(scene[i]);
@@ -111,7 +131,12 @@ public static class HciStatueNarrativeChecks
             selected=new HashSet<Renderer>(panel.GetComponentsInChildren<Renderer>());
             for(int i=0;i<scene.Length;i++)scene[i].enabled=enabled[i]&&selected.Contains(scene[i]);
             panelPixels=Capture("mask-"+view+"-panel");
-        }finally{reviewCamera.ResetReplacementShader();reviewCamera.backgroundColor=background;for(int i=0;i<scene.Length;i++)if(scene[i])scene[i].enabled=enabled[i];}
+        }finally{
+            reviewCamera.ResetReplacementShader();
+            reviewCamera.backgroundColor=background;
+            for(int i=0;i<scene.Length;i++)if(scene[i])scene[i].enabled=enabled[i];
+            foreach(var overlay in overlays)if(overlay)overlay.enabled=true;
+        }
         int right=-1,left=800,bodyCount=0,panelCount=0;
         for(int i=0;i<bodyPixels.Length;i++){
             bool b=bodyPixels[i].r+bodyPixels[i].g+bodyPixels[i].b>12,p=panelPixels[i].r+panelPixels[i].g+panelPixels[i].b>12;
@@ -147,7 +172,7 @@ public static class HciStatueNarrativeChecks
             else if(phase==60){Require(actor.StatueNarrativePage>=1,"Scroll did not advance");CheckNarrativeLayout();Capture("04-next-chapter");readingView=0;SetReadingView();Later(70,.2);}
             else if(phase==70){FrameReadingView();Later(71,.2);}
             else if(phase==71){CheckNarrativeLayout();CheckPixelSeparation(ViewName);Capture("05-view-"+ViewName,1600);if(++readingView<4){SetReadingView();Later(70,.2);}else{ConfigureReviewCamera();Later(72,.2);}}
-            else if(phase==72){Act(ParkAction.Wind);Later(61);}
+            else if(phase==72){InspectInk();Act(ParkAction.Wind);Later(61);}
             else if(phase==61){Require(actor.StatueNarrativeVisible&&actor.StatueNarrativePage==0,"C did not restart scroll");Require(actor.GetComponentsInChildren<Transform>(true).Length==nodes,"Scroll replay allocated extra nodes");actor.EndHandInteraction();Require(!actor.StatueNarrativeVisible,"Stop left scroll");Act(ParkAction.Wind);Later(62);}
             else if(phase==62){actor.SendMessage("OnApplicationPause",true);Require(!actor.StatueNarrativeVisible&&!actor.GetComponent<AudioSource>().isPlaying,"Pause retained story/audio");Cast(EditDimension.Appearance);Later(7);}
             else if(phase==7){Check(false);Act(ParkAction.Undo);Later(8);}
