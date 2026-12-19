@@ -18,7 +18,11 @@ public static partial class PetLiveRecognitionChecks
     static Transform dream;
     static readonly Dictionary<string, Texture2D> metricCaptures = new();
     static readonly EditDimension[] spells = { EditDimension.Appearance, EditDimension.Agency,
-        EditDimension.Rule, EditDimension.Deconstruction };
+        EditDimension.Rule, EditDimension.Deconstruction, EditDimension.Agency };
+    static int resumedSamples;
+    static float resumedAt;
+    static ParkActor beforeLoss;
+    static Transform savedContent;
     static TabletopHandSample[] handSamples;
     static TabletopHandSample heldMetricHand;
     static float nextHand, nextSpell, lossStart = -1;
@@ -142,9 +146,48 @@ public static partial class PetLiveRecognitionChecks
                 withholdMetricFrames = false;
                 return;
             }
-            if (frame - recoveryStart < 3) return;
-            Require(metricActor.tracked && controller.selected == metricActor && metricActor.PetComic && metricActor.Affection == 1,
+            if (frame - recoveryStart < 3) {
+                Require(!metricActor.tracked && !dream.gameObject.activeInHierarchy,"Early Pet recovery.");
+                return;
+            }
+            Require(metricActor==beforeLoss && metricActor.tracked && controller.selected == metricActor && metricActor.PetComic,
                 "The same Pet did not recover with its saved state.");
+            if(resumedSamples==0 && GameObject.Find("Shared YOLO detection"))return;
+            if (resumedSamples < 10)
+            {
+                Require(metricActor.Affection==1 && savedContent.gameObject.activeInHierarchy &&
+                        dream.localScale.sqrMagnitude>.001f,"Lost dream content or unearned reward.");
+                if(now<nextHand)return;
+                if(resumedSamples==0){
+                    Require(frame-recoveryStart==3,"Pet did not resume on the third observation.");
+                    trace.Add("Same actor, dream content and affection restored on third observation.");
+                    CapturePetView("Recovered");
+                }
+                bool closed=resumedSamples<4 || (resumedSamples>=6 && resumedSamples<9);
+                if(resumedSamples==0 || resumedSamples==6)resumedAt=now;
+                var resumed=MetricHand(closed ? Vector4.one*.55f : OpenHand,closed ? .04f : .08f,Vector3.up*.035f);
+                var action=controller.ProcessHandSample(resumed,true);
+                if(resumedSamples==4 || resumedSamples==9)
+                    Require(now-resumedAt>=TabletopGestureRules.FistMinimumSeconds &&
+                        now-resumedAt<=TabletopGestureRules.FistMaximumSeconds,"Recovery gesture outside valid timing.");
+                if(resumedSamples<9)Require(action==EditDimension.None && metricActor.Affection==1,
+                    "Carried hand triggered an action during recovery.");
+                else Require(action==EditDimension.Deconstruction && controller.LastMagicAccepted,
+                    "Fresh fist-open did not trigger D: "+controller.InteractionStatus);
+                heldMetricHand=resumed;
+                resumedSamples++;
+                nextHand=now+HandCadence;
+                nextSpell=now+.95f;
+                return;
+            }
+            if(now>=nextHand){
+                heldMetricHand.gesture.time=now;
+                Require(controller.ProcessHandSample(heldMetricHand,true)==EditDimension.None,"Repeated D after recovery.");
+                nextHand=now+HandCadence;
+            }
+            if(now<nextSpell || metricActor.Busy || waiting)return;
+            Require(metricActor.Affection==2 && !dream.gameObject.activeInHierarchy,"Fresh D did not pop and reward once.");
+            trace.Add("Held fist and release ignored; fresh fist-open popped dream and increased affection from 1 to 2 once.");
             Require(controller.Dispatch(ParkAction.Reset,metricActor.InteractionCenter,true) &&
                 !metricActor.PetComic && metricActor.Affection == 0, "Pet Reset left stale effects.");
             Require(errors == 0, "Unity logged an error in the calibrated pet case.");
@@ -192,9 +235,16 @@ public static partial class PetLiveRecognitionChecks
             return;
         }
         Require(metricActor.tracked && controller.selected == metricActor, "The selected live pet left tracking during the interaction.");
-        if (spell > 0) VerifyMetricEffect(spell - 1);
+        if (spell > 0 && spell < spells.Length) VerifyMetricEffect(spell - 1);
         if (spell == spells.Length)
         {
+            Require(metricActor.Affection==1 && dream.gameObject.activeInHierarchy,"B failed to reopen dream after reward.");
+            savedContent=dream.Cast<Transform>().Single(t=>t.gameObject.activeInHierarchy &&
+                (t.name=="Virtual fish" || t.name=="Virtual bone" || (t.name.StartsWith("Dream ") && t.name!="Dream bubble outline")));
+            beforeLoss=metricActor;
+            trace.Add("Before loss: "+savedContent.name+", affection=1.");
+            Require(controller.ProcessHandSample(MetricHand(Vector4.one*.55f,.04f,Vector3.up*.035f),true)==EditDimension.None,
+                "Unexpected action before loss.");
             withholdMetricFrames = true;
             lossStart = now;
             return;
