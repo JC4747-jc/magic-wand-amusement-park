@@ -66,7 +66,13 @@ def compare(profile,artifacts,run,guard,YOLO,validator):
         'room':'2195c32295a09153d8502c250c0f9e26d8754cf43cfe38cfc6224b5baeb47b91',
         'tree':'e5bd1fb249efc881e5788f8d7e4d46e629956de0eb2a03988d19f81d882c5432',
     }
+    historical={
+        'tree':{'confusers':'e5c3d3e1444d07a58bb3535901fc74a3eabf5c50d6611f15e88102d2f224e70d'},
+        'plant':{'confusers':'57ee2a816bd820885ba8ea8d99683630879efa9ccb91bd503a7e1204cc2e1b8c',
+                 'interior':'c63b5896562d99de51a53a5a486a7c6c6de84f09ee70e05e3e0260a9b074750f'}
+    }.get(profile,{})
     checkpoints=[('prior','transfer-20261218'),('candidate','716-fit-20261219')]
+    checkpoints.extend((tag,tag+'-20261218-1') for tag in historical)
     if profile in r2:
         checkpoints.append(('r2','r2-20261218-1'))
     for tag,suffix in checkpoints:
@@ -77,6 +83,9 @@ def compare(profile,artifacts,run,guard,YOLO,validator):
         if tag=='prior':
             assert fit['best']==previous[profile]
             baseline=fit
+        elif tag in historical:
+            assert fit['best']==historical[tag]
+            assert fit['options']==baseline['options'] and fit['source']==baseline['source']
         elif tag=='r2':
             assert fit['best']==r2[profile] and fit['dev']=='50396e610b11a5aa6faeac3f51e99eecffe7ec4acc645d3128776f836a15d6be'
             assert fit['options']==baseline['options'] and fit['source']==baseline['source']

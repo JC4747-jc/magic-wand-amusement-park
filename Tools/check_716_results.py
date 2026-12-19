@@ -9,6 +9,10 @@ def verify_router(profile,c,artifacts):
     tags={'prior','candidate'}
     if profile in ('room','tree'):
         tags.add('r2')
+    if profile in ('tree','plant'):
+        tags.add('confusers')
+    if profile=='plant':
+        tags.add('interior')
     require(set(c['runs'])==tags,'baseline coverage')
     reference=c['runs']['candidate']['router']['frames']
     for tag,v in c['runs'].items():
@@ -27,8 +31,9 @@ def verify_router(profile,c,artifacts):
         require(totals==router['classes'],tag)
         for n,t in totals.items():
             require(t['tp']+t['fn']==c['valid']['classes'][n],n)
-        if profile=='room' and tag=='r2':
-            old=json.loads((ROOT/'Reports/six-r2-groups-20261218/paired.json').read_bytes())['replay']['profiles']['room']['r2']
+        if tag in ('r2','confusers','interior'):
+            old=json.loads((ROOT/'Reports/six-r2-groups-20261218/paired.json').read_bytes())['replay']['profiles'][profile][tag]
+            require(len(old['frames'])==len(frames),'historical frame count')
             require(old['sha256']==v['best'] and old['classes']==totals,'historical R2')
             for key,f in old['frames'].items():
                 now=frames[Path(key).stem]
