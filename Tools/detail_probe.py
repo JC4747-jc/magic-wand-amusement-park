@@ -1,4 +1,4 @@
-"""Offline development probe on 18 additional photos. Never access the blind queues."""
+"""Offline development probe on detail18 or seats17. Never access the blind queues."""
 from train_six_dev import ROOT, RUNS, TrainingGuard, digest, load_admission, host_memory
 import sys, gc
 from zipfile import ZipFile
@@ -12,6 +12,7 @@ def main():
     for arg in ('run-id','experiment','nonce','admission'):
         parser.add_argument('--'+arg,required=True)
     parser.add_argument('--epochs',type=int,required=True)
+    parser.add_argument('--seats17',action='store_true')
     args = parser.parse_args()
     if not __debug__: raise RuntimeError('Assertions required')
     receipt = load_admission(args.admission,args.run_id,args.nonce,os.getpid(),digest(__file__))
@@ -55,13 +56,19 @@ def main():
         sys.path.insert(0,str(service))
         import tcp_server as server
         cv2.setNumThreads(1)
-        archive=ROOT/'Reports/sofa-detail-20261219/detail18-labels.zip'
-        assert digest(archive)=='3d1746e6eafdfbab398fc607a0476f8c2d54c85f5fea9463b1818e1f15e4ee4c'
+        if args.seats17:
+            archive=ROOT/'Reports/lounge-20261219/seats17.zip'
+            assert digest(archive)=='988d7c3b9edabb501e17de10f98c8cf66b67c308bcfe421d766dbdf2fec39634'
+            sizes={'room':17}
+        else:
+            archive=ROOT/'Reports/sofa-detail-20261219/detail18-labels.zip'
+            assert digest(archive)=='3d1746e6eafdfbab398fc607a0476f8c2d54c85f5fea9463b1818e1f15e4ee4c'
+            sizes={'tree':7,'statue':3,'room':8}
         from materialize_six_candidates import verify
         from hashlib import sha256
         with ZipFile(archive) as z:
             doc=json.loads(z.read('index.json'))
-            assert len(doc['records'])==18 and not doc['independent_test'] and not doc['training_approved']
+            assert len(doc['records'])==sum(sizes.values()) and not doc['independent_test'] and not doc['training_approved']
             for r in doc['records']:
                 label=z.read(r['member'])
                 assert sha256(label).hexdigest()==r['label']
@@ -82,6 +89,7 @@ def main():
         report.update(archive=digest(archive),inputs={p.name:digest(p) for p in inputs},settings=vars(cfg),
                       models={},torch=torch.__version__,ultralytics=ultralytics.__version__)
         for profile,tag,h in models:
+            if profile not in sizes:continue
             settings=profiles[profile]
             names=doc['classes'][profile]
             assert settings['allowed']==names
@@ -118,7 +126,7 @@ def main():
                 for n in names:
                     for k,v in result[n].items():total[n][k]+=v
                 frames[r['key']]=dict(image=r['image'],truth=r['gt'],detections=pred,counts=result)
-            assert len(frames)=={'tree':7,'statue':3,'room':8}[profile] and digest(best)==h
+            assert len(frames)==sizes[profile] and digest(best)==h
             report['models'][tag]=dict(profile=profile,best=h,trainingReport=fit_hash,frames=frames,totals=total)
             del router
             gc.collect()
