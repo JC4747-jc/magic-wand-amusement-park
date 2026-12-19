@@ -571,12 +571,49 @@ public static partial class CalibratedRoomMagicChainChecks
             Plant ? (spellIndex >= 3 ? 2.25f : 1.15f) : (spellIndex == 2 ? 2.65f : 1.05f));
     }
 
+    static void SampleRoomView(float now)
+    {
+        var room=target.GetComponent<RoomMagicVisual>();
+        var jelly=target.GetComponentInChildren<NaturalJellyfish>(true);
+        float elapsed=now-readyAt+(spellIndex==2?2.65f:1.05f);
+        float interval=spellIndex==2?.075f:.05f;
+        if(elapsed<0 || elapsed>(spellIndex==2?2.1f:.6f))return;
+        string key=$"view-{spellIndex}-{Mathf.FloorToInt(elapsed/interval):D2}.png";
+        if(stagedPhotoCaptures.ContainsKey(key))return;
+        var cam=Camera.main;
+        Require(Vector3.Distance(cam.transform.position,ReplayHead.position)<.001f &&
+            Quaternion.Angle(cam.transform.rotation,ReplayHead.rotation)<.1f,"Room sample head drift");
+        var active=RenderTexture.active;
+        var prior=cam.targetTexture;
+        var surface=RenderTexture.GetTemporary(640,640,24);
+        var pixels=new Texture2D(640,640,TextureFormat.RGBA32,false);
+        try {
+            cam.targetTexture=surface;
+            cam.aspect=1;
+            cam.Render();
+            RenderTexture.active=surface;
+            pixels.ReadPixels(new Rect(0,0,640,640),0,0,false);
+            stagedPhotoCaptures.Add(key,pixels);
+            pixels=null;
+            var transfer=room.PhotoTransfer;
+            transitions.Add(FormattableString.Invariant($"View {key} {elapsed:F4} {transfer.Stage} {transfer.Elapsed:F4} {transfer.LiveParticles} {room.WindowProgress:F4} {jelly.Visibility:F4}"));
+        } finally {
+            cam.targetTexture=prior;
+            cam.ResetAspect();
+            RenderTexture.active=active;
+            RenderTexture.ReleaseTemporary(surface);
+            if(pixels)UnityEngine.Object.DestroyImmediate(pixels);
+        }
+    }
+
     static void MaintainHand(float now)
     {
         if (now < nextHand) return;
         heldHand.gesture.time = now;
         Require(SendHand(heldHand, now) == EditDimension.None,
             "A stationary held hand repeated a spell.");
+        if(FromBridge && !Live && !Plant && !Variants && target && (spellIndex==2 || spellIndex==3))
+            SampleRoomView(now);
         if(FromBridge && !Plant && !Variants && spellIndex==2 && target){
             var transfer=target.GetComponent<RoomPhotoTransfer>();
             if(transfer && transfer.Running && transfer.Stage=="held" && !capturedPalm){

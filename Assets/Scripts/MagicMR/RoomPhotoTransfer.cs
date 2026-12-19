@@ -176,6 +176,9 @@ namespace MagicMR
             // Carry the last sparks to the widening banks while the swans emerge.
             float clearing=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.21f,.60f,opening));
             float soften=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.025f,.31f,opening));
+            // Borrow a sparse subset of the photo for two helixes around the palm.
+            float charge=lake ? Mathf.SmoothStep(0,1,Mathf.InverseLerp(.54f,.84f,Elapsed))
+                * (1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(ReleaseAt,1.33f,Elapsed))) : 0;
             for (int i = 0; i < ParticleBudget; i++)
             {
                 float angle = i * 2.399963f;
@@ -274,6 +277,17 @@ namespace MagicMR
                     size = Mathf.Lerp(.0065f,.004f,travel)*(1-.70f*(1-travel))*(1+spark)*(1-.47f*soften+.24f*bank*bank);
                 }
                 else color.a = alpha;
+                if(charge>0 && i%7==0){
+                    float h=imagePoints[i].y/.325f;
+                    float phase=Elapsed*8f+h*8f+(i%2)*Mathf.PI;
+                    float reach=.046f+.012f*Mathf.Cos(h*5);
+                    var orbit=particleAnchor+cardRotation*new Vector3(reach*Mathf.Cos(phase),
+                        .053f+.142f*h,reach*Mathf.Sin(phase));
+                    float mix=charge*(releasing?1:gather);
+                    position=Vector3.Lerp(position,orbit,mix);
+                    size=Mathf.Lerp(size,.008f+.003f*Mathf.Sin(angle+Elapsed*11f),mix);
+                    color=Color32.Lerp(color,i%2==0?new Color32(255,196,107,255):new Color32(136,232,255,255),mix);
+                }
                 buffer[i].position = position;
                 buffer[i].startSize = size*(1+(i%17==0?2.35f:1.05f)*envelope);
                 buffer[i].startColor = color;
