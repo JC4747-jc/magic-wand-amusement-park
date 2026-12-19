@@ -1,0 +1,1176 @@
+{
+  "status": "COMPARED_DEVELOPMENT_ONLY",
+  "accepted_for_deployment": false,
+  "experiment": "six-compare",
+  "run_id": "six-win-compare-seat-20261219-1",
+  "runner": "e4d5c2464a4c057b2802ee51bb5891e699fb2b4f772d8379ed67e04679e5e933",
+  "policy": "a3b06d96751d7d67b0cabfd0aff141afbc215198fad6b6624fd93cf2150514a0",
+  "inputs": {
+    "scene_profiles.json": "4c3a776c4133c60ff9be810630c1aa7002775230f98a03bb3fdfa020d78f8781",
+    "score_six_boxes.py": "b401a6471bba4a267f277af4d8178ec9cc75546623a36c20f4830135100af526",
+    "tcp_server.py": "10607c9a6a03bfb4e8875b3107f85608e382b90415e232dace093b2bf678acdd",
+    "detector_config.py": "b047405f41cd10523d6e51ab25ee8a1673a8219de8ce4ece7a684277b2f5640b",
+    "scene_protocol.py": "34470897e578a1caa9a63541cf2ed6e895416da94e520a4cc2d45dbaafab9ee6",
+    "scene_router.py": "40cd347bdf06a58266be18b7d0a1915554137c3412e4215c4675a16040737743",
+    "discovery.py": "5b3eca0f82f5f728286538a1306a0cbc8cd0aa809c931bc9a51dad467a8aa679",
+    "model_artifact.py": "521b330e8b38ee6a93fe6475e168d8dc90aa9a6bcad035db8d17e07ee1060cab"
+  },
+  "settings": {
+    "device": "cuda:0",
+    "half": false,
+    "imgsz": 640,
+    "conf": 0.399,
+    "iou": 0.7,
+    "max_det": 1
+  },
+  "groups": "5c6f8fc895ab087fe63eb4f2387f699fdfb3da597dce7e7926ce62eae90ec09b",
+  "page": "290acd60a3669bbe31f0eaeb19d70e04f6f9ce350922f0657e132dbe0c46e20f",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "torch": "2.14.1+cu126",
+  "profiles": {
+    "room": {
+      "baseline": [
+        {
+          "key": "room/2ebea253f54ba55f",
+          "image": "d787222bb20dda4cfbcb46edd42d56d313047916bcb0fdacaa8e77f1fd8631ad",
+          "label": "4822bb4e84a17384e1329ed30d4c239824357a9575634d78024f4e85669b1f21",
+          "group": "oi-2ebea253f54ba55f",
+          "gt": [
+            [
+              "chair",
+              [
+                546,
+                411,
+                701,
+                666
+              ]
+            ],
+            [
+              "chair",
+              [
+                686,
+                389,
+                789,
+                451
+              ]
+            ],
+            [
+              "chair",
+              [
+                670,
+                490,
+                959,
+                666
+              ]
+            ],
+            [
+              "chair",
+              [
+                852,
+                467,
+                1024,
+                666
+              ]
+            ],
+            [
+              "dining table",
+              [
+                493,
+                416,
+                1024,
+                666
+              ]
+            ]
+          ],
+          "status": "OK",
+          "weights": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+          "pred": [
+            [
+              "dining table",
+              0.9232964515686035,
+              [
+                488.6838073730469,
+                413.806640625,
+                1020.6076049804688,
+                664.4517211914062
+              ]
+            ],
+            [
+              "chair",
+              0.7931045293807983,
+              [
+                809.7620239257812,
+                490.1745910644531,
+                958.2428588867188,
+                665.8538208007812
+              ]
+            ],
+            [
+              "chair",
+              0.7505063414573669,
+              [
+                884.4242553710938,
+                465.6789245605469,
+                1023.4761962890625,
+                665.6535034179688
+              ]
+            ],
+            [
+              "chair",
+              0.6820511221885681,
+              [
+                547.7587890625,
+                411.15997314453125,
+                657.6082153320312,
+                469.1506652832031
+              ]
+            ],
+            [
+              "chair",
+              0.551474392414093,
+              [
+                684.59716796875,
+                387.90252685546875,
+                774.6676025390625,
+                446.735107421875
+              ]
+            ]
+          ],
+          "counts": {
+            "chair": {
+              "tp": 3,
+              "fp": 1,
+              "fn": 1
+            },
+            "couch": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "bed": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "dining table": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          }
+        },
+        {
+          "key": "room/826690670ace3be4",
+          "image": "ddff7114c7127213c3589241385b650693078909552c07206722e81f48ef901a",
+          "label": "35de0f371430386b9fe7a205d9f2b3801ec079efbc71b2698508a03e8067103a",
+          "group": "oi-826690670ace3be4",
+          "gt": [
+            [
+              "chair",
+              [
+                187,
+                482,
+                450,
+                731
+              ]
+            ],
+            [
+              "chair",
+              [
+                497,
+                423,
+                642,
+                501
+              ]
+            ],
+            [
+              "chair",
+              [
+                773,
+                465,
+                872,
+                522
+              ]
+            ]
+          ],
+          "status": "OK",
+          "weights": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+          "pred": [
+            [
+              "chair",
+              0.748087465763092,
+              [
+                189.726806640625,
+                481.70745849609375,
+                474.31475830078125,
+                726.4773559570312
+              ]
+            ],
+            [
+              "chair",
+              0.6562489867210388,
+              [
+                521.3414306640625,
+                423.31219482421875,
+                644.3367309570312,
+                497.9151916503906
+              ]
+            ]
+          ],
+          "counts": {
+            "chair": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 1
+            },
+            "couch": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "bed": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "dining table": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          }
+        },
+        {
+          "key": "room/e456b97c9d61ff57",
+          "image": "c5f8737d43039e5d1d7b736ca76079fceffe70d409a4e59a7dbb00a233d79d3a",
+          "label": "5b25f071466b1b5a97034fc409f6cdc29827ac48f49a5b5fc474eb52ba7027a5",
+          "group": "oi-e456b97c9d61ff57",
+          "gt": [
+            [
+              "chair",
+              [
+                178,
+                205,
+                405,
+                420
+              ]
+            ],
+            [
+              "chair",
+              [
+                195,
+                264,
+                513,
+                613
+              ]
+            ],
+            [
+              "chair",
+              [
+                613,
+                232,
+                795,
+                497
+              ]
+            ]
+          ],
+          "status": "OK",
+          "weights": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+          "pred": [
+            [
+              "chair",
+              0.9093167781829834,
+              [
+                611.6780395507812,
+                234.1658935546875,
+                783.5553588867188,
+                497.33935546875
+              ]
+            ],
+            [
+              "chair",
+              0.7864553332328796,
+              [
+                237.56216430664062,
+                266.4324645996094,
+                510.31353759765625,
+                613.0
+              ]
+            ],
+            [
+              "chair",
+              0.5333442687988281,
+              [
+                317.09527587890625,
+                206.59042358398438,
+                398.6687927246094,
+                275.6493225097656
+              ]
+            ]
+          ],
+          "counts": {
+            "chair": {
+              "tp": 2,
+              "fp": 1,
+              "fn": 1
+            },
+            "couch": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "bed": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "dining table": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          }
+        }
+      ],
+      "candidate": [
+        {
+          "key": "room/2ebea253f54ba55f",
+          "image": "d787222bb20dda4cfbcb46edd42d56d313047916bcb0fdacaa8e77f1fd8631ad",
+          "label": "4822bb4e84a17384e1329ed30d4c239824357a9575634d78024f4e85669b1f21",
+          "group": "oi-2ebea253f54ba55f",
+          "gt": [
+            [
+              "chair",
+              [
+                546,
+                411,
+                701,
+                666
+              ]
+            ],
+            [
+              "chair",
+              [
+                686,
+                389,
+                789,
+                451
+              ]
+            ],
+            [
+              "chair",
+              [
+                670,
+                490,
+                959,
+                666
+              ]
+            ],
+            [
+              "chair",
+              [
+                852,
+                467,
+                1024,
+                666
+              ]
+            ],
+            [
+              "dining table",
+              [
+                493,
+                416,
+                1024,
+                666
+              ]
+            ]
+          ],
+          "status": "OK",
+          "weights": "12ff2f078326713f441e79d355c2afb50c1d071df68f176d3da28428227c5902",
+          "pred": [
+            [
+              "dining table",
+              0.9179316163063049,
+              [
+                499.0719909667969,
+                404.3138122558594,
+                1021.2601928710938,
+                666.0
+              ]
+            ],
+            [
+              "chair",
+              0.90024733543396,
+              [
+                683.8121337890625,
+                391.6805725097656,
+                727.5119018554688,
+                448.4222717285156
+              ]
+            ],
+            [
+              "chair",
+              0.8686997890472412,
+              [
+                548.4962768554688,
+                408.4620666503906,
+                659.89453125,
+                469.31219482421875
+              ]
+            ],
+            [
+              "chair",
+              0.760752260684967,
+              [
+                811.0897827148438,
+                489.7604675292969,
+                954.7112426757812,
+                666.0
+              ]
+            ],
+            [
+              "chair",
+              0.7524175047874451,
+              [
+                715.8148803710938,
+                317.86370849609375,
+                777.2013549804688,
+                445.0058898925781
+              ]
+            ],
+            [
+              "chair",
+              0.7122610807418823,
+              [
+                877.0782470703125,
+                458.2617492675781,
+                1024.0,
+                666.0
+              ]
+            ],
+            [
+              "chair",
+              0.6839653849601746,
+              [
+                827.5657348632812,
+                480.3273620605469,
+                1024.0,
+                666.0
+              ]
+            ]
+          ],
+          "counts": {
+            "chair": {
+              "tp": 1,
+              "fp": 5,
+              "fn": 3
+            },
+            "couch": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "bed": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "dining table": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          }
+        },
+        {
+          "key": "room/826690670ace3be4",
+          "image": "ddff7114c7127213c3589241385b650693078909552c07206722e81f48ef901a",
+          "label": "35de0f371430386b9fe7a205d9f2b3801ec079efbc71b2698508a03e8067103a",
+          "group": "oi-826690670ace3be4",
+          "gt": [
+            [
+              "chair",
+              [
+                187,
+                482,
+                450,
+                731
+              ]
+            ],
+            [
+              "chair",
+              [
+                497,
+                423,
+                642,
+                501
+              ]
+            ],
+            [
+              "chair",
+              [
+                773,
+                465,
+                872,
+                522
+              ]
+            ]
+          ],
+          "status": "OK",
+          "weights": "12ff2f078326713f441e79d355c2afb50c1d071df68f176d3da28428227c5902",
+          "pred": [
+            [
+              "chair",
+              0.7686594128608704,
+              [
+                521.7569580078125,
+                421.4276428222656,
+                649.8573608398438,
+                502.60919189453125
+              ]
+            ]
+          ],
+          "counts": {
+            "chair": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 2
+            },
+            "couch": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "bed": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "dining table": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          }
+        },
+        {
+          "key": "room/e456b97c9d61ff57",
+          "image": "c5f8737d43039e5d1d7b736ca76079fceffe70d409a4e59a7dbb00a233d79d3a",
+          "label": "5b25f071466b1b5a97034fc409f6cdc29827ac48f49a5b5fc474eb52ba7027a5",
+          "group": "oi-e456b97c9d61ff57",
+          "gt": [
+            [
+              "chair",
+              [
+                178,
+                205,
+                405,
+                420
+              ]
+            ],
+            [
+              "chair",
+              [
+                195,
+                264,
+                513,
+                613
+              ]
+            ],
+            [
+              "chair",
+              [
+                613,
+                232,
+                795,
+                497
+              ]
+            ]
+          ],
+          "status": "OK",
+          "weights": "12ff2f078326713f441e79d355c2afb50c1d071df68f176d3da28428227c5902",
+          "pred": [
+            [
+              "chair",
+              0.7492561936378479,
+              [
+                610.4537353515625,
+                229.2783660888672,
+                783.9486694335938,
+                496.63970947265625
+              ]
+            ],
+            [
+              "chair",
+              0.7139608263969421,
+              [
+                309.988037109375,
+                204.83041381835938,
+                401.8240661621094,
+                277.5534362792969
+              ]
+            ],
+            [
+              "chair",
+              0.6465861797332764,
+              [
+                236.723388671875,
+                260.2593994140625,
+                447.9353942871094,
+                586.4402465820312
+              ]
+            ],
+            [
+              "chair",
+              0.6034193634986877,
+              [
+                327.5475158691406,
+                285.59619140625,
+                516.232666015625,
+                613.0
+              ]
+            ],
+            [
+              "chair",
+              0.5206782817840576,
+              [
+                252.2489776611328,
+                268.9003601074219,
+                512.93115234375,
+                613.0
+              ]
+            ],
+            [
+              "chair",
+              0.4743981659412384,
+              [
+                74.9835433959961,
+                269.7671203613281,
+                515.9827270507812,
+                613.0
+              ]
+            ]
+          ],
+          "counts": {
+            "chair": {
+              "tp": 2,
+              "fp": 4,
+              "fn": 1
+            },
+            "couch": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "bed": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "dining table": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          }
+        }
+      ]
+    },
+    "plant": {
+      "baseline": [
+        {
+          "key": "plant/2ebea253f54ba55f",
+          "image": "d787222bb20dda4cfbcb46edd42d56d313047916bcb0fdacaa8e77f1fd8631ad",
+          "label": "67cbcb63b6506d230bd75205eac3695fa760c85c39da19307f4c67b4b0cf023e",
+          "group": "oi-2ebea253f54ba55f",
+          "gt": [
+            [
+              "PottedPlant",
+              [
+                182,
+                252,
+                235,
+                350
+              ]
+            ],
+            [
+              "PottedPlant",
+              [
+                306,
+                182,
+                413,
+                338
+              ]
+            ]
+          ],
+          "status": "OK",
+          "weights": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+          "pred": [
+            [
+              "PottedPlant",
+              0.72515469789505,
+              [
+                724.5147705078125,
+                270.46136474609375,
+                911.7991333007812,
+                478.8573303222656
+              ]
+            ],
+            [
+              "PottedPlant",
+              0.7238490581512451,
+              [
+                306.2378845214844,
+                185.30101013183594,
+                403.4079284667969,
+                335.0766906738281
+              ]
+            ],
+            [
+              "PottedPlant",
+              0.5357208847999573,
+              [
+                183.32623291015625,
+                240.62083435058594,
+                230.96206665039062,
+                351.6229553222656
+              ]
+            ]
+          ],
+          "counts": {
+            "PottedPlant": {
+              "tp": 2,
+              "fp": 1,
+              "fn": 0
+            }
+          }
+        },
+        {
+          "key": "plant/e456b97c9d61ff57",
+          "image": "c5f8737d43039e5d1d7b736ca76079fceffe70d409a4e59a7dbb00a233d79d3a",
+          "label": "f6bba9662aa06ba8fedfab9e5cb3568af6e038499a49645a4989d913bd260298",
+          "group": "oi-e456b97c9d61ff57",
+          "gt": [
+            [
+              "PottedPlant",
+              [
+                151,
+                184,
+                215,
+                293
+              ]
+            ],
+            [
+              "PottedPlant",
+              [
+                406,
+                119,
+                489,
+                285
+              ]
+            ]
+          ],
+          "status": "OK",
+          "weights": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+          "pred": [
+            [
+              "PottedPlant",
+              0.8232065439224243,
+              [
+                150.8452606201172,
+                187.60121154785156,
+                216.53799438476562,
+                289.8799133300781
+              ]
+            ],
+            [
+              "PottedPlant",
+              0.6909225583076477,
+              [
+                405.1700744628906,
+                118.14855194091797,
+                491.12799072265625,
+                281.48797607421875
+              ]
+            ]
+          ],
+          "counts": {
+            "PottedPlant": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            }
+          }
+        },
+        {
+          "key": "plant/814d7c00652e7cec",
+          "image": "9c25d9b7c84b0f79e63418b7a88030b2afaf6e4f9f8cf6678cfead49cb678759",
+          "label": "fb77b21ac76f5d4c4c8ee24641a909542432b0261de5631971d28b6dfb1f1746",
+          "group": "oi-814d7c00652e7cec",
+          "gt": [
+            [
+              "PottedPlant",
+              [
+                137,
+                0,
+                734,
+                563
+              ]
+            ]
+          ],
+          "status": "OK",
+          "weights": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+          "pred": [],
+          "counts": {
+            "PottedPlant": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            }
+          }
+        },
+        {
+          "key": "plant/2fba54286aaac20e",
+          "image": "bb4d0fe4e4db25dc1d1a905e9ebcd640b37fc72d7f6c58567cd8ea0c09f818d0",
+          "label": "dfa0b0fe08de13e24a188ff0b78b65e49e9857d377c226f80ed877820d82f3e6",
+          "group": "oi-2fba54286aaac20e",
+          "gt": [
+            [
+              "PottedPlant",
+              [
+                0,
+                181,
+                276,
+                620
+              ]
+            ]
+          ],
+          "status": "OK",
+          "weights": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+          "pred": [
+            [
+              "PottedPlant",
+              0.9151162505149841,
+              [
+                0.18461914360523224,
+                180.63157653808594,
+                260.8780212402344,
+                620.5839233398438
+              ]
+            ]
+          ],
+          "counts": {
+            "PottedPlant": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          }
+        },
+        {
+          "key": "plant/959ffe9b64b833f5",
+          "image": "1fd1253c18994fdf6745ffa4f63dcfe89d5f5c920cc8341c1fdc321b32794286",
+          "label": "565f81efc2139a8b10c7f53985b644f2a351cd221868ce8b999abd04a0c43f60",
+          "group": "oi-959ffe9b64b833f5",
+          "gt": [
+            [
+              "PottedPlant",
+              [
+                134,
+                72,
+                633,
+                1024
+              ]
+            ]
+          ],
+          "status": "OK",
+          "weights": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+          "pred": [
+            [
+              "PottedPlant",
+              0.6078532338142395,
+              [
+                121.03301239013672,
+                80.56768035888672,
+                634.5856323242188,
+                985.5855712890625
+              ]
+            ]
+          ],
+          "counts": {
+            "PottedPlant": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          }
+        }
+      ],
+      "candidate": [
+        {
+          "key": "plant/2ebea253f54ba55f",
+          "image": "d787222bb20dda4cfbcb46edd42d56d313047916bcb0fdacaa8e77f1fd8631ad",
+          "label": "67cbcb63b6506d230bd75205eac3695fa760c85c39da19307f4c67b4b0cf023e",
+          "group": "oi-2ebea253f54ba55f",
+          "gt": [
+            [
+              "PottedPlant",
+              [
+                182,
+                252,
+                235,
+                350
+              ]
+            ],
+            [
+              "PottedPlant",
+              [
+                306,
+                182,
+                413,
+                338
+              ]
+            ]
+          ],
+          "status": "OK",
+          "weights": "e70b639af6a7eb35c68b15e7aee2119bb057ddfd40788028b779ff2a964b3491",
+          "pred": [
+            [
+              "PottedPlant",
+              0.5293751358985901,
+              [
+                712.42724609375,
+                268.76177978515625,
+                919.3732299804688,
+                473.7479248046875
+              ]
+            ]
+          ],
+          "counts": {
+            "PottedPlant": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 2
+            }
+          }
+        },
+        {
+          "key": "plant/e456b97c9d61ff57",
+          "image": "c5f8737d43039e5d1d7b736ca76079fceffe70d409a4e59a7dbb00a233d79d3a",
+          "label": "f6bba9662aa06ba8fedfab9e5cb3568af6e038499a49645a4989d913bd260298",
+          "group": "oi-e456b97c9d61ff57",
+          "gt": [
+            [
+              "PottedPlant",
+              [
+                151,
+                184,
+                215,
+                293
+              ]
+            ],
+            [
+              "PottedPlant",
+              [
+                406,
+                119,
+                489,
+                285
+              ]
+            ]
+          ],
+          "status": "OK",
+          "weights": "e70b639af6a7eb35c68b15e7aee2119bb057ddfd40788028b779ff2a964b3491",
+          "pred": [
+            [
+              "PottedPlant",
+              0.9504300951957703,
+              [
+                149.8245086669922,
+                186.33425903320312,
+                223.498779296875,
+                292.0563049316406
+              ]
+            ]
+          ],
+          "counts": {
+            "PottedPlant": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 1
+            }
+          }
+        },
+        {
+          "key": "plant/814d7c00652e7cec",
+          "image": "9c25d9b7c84b0f79e63418b7a88030b2afaf6e4f9f8cf6678cfead49cb678759",
+          "label": "fb77b21ac76f5d4c4c8ee24641a909542432b0261de5631971d28b6dfb1f1746",
+          "group": "oi-814d7c00652e7cec",
+          "gt": [
+            [
+              "PottedPlant",
+              [
+                137,
+                0,
+                734,
+                563
+              ]
+            ]
+          ],
+          "status": "OK",
+          "weights": "e70b639af6a7eb35c68b15e7aee2119bb057ddfd40788028b779ff2a964b3491",
+          "pred": [
+            [
+              "PottedPlant",
+              0.9344320893287659,
+              [
+                234.3842010498047,
+                22.111236572265625,
+                744.638671875,
+                566.9307250976562
+              ]
+            ]
+          ],
+          "counts": {
+            "PottedPlant": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          }
+        },
+        {
+          "key": "plant/2fba54286aaac20e",
+          "image": "bb4d0fe4e4db25dc1d1a905e9ebcd640b37fc72d7f6c58567cd8ea0c09f818d0",
+          "label": "dfa0b0fe08de13e24a188ff0b78b65e49e9857d377c226f80ed877820d82f3e6",
+          "group": "oi-2fba54286aaac20e",
+          "gt": [
+            [
+              "PottedPlant",
+              [
+                0,
+                181,
+                276,
+                620
+              ]
+            ]
+          ],
+          "status": "OK",
+          "weights": "e70b639af6a7eb35c68b15e7aee2119bb057ddfd40788028b779ff2a964b3491",
+          "pred": [],
+          "counts": {
+            "PottedPlant": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            }
+          }
+        },
+        {
+          "key": "plant/959ffe9b64b833f5",
+          "image": "1fd1253c18994fdf6745ffa4f63dcfe89d5f5c920cc8341c1fdc321b32794286",
+          "label": "565f81efc2139a8b10c7f53985b644f2a351cd221868ce8b999abd04a0c43f60",
+          "group": "oi-959ffe9b64b833f5",
+          "gt": [
+            [
+              "PottedPlant",
+              [
+                134,
+                72,
+                633,
+                1024
+              ]
+            ]
+          ],
+          "status": "OK",
+          "weights": "e70b639af6a7eb35c68b15e7aee2119bb057ddfd40788028b779ff2a964b3491",
+          "pred": [
+            [
+              "PottedPlant",
+              0.991692066192627,
+              [
+                26.9818115234375,
+                69.2227554321289,
+                643.868408203125,
+                988.4252319335938
+              ]
+            ]
+          ],
+          "counts": {
+            "PottedPlant": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          }
+        }
+      ]
+    }
+  },
+  "previous": {
+    "room": "60ed909d121e1a11fdf7fe805b39b7d6996047950b2f71da5919e88499f69744",
+    "plant": "ae0097963bd66114fa78db22ceaabf5ea1e4977fca08a9bd1ca147113aab3011"
+  },
+  "samples": [
+    {
+      "elapsed_s": 0.0,
+      "host_free_bytes": 6833504256,
+      "process_rss_bytes": 646172672,
+      "gpu_free_bytes": 5326766080,
+      "run_bytes": 594,
+      "artifact_bytes": 0,
+      "torch_allocated_bytes": 0,
+      "torch_reserved_bytes": 0
+    },
+    {
+      "elapsed_s": 0.219,
+      "host_free_bytes": 6815207424,
+      "process_rss_bytes": 658460672,
+      "gpu_free_bytes": 5326766080,
+      "run_bytes": 851,
+      "artifact_bytes": 0,
+      "torch_allocated_bytes": 0,
+      "torch_reserved_bytes": 0
+    },
+    {
+      "elapsed_s": 1.609,
+      "host_free_bytes": 6145572864,
+      "process_rss_bytes": 1347117056,
+      "gpu_free_bytes": 5312086016,
+      "run_bytes": 851,
+      "artifact_bytes": 0,
+      "torch_allocated_bytes": 0,
+      "torch_reserved_bytes": 0
+    },
+    {
+      "elapsed_s": 1.797,
+      "host_free_bytes": 6136242176,
+      "process_rss_bytes": 1349783552,
+      "gpu_free_bytes": 5312086016,
+      "run_bytes": 1113,
+      "artifact_bytes": 0,
+      "torch_allocated_bytes": 0,
+      "torch_reserved_bytes": 0
+    },
+    {
+      "elapsed_s": 2.203,
+      "host_free_bytes": 6135218176,
+      "process_rss_bytes": 1364914176,
+      "gpu_free_bytes": 5312086016,
+      "run_bytes": 1113,
+      "artifact_bytes": 0,
+      "torch_allocated_bytes": 0,
+      "torch_reserved_bytes": 0
+    },
+    {
+      "elapsed_s": 2.437,
+      "host_free_bytes": 6135083008,
+      "process_rss_bytes": 1367138304,
+      "gpu_free_bytes": 5312086016,
+      "run_bytes": 1113,
+      "artifact_bytes": 0,
+      "torch_allocated_bytes": 0,
+      "torch_reserved_bytes": 0
+    }
+  ]
+}
