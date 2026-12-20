@@ -55,8 +55,10 @@ Shader "MagicMR/NaturalJellyfish"
                         float side=frac(input.uv.x*4)*25-1;
                         float fan=smoothstep(.32,.94,along)*_Motion;
                         float2 tangent=float2(-radial.y,radial.x);
-                        p.xz+=fan*side*(tangent*(.0032+.0006*sin(wave))
-                                       +radial*(.004*side+.001*sin(wave+angle)));
+                        // Broaden the last folds in model space for distant views.
+                        float tip=smoothstep(.54,.96,along);
+                        p.xz+=fan*side*(tangent*(.0032+.0048*tip+.0006*sin(wave))
+                                       +radial*((.004+.003*tip)*side+.001*sin(wave+angle)));
                     }
                 }
                 output.positionWS=TransformObjectToWorld(p);output.positionCS=TransformWorldToHClip(output.positionWS);
@@ -110,8 +112,9 @@ Shader "MagicMR/NaturalJellyfish"
                     half core=1-smoothstep(.18,.94,abs(across));
                     half charge=smoothstep(.1,.72,_Opacity);
                     half3 pearl=lerp(half3(.16,.87,1),half3(1,.43,.79),frac(arm*.5)*2);
-                    colour+=pearl*(.28+.32*core+.82*lightTrail)*charge;
-                    alpha=lerp(alpha,saturate(_Opacity),charge*(.18+.14*core+.26*lightTrail));
+                    half distal=smoothstep(.52,.94,input.uv.y);
+                    colour+=pearl*(.28+.32*core+.82*lightTrail+.24*distal)*charge;
+                    alpha=lerp(alpha,saturate(_Opacity),charge*(.18+.14*core+.26*lightTrail+.16*distal));
                 }
                 if(input.role>2.5)colour+=glow*(.46+.65*pulse);
                 // A pair of luminous crests climbs the bell on summon.

@@ -630,7 +630,7 @@ public static partial class CalibratedRoomMagicChainChecks
         heldHand.gesture.time = now;
         Require(SendHand(heldHand, now) == EditDimension.None,
             "A stationary held hand repeated a spell.");
-        if(FromBridge && !Live && !Plant && !Variants && target && (spellIndex==2 || spellIndex==3))
+        if(FromBridge && !Plant && !Variants && target && (spellIndex==2 || spellIndex==3))
             SampleRoomView(now);
         if(FromBridge && !Plant && !Variants && spellIndex==2 && target){
             var transfer=target.GetComponent<RoomPhotoTransfer>();
@@ -1529,7 +1529,10 @@ public static partial class CalibratedRoomMagicChainChecks
             transitions.Add($"Room coverage pixels={visible}, corner alpha={cornerAlpha:F4}");
             Require(visible>5000 && cornerAlpha<.02f, "Room effects missing or passthrough blocked");
             transitions.Add($"Room pixels outside menu at alpha >30: {visible}");
-            File.WriteAllBytes(Path.Combine(Output,"room-main.png"),pixels.EncodeToPNG());
+            if(Live && FromBridge){
+                stagedPhotoCaptures.Add("room-main.png",pixels);
+                pixels=null;
+            }else File.WriteAllBytes(Path.Combine(Output,"room-main.png"),pixels.EncodeToPNG());
             if(FromBridge && !Live)
             {
                 var lamp=target.GetComponentInChildren<NaturalJellyfish>(true).Surface;
@@ -1567,7 +1570,7 @@ public static partial class CalibratedRoomMagicChainChecks
             camera.ResetAspect();
             RenderTexture.active = active;
             RenderTexture.ReleaseTemporary(surface);
-            UnityEngine.Object.DestroyImmediate(pixels);
+            if(pixels)UnityEngine.Object.DestroyImmediate(pixels);
         }
     }
 
@@ -1642,7 +1645,8 @@ public static partial class CalibratedRoomMagicChainChecks
             pixels.Apply();
             if(lakeDetail)Require(pixels.GetPixel(width/2,height/2).a>.98f && pixels.GetPixel(8,8).a<.02f,
                 "The placed lake lost its solid center or clear exterior.");
-            if(ripple || lamp || particlesOnly || (Live && Plant && filename!=null))
+            if(Live && FromBridge && passthroughReview && filename==null)filename="recognized-room-effects.png";
+            if(ripple || lamp || particlesOnly || (Live && Plant && filename!=null) || filename=="recognized-room-effects.png")
             {
                 // Compress after replay so PNG encoding cannot starve the tracked samples.
                 stagedPhotoCaptures.Add(filename,pixels);
