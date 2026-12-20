@@ -160,7 +160,7 @@ namespace MagicMR {
             }
             detectionPanel=Panel("Shared YOLO detection",new Vector3(.12f,.1f,1.2f),new Vector2(640,480)).GetComponent<RectTransform>();
             var previewObject=new GameObject("Exact sent frame preview",typeof(RectTransform),typeof(RawImage));
-            previewObject.transform.SetParent(detectionPanel,false);previewObject.transform.SetAsFirstSibling();
+            previewObject.transform.SetParent(detectionPanel,false);previewObject.layer=detectionPanel.gameObject.layer;previewObject.transform.SetAsFirstSibling();
             var previewRect=previewObject.GetComponent<RectTransform>();previewRect.sizeDelta=new Vector2(640,480);
             matchedPreview=previewObject.GetComponent<RawImage>();matchedPreview.raycastTarget=false;matchedPreview.enabled=false;
             previewSender=receiver?receiver.sender:FindFirstObjectByType<PicoYoloFrameSender>();
@@ -202,19 +202,19 @@ namespace MagicMR {
         }
         GameObject Panel(string name,Vector3 position,Vector2 size) {
             var go=new GameObject(name,typeof(RectTransform),typeof(Canvas),typeof(Image));
-            go.transform.SetParent(Camera.main.transform,false);
+            go.transform.SetParent(Camera.main.transform,false);go.layer=LayerMask.NameToLayer("UI");
             var rt=go.GetComponent<RectTransform>();rt.sizeDelta=size;rt.localPosition=position;rt.localScale=Vector3.one*.001f;
             var canvas=go.GetComponent<Canvas>();canvas.renderMode=RenderMode.WorldSpace;canvas.worldCamera=Camera.main;
             go.GetComponent<Image>().color=new Color(0,0,0,.65f);return go;
         }
         Text Label(Transform parent,string name,Vector2 size,int fontSize) {
             var text=new GameObject(name,typeof(RectTransform),typeof(Text)).GetComponent<Text>();
-            text.transform.SetParent(parent,false);text.font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            text.transform.SetParent(parent,false);text.gameObject.layer=parent.gameObject.layer;text.font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             text.color=Color.white;text.fontSize=fontSize;text.alignment=TextAnchor.UpperLeft;
             text.rectTransform.sizeDelta=size;text.raycastTarget=false;return text;
         }
         void AddButton(Transform parent,string caption,Vector2 position,Action action) {
-            var go=new GameObject(caption,typeof(RectTransform),typeof(Image),typeof(Button));go.transform.SetParent(parent,false);
+            var go=new GameObject(caption,typeof(RectTransform),typeof(Image),typeof(Button));go.transform.SetParent(parent,false);go.layer=parent.gameObject.layer;
             var rt=go.GetComponent<RectTransform>();rt.sizeDelta=new Vector2(140,55);rt.anchoredPosition=position;
             go.GetComponent<Image>().color=new Color(.08f,.16f,.24f,.95f);
             var button=go.GetComponent<Button>();button.onClick.AddListener(()=>action());buttons.Add(button);
@@ -269,7 +269,7 @@ namespace MagicMR {
             if(!detectionPanel)return;
             foreach(var d in frame.detections??Array.Empty<DetectionMessage>()) {
                 if(d==null||!float.IsFinite(d.x1)||!float.IsFinite(d.y1)||!float.IsFinite(d.x2)||!float.IsFinite(d.y2)||!float.IsFinite(d.confidence)||d.confidence<0||d.confidence>1||d.x1<0||d.y1<0||d.x2>frame.width||d.y2>frame.height||d.x2<=d.x1||d.y2<=d.y1)continue;
-                var go=new GameObject("Detection "+d.instance_id,typeof(RectTransform),typeof(Image),typeof(Button));go.transform.SetParent(detectionPanel,false);boxes.Add(go);
+                var go=new GameObject("Detection "+d.instance_id,typeof(RectTransform),typeof(Image),typeof(Button));go.transform.SetParent(detectionPanel,false);go.layer=detectionPanel.gameObject.layer;boxes.Add(go);
                 var rt=go.GetComponent<RectTransform>();rt.sizeDelta=new Vector2((d.x2-d.x1)*640/frame.width,(d.y2-d.y1)*480/frame.height);
                 rt.anchoredPosition=new Vector2((d.x1+d.x2)*320/frame.width-320,240-(d.y1+d.y2)*240/frame.height);
                 go.GetComponent<Image>().color=new Color(1,.85f,0,.12f);
@@ -281,7 +281,7 @@ namespace MagicMR {
         }
         void Border(RectTransform parent) {
             for(int i=0;i<4;i++) {
-                var edge=new GameObject("Box edge",typeof(RectTransform),typeof(Image));edge.transform.SetParent(parent,false);
+                var edge=new GameObject("Box edge",typeof(RectTransform),typeof(Image));edge.transform.SetParent(parent,false);edge.layer=parent.gameObject.layer;
                 var rect=edge.GetComponent<RectTransform>();bool horizontal=i<2;
                 rect.sizeDelta=horizontal?new Vector2(parent.sizeDelta.x,2):new Vector2(2,parent.sizeDelta.y);
                 rect.anchoredPosition=horizontal?new Vector2(0,(i==0?1:-1)*parent.sizeDelta.y/2):new Vector2((i==2?1:-1)*parent.sizeDelta.x/2,0);
@@ -567,6 +567,7 @@ namespace MagicMR {
         }
         static string ShortModelStatus(string marker) {
             if(string.IsNullOrEmpty(marker))return "model pending";
+            if(marker=="PUBLIC_MITI360_TREE_RESEARCH_ONLY")return "MITI360 tree / research only";
             if(marker.StartsWith("REJECTED",StringComparison.OrdinalIgnoreCase))return "REJECTED / research only";
             if(marker.IndexOf("PENDING",StringComparison.OrdinalIgnoreCase)>=0)return "PENDING / PICO unverified";
             return marker.Length>40?marker.Substring(0,37)+"...":marker;
