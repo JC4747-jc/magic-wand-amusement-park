@@ -711,6 +711,10 @@ public static partial class CalibratedRoomMagicChainChecks
             "The photo particles and placed lake must use the same artwork.");
         if(FromBridge)Require(capturedPalm && capturedRelease,"Missing intermediate lake particles.");
         Capture("swan-lake-wall.png");
+        if(FromBridge && Live){
+            Capture("swan-lake-left.png");
+            Capture("swan-lake-right.png");
+        }
         if(FromBridge && !Live){
             CheckLampStroke(jelly);
             CheckLakeMotion(room.LandscapeRenderer);
@@ -1808,15 +1812,31 @@ public static partial class CalibratedRoomMagicChainChecks
             camera.cullingMask=1<<30;
         }
         bool ripple=filename!=null && filename.StartsWith("ripple-");
-        bool lakeDetail=filename=="swan-lake-wall.png" || ripple;
+        bool lakeDetail=filename=="swan-lake-wall.png" || filename=="swan-lake-left.png" ||
+            filename=="swan-lake-right.png" || ripple;
         var landscape=(lakeDetail || particlesOnly)?target.GetComponent<RoomMagicVisual>().LandscapeRenderer:null;
         int priorLayer=landscape?landscape.gameObject.layer:0;
         if(lakeDetail){
             var wall=landscape.transform;
             camera.orthographic=false;
             camera.fieldOfView=40;
-            camera.transform.position=wall.TransformPoint(new Vector3(.035f,.26f,-.83f));
-            camera.transform.LookAt(wall.TransformPoint(new Vector3(0,.26f,.012f)),wall.up);
+            // The anchor scales the wall plane and relief depth independently.
+            // Fit its eight padded mesh corners in camera space at the capture aspect.
+            camera.aspect=6f/5f;
+            float yaw=filename=="swan-lake-left.png"?24f:filename=="swan-lake-right.png"?-24f:0f;
+            var rotation=wall.rotation*Quaternion.Euler(0,yaw,0);
+            var inverse=Quaternion.Inverse(rotation);
+            var box=landscape.localBounds;
+            var lakeCenter=wall.TransformPoint(box.center);
+            float slope=Mathf.Tan(.5f*camera.fieldOfView*Mathf.Deg2Rad)*.90f;
+            float distance=.02f;
+            for(int corner=0;corner<8;corner++){
+                var signs=new Vector3((corner&1)==0?-1:1,(corner&2)==0?-1:1,(corner&4)==0?-1:1);
+                var offset=inverse*wall.TransformVector(Vector3.Scale(box.extents,signs));
+                float extent=Mathf.Max(Mathf.Abs(offset.y),Mathf.Abs(offset.x)/camera.aspect);
+                distance=Mathf.Max(distance,Mathf.Max(.02f,extent/slope)-offset.z);
+            }
+            camera.transform.SetPositionAndRotation(lakeCenter-rotation*Vector3.forward*distance,rotation);
             camera.cullingMask=1<<30;
         }
         var lamp=filename!=null && filename.StartsWith("lamp-") ?
