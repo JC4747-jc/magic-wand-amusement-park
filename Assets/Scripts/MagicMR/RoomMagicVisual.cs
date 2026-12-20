@@ -102,11 +102,30 @@ namespace MagicMR
             collider.enabled=false;
             if(Application.isPlaying)Destroy(collider);else DestroyImmediate(collider);
         }
+        // Sample the approach once. Keep the wash anchored while the viewer moves
+        // or changes pigment, and leave a top-down view flat on the target.
+        void OrientWash()
+        {
+            var camera=Camera.main;
+            if(!camera)return;
+            var plane=styleOverlay.transform;
+            var ray=plane.position-camera.transform.position;
+            var flat=Vector3.ProjectOnPlane(ray,Vector3.up);
+            if(flat.sqrMagnitude<.000001f){
+                plane.localRotation=Quaternion.Euler(90,0,0);
+                return;
+            }
+            float elevation=Mathf.Atan2(Mathf.Abs(ray.y),flat.magnitude)*Mathf.Rad2Deg;
+            float lift=Mathf.Max(0,48-elevation);
+            if(ray.y>0)lift=-lift;
+            plane.rotation=Quaternion.LookRotation(flat,Vector3.up)*Quaternion.Euler(90-lift,0,0);
+        }
         public void SetStyle(int value){
             value=Mathf.Clamp(value,0,2);if(surfaces==null||style==value)return;style=value;
             if(styleOverlay)
             {
                 if(value==0 || !styleOverlay.activeSelf){
+                    if(value>0)OrientWash();
                     styleProgress=0;
                     cyberMix=value==2?1:0;
                     styleOverlayMaterial.SetFloat("_Reveal",0);

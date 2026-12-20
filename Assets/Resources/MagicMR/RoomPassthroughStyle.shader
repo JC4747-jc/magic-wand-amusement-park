@@ -56,11 +56,17 @@ Shader "MagicMR/RoomPassthroughStyle"
                 float fade = 1 - smoothstep(.59, .99, radius);
                 float reveal = 1 - smoothstep(0, .16, radius - 1.1 * _Reveal);
                 float wash = sin(p.x*8 + sin(p.y*7 - time*.9) + time) * .5 + .5;
-                float3 tint = lerp(float3(.15,.65,.68), float3(.95,.52,.29), wash);
+                float3 tint = lerp(float3(.025,.42,.59), float3(1,.40,.18), wash);
                 float pool = radius + .067*sin(9*p.y+wash*4+time*.6) + .055*wash;
-                float rim = 1-smoothstep(.006,.032,abs(pool-.61));
+                // A wet pigment front, followed by a thinner settling tide mark.
+                float bleed = .018*sin(31*p.x+13*p.y+wash*5) + .012*sin(47*p.y-21*p.x);
+                float ink = pool + bleed;
+                float rim = 1-smoothstep(.006,.042,abs(ink-.61));
+                float tide = 1-smoothstep(.003,.019,abs(ink-.51+.04*wash));
+                float bloom = 1-smoothstep(.02,.13,abs(ink-.78*_Reveal));
+                tint = lerp(tint,float3(.025,.14,.34),.48*tide);
                 tint = lerp(tint,float3(1,.81,.44),rim);
-                float opacity = fade * (.10 + .16*wash + .28*rim);
+                float opacity = fade * min(.68,.17 + .17*wash + .29*rim + .13*tide + .14*bloom);
                 if (_CyberMix > 0)
                 {
                     float edge = .66*saturate(pool)+.02;
