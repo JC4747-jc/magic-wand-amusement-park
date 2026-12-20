@@ -651,6 +651,8 @@ public static partial class CalibratedRoomMagicChainChecks
             transitions.Add(FormattableString.Invariant($"PlantSample {Time.frameCount} {replyIndex} {now-previousHand:R} {liveWaiting} {handIndex}"));
         if(Plant && Live && FromBridge && previousHand>=0)
             transitions.Add(FormattableString.Invariant($"PlantGap {Time.frameCount} {replyIndex} {now-previousHand:R} {shapeStage} {spellIndex} {(pointFlower ? 1 : 0)}"));
+        if(Live && FromBridge && !Plant && !Variants && previousHand>=0 && spellIndex==Spells.Length)
+            transitions.Add(FormattableString.Invariant($"RoomHand {Time.frameCount} {replyIndex} {now-previousHand:R} {withholdingReplies}"));
         if (previousHand >= 0 && now - previousHand > .1f)
             transitions.Add(FormattableString.Invariant($"Hand sample cadence gap {now-previousHand:R}s at room time {now-started:R}s, reply {replyIndex}."));
         previousHand = now;
@@ -1517,12 +1519,13 @@ public static partial class CalibratedRoomMagicChainChecks
             transitions.Add($"Room main FOV {camera.fieldOfView:F2}, square panel margin {margin:F4}");
             Require(margin >= .01f, "Main room panels clipped");
             RenderTexture.active = surface;
-            pixels.ReadPixels(new Rect(0,0,1024,1024),0,0);
-            pixels.Apply();
-            var rgba = pixels.GetPixels32();
+            // CPU-only inspection and PNG encoding need no GPU upload or array copy.
+            pixels.ReadPixels(new Rect(0,0,1024,1024),0,0,false);
+            var rgba = pixels.GetPixelData<Color32>(0);
             int visible = 0;
-            for (int i=0; i<rgba.Length; i++)
-                if (i%1024>=400 && rgba[i].a>30) visible++;
+            for (int y=0; y<1024; y++)
+                for(int x=400; x<1024; x++)
+                    if (rgba[y*1024+x].a>30) visible++;
             float cornerAlpha=pixels.GetPixel(1000,1000).a;
             if(visible<=5000 || cornerAlpha>=.02f)
                 File.WriteAllBytes(Path.Combine(Output,"room-main-failed.png"),pixels.EncodeToPNG());
@@ -1646,7 +1649,7 @@ public static partial class CalibratedRoomMagicChainChecks
             if(lakeDetail)Require(pixels.GetPixel(width/2,height/2).a>.98f && pixels.GetPixel(8,8).a<.02f,
                 "The placed lake lost its solid center or clear exterior.");
             if(Live && FromBridge && passthroughReview && filename==null)filename="recognized-room-effects.png";
-            if(ripple || lamp || particlesOnly || (Live && Plant && filename!=null) || filename=="recognized-room-effects.png")
+            if(ripple || lamp || particlesOnly || (Live && FromBridge && lakeDetail) || (Live && Plant && filename!=null) || filename=="recognized-room-effects.png")
             {
                 // Compress after replay so PNG encoding cannot starve the tracked samples.
                 stagedPhotoCaptures.Add(filename,pixels);
@@ -1945,9 +1948,19 @@ public static partial class CalibratedRoomMagicChainChecks
                 else FinishPlantPass();
                 return;
             }
+            // Preserve the same frame for all three views, immediately after a due hand sample.
+            if(Live && FromBridge && !Variants){
+                if(now<nextHand)return;
+                MaintainHand(now);
+            }
+            var readback=System.Diagnostics.Stopwatch.StartNew();
             Capture();
+            double overviewMs=readback.Elapsed.TotalMilliseconds;
             if (!Plant && !Variants) CaptureRoomMain();
+            double mainMs=readback.Elapsed.TotalMilliseconds;
             CheckEffects();
+            if(Live && FromBridge && !Variants)
+                transitions.Add(FormattableString.Invariant($"RoomCapture {Time.frameCount} {replyIndex} {now-previousHand:R} {overviewMs:F3} {mainMs-overviewMs:F3} {readback.Elapsed.TotalMilliseconds-mainMs:F3}"));
             transitions.Add($"All four effects coexisted; {recognized} valid {(Live?"live":"recorded")} responses refreshed exactly one target.");
             withholdingReplies = true;
         }
