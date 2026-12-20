@@ -41,7 +41,7 @@ namespace MagicMR
         enum Mode { Idle, Pinch, Fist }
         Mode mode;
         float began, cooldownUntil, lastTime = -100, lastFistFireTime = -100;
-        bool fistArmed;
+        bool fistArmed, waitForTapRelease;
         readonly List<Vector3> circle = new List<Vector3>();
         float circleBegan;
         Vector3 swipeStart, swipeLast, swipeAxis;
@@ -116,7 +116,7 @@ namespace MagicMR
         internal void Interrupt()
         {
             mode = Mode.Idle; circle.Clear(); swiping = false; palmCount = 0;
-            fistArmed = false; lastTime = -100;
+            fistArmed = waitForTapRelease = false; lastTime = -100;
             Status = "Show right hand";
         }
 
@@ -128,9 +128,24 @@ namespace MagicMR
                 if (palmHistory != null) Interrupt(); else Reset();
                 Status="Invalid or out-of-order hand sample"; return EditDimension.None;
             }
-            if (s.time - lastTime > MaximumSampleGapSeconds) { mode = Mode.Idle; circle.Clear(); swiping = false; fistArmed = false; }
+            // Park taps use the HCI fingertip threshold. Selection and wall
+            // confirmation keep their separate press/release hysteresis.
+            bool park = palmHistory != null;
+            bool pressed = s.pinch <= (park ? StudySpec.PinchDistanceThreshold : PinchEnterMeters);
+            if (!pressed) waitForTapRelease = false;
+            else if (park && s.time < nextParkGesture) waitForTapRelease = true;
+            if (s.time - lastTime > MaximumSampleGapSeconds)
+            {
+                if (park && mode == Mode.Pinch && pressed) waitForTapRelease = true;
+                mode = Mode.Idle; circle.Clear(); swiping = false; fistArmed = false;
+            }
             lastTime = s.time;
-            if (s.time < cooldownUntil) { Status = "Done - pause before next action"; return EditDimension.None; }
+            if (s.time < cooldownUntil)
+            {
+                if (park && pressed) waitForTapRelease = true;
+                Status = "Done - pause before next action";
+                return EditDimension.None;
+            }
 
             if (s.fist)
             {
@@ -156,20 +171,27 @@ namespace MagicMR
                 return EditDimension.None;
             }
 
-            if (s.pinch <= PinchEnterMeters)
+            if (pressed)
             {
+                if (waitForTapRelease)
+                {
+                    Status = "Release before a new pinch";
+                    return EditDimension.None;
+                }
                 if (mode != Mode.Pinch) began = s.time;
                 mode = Mode.Pinch; circle.Clear(); swiping = false;
-                Status = "Pinch - release to burn";
+                Status = park ? "Release before 0.5s to change appearance" : "Pinch - release to burn";
                 return EditDimension.None;
             }
             if (mode == Mode.Pinch)
             {
-                if (s.pinch < PinchReleaseMeters) return EditDimension.None;
+                if (!park && s.pinch < PinchReleaseMeters) return EditDimension.None;
                 mode = Mode.Idle;
-                if (s.time - began >= PinchMinimumSeconds && s.time - began <= PinchMaximumSeconds)
+                float durationHeld = s.time - began;
+                if (park ? durationHeld > 0 && s.time < began + StudySpec.AppearanceTapMaxSeconds
+                         : durationHeld >= PinchMinimumSeconds && durationHeld <= PinchMaximumSeconds)
                     return Fire(EditDimension.Appearance, s.time);
-                Status = "Pinch then release within 0.85s";
+                Status = park ? "Try a quicker pinch" : "Pinch then release within 0.85s";
                 return EditDimension.None;
             }
 

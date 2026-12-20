@@ -558,8 +558,20 @@ public static partial class CalibratedRoomMagicChainChecks
         switch (PlannedSpell)
         {
             case EditDimension.Appearance:
-                for (int n=0;n<8;n++) samples.Add(Hand(open,.02f,near));
-                samples.Add(Hand(open,.08f,near));
+                if (LiveRoomRain && recoveryReplyCount < 0 && recastStage == 0)
+                {
+                    // Long hold at the original contact depth, followed by a
+                    // looser HCI tap that must not select or place a corner.
+                    for (int n=0;n<18;n++) samples.Add(Hand(open,.02f,near));
+                    samples.Add(Hand(open,.08f,near));
+                    for (int n=0;n<5;n++) samples.Add(Hand(open,.045f,near));
+                    samples.Add(Hand(open,.056f,near));
+                }
+                else
+                {
+                    for (int n=0;n<8;n++) samples.Add(Hand(open,.02f,near));
+                    samples.Add(Hand(open,.08f,near));
+                }
                 break;
             case EditDimension.Agency:
                 for (int n=0;n<=32;n++)
@@ -598,6 +610,14 @@ public static partial class CalibratedRoomMagicChainChecks
         }
         sample.gesture.time = now;
         var outcome = SendHand(sample, now);
+        if (PlannedSpell == EditDimension.Appearance && handTrace.Length == 27)
+        {
+            Require(controller.selected == target && !controller.PlaneConfirmationPending &&
+                !controller.FitConfirmationPending, "Tap disturbed the selected wall target.");
+            Require(outcome == (handIndex == handTrace.Length ? EditDimension.Appearance : EditDimension.None),
+                "Long hold cast or loose pinch failed.");
+            transitions.Add(FormattableString.Invariant($"TapProbe {handIndex} {now:R} {sample.gesture.pinch:R} {outcome}"));
+        }
         heldHand = sample;
         if (outcome != EditDimension.None)
         {
