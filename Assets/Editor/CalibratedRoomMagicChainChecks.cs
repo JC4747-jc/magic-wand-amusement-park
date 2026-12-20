@@ -790,6 +790,65 @@ public static partial class CalibratedRoomMagicChainChecks
     static readonly System.Reflection.FieldInfo RainClock=typeof(ParkActor).GetField("particleStart",
         System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
 
+    static int handBreakPass, breakReplies;
+    static void CheckHandBreak(float now)
+    {
+        var room=target.GetComponent<RoomMagicVisual>();
+        var photo=room.PhotoTransfer;
+        var jelly=target.GetComponentInChildren<NaturalJellyfish>(true);
+        Require(target.RoomStyle==1 && target.RoomWindowWallPlaced && target.confirmedPlane,
+            "Hand interruption lost the style or either placement");
+        MaintainHand(now);
+        if(recastStage==9){
+            string phase=handBreakPass==0?"gather":"release";
+            // Perform plays the initial hand-to-target spell before starting the transfer.
+            if(!photo.Running && target.Busy && now<readyAt)return;
+            Require(photo.Running,"Missed interruption phase "+phase);
+            if(photo.Stage!=phase || photo.Elapsed<(handBreakPass==0?.55f:1.34f))return;
+            Require(photo.LiveParticles>0 && room.WindowProgress>.99f && jelly.Visibility>.99f,
+                "Missing effects before hand loss");
+            CaptureRainView($"break-{phase}.png",now-(float)RainClock.GetValue(target));
+            transitions.Add(FormattableString.Invariant($"HandBreak {phase} {photo.Elapsed:R} {photo.LiveParticles} {recognized}"));
+            breakReplies=recognized;
+            controller.ProcessHandSample(default,false);
+            recastStage=10;
+            readyAt=now+1.1f;
+        }
+        if(recastStage==10){
+            Require(!photo.Running && photo.LiveParticles==0 && !room.Window.gameObject.activeSelf &&
+                !target.RoomWindowRequested && !target.RoomLampRequested && jelly.Visibility==0 &&
+                target.RoomWindowWallPlaced && target.confirmedPlane && target.RoomStyle==1,
+                "Hand loss retained active effects or reset placement");
+            CheckRainCleared();
+            if(now<readyAt || recognized<=breakReplies)return;
+            CaptureRainView($"break-clear-{handBreakPass}.png",-1);
+            transitions.Add($"HandClear {handBreakPass} {recognized} {photo.LiveParticles} {room.WindowProgress} {jelly.Visibility}");
+            recastStage=11;spellIndex=1;StartSpell(now);return;
+        }
+        if(now<readyAt || target.Busy)return;
+        Require(target.RoomWindowRequested && room.WindowProgress>.99f && !photo.Running &&
+            target.RoomLampRequested==(spellIndex>=3) && (spellIndex>=3?jelly.Visibility>.99f:jelly.Visibility==0),
+            "Unexpected effect after hand reacquisition");
+        if(spellIndex<4){
+            if(spellIndex==2)CheckRainCleared();
+            else {
+                var pool=(List<Transform>)typeof(ParkActor).GetField("pool",
+                    System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).GetValue(target);
+                var active=pool.Where(p=>p.gameObject.activeSelf).ToArray();
+                Require(active.Length==6 && active.All(p=>p.GetComponent<MeshFilter>().sharedMesh.name=="ParkFeedback_Mote"),
+                    "Expected six lamp motes and no candy before fresh D");
+                transitions.Add($"LampMotes {handBreakPass} {active.Length}");
+            }
+            StartSpell(now);return;
+        }
+        float clock=(float)RainClock.GetValue(target);
+        Require(clock>originalRainStart,"Old candy clock restored");
+        CaptureRainView($"break-recovered-{handBreakPass}.png",now-clock);
+        transitions.Add(FormattableString.Invariant($"HandRecovered {handBreakPass} {recognized} {clock:R}"));
+        if(++handBreakPass==2){withholdingReplies=true;return;}
+        recastStage=9;spellIndex=1;StartSpell(now);
+    }
+
     static void CheckRoomRecast(float now)
     {
         if(now<nextHand)return;
@@ -810,7 +869,7 @@ public static partial class CalibratedRoomMagicChainChecks
         else Require(candy==24 && (recastStage==8 ? clock>originalRainStart : clock==originalRainStart),
             "Candy stopped or restarted at recast stage "+recastStage);
         CaptureRainView($"recast-{recastStage}.png",recastStage==7?-1:now-clock);
-        if(recastStage==8){withholdingReplies=true;return;}
+        if(recastStage==8){recastStage=9;spellIndex=1;StartSpell(now);return;}
         recastStage++;
         if(recastStage<=3 || recastStage==8){
             spellIndex=recastStage==8?3:recastStage-1;
@@ -1937,7 +1996,7 @@ public static partial class CalibratedRoomMagicChainChecks
                 else if (target.PlantVoiceMouth<.04f && stagedPhotoCaptures.ContainsKey("voice-open.png"))
                     CapturePlantMain("voice-closed.png");
             }
-            Require(errors == 0 && now-started < (shapeStage>0?40f:30f), "Room chain reported runtime errors or timed out.");
+            Require(errors == 0 && now-started < (LiveRoomRain?56f:shapeStage>0?40f:30f), "Room chain reported runtime errors or timed out.");
             PumpRecognition(now);
             if (recoveryReplyCount >= 0) {
                 if(Plant)CheckPlantRecovery(now);else CheckRoomRecovery(now);
@@ -2006,6 +2065,7 @@ public static partial class CalibratedRoomMagicChainChecks
                 lastWindowRequest = target.RoomWindowRequested;
                 transitions.Add(FormattableString.Invariant($"Window requested={lastWindowRequest} at room time {now-started:R}s, reply {replyIndex}, {target.Feedback}."));
             }
+            if(LiveRoomRain && recastStage>=9 && handTrace==null){CheckHandBreak(now);return;}
             if(LiveRoomRain && recastStage==2)ObserveLakeRepeat();
             if (handTrace != null) { AdvanceHand(now); return; }
             if (now < readyAt || target.Busy) { MaintainHand(now); return; }
