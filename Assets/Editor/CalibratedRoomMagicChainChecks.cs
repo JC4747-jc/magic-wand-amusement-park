@@ -577,7 +577,7 @@ public static partial class CalibratedRoomMagicChainChecks
         var jelly=target.GetComponentInChildren<NaturalJellyfish>(true);
         float elapsed=now-readyAt+(spellIndex==2?2.65f:1.05f);
         float interval=spellIndex==2?.075f:.05f;
-        if(elapsed<0 || elapsed>(spellIndex==2?2.1f:.6f))return;
+        if(elapsed<0 || elapsed>(spellIndex==2?2.1f:1f))return;
         string key=$"view-{spellIndex}-{Mathf.FloorToInt(elapsed/interval):D2}.png";
         if(stagedPhotoCaptures.ContainsKey(key))return;
         var cam=Camera.main;
@@ -1415,7 +1415,11 @@ public static partial class CalibratedRoomMagicChainChecks
             int visible = 0;
             for (int i=0; i<rgba.Length; i++)
                 if (i%1024>=400 && rgba[i].a>30) visible++;
-            Require(visible>5000 && pixels.GetPixel(1000,1000).a<.02f, "Room effects missing or passthrough blocked");
+            float cornerAlpha=pixels.GetPixel(1000,1000).a;
+            if(visible<=5000 || cornerAlpha>=.02f)
+                File.WriteAllBytes(Path.Combine(Output,"room-main-failed.png"),pixels.EncodeToPNG());
+            transitions.Add($"Room coverage pixels={visible}, corner alpha={cornerAlpha:F4}");
+            Require(visible>5000 && cornerAlpha<.02f, "Room effects missing or passthrough blocked");
             transitions.Add($"Room pixels outside menu at alpha >30: {visible}");
             File.WriteAllBytes(Path.Combine(Output,"room-main.png"),pixels.EncodeToPNG());
             if(FromBridge && !Live)

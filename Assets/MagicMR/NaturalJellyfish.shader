@@ -92,6 +92,16 @@ Shader "MagicMR/NaturalJellyfish"
                     alpha=input.colour.a*(.36+.23*fold+.15*edge)*saturate(_Opacity);
                     colour=input.colour.rgb*_BaseColor.rgb*(.42+diffuse*.12+fold*.14)
                            +glow*(.25+.5*crest+edge*(.32+.38*crest));
+                    // A staggered pulse runs from each attachment out to the tip.
+                    // Keep a faint continuous core between beats at small screen sizes.
+                    float arm=floor(input.uv.x*4);
+                    half beat=saturate(1-abs(frac(_Phase*.15915494-input.uv.y*.64-arm*.085)*2-1)*3);
+                    half lightTrail=beat*beat*(3-2*beat);
+                    half core=1-smoothstep(.18,.94,abs(across));
+                    half charge=smoothstep(.1,.72,_Opacity);
+                    half3 pearl=lerp(half3(.16,.87,1),half3(1,.43,.79),frac(arm*.5)*2);
+                    colour+=pearl*(.28+.32*core+.82*lightTrail)*charge;
+                    alpha=lerp(alpha,saturate(_Opacity),charge*(.18+.14*core+.26*lightTrail));
                 }
                 if(input.role>2.5)colour+=glow*(.46+.65*pulse);
                 // A pair of luminous crests climbs the bell on summon.
