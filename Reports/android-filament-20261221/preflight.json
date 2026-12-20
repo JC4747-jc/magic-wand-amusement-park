@@ -1,0 +1,47 @@
+{
+  "source": "9271fc644a9271dd5f2cf64edf22526f8426fffb",
+  "restored": 1840,
+  "manifest": "8370045c166633249a12a2a5538e54290c7be43f67e16ff02f40f6e361532630",
+  "runs": [
+    {
+      "run": "android-filament-20261221-r1",
+      "editorChanges": {},
+      "hashes": {
+        "build.log": "2e47cad41a2f5dc0f123dd47dacd2548a16f7c5f1564c3f6f81d7362d38498a2",
+        "build.log.resources.json": "39e5eab8e4becb121e18193f7a321fe35c7d8f4278909c212a021700ed706d68",
+        "source-input.json": "03d1e027ee7ef028934b88be8c232d975123edf7bcabe0d698fbbfff3ca78f54",
+        "build.ps1": "01b31c988304fd08a86301c1b21a9697fce6b12456c3452dcd9493a9a369e403"
+      },
+      "checks": [
+        "PASSTHROUGH_ROOM_PASS: shell free, jellyfish, readable lake, 6240 triangles",
+        "PARK_NATURAL_MODEL_CHECKS_PASS: component albedo restoration, finite cached meshes and renderer budgets; editor only",
+        "PARK_SHARED_INTERACTION_REGRESSION_PASS: six scene fixtures, UI replay and lighter gestures/VFX; editor only, no device validation",
+        "PROJECT_SCENE_AUDIT_PASS: 15 scenes inspected, all 14 required scenes present, no missing scripts; unassigned material slots=0; runtime animation checks recorded separately",
+        "STEREO_INTEGRATION_CHECKS_PASS",
+        "F2G_POSE_CHECKS_PASS"
+      ],
+      "outcome": "BUILD_NOT_COMPLETED",
+      "guardStop": "Host RAM below 3 GiB",
+      "minimumSampledFreeMemoryGiB": 2.735,
+      "preparedDag": null
+    },
+    {
+      "run": "android-filament-20261221-r7",
+      "editorChanges": {
+        "Assets/Editor/AllScenesValidationBuild.cs": "b38e434f70550b46cc482ff734dbfb1b17d9ca3cc4ee39f65823bc246d46a6ff",
+        "Assets/Editor/ResourceBoundedAndroidBuild.cs": "ff2f120ad6f133961f0dbde71acc87b62c0db040b914bcca2ae7d9c7bfc54cd2"
+      },
+      "hashes": {
+        "build.log": "84e94175d6e65417d3ceb8357c706b3c94ee362724dded82f5bf4634039abad4",
+        "build.log.resources.json": "945584ba14c06f8ad1929c8b63b01953face7cd49db8bf37d497ca16c80844f5",
+        "source-input.json": "c961b469a582941c8586c9c82a418682fcecfea849c7b961c4b2ac13733f84ae",
+        "build.ps1": "01b31c988304fd08a86301c1b21a9697fce6b12456c3452dcd9493a9a369e403"
+      },
+      "checks": [],
+      "outcome": "CODEGEN_DAG_READY_NOT_APK",
+      "guardStop": null,
+      "minimumSampledFreeMemoryGiB": 3.043,
+      "preparedDag": "Library/Bee/Player0ca1829b.dag"
+    }
+  ]
+}
