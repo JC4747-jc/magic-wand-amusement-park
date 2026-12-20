@@ -1,0 +1,65 @@
+{
+  "source": "9d577eb97d53d4f0cff3d5ae6f30e702b6c01b60",
+  "restored": 1840,
+  "manifest": "10e6728817304c4950607ba4bd963b60dcea1737612a4dbfdf19a3032006f60f",
+  "runs": [
+    {
+      "run": "android-rain-20261221-r1",
+      "editorChanges": {},
+      "hashes": {
+        "build.log": "8a76b26c3f11bbbe17e5893fbd2a2027c38b8ab5eb7c596a6a6f25db53dca769",
+        "build.log.resources.json": "584ed1434625dd17290c8277a674c9bf02cfd5fe27c9922ea5aa3b91a01c6e48",
+        "source-input.json": "4f79598db3ca641f9c959085354b75cc7dc5105a271975c1a5353164172e2b07",
+        "build.ps1": "01b31c988304fd08a86301c1b21a9697fce6b12456c3452dcd9493a9a369e403"
+      },
+      "checks": [
+        "PASSTHROUGH_ROOM_PASS: shell free, jellyfish, readable lake, 6240 triangles",
+        "PARK_NATURAL_MODEL_CHECKS_PASS: component albedo restoration, finite cached meshes and renderer budgets; editor only",
+        "PARK_SHARED_INTERACTION_REGRESSION_PASS: six scene fixtures, UI replay and lighter gestures/VFX; editor only, no device validation",
+        "PROJECT_SCENE_AUDIT_PASS: 15 scenes inspected, all 14 required scenes present, no missing scripts; unassigned material slots=0; runtime animation checks recorded separately",
+        "STEREO_INTEGRATION_CHECKS_PASS",
+        "F2G_POSE_CHECKS_PASS"
+      ],
+      "outcome": "BUILD_NOT_COMPLETED",
+      "guardStop": "Host RAM below 3 GiB",
+      "minimumSampledFreeMemoryGiB": 2.581,
+      "preparedDag": null
+    },
+    {
+      "run": "android-rain-20261221-r2",
+      "editorChanges": {
+        "Assets/Editor/AllScenesValidationBuild.cs": "1fda5191b558d6a8f1586bf2931aeda95111e9526a8e5246e4e0e6fd63d2c9e8",
+        "Assets/Editor/ResourceBoundedAndroidBuild.cs": "0eaa6ee464d3caf4b34f605bd6808f0837b6fc166f3079e9757c82d71cbeeae0"
+      },
+      "hashes": {
+        "build.log": "18dd4b7b26cf02f040c5b8edbaba960a8a76d37c9e61674d34a59d04b4882303",
+        "build.log.resources.json": "f0aefd4f9a3c61015f07f93e4a311a2e169406223c9887d9e509dda0d779d22b",
+        "source-input.json": "4ec04c5ccff48799a0cd88ebc6d891565bc793cbefd78826792465eaea531910",
+        "build.ps1": "01b31c988304fd08a86301c1b21a9697fce6b12456c3452dcd9493a9a369e403"
+      },
+      "checks": [],
+      "outcome": "BUILD_NOT_COMPLETED",
+      "guardStop": "Host RAM below 3 GiB",
+      "minimumSampledFreeMemoryGiB": 2.905,
+      "preparedDag": null
+    },
+    {
+      "run": "android-rain-20261221-r3",
+      "editorChanges": {
+        "Assets/Editor/AllScenesValidationBuild.cs": "1fda5191b558d6a8f1586bf2931aeda95111e9526a8e5246e4e0e6fd63d2c9e8",
+        "Assets/Editor/ResourceBoundedAndroidBuild.cs": "0eaa6ee464d3caf4b34f605bd6808f0837b6fc166f3079e9757c82d71cbeeae0"
+      },
+      "hashes": {
+        "build.log": "8766016ca37bb4eee0adc4ea01cffef20a6e83eb1f74e7b3fa12a9701ec1cfc4",
+        "build.log.resources.json": "7cdd95551088e652fb70e8d7db7577cf4c42fe8990c667ec2f1d1e078864ca94",
+        "source-input.json": "56fa66f25776857c179b0386525cb6aff96ca5c8ea203924b02aa0f03cc9cb3f",
+        "build.ps1": "01b31c988304fd08a86301c1b21a9697fce6b12456c3452dcd9493a9a369e403"
+      },
+      "checks": [],
+      "outcome": "CODEGEN_DAG_READY_NOT_APK",
+      "guardStop": null,
+      "minimumSampledFreeMemoryGiB": 3.057,
+      "preparedDag": "Library/Bee/Player0ca1829b.dag"
+    }
+  ]
+}
