@@ -48,6 +48,9 @@ public static partial class CalibratedRoomMagicChainChecks
     static float liveSentAt;
     static readonly List<string> liveReplies = new();
     static readonly Dictionary<string, Texture2D> stagedPhotoCaptures = new();
+    static readonly Dictionary<string,RenderTexture> flowerCrops=new();
+    static readonly bool deferCrops=SystemInfo.copyTextureSupport!=UnityEngine.Rendering.CopyTextureSupport.None &&
+        Environment.GetEnvironmentVariable("MAGICMR_SYNC_CROP")!="1";
     static bool initialized, selectedByPinch, withholdingReplies;
     static bool recoveryCasting;
     static bool needsRoomWall;
@@ -127,6 +130,15 @@ public static partial class CalibratedRoomMagicChainChecks
 
     static void Finish(int code, string message)
     {
+        var previous=RenderTexture.active;
+        try{
+            foreach(var item in flowerCrops)
+                ReadCrop(item.Key,item.Value,new Rect(0,0,320,320));
+        }finally{
+            RenderTexture.active=previous;
+            foreach(var item in flowerCrops.Values)RenderTexture.ReleaseTemporary(item);
+            flowerCrops.Clear();
+        }
         foreach (var capture in stagedPhotoCaptures)
         {
             File.WriteAllBytes(Path.Combine(Output,capture.Key),capture.Value.EncodeToPNG());
@@ -1012,8 +1024,27 @@ public static partial class CalibratedRoomMagicChainChecks
         CheckFlowerMotion(cloud,sample,shapeNames[shape]);
     }
 
+    static void ReadCrop(string key,RenderTexture source,Rect crop)
+    {
+        RenderTexture.active=source;
+        var tex=new Texture2D(320,320,TextureFormat.RGBA32,false);
+        stagedPhotoCaptures.Add(key,tex);
+        tex.ReadPixels(crop,0,0,false);
+    }
+
+    static void StageFlowerCrop(string key,RenderTexture source,Rect crop)
+    {
+        if(!deferCrops){ReadCrop(key,source,crop);return;}
+        // Copy before the next camera render. ReadPixels uses a bottom-left origin.
+        Require(flowerCrops.Count<96 && !flowerCrops.ContainsKey(key),"Unexpected flower crop");
+        var tile=RenderTexture.GetTemporary(320,320,0,source.format);
+        flowerCrops.Add(key,tile);
+        Graphics.CopyTexture(source,0,0,(int)crop.x,(int)crop.y,320,320,tile,0,0,0,0);
+    }
+
     static void CheckFlowerMotion(ParticleSystem cloud,ParticleSystem.Particle[] sample,string label)
     {
+        var timer=System.Diagnostics.Stopwatch.StartNew();
         var node=cloud.transform;
         var start=node.localRotation;
         Require(pointFlower.TryAction(ParkAction.Awaken),"Cannot pause flower");
@@ -1051,15 +1082,12 @@ public static partial class CalibratedRoomMagicChainChecks
                 if(n==17)landing=spread;
                 if(n==19)Require(spread<.0001f && pointFlower.BurstRemaining==0,"Regroup drift");
                 camera.Render();
-                RenderTexture.active=surface;
-                var tex=new Texture2D(320,320,TextureFormat.RGBA32,false);
-                stagedPhotoCaptures.Add($"{label}-flow-{n:D2}.png",tex);
-                tex.ReadPixels(crop,0,0);
-                tex.Apply();
+                StageFlowerCrop($"{label}-flow-{n:D2}.png",surface,crop);
             }
             Require(peak>.12f && landing<.03f && Quaternion.Angle(held,node.localRotation)>12,"Motion envelope failed");
             transitions.Add($"{label} paused, resumed and regrouped 2048 points. Peak {peak:F4}, landing {landing:F4}");
             if(label=="flower")CheckMovingBrush(cloud,sample,camera,surface,crop);
+            transitions.Add(FormattableString.Invariant($"CaptureBatch {label} {deferCrops} {timer.Elapsed.TotalMilliseconds:F3} {replyIndex}"));
         }finally{
             camera.targetTexture=prior;
             camera.ResetAspect();
@@ -1128,11 +1156,7 @@ public static partial class CalibratedRoomMagicChainChecks
                     if(pointFlower.BurstRemaining>0 && pointFlower.Transition<1)overlap++;
                 }
                 camera.Render();
-                RenderTexture.active=surface;
-                var tex=new Texture2D(320,320,TextureFormat.RGBA32,false);
-                stagedPhotoCaptures.Add($"brush-{n:D2}.png",tex);
-                tex.ReadPixels(crop,0,0);
-                tex.Apply();
+                StageFlowerCrop($"brush-{n:D2}.png",surface,crop);
             }
         }
         Require(pointFlower.Shape==2 && pointFlower.Transition==1 && pointFlower.BurstRemaining==0 &&
