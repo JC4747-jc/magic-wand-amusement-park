@@ -1012,7 +1012,10 @@ namespace MagicMR
             p.position=ConfirmedBottomWorld+offset*(height*representationFit.lossyScale.y);
             p.rotation=Quaternion.LookRotation(wind)*Quaternion.Euler(45*Mathf.Sin(flutter),i*47+t*220,seed*57+t*310);
             float envelope=Mathf.SmoothStep(0,1,t/.075f)*Mathf.SmoothStep(0,1,(1-t)/.14f);
-            p.localScale=Vector3.one*(height*(.039f+.011f*Mathf.Cos(seed))*envelope);
+            // Give small fitted trees a legible silhouette without oversizing full-size foliage.
+            float fittedHeight=height*Mathf.Abs(representationFit.lossyScale.y);
+            float boost=1f+.6f*(1f-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.4f,1.5f,fittedHeight)));
+            p.localScale=Vector3.one*(height*(.039f+.011f*Mathf.Cos(seed))*boost*envelope);
         }
 
         void PoseCandy(Transform p,int i,float age)
@@ -1043,7 +1046,8 @@ namespace MagicMR
             float envelope=Mathf.SmoothStep(0,1,t/.095f)*Mathf.SmoothStep(0,1,(1-t)/.16f);
             // Keep the wrapper size in world units when a user refits the room.
             float scale=Mathf.Max(.01f,Mathf.Abs(p.parent.lossyScale.x));
-            p.localScale=Vector3.one*((.047f+.002f*Mathf.Cos(phase))*envelope/scale);
+            // Thicken the pleats across the spin axis while keeping the lane-length limit.
+            p.localScale=new Vector3(1f,1.32f,1.32f)*((.047f+.002f*Mathf.Cos(phase))*envelope/scale);
         }
     }
 }
