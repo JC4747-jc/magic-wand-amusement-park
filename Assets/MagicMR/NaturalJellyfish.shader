@@ -57,8 +57,12 @@ Shader "MagicMR/NaturalJellyfish"
                         float2 tangent=float2(-radial.y,radial.x);
                         // Broaden the last folds in model space for distant views.
                         float tip=smoothstep(.54,.96,along);
-                        p.xz+=fan*side*(tangent*(.0032+.0048*tip+.0006*sin(wave))
-                                       +radial*((.004+.003*tip)*side+.001*sin(wave+angle)));
+                        // A rounded pleat keeps the ribbon visible edge-on in both
+                        // eyes. Keep the centreline fixed and ease in below the bell.
+                        float pleat=smoothstep(.06,.55,along)*_Motion;
+                        float cup=side*side*(2-side*side);
+                        p.xz+=tangent*side*fan*(.0032+.0048*tip+.0006*sin(wave))
+                             +radial*(pleat*cup*(.010+.004*tip)+fan*side*.001*sin(wave+angle));
                     }
                 }
                 output.positionWS=TransformObjectToWorld(p);output.positionCS=TransformWorldToHClip(output.positionWS);
