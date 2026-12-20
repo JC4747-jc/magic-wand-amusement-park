@@ -47,7 +47,17 @@ Shader "MagicMR/NaturalJellyfish"
                     p.xz+=envelope*(radial*spread+float2(-radial.y,radial.x)*curl);
                     // Scale only the root height. Avoid stretching the entire
                     // trailing membrane by 20 percent over a stroke.
-                    if(arm)p.y-=pulse*.10*(input.positionOS.y+.008);
+                    if(arm)
+                    {
+                        p.y-=pulse*.10*(input.positionOS.y+.008);
+                        // Oral arm UVs encode -1..1 across the folded ribbon.
+                        // Cup the distal edges so the membrane retains depth in profile.
+                        float side=frac(input.uv.x*4)*25-1;
+                        float fan=smoothstep(.32,.94,along)*_Motion;
+                        float2 tangent=float2(-radial.y,radial.x);
+                        p.xz+=fan*side*(tangent*(.0032+.0006*sin(wave))
+                                       +radial*(.004*side+.001*sin(wave+angle)));
+                    }
                 }
                 output.positionWS=TransformObjectToWorld(p);output.positionCS=TransformWorldToHClip(output.positionWS);
                 output.normalWS=TransformObjectToWorldNormal(input.normalOS);output.colour=input.colour;output.uv=input.uv;output.role=role;return output;
