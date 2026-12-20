@@ -66,6 +66,7 @@ public static partial class CalibratedRoomMagicChainChecks
     static bool bridgeContentRequested;
     static float nextReply, nextHand, readyAt, started;
     static float previousHand = -1;
+    static float plantWaitStart=-1;
     static bool lastWindowRequest;
     static Vector3 anchor;
     static float maximumMouth;
@@ -133,7 +134,7 @@ public static partial class CalibratedRoomMagicChainChecks
         var previous=RenderTexture.active;
         try{
             foreach(var item in flowerCrops)
-                ReadCrop(item.Key,item.Value,new Rect(0,0,320,320));
+                ReadCrop(item.Key,item.Value,new Rect(0,0,item.Value.width,item.Value.height));
         }finally{
             RenderTexture.active=previous;
             foreach(var item in flowerCrops.Values)RenderTexture.ReleaseTemporary(item);
@@ -646,6 +647,8 @@ public static partial class CalibratedRoomMagicChainChecks
 
     static EditDimension SendHand(TabletopHandSample sample, float now)
     {
+        if(Plant && Live && FromBridge && previousHand>=0 && spellIndex==0 && !pointFlower && shapeStage==0)
+            transitions.Add(FormattableString.Invariant($"PlantSample {Time.frameCount} {replyIndex} {now-previousHand:R} {liveWaiting} {handIndex}"));
         if (previousHand >= 0 && now - previousHand > .1f)
             transitions.Add(FormattableString.Invariant($"Hand sample cadence gap {now-previousHand:R}s at room time {now-started:R}s, reply {replyIndex}."));
         previousHand = now;
@@ -1028,7 +1031,7 @@ public static partial class CalibratedRoomMagicChainChecks
     static void ReadCrop(string key,RenderTexture source,Rect crop)
     {
         RenderTexture.active=source;
-        var tex=new Texture2D(320,320,TextureFormat.RGBA32,false);
+        var tex=new Texture2D((int)crop.width,(int)crop.height,TextureFormat.RGBA32,false);
         stagedPhotoCaptures.Add(key,tex);
         tex.ReadPixels(crop,0,0,false);
     }
@@ -1037,7 +1040,7 @@ public static partial class CalibratedRoomMagicChainChecks
     {
         if(!deferCrops){ReadCrop(key,source,crop);return;}
         // Copy before the next camera render. ReadPixels uses a bottom-left origin.
-        Require(flowerCrops.Count<96 && !flowerCrops.ContainsKey(key),"Unexpected flower crop");
+        Require(flowerCrops.Count<97 && !flowerCrops.ContainsKey(key),"Unexpected flower crop");
         var tile=RenderTexture.GetTemporary(320,320,0,source.format);
         flowerCrops.Add(key,tile);
         Graphics.CopyTexture(source,0,0,(int)crop.x,(int)crop.y,320,320,tile,0,0,0,0);
@@ -1439,12 +1442,12 @@ public static partial class CalibratedRoomMagicChainChecks
     {
         Require(!roomDetectionPanel.activeInHierarchy, "Detection preview obscures selected plant.");
         var key=phase??("main-"+(pointFlower?"flower":"plant")+"-"+spellIndex+".png");
-        if(stagedPhotoCaptures.ContainsKey(key))return;
+        if(stagedPhotoCaptures.ContainsKey(key)||flowerCrops.ContainsKey(key))return;
         var camera=Camera.main;
         var active=RenderTexture.active;
         var prior=camera.targetTexture;
         var surface=RenderTexture.GetTemporary(1024,1024,24);
-        var pixels=new Texture2D(1024,1024,TextureFormat.RGBA32,false);
+        Texture2D pixels=null;
         try {
             camera.targetTexture=surface;
             camera.aspect=1;
@@ -1453,6 +1456,13 @@ public static partial class CalibratedRoomMagicChainChecks
                 screen.x>0 && screen.x<1 && screen.y>0 && screen.y<1,"Plant anchor outside view");
             transitions.Add($"{key} anchor {screen:F3}, fov {camera.fieldOfView:F2}, mouth {target.PlantVoiceMouth:F3}");
             camera.Render();
+            if(key=="main-plant-0.png" && deferCrops){
+                var snapshot=RenderTexture.GetTemporary(1024,1024,0,surface.format);
+                flowerCrops.Add(key,snapshot);
+                Graphics.CopyTexture(surface,0,0,snapshot,0,0);
+                return;
+            }
+            pixels=new Texture2D(1024,1024,TextureFormat.RGBA32,false);
             RenderTexture.active=surface;
             pixels.ReadPixels(new Rect(0,0,1024,1024),0,0);
             pixels.Apply();
@@ -1855,7 +1865,12 @@ public static partial class CalibratedRoomMagicChainChecks
             }
             if (handTrace != null) { AdvanceHand(now); return; }
             if (now < readyAt || target.Busy) { MaintainHand(now); return; }
-            if (liveWaiting && PlantReadbackDue(now)) return;
+            if (liveWaiting && PlantReadbackDue(now))
+            {
+                if(plantWaitStart<0)plantWaitStart=now;
+                MaintainHand(now);
+                return;
+            }
             if (Variants)
             {
                 CheckRoomVariants(now);
@@ -1870,7 +1885,17 @@ public static partial class CalibratedRoomMagicChainChecks
                 Require(flowerCaptureFrame>=0,"Missing final flower capture");
                 return;
             }
-            if (Plant && Live && FromBridge) CapturePlantMain();
+            if (Plant && Live && FromBridge)
+            {
+                if(spellIndex==0 && !pointFlower)MaintainHand(now);
+                var timer=System.Diagnostics.Stopwatch.StartNew();
+                CapturePlantMain();
+                if(spellIndex==0 && !pointFlower){
+                    float wait=plantWaitStart<0?0:now-plantWaitStart;
+                    transitions.Add(FormattableString.Invariant($"PlantFirstView {Time.frameCount} {replyIndex} {wait:R} {now-liveSentAt:R} {timer.Elapsed.TotalMilliseconds:F3}"));
+                    plantWaitStart=-1;
+                }
+            }
             if (pointFlower) CheckPointFlower();
             else if (Plant) CheckPlantBeforeNextSpell();
             if (spellIndex < Spells.Length) { StartSpell(now); return; }
