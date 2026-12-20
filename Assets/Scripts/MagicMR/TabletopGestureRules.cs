@@ -106,8 +106,17 @@ namespace MagicMR
 
         public void Reset()
         {
-            mode = Mode.Idle; circle.Clear(); swiping = false;
-            fistArmed = false; lastTime = lastFistFireTime = -100; cooldownUntil = nextParkSwipe = nextParkGesture = 0;
+            Interrupt();
+            lastFistFireTime = -100;
+            cooldownUntil = nextParkSwipe = nextParkGesture = 0;
+        }
+
+        // Forget incomplete motion on hand loss, UI ownership or reselection.
+        // The same controller still owns the previous cast's deadlines.
+        internal void Interrupt()
+        {
+            mode = Mode.Idle; circle.Clear(); swiping = false; palmCount = 0;
+            fistArmed = false; lastTime = -100;
             Status = "Show right hand";
         }
 
@@ -116,7 +125,8 @@ namespace MagicMR
             if (!float.IsFinite(s.time) || !float.IsFinite(s.pinch) || s.pinch < 0 ||
                 !TabletopHandSample.Finite(s.index) || !TabletopHandSample.Finite(s.palm) ||
                 !TabletopHandSample.Finite(s.swipeAxis) || s.time < lastTime) {
-                Reset(); Status="Invalid or out-of-order hand sample"; return EditDimension.None;
+                if (palmHistory != null) Interrupt(); else Reset();
+                Status="Invalid or out-of-order hand sample"; return EditDimension.None;
             }
             if (s.time - lastTime > MaximumSampleGapSeconds) { mode = Mode.Idle; circle.Clear(); swiping = false; fistArmed = false; }
             lastTime = s.time;

@@ -182,7 +182,7 @@ namespace MagicMR
         }
         void ResetHandState(bool interruptEffects) {
             if(interruptEffects&&selected)selected.EndHandInteraction();
-            rules.Reset();gestureReach.Reset();gestureTarget=null;hasPalm=false;
+            rules.Interrupt();gestureReach.Reset();gestureTarget=null;hasPalm=false;
             pinchHeld=fistHeld=leftFistHeld=pullArmed=clapArmed=false;
             undoFired=false;bothFistsResetFired=false;suppressPinchRelease=true;
             lastSpread=lastSpreadAt=0;
@@ -488,7 +488,7 @@ namespace MagicMR
                 if(pair.Value)Destroy(pair.Value.gameObject);
             }surfaceAnchors.Clear();
             foreach(var actor in actors.Values) { if(actor) { if(animateExit && Application.isPlaying && actor.isActiveAndEnabled)actor.ExitAndDestroy();else {actor.ResetEffects();Destroy(actor.gameObject);} } }
-            actors.Clear(); seen.Clear(); confirmations.Clear(); selected=null; rules.Reset(); hasPalm=false; pullArmed=false; clapArmed=false;
+            actors.Clear(); seen.Clear(); confirmations.Clear(); selected=null; rules.Interrupt(); hasPalm=false; pullArmed=false; clapArmed=false;
         }
         void Menu(string command,Vector3 hand)
         {
@@ -518,7 +518,7 @@ namespace MagicMR
             if(candidate && select) {
                 if(selected!=candidate) {
                     if(selected)selected.EndHandInteraction();
-                    rules.Reset();gestureReach.Reset();gestureTarget=null;hasPalm=false;pullArmed=clapArmed=false;
+                    rules.Interrupt();gestureReach.Reset();gestureTarget=null;hasPalm=false;pullArmed=clapArmed=false;
                     openPalmHold.Reset();openPalmSince=-1;openPalmFired=false;
                 }
                 selected=candidate; status="Locked instance "+selected.instanceId;
@@ -575,9 +575,9 @@ namespace MagicMR
             LastRecognizedDimension=EditDimension.None;LastMagicAccepted=false;
             if(!fresh||!frame.Valid||rightHandUiCapture||FitConfirmationPending||PlaneConfirmationPending||
                 !selected||!selected.tracked) {ResetHandState(false);return EditDimension.None;}
-            if(gestureTarget!=selected) {rules.Reset();gestureReach.Reset();gestureTarget=selected;}
+            if(gestureTarget!=selected) {rules.Interrupt();gestureReach.Reset();gestureTarget=selected;}
             if(requireGestureRelease) {
-                rules.Reset();gestureReach.Reset();
+                rules.Interrupt();gestureReach.Reset();
                 if(!frame.gesture.open||frame.gesture.pinch<TabletopGestureRules.PinchReleaseMeters) {status="Open hand after UI/selection before casting";return EditDimension.None;}
                 requireGestureRelease=false;return EditDimension.None;
             }
@@ -585,7 +585,7 @@ namespace MagicMR
             var center=selected.InteractionCenter;
             var query=frame.ClosestTo(center);
             if(!gestureReach.Observe(true,Vector3.Distance(query,center),frame.gesture.time)) {
-                rules.Reset();status=selected.RoomPortalMode&&selected.RoomPortals&&selected.RoomPortals.UsesConfirmedSurface
+                rules.Interrupt();status=selected.RoomPortalMode&&selected.RoomPortals&&selected.RoomPortals.UsesConfirmedSurface
                     ? "Move hand within 20 cm of the placed portal centre" : "Move hand within 20 cm of selected real target";return EditDimension.None;
             }
             selected.ObserveExperienceHand(frame.gesture.index,frame.gesture.time);
@@ -625,7 +625,7 @@ namespace MagicMR
             // Preserve the pinch edge while the user holds it during calibration.
             // ResetHandState here would turn one held pinch into repeated confirmations.
             if(FitConfirmationPending||PlaneConfirmationPending) {
-                rules.Reset();gestureReach.Reset();requireGestureRelease=true;return EditDimension.None;
+                rules.Interrupt();gestureReach.Reset();requireGestureRelease=true;return EditDimension.None;
             }
             return ProcessMagicSample(frame,true);
         }
