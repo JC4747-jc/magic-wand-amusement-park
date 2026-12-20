@@ -117,6 +117,13 @@ namespace MagicMR {
             status=Label(statusRoot.transform,"Status",new Vector2(440,390),24);status.color=Color.yellow;
             status.resizeTextForBestFit=true;status.resizeTextMinSize=16;status.resizeTextMaxSize=24;
             menuRoot=ControlPanel("Shared scene menu",-.105f,420);menuRect=menuRoot.GetComponent<RectTransform>();
+            // Keep the original 440-unit button span. Anchor once, never on selection or hand motion.
+            if(controller && controller.scenario==ParkScenario.Tree) {
+                menuRect.sizeDelta=new Vector2(446,menuRect.sizeDelta.y);
+                var position=menuRect.localPosition;
+                position.x=-.47f;
+                menuRect.localPosition=position;
+            }
             string[] commands={"Entry","Lighter","Demon","Tree","Bugs","Statue","Plant","Pet","Room","Auto","Reset","Virtual test","Replay","Confirm room","Fit","Plane","Stop"};
             for(int i=0;i<commands.Length;i++) {
                 string command=commands[i];
@@ -457,7 +464,7 @@ namespace MagicMR {
             foreach(var button in plantExperienceButtons)if(button){button.gameObject.SetActive(plantChoice);button.interactable=controller.CanSelectPlantExperience;}
             bool variantPreview=petPreview||bugPreview||awakenPreview||treeChoice||roomChoice;
             float menuHeight=plantChoice||wallChoice?610:variantPreview?485:420;
-            if(menuRect&&menuRect.sizeDelta.y!=menuHeight)menuRect.sizeDelta=new Vector2(470,menuHeight);
+            if(menuRect&&menuRect.sizeDelta.y!=menuHeight)menuRect.sizeDelta=new Vector2(menuRect.sizeDelta.x,menuHeight);
             foreach(var button in plantSimulationButtons)if(button)button.gameObject.SetActive(controller && controller.simulation && !replayMode && controller.scenario==ParkScenario.Plant&&(!controller.selected||!controller.selected.PointFlowerMode));
             foreach(var button in petSimulationButtons)if(button) {
                 button.gameObject.SetActive(petPreview);
