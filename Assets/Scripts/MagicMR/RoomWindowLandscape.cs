@@ -6,12 +6,14 @@ namespace MagicMR
     // Original bounded relief geometry for the virtual window, not room reconstruction.
     internal static class RoomWindowLandscape
     {
+        internal const float LakeWidth = .32f;
+
         // Shallow photographic relief. Both the landing particles and the image
         // surface use the same coordinates as the camera moves past the wall.
         internal static Vector3 LakePoint(float u,float v)
         {
             float distance=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.04f,.56f,v));
-            return new Vector3((u-.5f)*.32f,v*.516f,.006f+.023f*distance);
+            return new Vector3((u-.5f)*LakeWidth,v*.516f,.006f+.023f*distance);
         }
 
         internal static Mesh CreateLakeMesh()

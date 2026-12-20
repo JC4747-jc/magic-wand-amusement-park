@@ -51,13 +51,14 @@ public static class HciRoomMagicChecks {
     }
     static TabletopHandSample Frame(string shape,float pinch=.08f,Vector3 delta=default){var extension=shape=="fist"?Vector4.one*.55f:shape=="point"?new Vector4(.95f,.55f,.55f,.55f):Vector4.one*.95f;var p=anchor+Vector3.up*.05f+delta;return TabletopHandSample.Create(0,p,p+Vector3.up*.04f,p+Vector3.up*.04f+Vector3.right*pinch,p-Vector3.up*.02f,extension,Vector3.right,pinch);}
     const float SampleCadenceSeconds=.03f;
+    static float swipeStartTime,previousSwipeTime,previousOffset;
     static float fistBeganAt=-1;
     static int plannedFistSamples;
     static void Cast(EditDimension dimension){
         controller.ProcessMagicSample(default,false);holdValid=false;eventCount=0;traceIndex=0;sampleAt=Time.unscaledTime;lighter=new TabletopGestureRules();expectedDimension=dimension;trace=new List<TabletopHandSample>{Frame("open"),Frame("open")};
         if(dimension==EditDimension.Appearance){for(int n=1;n<=8;n++)trace.Add(Frame("open",.02f));trace.Add(Frame("open"));}
         else if(dimension==EditDimension.Agency){for(int n=0;n<=32;n++){float a=n/32f*Mathf.PI*2;trace.Add(Frame("point",.08f,new Vector3(Mathf.Cos(a),Mathf.Sin(a),0)*.04f));}}
-        else if(dimension==EditDimension.Rule){for(int n=1;n<=6;n++)trace.Add(Frame("open",.08f,Vector3.right*n*.03f));}
+        else if(dimension==EditDimension.Rule){for(int n=1;n<=6;n++)trace.Add(Frame("open"));}
         else{
             // An expired hold is correctly rejected by the production burst window.
             // Use a short valid trace, without changing the lighter/HCI detector rules.
@@ -71,6 +72,18 @@ public static class HciRoomMagicChecks {
     static void Pump(){try{
         if(!controller)return;
         if(trace!=null){if(Time.unscaledTime<sampleAt)return;var f=trace[traceIndex++];f.gesture.time=Time.unscaledTime;sampleAt=Time.unscaledTime+SampleCadenceSeconds;
+            // Integrate a 1 m/s hand sweep from measured time. Fixed steps
+            // per rendered frame lose speed when the sample pump runs late.
+            if(expectedDimension==EditDimension.Rule && traceIndex>=2){
+                float now=f.gesture.time;
+                if(traceIndex==2){swipeStartTime=previousSwipeTime=now;previousOffset=0;}
+                float offset=Mathf.Min(.18f,now-swipeStartTime);
+                f=Frame("open",.08f,Vector3.right*offset);
+                f.gesture.time=now;
+                if(traceIndex>2)File.AppendAllText(Output+"/gesture-timing.txt",FormattableString.Invariant($"C dt={now-previousSwipeTime:F6} offset={offset:F6} speed={(offset-previousOffset)/(now-previousSwipeTime):F4}\n"));
+                previousOffset=offset;
+                previousSwipeTime=now;
+            }
             if(expectedDimension==EditDimension.Deconstruction&&f.gesture.fist&&fistBeganAt<0)fistBeganAt=f.gesture.time;
             var expected=traceIndex==1?EditDimension.None:lighter.Step(f.gesture);var actual=controller.ProcessHandSample(f,true);
             Require(expected==actual,"Room recognition differs from lighter: "+expected+"/"+actual+" "+controller.InteractionStatus);

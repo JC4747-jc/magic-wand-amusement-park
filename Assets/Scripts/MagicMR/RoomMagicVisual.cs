@@ -51,7 +51,7 @@ namespace MagicMR
             }
             window=new GameObject("Virtual floor-to-ceiling window - illustrated landscape").transform;
             window.SetParent(parent,false);
-            window.localPosition=DefaultWindowPosition;
+            if(passthrough)PreviewLake();else window.localPosition=DefaultWindowPosition;
             var lit=Shader.Find("Universal Render Pipeline/Lit");if(!lit)throw new InvalidOperationException("Room window material missing");
             Material Make(string name,Color color){var m=new Material(lit){name=name};m.SetColor("_BaseColor",color);m.SetFloat("_Smoothness",.25f);owned.Add(m);return m;}
             var lake=passthrough?Resources.Load<Texture2D>("MagicMR/SwanLake"):null;
@@ -152,11 +152,25 @@ namespace MagicMR
         }
         public void BeginPhotoScene(Vector3 hand){PhotoTransfer.Begin(hand);}
         public void CancelPhotoScene(){if(PhotoTransfer)PhotoTransfer.Cancel();}
+        // Keep the rehearsal wall in world space relative to the target. The
+        // anchored version below uses only the two user-marked corners.
+        void PreviewLake()
+        {
+            const float scale = 2.20f;
+            windowLayout.localScale = new Vector3(scale,scale,1);
+            windowLayout.localPosition = new Vector3(-.407f,.27f-.258f*scale,DefaultWindowPosition.z);
+            window.localPosition = Vector3.zero;
+        }
+
         internal void PlaceOnWall(Vector3 bottomCenter, Quaternion rotation, float width)
         {
             windowLayout.SetParent(null,false);
             windowLayout.SetPositionAndRotation(bottomCenter,rotation);
-            windowLayout.localScale=Vector3.one*(width/WindowWidth);
+            // The frameless mesh is narrower than the legacy brass window.
+            float scale=width/RoomWindowLandscape.LakeWidth;
+            // The anchor sits 18 mm in front of the wall. Keep the 29 mm
+            // relief and wave crests ahead of it even on a wide wall.
+            windowLayout.localScale=new Vector3(scale,scale,.50f);
             window.localPosition=Vector3.zero;
             WallPlaced=true;
         }
@@ -166,10 +180,8 @@ namespace MagicMR
             WallPlaced=false;
             if(!windowLayout || !windowLayoutHome || !window)return;
             windowLayout.SetParent(windowLayoutHome,false);
-            windowLayout.localPosition=Vector3.zero;
             windowLayout.localRotation=Quaternion.identity;
-            windowLayout.localScale=Vector3.one;
-            window.localPosition=DefaultWindowPosition;
+            PreviewLake();
         }
         void OnDisable(){CancelPhotoScene();SetStyle(0);SetWindow(0);ClearWallPlacement();}
         void OnDestroy(){if(PhotoTransfer)Destroy(PhotoTransfer);if(windowLayout)Destroy(windowLayout.gameObject);else if(window)Destroy(window.gameObject);if(styleOverlay)Destroy(styleOverlay);if(landscapeMesh)Destroy(landscapeMesh);foreach(var m in owned)if(m)Destroy(m);}

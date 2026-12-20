@@ -155,6 +155,10 @@ namespace MagicMR
 
             // The wall can move between frames. Snapshot its transform only during release.
             var wall = releasing ? window.parent.localToWorldMatrix : Matrix4x4.identity;
+            // Keep luminous rim beads readable as the same pool spreads
+            // over a larger wall. Do not enlarge the photo in the hand.
+            float rimBoost = lake && releasing
+                ? Mathf.Clamp(Mathf.Sqrt(wall.MultiplyVector(Vector3.right).magnitude),1,1.8f) - 1 : 0;
             var wallRotation = releasing ? window.parent.rotation : Quaternion.identity;
             var origin = releasing ? window.localPosition : Vector3.zero;
             // Three turning streams share a basis. The offset vanishes at
@@ -281,6 +285,7 @@ namespace MagicMR
                     float fade=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.74f,1,travel));
                     color.a=(byte)(255*(1-fade*opening)*(1-.81f*soften+.37f*bank*bank));
                     size = Mathf.Lerp(.0065f,.004f,travel)*(1-.70f*(1-travel))*(1+spark)*(1-.47f*soften+.24f*bank*bank);
+                    size *= 1 + rimBoost * bank;
                 }
                 else color.a = alpha;
                 if(charge>0 && i%7==0){
