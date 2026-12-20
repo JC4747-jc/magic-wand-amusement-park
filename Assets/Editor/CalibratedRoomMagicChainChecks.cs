@@ -2025,9 +2025,78 @@ public static partial class CalibratedRoomMagicChainChecks
             transitions.Add("Explicit stale hand interrupted the second transfer and cleared particles.");
             if(FromBridge){gapStage=1;gapStart=now;return;}
         }
+        if(Live && FromBridge && !Variants)InspectRecoveredWash();
         Finish(0,Live
             ? "PASS: saved BridgeStereoFusion sent live Room PICF, rendered four effects, and reacquired the same target."
             : "PASS: saved BridgeStereoFusion acknowledged Room, routed to ParkRoom, replayed PICF over saved TCP, and verified four tracked effects, expiry and same-instance recovery.");
+    }
+
+    // Only after the tracked cast. Isolate optical checks from TCP and hand timing.
+    static void InspectRecoveredWash()
+    {
+        var room=target.GetComponent<RoomMagicVisual>();
+        var wash=target.transform.Find("MR room style wash");
+        Require(room && wash && wash.gameObject.activeInHierarchy && target.tracked &&
+                controller.selected==target && room.Style==1,"Recovered wash missing");
+        var head=Camera.main.transform;
+        var saved=new Pose(head.position,head.rotation);
+        var center=wash.position;
+        var initialRotation=wash.rotation;
+        var rotation=initialRotation;
+        var layer=wash.gameObject.layer;
+        var previous=RenderTexture.active;
+        var rt=RenderTexture.GetTemporary(448,336,24);
+        var view=new GameObject("Recovered wash inspection").AddComponent<Camera>();
+        view.enabled=false;
+        view.targetTexture=rt;
+        view.clearFlags=CameraClearFlags.SolidColor;
+        view.backgroundColor=Color.clear;
+        view.cullingMask=1<<30;
+        view.nearClipPlane=.005f;
+        view.fieldOfView=54;
+        float distance=wash.TransformVector(Vector3.right).magnitude*1.25f;
+        var facing=Vector3.ProjectOnPlane(center-head.position,Vector3.up).normalized;
+        Require(distance>.01f && facing.sqrMagnitude>.99f,"Degenerate inspection geometry");
+        void Observe(string label,float yaw,float pitch,bool restart=false)
+        {
+            var look=Quaternion.LookRotation(Quaternion.AngleAxis(yaw,Vector3.up)*facing)*Quaternion.Euler(pitch,0,0);
+            head.SetPositionAndRotation(center-look*Vector3.forward*distance,look);
+            if(restart){
+                room.SetStyle(0);
+                Require(!wash.gameObject.activeSelf,"Old wash retained");
+                room.SetStyle(1);
+                rotation=wash.rotation;
+            }
+            for(int i=0;i<7;i++)room.Step(.1f,false);
+            Require(Vector3.Distance(center,wash.position)<.0001f && Quaternion.Angle(rotation,wash.rotation)<.05f,
+                "Wash moved with view "+label);
+            float cosine=Mathf.Abs(Vector3.Dot(head.forward,wash.forward));
+            if(restart)Require(cosine>.73f,"Oblique reset "+label);
+            if(pitch==90 && restart)Require(cosine>.999f,"Overhead wash tilted");
+            view.transform.SetPositionAndRotation(head.position,head.rotation);
+            view.Render();
+            ReadCrop("wash-"+label+".png",rt,new Rect(0,0,rt.width,rt.height));
+            transitions.Add(FormattableString.Invariant($"WashView {label} {yaw} {pitch} {cosine:F5} {distance:F5}"));
+        }
+        try{
+            wash.gameObject.layer=30;
+            Observe("recovered",0,20);
+            Observe("left",-45,15);
+            Observe("right",45,15);
+            Observe("above",0,90);
+            Observe("level",70,0,true);
+            Observe("sweep",100,25);
+            Observe("below",-30,-18,true);
+            Observe("overhead",0,90,true);
+        }finally{
+            head.SetPositionAndRotation(saved.position,saved.rotation);
+            wash.rotation=initialRotation;
+            wash.gameObject.layer=layer;
+            view.targetTexture=null;
+            RenderTexture.active=previous;
+            RenderTexture.ReleaseTemporary(rt);
+            UnityEngine.Object.DestroyImmediate(view.gameObject);
+        }
     }
 
     static void Tick()
