@@ -209,9 +209,9 @@ namespace MagicMR
                     BuildNaturalStatue();
                     break;
                 case ParkScenario.Room:
-                    if(virtualTarget)BuildNaturalRoom();
                     roomMagic=gameObject.AddComponent<RoomMagicVisual>();
-                    roomMagic.Initialize(body.ToArray(),visual,passthrough:!virtualTarget);
+                    // Preview and tracked targets share the same shell-free visual layer.
+                    roomMagic.Initialize(body.ToArray(),visual,passthrough:true);
                     BuildNaturalJellyfish();
                     break;
                 case ParkScenario.Plant:
@@ -256,10 +256,10 @@ namespace MagicMR
                 var point=representationFit.InverseTransformPoint(renderer.transform.TransformPoint(local));
                 if(first) { neutralBounds=new Bounds(point,Vector3.zero);first=false; } else neutralBounds.Encapsulate(point);
             } }
-            bool physicalRoom=scenario==ParkScenario.Room&&!virtualTarget;
+            bool passthroughRoom=scenario==ParkScenario.Room;
             // Fit still controls the room effects at their original authored proportions.
-            if(physicalRoom)neutralBounds=new Bounds(new Vector3(0,.275f,.025f),new Vector3(.8f,.55f,.55f));
-            var highlightBounds=physicalRoom
+            if(passthroughRoom)neutralBounds=new Bounds(new Vector3(0,.275f,.025f),new Vector3(.8f,.55f,.55f));
+            var highlightBounds=passthroughRoom
                 ? new Bounds(Vector3.zero,new Vector3(.18f,.12f,.18f)) : neutralBounds;
             selectionHighlight=new GameObject("Selected virtual target highlight").transform;
             selectionHighlight.SetParent(representationFit,false);
