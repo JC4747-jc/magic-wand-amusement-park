@@ -970,6 +970,7 @@ public static partial class CalibratedRoomMagicChainChecks
     }
 
     static int shapeStage;
+    static int flowerCaptureFrame=-1;
     static readonly string[] shapeNames={"flower","sphere","cube","ring"};
     static ParticleSystem.Particle[] beforeBurst;
 
@@ -1086,7 +1087,7 @@ public static partial class CalibratedRoomMagicChainChecks
             }
             Require(peak>.12f && landing<.03f && Quaternion.Angle(held,node.localRotation)>12,"Motion envelope failed");
             transitions.Add($"{label} paused, resumed and regrouped 2048 points. Peak {peak:F4}, landing {landing:F4}");
-            if(label=="flower")CheckMovingBrush(cloud,sample,camera,surface,crop);
+            if(label=="flower")flowerCaptureFrame=Time.frameCount;
             transitions.Add(FormattableString.Invariant($"CaptureBatch {label} {deferCrops} {timer.Elapsed.TotalMilliseconds:F3} {replyIndex}"));
         }finally{
             camera.targetTexture=prior;
@@ -1094,6 +1095,41 @@ public static partial class CalibratedRoomMagicChainChecks
             RenderTexture.active=active;
             RenderTexture.ReleaseTemporary(surface);
         }
+    }
+
+    static void CaptureBrushAfterHand(float now)
+    {
+        // Yield after the 20 regroup frames. Keep stage 10's readback guard
+        // until a fresh stationary hand sample precedes the 36 brush frames.
+        if(Time.frameCount<=flowerCaptureFrame || now<nextHand)return;
+        float gap=now-previousHand;
+        MaintainHand(now);
+        Require(previousHand==now && target.PointFlowerMode && pointFlower.Shape==0 &&
+            pointFlower.Transition==1 && pointFlower.BurstRemaining==0 &&
+            pointFlower.OwnedMaterialCount==1,"Lost flower between captures");
+        var timer=System.Diagnostics.Stopwatch.StartNew();
+        var cloud=target.visual.Find("Owned finite point flower").GetComponent<ParticleSystem>();
+        var camera=Camera.main;
+        var prior=camera.targetTexture;
+        var active=RenderTexture.active;
+        var surface=RenderTexture.GetTemporary(1024,1024,24);
+        try{
+            camera.targetTexture=surface;
+            camera.aspect=1;
+            var center=camera.WorldToScreenPoint(cloud.transform.position);
+            var crop=new Rect(Mathf.Clamp(Mathf.Round(center.x)-160,0,704),
+                              Mathf.Clamp(Mathf.Round(center.y)-128,0,704),320,320);
+            CheckMovingBrush(cloud,new ParticleSystem.Particle[PointFlowerMorph.PointBudget],camera,surface,crop);
+            transitions.Add(FormattableString.Invariant($"CaptureBatch brush {deferCrops} {timer.Elapsed.TotalMilliseconds:F3} {replyIndex}"));
+            transitions.Add(FormattableString.Invariant($"BrushHand {flowerCaptureFrame} {Time.frameCount} {gap:R}"));
+        }finally{
+            camera.targetTexture=prior;
+            camera.ResetAspect();
+            RenderTexture.active=active;
+            RenderTexture.ReleaseTemporary(surface);
+        }
+        flowerCaptureFrame=-1;
+        FinishPlantPass();
     }
 
     static void CheckMovingBrush(ParticleSystem cloud,ParticleSystem.Particle[] sample,
@@ -1827,9 +1863,11 @@ public static partial class CalibratedRoomMagicChainChecks
             }
             if(shapeStage>0)
             {
+                if(flowerCaptureFrame>=0){CaptureBrushAfterHand(now);return;}
+                if(shapeStage==10)MaintainHand(now);
                 if(shapeStage%3==1) VerifyShapeUndo();
                 if(shapeStage<=9){CheckOtherShapes(now);return;}
-                FinishPlantPass();
+                Require(flowerCaptureFrame>=0,"Missing final flower capture");
                 return;
             }
             if (Plant && Live && FromBridge) CapturePlantMain();
