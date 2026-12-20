@@ -993,8 +993,11 @@ namespace MagicMR
             float t=turns-cycle;
             float phase=i*2.39996f+cycle*1.618f;
             float drift=Mathf.Sin(phase+5*t);
-            float x=side*(.175f+.037f*lane+.012f*drift+.026f*t);
-            float z=.032f*Mathf.Cos(phase)+.015f*Mathf.Sin(phase-4*t);
+            // Open out from the ceiling in a shallow arc. Neighbours share the
+            // main sweep so their wrappers stay distinct as they tumble.
+            float sweep=Mathf.Sin(Mathf.PI*t);
+            float x=side*(.184f+.063f*lane+.006f*drift+.032f*sweep);
+            float z=.014f*Mathf.Cos(phase)+.009f*Mathf.Sin(phase-4*t);
             var right=Vector3.ProjectOnPlane(transform.right,Vector3.up).normalized;
             if(right.sqrMagnitude<.5f)right=Vector3.right;
             var forward=Vector3.Cross(right,Vector3.up);
@@ -1004,7 +1007,7 @@ namespace MagicMR
             float envelope=Mathf.SmoothStep(0,1,t/.095f)*Mathf.SmoothStep(0,1,(1-t)/.16f);
             // Keep the wrapper size in world units when a user refits the room.
             float scale=Mathf.Max(.01f,Mathf.Abs(p.parent.lossyScale.x));
-            p.localScale=Vector3.one*((.044f+.005f*Mathf.Cos(phase))*envelope/scale);
+            p.localScale=Vector3.one*((.047f+.002f*Mathf.Cos(phase))*envelope/scale);
         }
     }
 }

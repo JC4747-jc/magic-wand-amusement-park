@@ -446,6 +446,12 @@ public static partial class CalibratedRoomMagicChainChecks
         Require(target.ConfirmOrientation(20f), "Manual test orientation could not be confirmed.");
         Require(controller.RequestFit() && controller.ConfirmFit(anchor, true) &&
                 controller.ConfirmFit(anchor + Vector3.up * (Plant ? .26f : .65f), true), "Manual test fit failed.");
+        if (LiveRoomRain){
+            Require(!target.confirmedPlane && !controller.Dispatch(ParkAction.Reward,anchor,true) &&
+                target.Feedback.Contains("ceiling"),"D bypassed ceiling confirmation");
+            CheckRainCleared();
+            transitions.Add("Room D blocked before ceiling confirmation");
+        }
         if (!Plant)
             Require(controller.RequestManualPlane() &&
                     controller.ConfirmManualPlane(target.visual.TransformPoint(Vector3.up*.9f), true), "Manual ceiling test anchor failed.");
@@ -582,6 +588,11 @@ public static partial class CalibratedRoomMagicChainChecks
         transitions.Add($"Accepted {PlannedSpell} once using {(Live?"live":"recorded")} frames through reply {replyIndex}.");
         handTrace = null;
         spellIndex++;
+        if(LiveRoomRain && spellIndex==Spells.Length){
+            rainStart=now;
+            readyAt=now+2.65f;
+            return;
+        }
         readyAt = now + (Variants ? 1.2f : pointFlower ? 1.05f :
             Plant ? (spellIndex >= 3 ? 2.25f : 1.15f) : (spellIndex == 2 ? 2.65f : 1.05f));
     }
@@ -630,6 +641,10 @@ public static partial class CalibratedRoomMagicChainChecks
         heldHand.gesture.time = now;
         Require(SendHand(heldHand, now) == EditDimension.None,
             "A stationary held hand repeated a spell.");
+        if(LiveRoomRain && rainStart>=0 && !withholdingReplies && recoveryReplyCount<0){
+            float age=now-rainStart;
+            if(age<2.65f)CaptureRainView($"rain-{Mathf.FloorToInt(age*12):D2}.png",age);
+        }
         if(FromBridge && !Plant && !Variants && target && (spellIndex==2 || spellIndex==3))
             SampleRoomView(now);
         if(FromBridge && !Plant && !Variants && spellIndex==2 && target){
@@ -749,6 +764,52 @@ public static partial class CalibratedRoomMagicChainChecks
             RenderTexture.active=prior;
             RenderTexture.ReleaseTemporary(rt);
             UnityEngine.Object.DestroyImmediate(go);
+        }
+    }
+
+    static bool LiveRoomRain => Live && FromBridge && !Plant && !Variants;
+    static float rainStart=-1;
+    static void CaptureRainView(string key,float age)
+    {
+        if(stagedPhotoCaptures.ContainsKey(key))return;
+        var camera=Camera.main;
+        var prior=camera.targetTexture;
+        var active=RenderTexture.active;
+        var rt=RenderTexture.GetTemporary(640,640,24);
+        var pixels=new Texture2D(640,640,TextureFormat.RGBA32,false);
+        try{
+            camera.targetTexture=rt;
+            camera.aspect=1;
+            var pool=(List<Transform>)typeof(ParkActor).GetField("pool",
+                System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance).GetValue(target);
+            int visible=0;
+            if(age>=0){
+                Require(target.tracked && target.confirmedPlane && target.environmentAnchor,"Candy lost ceiling");
+                for(int i=0;i<24;i++){
+                    var piece=pool[i];
+                    // The same pool carries six transient sparks while D winds up.
+                    if(!piece.gameObject.activeSelf ||
+                        piece.GetComponent<MeshFilter>().sharedMesh.name!="ParkFeedback_Candy")continue;
+                    float drop=target.environmentAnchor.position.y-piece.position.y;
+                    var v=camera.WorldToViewportPoint(piece.position);
+                    float width=Mathf.Abs(piece.lossyScale.x);
+                    Require(drop>.019f && drop<.31f && v.z>camera.nearClipPlane,"Candy outside ceiling band");
+                    if(width>.01f && v.x>0 && v.x<1 && v.y>0 && v.y<1)visible++;
+                    transitions.Add(FormattableString.Invariant($"Sweet {key} {i} {v.x:F5} {v.y:F5} {drop:F5} {width:F5}"));
+                }
+            }else CheckRainCleared();
+            camera.Render();
+            RenderTexture.active=rt;
+            pixels.ReadPixels(new Rect(0,0,640,640),0,0,false);
+            stagedPhotoCaptures.Add(key,pixels);
+            pixels=null;
+            transitions.Add(FormattableString.Invariant($"RainView {key} {age:F4} {visible} {recognized}"));
+        }finally{
+            camera.targetTexture=prior;
+            camera.ResetAspect();
+            RenderTexture.active=active;
+            RenderTexture.ReleaseTemporary(rt);
+            if(pixels)UnityEngine.Object.DestroyImmediate(pixels);
         }
     }
 
@@ -1867,6 +1928,7 @@ public static partial class CalibratedRoomMagicChainChecks
                 CheckPassthroughRoom();
                 // The UI runs before the controller's expiry tick and refreshes on the next frame.
                 if (FromBridge && !roomDetectionPanel.activeInHierarchy) { MaintainHand(now); return; }
+                if(LiveRoomRain)CaptureRainView("rain-expired.png",-1);
                 transitions.Add("Withheld replies; production target timeout cleared A/B/C/D and manual plane.");
                 if (FromBridge)
                 {
