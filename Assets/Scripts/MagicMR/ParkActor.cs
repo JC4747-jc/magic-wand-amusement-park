@@ -478,7 +478,7 @@ namespace MagicMR
                 // Willow windup -> bounded side sweep -> recovery; never moves the anchor.
                 bend=0; // Willow B owns the bounded branch-only lash in StepTreeWind.
                 spin=action==ParkAction.Wind && scenario==ParkScenario.Bugs?Mathf.SmoothStep(0,1,t)*720:0;
-                dance=action==ParkAction.Awaken && scenario==ParkScenario.Bugs?Vector3.right*(Mathf.Floor(t*6)%2==0?.04f:-.04f):Vector3.zero;
+                dance=action==ParkAction.Awaken && scenario==ParkScenario.Bugs?Vector3.right*(Mathf.Min(5,Mathf.FloorToInt(t*6))%2==0?.04f:-.04f):Vector3.zero;
                 yield return null;
             }
             if(statueScan)statueScan.gameObject.SetActive(false);
