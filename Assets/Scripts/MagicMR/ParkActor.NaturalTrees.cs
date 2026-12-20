@@ -69,24 +69,44 @@ namespace MagicMR
         }
         readonly List<Transform> treeEyelids=new List<Transform>();
         readonly List<Vector3> treeEyeScales=new List<Vector3>();
+        LineRenderer treeSmile;
+        float faceUnit, treeWakeTime = -1f, lastTreeJoy = -1f;
+
         void BuildSeasonTreeFace() {
             var anchor=naturalTreeGrowth.Find("FantasyScarAnchor");
             var mark=scar.GetComponentInChildren<MeshFilter>();
-            float unit=Mathf.Clamp(mark.sharedMesh.bounds.size.x*.22f,.005f,.012f);
+            float unit=faceUnit=Mathf.Clamp(mark.sharedMesh.bounds.size.x*.22f,.005f,.012f);
             eyes.SetParent(anchor,false);eyes.localPosition=Vector3.forward*unit*.6f;
             foreach(float side in new[]{-1f,1f}) {
-                var eye=Part(eyes,"Tree eye",PrimitiveType.Sphere,new Vector3(side*unit,unit*.55f,0),new Vector3(unit*.85f,unit*.7f,unit*.45f),new Color(.78f,.72f,.52f),false);
-                Part(eye,"Tree pupil",PrimitiveType.Sphere,new Vector3(0,0,.42f),new Vector3(.42f,.58f,.55f),new Color(.065f,.05f,.035f),false);
+                var eye=Part(eyes,"Tree eye",PrimitiveType.Sphere,new Vector3(side*unit*1.18f,unit*.65f,0),new Vector3(unit*1.24f,unit*1.36f,unit*.54f),new Color(1,.91f,.66f),false);
+                Part(eye,"Tree pupil",PrimitiveType.Sphere,new Vector3(0,0,.42f),new Vector3(.53f,.63f,.55f),new Color(.065f,.05f,.035f),false);
                 treeEyelids.Add(eye);treeEyeScales.Add(eye.localScale);
             }
-            var smile=new GameObject("Tree smile").AddComponent<LineRenderer>();smile.transform.SetParent(eyes,false);
-            smile.useWorldSpace=false;smile.positionCount=9;smile.widthMultiplier=unit*.16f;smile.sharedMaterial=sharedMaterial;
-            for(int i=0;i<9;i++){float x=(i/8f-.5f)*1.4f;smile.SetPosition(i,new Vector3(x*unit,(-.7f+x*x*.5f)*unit,unit*.25f));}
-            var tint=new MaterialPropertyBlock();tint.SetColor("_BaseColor",new Color(.07f,.05f,.035f));smile.SetPropertyBlock(tint);
+            treeSmile=new GameObject("Tree smile").AddComponent<LineRenderer>();
+            treeSmile.transform.SetParent(eyes,false);
+            treeSmile.useWorldSpace=false;treeSmile.positionCount=9;treeSmile.widthMultiplier=unit*.32f;
+            treeSmile.numCapVertices=4;treeSmile.sharedMaterial=sharedMaterial;
+            var tint=new MaterialPropertyBlock();tint.SetColor("_BaseColor",new Color(2.1f,1.76f,1.04f));treeSmile.SetPropertyBlock(tint);
+            PoseTreeSmile(0);
+        }
+        void PoseTreeSmile(float joy) {
+            if(joy==lastTreeJoy)return;
+            lastTreeJoy=joy;
+            for(int i=0;i<9;i++){
+                float x=(i-4)*.25f;
+                treeSmile.SetPosition(i,new Vector3(x*(.55f+.51f*joy),-.77f+(.58f*x*x-.31f)*joy,.25f)*faceUnit);
+            }
         }
         void StepSeasonTreeFace(float now) {
-            float blink=state.awake&&!magicTree?1-Mathf.Pow(Mathf.Max(0,Mathf.Cos(now*1.6f)),24)*.9f:1;
-            for(int i=0;i<treeEyelids.Count;i++)treeEyelids[i].localScale=Vector3.Scale(treeEyeScales[i],new Vector3(1,blink,1));
+            if(!state.awake||magicTree){treeWakeTime=-1f;return;}
+            if(treeWakeTime<0)treeWakeTime=now;
+            float elapsed=now-treeWakeTime;
+            float opening=Mathf.SmoothStep(.08f,1,elapsed/.32f);
+            // Delay the first blink until the smile has settled.
+            float blink=1-Mathf.Pow(Mathf.Max(0,-Mathf.Cos(elapsed*1.6f)),24)*.9f;
+            for(int i=0;i<treeEyelids.Count;i++)
+                treeEyelids[i].localScale=Vector3.Scale(treeEyeScales[i],new Vector3(1,opening*blink,1));
+            PoseTreeSmile(Mathf.SmoothStep(0,1,(elapsed-.16f)/.45f));
         }
         readonly List<Quaternion> treeBranchRest=new List<Quaternion>();
         public Vector3 TreeScarWorldPosition=>scar?scar.position:transform.position;
