@@ -839,6 +839,8 @@ namespace MagicMR
             int ray=i/2, echo=i%2;
             float t=Mathf.Clamp01((age-.09f*echo-.025f*(ray%3))/1.45f);
             float angle=ray*4f*Mathf.PI/particleCount+(dreamPop?.24f:1.35f)*t;
+            // Ease the spark into its own arc as it brightens, especially on the slower burst.
+            if(echo!=0)angle-=(dreamPop?.26f:.155f)*Mathf.SmoothStep(0,1,t/.16f);
             float radius=dreamPop ? .055f+(.063f+.009f*(ray%5))*t*(2-t) :
                 .128f+.009f*Mathf.Sin(5*t+ray);
             Vector3 offset=new Vector3(radius*Mathf.Cos(angle),radius*Mathf.Sin(angle),0);
@@ -846,7 +848,7 @@ namespace MagicMR
             p.position=(dreamPop?dreamPopOrigin:bubble.position)+bubble.rotation*(offset*visual.lossyScale.x);
             p.rotation=bubble.rotation*Quaternion.AngleAxis(110*t+ray*37,Vector3.forward);
             float pulse=Mathf.SmoothStep(0,1,t/.15f)*Mathf.SmoothStep(0,1,(1-t)/.35f);
-            p.localScale=Vector3.one*((echo==0?.027f:.011f)*pulse);
+            p.localScale=Vector3.one*((echo==0?.027f:.014f)*pulse);
         }
         void PosePetHeart(Transform p,int i,float age)
         {
