@@ -263,7 +263,24 @@ namespace MagicMR
                 ? new Bounds(Vector3.zero,new Vector3(.18f,.12f,.18f)) : neutralBounds;
             selectionHighlight=new GameObject("Selected virtual target highlight").transform;
             selectionHighlight.SetParent(representationFit,false);
-            for(int i=0;i<4;i++) {
+            if(scenario==ParkScenario.Tree) {
+                // Keep selection visible near the roots without boxing in the moving crown.
+                selectionHighlight.localPosition=new Vector3(highlightBounds.center.x,highlightBounds.min.y+.008f,highlightBounds.center.z);
+                float radius=Mathf.Clamp(highlightBounds.size.y*.13f,.05f,.16f);
+                var gold=new MaterialPropertyBlock();
+                gold.SetColor("_BaseColor",new Color(1f,.68f,.22f));
+                for(int i=0;i<4;i++) {
+                    var arc=new GameObject("Tree selection arc").AddComponent<LineRenderer>();
+                    arc.transform.SetParent(selectionHighlight,false);
+                    arc.useWorldSpace=false;arc.sharedMaterial=sharedMaterial;arc.SetPropertyBlock(gold);
+                    arc.positionCount=17;arc.startWidth=.001f;arc.endWidth=.006f;
+                    arc.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;arc.receiveShadows=false;
+                    for(int j=0;j<17;j++) {
+                        float angle=(i*90f+j*4f)*Mathf.Deg2Rad;
+                        arc.SetPosition(j,new Vector3(Mathf.Cos(angle)*radius,0,Mathf.Sin(angle)*radius));
+                    }
+                }
+            } else for(int i=0;i<4;i++) {
                 var point=new Vector3((i%2==0?highlightBounds.min.x:highlightBounds.max.x),highlightBounds.min.y,(i<2?highlightBounds.min.z:highlightBounds.max.z));
                 Part(selectionHighlight,"Selection corner",PrimitiveType.Cube,point,Vector3.one*.018f,Color.cyan,false);
             }
@@ -737,6 +754,8 @@ namespace MagicMR
         {
             if(!built || !tracked || IsExiting || stoppingEffects!=null)return;
             float dt=Time.unscaledDeltaTime;
+            if(scenario==ParkScenario.Tree && selectionHighlight && selectionHighlight.gameObject.activeSelf)
+                selectionHighlight.Rotate(0,18f*dt,0);
             if(statueGarden)statueGarden.Step(dt,Time.unscaledTime);
             StepStatueNarrative();
             if(scenario==ParkScenario.Bugs) {bugDefeatProgress=Mathf.MoveTowards(bugDefeatProgress,state.rewarded?1:0,dt/.3f);ApplyBugDefeatPose();}
