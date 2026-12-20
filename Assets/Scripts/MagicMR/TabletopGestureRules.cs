@@ -176,12 +176,18 @@ namespace MagicMR
             if (s.pointing)
             {
                 swiping = false;
-                if (circle.Count == 0 || s.time - circleBegan > 3f)
+                float window = palmHistory != null ? StudySpec.CircleWindowSeconds : 3f;
+                if (circle.Count == 0 || s.time - circleBegan > window)
                 { circle.Clear(); circleBegan = s.time; circle.Add(s.index); }
                 if (Vector3.Distance(circle[circle.Count - 1], s.index) >= .003f) circle.Add(s.index);
                 if (circle.Count > 256) { circle.Clear(); return EditDimension.None; }
                 Status = "Pointing - complete one circle";
-                if (s.time - circleBegan >= .5f && IsClosedCircle(circle)) return Fire(EditDimension.Agency, s.time);
+                if (s.time - circleBegan >= .5f && IsClosedCircle(circle))
+                {
+                    if (palmHistory == null || MeetsParkCircleBounds(circle))
+                        return Fire(EditDimension.Agency, s.time);
+                    Status = "Trace a wider, rounder circle";
+                }
                 return EditDimension.None;
             }
             circle.Clear();
@@ -231,6 +237,26 @@ namespace MagicMR
                 nextParkSwipe = time + StudySpec.SwipeCooldownSeconds;
             cooldownUntil = time + RepeatCooldownSeconds; Status = "Recognized: " + d;
             return d;
+        }
+
+        // BridgeTest measures the two largest world-axis spans. Keep the
+        // closure test too so a diagonal sweep cannot stand in for a loop.
+        static bool MeetsParkCircleBounds(List<Vector3> points)
+        {
+            var min = points[0];
+            var max = min;
+            float path = 0;
+            for (int i = 1; i < points.Count; i++)
+            {
+                min = Vector3.Min(min, points[i]);
+                max = Vector3.Max(max, points[i]);
+                path += Vector3.Distance(points[i - 1], points[i]);
+            }
+            var size = max - min;
+            float major = Mathf.Max(size.x, Mathf.Max(size.y, size.z));
+            float second = Mathf.Max(Mathf.Min(size.x, size.y), Mathf.Min(Mathf.Max(size.x, size.y), size.z));
+            return path >= StudySpec.CircleMinPathLength && second >= StudySpec.CircleMinAxisSpan &&
+                major <= StudySpec.CircleMaxAspectRatio * second;
         }
 
         public static bool IsClosedCircle(IReadOnlyList<Vector3> points)
