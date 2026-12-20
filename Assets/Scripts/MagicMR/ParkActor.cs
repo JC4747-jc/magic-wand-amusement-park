@@ -345,7 +345,11 @@ namespace MagicMR
             if(scenario==ParkScenario.Pet && action==ParkAction.Wind && !state.bubble) { Feedback="Open a dream bubble before swiping to pop it"; return false; }
             if(scenario==ParkScenario.Tree && magicTree && action==ParkAction.Reward && !state.scar) { Feedback="Swipe C to reveal the breathing scar before sealing"; return false; }
             if(scenario==ParkScenario.Pet&&naturalPetRig)naturalPetRig.SetWalking(false);
-            state.growth=growthTime; state.season=seasonTime; history.Push(state); acceptedAt=Time.unscaledTime;
+            // A new spell may arrive while foliage is still blending. Preserve the
+            // selected season, so undo cannot freeze the tree between seasons.
+            state.growth=growthTime;
+            state.season=scenario==ParkScenario.Tree && !magicTree ? targetSeason : seasonTime;
+            history.Push(state); acceptedAt=Time.unscaledTime;
             motion=StartCoroutine(Perform(action,hand)); return true;
         }
 
@@ -436,7 +440,9 @@ namespace MagicMR
                     if(scenario==ParkScenario.Tree&&!magicTree) {
                         state.wind=true;treeGustUntil=Time.unscaledTime+2.4f;
                         windDirection=(hand-transform.position).sqrMagnitude>.001f?(transform.position-hand).normalized:Vector3.right;
-                        Emit(ParkAction.Wind,24);Feedback="Seasonal gust: falling foliage";break;
+                        EmitForSeason(ParkAction.Wind,24,targetSeason);
+                        Feedback=particleCount==0?"Winter gust: branches sway":"Seasonal gust: falling foliage";
+                        break;
                     }
                     if(scenario==ParkScenario.Plant) {
                         // Clear the magic, not the confirmed real-world placement or undo snapshot.
@@ -491,7 +497,9 @@ namespace MagicMR
             if(visible)statueScan.localPosition=new Vector3(neutralBounds.center.x,Mathf.Lerp(neutralBounds.min.y,neutralBounds.max.y,progress),neutralBounds.center.z);
         }
 
-        void Emit(ParkAction kind,int count) {
+        void Emit(ParkAction kind,int count) => EmitForSeason(kind,count,seasonTime);
+
+        void EmitForSeason(ParkAction kind,int count,float season) {
             // The continuous D rain owns the shared pool; C may still turn on its lamp.
             if(scenario==ParkScenario.Room&&kind==ParkAction.Wind&&state.rewarded)return;
             particleKind=kind; particleCount=Mathf.Min(count,pool.Count); particleStart=Time.unscaledTime;
@@ -505,7 +513,7 @@ namespace MagicMR
             if(scenario==ParkScenario.Room && kind==ParkAction.Wind)particleCount=Mathf.Min(particleCount,6);
             if(scenario==ParkScenario.Tree && kind!=ParkAction.Wind)particleCount=Mathf.Min(particleCount,6);
             if(scenario==ParkScenario.Statue && kind==ParkAction.Awaken)particleCount=Mathf.Min(particleCount,6);
-            int windSeason=(int)(Mathf.Repeat(seasonTime,1)*4)%4;
+            int windSeason=(int)(Mathf.Repeat(season,1)*4)%4;
             bool seasonalWind=scenario==ParkScenario.Tree && !magicTree && kind==ParkAction.Wind;
             autumnGust=seasonalWind && windSeason==2;
             springGust=seasonalWind && windSeason==0;
