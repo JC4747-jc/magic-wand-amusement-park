@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace MagicMR
 {
-    public enum ParkFeedbackShape { Star, Heart, Coin, Candy, Leaf, Fish, Bone, Petal, Mote, Ginkgo }
+    public enum ParkFeedbackShape { Star, Heart, Coin, Candy, Leaf, Fish, Bone, Petal, Mote, Ginkgo, BeatNote }
 
     /// <summary>Shared, bounded geometry for recognizable virtual feedback.</summary>
     public static class ParkFeedbackMeshes
@@ -43,7 +43,14 @@ namespace MagicMR
             if(cache.TryGetValue(shape,out var mesh) && mesh)return mesh;
             if(shape==ParkFeedbackShape.Candy)return cache[shape]=WrappedCandy();
             var outline=new List<Vector2>();
-            if(shape==ParkFeedbackShape.Ginkgo) {
+            if(shape==ParkFeedbackShape.BeatNote) {
+                // Joined eighth notes on a ten-unit pixel grid, extruded by the shared mesh builder.
+                int[] xy={-5,-4,-5,-2,-4,-2,-4,-1,-3,-1,-3,4,0,4,0,5,5,5,
+                          5,-3,4,-3,4,-4,2,-4,2,-3,1,-3,1,-1,2,-1,2,0,3,0,
+                          3,3,1,3,1,2,-1,2,-1,-4,-2,-4,-2,-5,-4,-5,-4,-4};
+                for(int j=0;j<xy.Length;j+=2)outline.Add(new Vector2(xy[j],xy[j+1])*.1f);
+            }
+            else if(shape==ParkFeedbackShape.Ginkgo) {
                 // Two fan lobes taper into a bent petiole. The fold catches light as the leaf turns.
                 outline.AddRange(new[]{
                     new Vector2(-.09f,-.53f),new Vector2(-.04f,-.54f),new Vector2(.025f,-.24f),

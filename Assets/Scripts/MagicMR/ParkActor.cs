@@ -517,6 +517,10 @@ namespace MagicMR
                     else if(bronzeStretch)color=i%2==0 ? new Color(1,.78f,.32f) : new Color(.23f,1,.83f);
                     else {shape=ParkFeedbackShape.Mote;color=new Color(.62f,.53f,.37f);}
                 }
+                if(scenario==ParkScenario.Bugs && kind==ParkAction.Awaken) {
+                    shape=i<6?ParkFeedbackShape.BeatNote:ParkFeedbackShape.Mote;
+                    color=i%2==0?new Color(.09f,.96f,1):new Color(1,.22f,.62f);
+                }
                 if(scenario==ParkScenario.Bugs && kind==ParkAction.Reward)shape=ParkFeedbackShape.Coin;
                 if(scenario==ParkScenario.Pet && (kind==ParkAction.Feed || kind==ParkAction.Reward)) {
                     shape=ParkFeedbackShape.Heart;
@@ -740,11 +744,15 @@ namespace MagicMR
             if(risingStars)age=1.6f*naturalStatueStretch.Progress/.52f;
             if(bronzeArc)age=1.6f*bronzeStretch.Progress/.94f;
             var starCamera=(risingStars || bronzeArc) && age<1.6f ? Camera.main : null;
+            bool bugDance=scenario==ParkScenario.Bugs && particleKind==ParkAction.Awaken && particleCount>0;
+            float danceDuration=Mathf.Max(.3f,transitionSeconds);
+            float danceEnd=danceDuration*5f/6f+.68f;
+            var beatCamera=bugDance && age<danceEnd ? Camera.main : null;
             for(int i=0;i<pool.Count;i++) {
                 // Reuse the existing bounded pool for sustained candy rain. No per-frame spawning.
                 bool candyRain=scenario==ParkScenario.Room && state.rewarded && particleKind==ParkAction.Reward && confirmedPlane && environmentAnchor;
                 float particleAge=age;
-                bool on=i<particleCount && (candyRain || age<(seasonGust?2.4f:1.6f)); var p=pool[i]; p.gameObject.SetActive(on); if(!on)continue;
+                bool on=i<particleCount && (candyRain || age<(bugDance?danceEnd:seasonGust?2.4f:1.6f)); var p=pool[i]; p.gameObject.SetActive(on); if(!on)continue;
                 if(bronzeArc){
                     PoseBronzeArc(p,i,bronzeStretch.Progress,starCamera);
                     continue;
@@ -759,6 +767,10 @@ namespace MagicMR
                 }
                 if(scenario==ParkScenario.Pet && particleKind==ParkAction.Reward){
                     PosePetHeart(p,i,age);
+                    continue;
+                }
+                if(bugDance) {
+                    PoseDanceBeat(p,i,age,danceDuration,beatCamera);
                     continue;
                 }
                 if(scenario==ParkScenario.Bugs && (particleKind==ParkAction.Wind || particleKind==ParkAction.Reward)){
@@ -851,6 +863,24 @@ namespace MagicMR
             float size=echo==0 ? .057f-.004f*rank : echo==1 ? .018f : .010f;
             float pulse=Mathf.SmoothStep(0,1,t/.17f)*Mathf.SmoothStep(0,1,(1-t)/.24f);
             p.localScale=Vector3.one*(size*pulse);
+        }
+
+        void PoseDanceBeat(Transform p,int i,float age,float duration,Camera viewer)
+        {
+            // Six alternating beats with a short trail. Keep each note over its launch
+            // side when the insect snaps back across the anchor on the following beat.
+            int beat=i%6;
+            int trail=i/6;
+            float t=(age-beat*duration/6f-trail*.045f)/.59f;
+            if(t<=0 || t>=1) { p.localScale=Vector3.zero; return; }
+            float side=beat%2==0?1:-1;
+            float arc=Mathf.Sin(t*Mathf.PI);
+            float offset=.172f+.148f*t+.016f*arc;
+            p.localPosition=new Vector3(side*offset,.128f+.097f*t+.022f*arc,.016f*Mathf.Cos(beat+t*3))-dance;
+            float tilt=side*(10-23*t);
+            p.rotation=(viewer?viewer.transform.rotation:transform.rotation)*Quaternion.Euler(0,0,tilt);
+            float envelope=Mathf.SmoothStep(0,1,t/.13f)*(1-Mathf.SmoothStep(0,1,(t-.62f)/.38f));
+            p.localScale=Vector3.one*(envelope*(trail==0?.082f:trail==1?.024f:.014f));
         }
 
         void PoseBugFeedback(Transform p,int i,float age,bool reward)
