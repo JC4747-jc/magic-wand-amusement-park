@@ -210,18 +210,24 @@ namespace MagicMR
                         int stream=i%3;
                         float seed=((i*37)%101)/100f;
                         float delay=.035f*stream+.22f*(.5f-imagePoints[i].y/.325f)+.047f*seed;
-                        travel=Mathf.SmoothStep(0,1,Mathf.InverseLerp(ReleaseAt+delay,Duration,Elapsed));
+                        // A few leading points reach the waterline as it opens. Stagger
+                        // their arrival to keep a visible path back to each turning stream.
+                        float lead=i%4==0?seed:0;
+                        float departure=ReleaseAt+delay*(1-.85f*lead);
+                        float arrival=Duration-.35f*lead;
+                        travel=Mathf.SmoothStep(0,1,Mathf.InverseLerp(departure,arrival,Elapsed));
                         envelope=4*travel*(1-travel);
                         // Each mote advances around the path at its own flight time.
                         float turn=stream*2.0943951f+travel*5.8f+.28f*(seed-.5f);
-                        float radius=spread*envelope*(.72f+.28f*seed);
+                        float radius=spread*envelope*(.72f+.28f*seed)*(1-.68f*lead);
                         var bend=side*Mathf.Cos(turn)+releaseAxis*(.68f*Mathf.Sin(turn));
                         // Keep the stream narrow in flight. Unfold into the
                         // wall only on approach so the photo grid stays hidden.
                         float unfold=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.58f,1,travel));
                         // The late motes skim the widening edge instead of
                         // scattering across the entire wall before it opens.
-                        float fan=unfold*(.26f+.74f*opening);
+                        float fan=unfold*Mathf.Lerp(.26f*(1-lead),1,opening);
+                        fan*=1-lead*(1-opening);
                         var destination=Vector3.Lerp(landing,target,fan);
                         if(clearing>0){
                             // Work in window coordinates so an oblique wall keeps its own rim.
