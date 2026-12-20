@@ -606,7 +606,10 @@ namespace MagicMR
             lastHandSampleAt=frame.gesture.time;
             var index=frame.gesture.index;
             bool pinch=frame.gesture.pinch<=TabletopGestureRules.PinchEnterMeters;
-            if(frame.gesture.pinch>=TabletopGestureRules.PinchReleaseMeters)waitForPinchRelease=false;
+            // A closed fist can also bring thumb and index together. Consume that
+            // press until the hand uncurls and separates, including during Fit/Plane.
+            if(frame.gesture.fist)waitForPinchRelease=true;
+            else if(frame.gesture.pinch>=TabletopGestureRules.PinchReleaseMeters)waitForPinchRelease=false;
             bool began=pinch&&!waitForPinchRelease;
             if(began)waitForPinchRelease=true;
             pinchHeld=began||(pinchHeld&&waitForPinchRelease);
