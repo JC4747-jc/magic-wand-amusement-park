@@ -733,6 +733,13 @@ public static partial class CalibratedRoomMagicChainChecks
         }
     }
 
+    static void CheckRainCleared()
+    {
+        var pool=(List<Transform>)typeof(ParkActor).GetField("pool",
+            System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance).GetValue(target);
+        Require(pool.Count==32 && pool.All(p=>p&&!p.gameObject.activeSelf),"Expired candy still active");
+    }
+
     static void CaptureCandyRain(List<Transform> pool,NaturalJellyfish jelly)
     {
         const System.Reflection.BindingFlags flags=System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance;
@@ -760,6 +767,7 @@ public static partial class CalibratedRoomMagicChainChecks
         var rt=RenderTexture.GetTemporary(576,600,24);
         int wraps=0,peak=0;
         var last=new float[24];
+        var centers=new Vector3[24];
         try{
             camera.targetTexture=rt;
             foreach(var p in nodes)p.gameObject.layer=30;
@@ -783,6 +791,15 @@ public static partial class CalibratedRoomMagicChainChecks
                     }
                     last[i]=fall;
                 }
+                int close=0,large=0;
+                for(int i=0;i<24;i++){
+                    if(pieces[i].lossyScale.x<.03f)continue;
+                    large++;
+                    centers[i]=camera.WorldToScreenPoint(pieces[i].position);
+                    for(int j=0;j<i;j++)
+                        if(pieces[j].lossyScale.x>=.03f && Vector2.Distance(centers[i],centers[j])<21)close++;
+                }
+                transitions.Add($"RainSpacing {n} {large} {close}");
                 if(n==0)Require(visible==0,"Rain started mid-fall");
                 peak=Mathf.Max(peak,visible);
                 if(n==0)continue;
@@ -1642,6 +1659,7 @@ public static partial class CalibratedRoomMagicChainChecks
         }
 
         Require(target.tracked, "Stable observations did not restore room tracking.");
+        if(!recoveryCasting)CheckRainCleared();
         Require(!target.RoomWindowRequested && !target.RoomWindowWallPlaced && !target.RoomLampRequested &&
                 !target.confirmedPlane, "Resumed observations restored expired effects or wall placement.");
         if (!recoveryCasting)
@@ -1752,6 +1770,7 @@ public static partial class CalibratedRoomMagicChainChecks
                         !target.confirmedPlane, "Timed-out real target retained effects or plane calibration.");
                 var overlay = target.transform.Find("MR room style wash");
                 Require(overlay && !overlay.gameObject.activeSelf, "Timed-out real target retained the MR room wash.");
+                CheckRainCleared();
                 CheckPassthroughRoom();
                 // The UI runs before the controller's expiry tick and refreshes on the next frame.
                 if (FromBridge && !roomDetectionPanel.activeInHierarchy) { MaintainHand(now); return; }

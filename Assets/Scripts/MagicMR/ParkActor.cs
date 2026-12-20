@@ -962,17 +962,18 @@ namespace MagicMR
         {
             // Keep a clear central lane above the jellyfish, independent of head movement.
             float side=i%2==0?-1:1;
-            // Emit from the ceiling over time. Each wrapper takes a slightly
-            // different time to fall and enters a new lane on its next pass.
-            float period=1.18f+.028f*((i*7)%13);
-            float turns=Mathf.Max(0,age-.048f*((i*7)%24))/period;
+            // Three staggered pieces share a period in each of four lanes
+            // per side. Faster pieces cannot catch slower ones in their lane.
+            int order=(i*7)%24;
+            int lane=(order/2)%4;
+            float period=1.22f+.031f*lane+.012f*(i%2);
+            float turns=Mathf.Max(0,age-.048f*order)/period;
             float cycle=Mathf.Floor(turns);
             float t=turns-cycle;
             float phase=i*2.39996f+cycle*1.618f;
             float drift=Mathf.Sin(phase+5*t);
-            float fan=Mathf.SmoothStep(0,1,t/.8f);
-            float x=side*(.218f+.048f*Mathf.Sin(phase)+.018f*drift+.026f*fan);
-            float z=.070f*Mathf.Cos(phase)+.023f*Mathf.Sin(phase-4*t);
+            float x=side*(.175f+.037f*lane+.012f*drift+.026f*t);
+            float z=.032f*Mathf.Cos(phase)+.015f*Mathf.Sin(phase-4*t);
             var right=Vector3.ProjectOnPlane(transform.right,Vector3.up).normalized;
             if(right.sqrMagnitude<.5f)right=Vector3.right;
             var forward=Vector3.Cross(right,Vector3.up);
