@@ -164,6 +164,13 @@ namespace MagicMR
             opening=float.IsFinite(value)?Mathf.Clamp01(value):0;
             if(!window)return;
             if(windowLayout){
+                // The wash is nearer than the wall. Reserve the lake silhouette
+                // in each eye without moving either user-placed surface.
+                if(styleOverlayMaterial){
+                    styleOverlayMaterial.SetFloat("_LakeReveal",opening);
+                    if(opening>0 && style>0)
+                        styleOverlayMaterial.SetMatrix("_WorldToLake",window.worldToLocalMatrix);
+                }
                 landscapeProperties.SetFloat("_Opening",opening);
                 landscapeRenderer.SetPropertyBlock(landscapeProperties);
             }else window.localScale=new Vector3(1,Mathf.SmoothStep(0,1,opening),1);

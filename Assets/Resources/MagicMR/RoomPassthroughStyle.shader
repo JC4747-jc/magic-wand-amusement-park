@@ -24,6 +24,8 @@ Shader "MagicMR/RoomPassthroughStyle"
             float _RoomStyle;
             float _Reveal;
             float _CyberMix;
+            float _LakeReveal;
+            float4x4 _WorldToLake;
             CBUFFER_END
 
             struct Attributes
@@ -36,6 +38,7 @@ Shader "MagicMR/RoomPassthroughStyle"
             {
                 float4 position : SV_POSITION;
                 float2 uv : TEXCOORD0;
+                float3 worldPos : TEXCOORD1;
                 UNITY_VERTEX_OUTPUT_STEREO
             };
             Varyings Vert(Attributes input)
@@ -44,6 +47,7 @@ Shader "MagicMR/RoomPassthroughStyle"
                 UNITY_SETUP_INSTANCE_ID(input);
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(output);
                 output.position = TransformObjectToHClip(input.position.xyz);
+                output.worldPos = TransformObjectToWorld(input.position.xyz);
                 output.uv = input.uv * 2 - 1;
                 return output;
             }
@@ -78,6 +82,23 @@ Shader "MagicMR/RoomPassthroughStyle"
                     float3 neon = lerp(float3(.16,.9,1),float3(.92,.22,.79),pulse);
                     tint = lerp(tint,lerp(neon,float3(.64,1,1),ring),blend);
                     opacity = lerp(opacity,fade*(.055+max(lines*.42*pulse,ring*.55)),blend);
+                }
+                if (_LakeReveal > 0)
+                {
+                    float3 eye = mul(_WorldToLake,float4(GetCameraPositionWS(),1)).xyz;
+                    float3 ray = mul((float3x3)_WorldToLake,input.worldPos-GetCameraPositionWS());
+                    // Intersect the viewing ray with the middle of the relief.
+                    // Coordinates follow RoomWindowLandscape.CreateLakeMesh.
+                    float depth = .0175-eye.z;
+                    if (abs(ray.z) > .00001 && depth*ray.z > 0)
+                    {
+                        float2 xy = eye.xy + ray.xy*(depth/ray.z);
+                        float2 q = abs((xy-float2(0,.258))/float2(.16,.258));
+                        float2 square = q*q;
+                        float edge = dot(square*square,q);
+                        float margin = 1-smoothstep(1.22,2.1,edge);
+                        opacity *= 1-margin*smoothstep(.08,.64,_LakeReveal);
+                    }
                 }
                 return half4(tint, opacity * reveal * _Reveal);
             }
