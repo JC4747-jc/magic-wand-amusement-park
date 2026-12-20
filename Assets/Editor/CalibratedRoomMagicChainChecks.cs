@@ -649,6 +649,8 @@ public static partial class CalibratedRoomMagicChainChecks
     {
         if(Plant && Live && FromBridge && previousHand>=0 && spellIndex==0 && !pointFlower && shapeStage==0)
             transitions.Add(FormattableString.Invariant($"PlantSample {Time.frameCount} {replyIndex} {now-previousHand:R} {liveWaiting} {handIndex}"));
+        if(Plant && Live && FromBridge && previousHand>=0)
+            transitions.Add(FormattableString.Invariant($"PlantGap {Time.frameCount} {replyIndex} {now-previousHand:R} {shapeStage} {spellIndex} {(pointFlower ? 1 : 0)}"));
         if (previousHand >= 0 && now - previousHand > .1f)
             transitions.Add(FormattableString.Invariant($"Hand sample cadence gap {now-previousHand:R}s at room time {now-started:R}s, reply {replyIndex}."));
         previousHand = now;
@@ -974,6 +976,9 @@ public static partial class CalibratedRoomMagicChainChecks
 
     static int shapeStage;
     static int flowerCaptureFrame=-1;
+    static int plantClearedFrame=-1, brushReferenceFrame=-1;
+    static ParticleSystem.Particle[] brushReference;
+    const int BrushFrames=36;
     static readonly string[] shapeNames={"flower","sphere","cube","ring"};
     static ParticleSystem.Particle[] beforeBurst;
 
@@ -1102,9 +1107,8 @@ public static partial class CalibratedRoomMagicChainChecks
 
     static void CaptureBrushAfterHand(float now)
     {
-        // Yield after the 20 regroup frames. Keep stage 10's readback guard
-        // until a fresh stationary hand sample precedes the 36 brush frames.
-        if(Time.frameCount<=flowerCaptureFrame || now<nextHand)return;
+        // Each deterministic pass starts from ResetCloud, so normal hand updates can run between them.
+        if(Time.frameCount<=Mathf.Max(flowerCaptureFrame,brushReferenceFrame) || now<nextHand)return;
         float gap=now-previousHand;
         MaintainHand(now);
         Require(previousHand==now && target.PointFlowerMode && pointFlower.Shape==0 &&
@@ -1112,6 +1116,21 @@ public static partial class CalibratedRoomMagicChainChecks
             pointFlower.OwnedMaterialCount==1,"Lost flower between captures");
         var timer=System.Diagnostics.Stopwatch.StartNew();
         var cloud=target.visual.Find("Owned finite point flower").GetComponent<ParticleSystem>();
+        if(brushReference==null){
+            brushReference=new ParticleSystem.Particle[BrushFrames*PointFlowerMorph.PointBudget];
+            pointFlower.ResetCloud();
+            var baseline=new ParticleSystem.Particle[PointFlowerMorph.PointBudget];
+            for(int n=0;n<BrushFrames;n++){
+                BrushAction(n);
+                pointFlower.Step(.05f);
+                Require(cloud.GetParticles(baseline)==PointFlowerMorph.PointBudget,"Reference particle loss");
+                Array.Copy(baseline,0,brushReference,n*PointFlowerMorph.PointBudget,PointFlowerMorph.PointBudget);
+            }
+            pointFlower.ResetCloud();
+            brushReferenceFrame=Time.frameCount;
+            transitions.Add(FormattableString.Invariant($"BrushReference {brushReferenceFrame} {timer.Elapsed.TotalMilliseconds:F3} {replyIndex}"));
+            return;
+        }
         var camera=Camera.main;
         var prior=camera.targetTexture;
         var active=RenderTexture.active;
@@ -1131,8 +1150,15 @@ public static partial class CalibratedRoomMagicChainChecks
             RenderTexture.active=active;
             RenderTexture.ReleaseTemporary(surface);
         }
-        flowerCaptureFrame=-1;
+        brushReference=null;
+        flowerCaptureFrame=brushReferenceFrame=-1;
         FinishPlantPass();
+    }
+
+    static void BrushAction(int n)
+    {
+        if(n==3 || n==12)Require(pointFlower.TryAction(ParkAction.Wind),"Morph rejected");
+        if(n==7)Require(pointFlower.TryAction(ParkAction.Reward),"Scatter rejected");
     }
 
     static void CheckMovingBrush(ParticleSystem cloud,ParticleSystem.Particle[] sample,
@@ -1159,44 +1185,34 @@ public static partial class CalibratedRoomMagicChainChecks
         }
         Require(jump<.004f && last.x<contact.x,"Brush crossing discontinuity");
 
-        // Repeat the identical interrupted morph with and without a moving hand.
-        const int frames=36;
-        var reference=new ParticleSystem.Particle[frames*sample.Length];
         int touchedFrames=0,overlap=0,lit=0;
         float maximum=0;
-        for(int pass=0;pass<2;pass++){
-            pointFlower.ResetCloud();
-            for(int n=0;n<frames;n++){
-                if(n==3 || n==12)Require(pointFlower.TryAction(ParkAction.Wind),"Morph rejected");
-                if(n==7)Require(pointFlower.TryAction(ParkAction.Reward),"Scatter rejected");
-                if(pass==1 && n<26){
-                    var tip=new Vector3(.075f*Mathf.Sin((n-4)*.3f),.08f+.052f*Mathf.Sin((n-7)*.18f),.02f);
-                    pointFlower.ObserveHand(node.TransformPoint(tip));
-                }
-                pointFlower.Step(.05f);
-                Require(cloud.GetParticles(sample)==sample.Length,"Brush particle loss");
-                if(pass==0){
-                    Array.Copy(sample,0,reference,n*sample.Length,sample.Length);
-                    continue;
-                }
-                int moved=0;
-                for(int i=0;i<sample.Length;i++){
-                    var rest=reference[n*sample.Length+i];
-                    float distance=Vector3.Distance(sample[i].position,rest.position);
-                    Require(distance<=.0351f,"Brush exceeded displacement limit");
-                    maximum=Mathf.Max(maximum,distance);
-                    if(distance>.0001f)moved++;
-                    if(sample[i].startSize>rest.startSize)lit++;
-                    if(n>=33)Require(distance<.0001f && sample[i].startSize==rest.startSize &&
-                        sample[i].startColor.Equals(rest.startColor),"Stopped brush left a residual");
-                }
-                if(moved>0){
-                    touchedFrames++;
-                    if(pointFlower.BurstRemaining>0 && pointFlower.Transition<1)overlap++;
-                }
-                camera.Render();
-                StageFlowerCrop($"brush-{n:D2}.png",surface,crop);
+        pointFlower.ResetCloud();
+        for(int n=0;n<BrushFrames;n++){
+            BrushAction(n);
+            if(n<26){
+                var tip=new Vector3(.075f*Mathf.Sin((n-4)*.3f),.08f+.052f*Mathf.Sin((n-7)*.18f),.02f);
+                pointFlower.ObserveHand(node.TransformPoint(tip));
             }
+            pointFlower.Step(.05f);
+            Require(cloud.GetParticles(sample)==sample.Length,"Brush particle loss");
+            int moved=0;
+            for(int i=0;i<sample.Length;i++){
+                var rest=brushReference[n*sample.Length+i];
+                float distance=Vector3.Distance(sample[i].position,rest.position);
+                Require(distance<=.0351f,"Brush exceeded displacement limit");
+                maximum=Mathf.Max(maximum,distance);
+                if(distance>.0001f)moved++;
+                if(sample[i].startSize>rest.startSize)lit++;
+                if(n>=33)Require(distance<.0001f && sample[i].startSize==rest.startSize &&
+                    sample[i].startColor.Equals(rest.startColor),"Stopped brush left a residual");
+            }
+            if(moved>0){
+                touchedFrames++;
+                if(pointFlower.BurstRemaining>0 && pointFlower.Transition<1)overlap++;
+            }
+            camera.Render();
+            StageFlowerCrop($"brush-{n:D2}.png",surface,crop);
         }
         Require(pointFlower.Shape==2 && pointFlower.Transition==1 && pointFlower.BurstRemaining==0 &&
             maximum>.01f && lit>0 && overlap>=5 && touchedFrames>=15,"Insufficient brush overlap");
@@ -1879,15 +1895,26 @@ public static partial class CalibratedRoomMagicChainChecks
             if(shapeStage>0)
             {
                 if(flowerCaptureFrame>=0){CaptureBrushAfterHand(now);return;}
-                if(shapeStage==10)MaintainHand(now);
-                if(shapeStage%3==1) VerifyShapeUndo();
+                if(shapeStage%3==1){
+                    // Start each 20-frame capture immediately after a due sample.
+                    if(Live && FromBridge && now<nextHand)return;
+                    if((Live && FromBridge) || shapeStage==10)MaintainHand(now);
+                    VerifyShapeUndo();
+                }
                 if(shapeStage<=9){CheckOtherShapes(now);return;}
                 Require(flowerCaptureFrame>=0,"Missing final flower capture");
                 return;
             }
             if (Plant && Live && FromBridge)
             {
-                if(spellIndex==0 && !pointFlower)MaintainHand(now);
+                if(plantClearedFrame>=0){
+                    if(Time.frameCount<=plantClearedFrame || now<nextHand)return;
+                    MaintainHand(now);
+                    plantClearedFrame=-1;
+                    BeginPointFlower(now);
+                    return;
+                }
+                if(!pointFlower && (spellIndex==0 || spellIndex==Spells.Length))MaintainHand(now);
                 var timer=System.Diagnostics.Stopwatch.StartNew();
                 CapturePlantMain();
                 if(spellIndex==0 && !pointFlower){
@@ -1904,7 +1931,8 @@ public static partial class CalibratedRoomMagicChainChecks
                 if (!pointFlower)
                 {
                     CheckPlantCleared();
-                    BeginPointFlower(now);
+                    if(Live && FromBridge)plantClearedFrame=Time.frameCount;
+                    else BeginPointFlower(now);
                     return;
                 }
                 transitions.Add("Point flower retained 2048 points and one material; A/B/C/D completed on the selected instance.");
