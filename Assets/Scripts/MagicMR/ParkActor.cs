@@ -883,12 +883,16 @@ namespace MagicMR
             if(t<=0 || t>=1) { p.localScale=Vector3.zero; return; }
             float side=beat%2==0?1:-1;
             float arc=Mathf.Sin(t*Mathf.PI);
-            float offset=.172f+.148f*t+.016f*arc;
-            p.localPosition=new Vector3(side*offset,.128f+.097f*t+.022f*arc,.016f*Mathf.Cos(beat+t*3))-dance;
+            // Older notes on each side start higher, so the next pair can rise
+            // underneath them even when viewed obliquely. Trails inherit the lane.
+            int pair=beat/2;
+            float offset=.158f+.152f*t+.009f*arc;
+            float height=.117f-.054f*pair+.166f*t+.008f*arc;
+            p.localPosition=new Vector3(side*offset,height,.012f*arc)-dance;
             float tilt=side*(10-23*t);
             p.rotation=(viewer?viewer.transform.rotation:transform.rotation)*Quaternion.Euler(0,0,tilt);
             float envelope=Mathf.SmoothStep(0,1,t/.13f)*(1-Mathf.SmoothStep(0,1,(t-.62f)/.38f));
-            p.localScale=Vector3.one*(envelope*(trail==0?.082f:trail==1?.024f:.014f));
+            p.localScale=Vector3.one*(envelope*(trail==0?.076f:trail==1?.024f:.014f));
         }
 
         void PoseBugFeedback(Transform p,int i,float age,bool reward)
