@@ -100,7 +100,7 @@ namespace MagicMR
             float twist=(1-2*burst)*pulse;
             for(int i=0;i<PointBudget;i++){
                 var p=current[i];
-                float glint=0;
+                float glint=0, touch=0;
                 if(pulse>0){
                     var seed=drift[i];
                     float wave=pulse*(1+(seed.z-.5f)*twist);
@@ -123,12 +123,21 @@ namespace MagicMR
                         // Soft core keeps the displacement continuous as a point crosses the fingertip.
                         float contact=brushWeight*falloff*falloff;
                         p+=delta*(BrushPush*contact/Mathf.Max(distance,BrushCore));
-                        glint=Mathf.Max(glint,contact);
+                        // Light reaches the outer petal before the stronger inward falloff displaces it.
+                        touch=brushWeight*falloff*falloff*(3-2*falloff);
                     }
                 }
-                particles[i].position=p;particles[i].startSize=.0055f+.005f*glint;var color=flowerColors[i];
+                particles[i].position=p;
+                particles[i].startSize=.0055f+Mathf.Max(.005f*glint,.008f*touch);
+                var color=flowerColors[i];
                 if(Palette==1)color=new Color(color.b*.65f,color.r*.8f,color.g*.5f+.45f);else if(Palette==2)color=new Color(1,color.r*.7f+.2f,color.g*.25f);
                 if(glint>0)color=Color.Lerp(color,new Color(1,.78f,.32f),glint);
+                if(touch>0)
+                {
+                    // Separate cool fingertip highlights from the amber scatter animation.
+                    var highlight=Color.Lerp(new Color(.09f,.92f,1f),new Color(1f,1f,.92f),touch*touch);
+                    color=Color.Lerp(color,highlight,Mathf.Min(1f,2f*touch));
+                }
                 particles[i].startColor=color;particles[i].startLifetime=10;particles[i].remainingLifetime=10;
             }
             cloud.SetParticles(particles,PointBudget);
