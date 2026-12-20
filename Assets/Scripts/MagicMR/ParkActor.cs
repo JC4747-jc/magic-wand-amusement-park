@@ -514,6 +514,7 @@ namespace MagicMR
                 if(scenario==ParkScenario.Tree && kind!=ParkAction.Wind){shape=ParkFeedbackShape.Mote;color=new Color(.70f,.59f,.40f);}
                 if(scenario==ParkScenario.Statue && kind==ParkAction.Awaken){
                     if(naturalStatueStretch)color=Color.Lerp(new Color(1,.58f,.16f),new Color(1,.95f,.65f),1-i/2*.4f);
+                    else if(bronzeStretch)color=i%2==0 ? new Color(1,.78f,.32f) : new Color(.23f,1,.83f);
                     else {shape=ParkFeedbackShape.Mote;color=new Color(.62f,.53f,.37f);}
                 }
                 if(scenario==ParkScenario.Bugs && kind==ParkAction.Reward)shape=ParkFeedbackShape.Coin;
@@ -734,14 +735,20 @@ namespace MagicMR
             float age=Time.unscaledTime-particleStart;
             bool seasonGust=scenario==ParkScenario.Tree && !magicTree && particleKind==ParkAction.Wind;
             bool risingStars=naturalStatueStretch && particleKind==ParkAction.Awaken && particleCount>0;
+            bool bronzeArc=bronzeStretch && particleKind==ParkAction.Awaken && particleCount>0;
             // Synchronize with the arm lift even when the imported clip duration changes.
             if(risingStars)age=1.6f*naturalStatueStretch.Progress/.52f;
-            var starCamera=risingStars && age<1.6f ? Camera.main : null;
+            if(bronzeArc)age=1.6f*bronzeStretch.Progress/.94f;
+            var starCamera=(risingStars || bronzeArc) && age<1.6f ? Camera.main : null;
             for(int i=0;i<pool.Count;i++) {
                 // Reuse the existing bounded pool for sustained candy rain. No per-frame spawning.
                 bool candyRain=scenario==ParkScenario.Room && state.rewarded && particleKind==ParkAction.Reward && confirmedPlane && environmentAnchor;
                 float particleAge=age;
                 bool on=i<particleCount && (candyRain || age<(seasonGust?2.4f:1.6f)); var p=pool[i]; p.gameObject.SetActive(on); if(!on)continue;
+                if(bronzeArc){
+                    PoseBronzeArc(p,i,bronzeStretch.Progress,starCamera);
+                    continue;
+                }
                 if(risingStars){
                     PoseStatueStar(p,i,age,starCamera);
                     continue;
@@ -778,6 +785,23 @@ namespace MagicMR
 
         // Eight staggered hearts, each followed by two smaller echoes. Reuse the
         // dream's viewing plane; neither tracking nor the fitted pet turns with it.
+        void PoseBronzeArc(Transform p,int i,float progress,Camera viewer)
+        {
+            // Sweep from the haunches over the shoulders as the front legs bend.
+            int rank=i/2;
+            float side=i%2==0 ? -1 : 1;
+            float t=Mathf.Clamp01((progress-.045f-.065f*rank-.025f*(i%2))/.74f);
+            float arch=Mathf.Sin(t*Mathf.PI);
+            var size=neutralBounds.size;
+            var offset=new Vector3(side*size.x*(.32f+.22f*arch),
+                size.y*(.21f+.52f*t+.23f*arch),size.z*(.29f-.56f*t));
+            p.position=representationFit.TransformPoint(neutralBounds.center+offset);
+            var facing=viewer ? viewer.transform.rotation : representationFit.rotation;
+            p.rotation=facing*Quaternion.AngleAxis(side*(t*175+rank*24),Vector3.forward);
+            float pulse=Mathf.SmoothStep(0,1,t/.16f)*Mathf.SmoothStep(0,1,(1-t)/.32f);
+            p.localScale=Vector3.one*(size.y*(.094f-.023f*rank)*pulse);
+        }
+
         void PoseStatueStar(Transform p,int i,float age,Camera viewer)
         {
             // Keep the rising trails outside the torso, independent of the animated skin.

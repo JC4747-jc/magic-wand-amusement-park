@@ -29,6 +29,8 @@ public static class HciBronzePlaybackChecks
     static double started,next;
     static float maxMotion,maxFootDrift,lastRecorded,acceptedAt,firstCycleSeconds;
     static bool watching,peakCaptured,holdValid;
+    static int sampleIndex;
+    static readonly float[] poseTimes={.07f,.15f,.23f,.31f,.39f,.47f,.55f,.63f,.71f,.79f,.87f,.95f};
     static TabletopHandSample held;
     static List<TabletopHandSample> trace;
     static TabletopGestureRules lighter;
@@ -126,6 +128,13 @@ public static class HciBronzePlaybackChecks
             if(phase==0){started=EditorApplication.timeSinceStartup;new GameObject("Synthetic bronze joint driver").AddComponent<HciSeasonTreeHandPump>().sample=Pump;Later(1);return;}
             Require(errors==0,"Runtime error; inspect bounded log");Require(EditorApplication.timeSinceStartup-started<150,"Playback timeout");
             if(watching)Watch();
+            if(phase==6&&animation&&sampleIndex<poseTimes.Length&&animation.Progress>=poseTimes[sampleIndex])
+            {
+                var key="pose-"+sampleIndex.ToString("00");
+                File.AppendAllText(Output+"/poses.txt",key+" "+animation.Progress.ToString("F4",System.Globalization.CultureInfo.InvariantCulture)+"\n");
+                Capture(key);
+                sampleIndex++;
+            }
             if(phase==6&&animation&&animation.Progress>.4f&&!peakCaptured){Require(actor.Busy&&actor.StatueCartoon&&garden.Progress>.99f,"B changed A/D or released busy early");Capture("02-live-stretch");peakCaptured=true;}
             if((phase==8||phase==10||phase==12)&&animation&&animation.Progress>.3f&&actor.Busy)
             {
@@ -146,7 +155,7 @@ public static class HciBronzePlaybackChecks
                 Capture("00-idle");Cast(EditDimension.Appearance);Later(3);
             }
             else if(phase==3){Require(actor.StatueCartoon,"A failed");holdValid=false;controller.ProcessHandSample(default,false);Require(controller.RequestManualPlane()&&controller.ConfirmManualPlane(anchor,true),"Ground confirmation failed");Cast(EditDimension.Deconstruction);Later(4);}
-            else if(phase==4){if(actor.Busy||garden.Progress<.99f)return;Capture("01-before-B");watching=true;Cast(EditDimension.Agency);Later(6);}
+            else if(phase==4){if(actor.Busy||garden.Progress<.99f)return;Capture("01-before-B");sampleIndex=0;watching=true;Cast(EditDimension.Agency);Later(6);}
             else if(phase==6)
             {
                 if(actor.Busy)return;firstCycleSeconds=Time.unscaledTime-acceptedAt;
@@ -157,7 +166,7 @@ public static class HciBronzePlaybackChecks
             else if(phase==8||phase==10||phase==12){if(actor.Busy)return;throw new Exception("Missed live interruption window");}
             else if(phase==9){Rest();Require(!actor.Busy&&garden.Progress<.01f,"Stop cleanup failed");Capture("04-stopped");Cast(EditDimension.Agency);Later(10,12);}
             else if(phase==11){Rest();Require(!actor.Busy&&!actor.StatueCartoon&&!actor.confirmedPlane,"Reset cleanup failed");Fit();Cast(EditDimension.Agency);Later(12,12);}
-            else if(phase==13){Rest();Require(!actor.visual.gameObject.activeInHierarchy&&!controller.Dispatch(ParkAction.Awaken,anchor,true),"Lost target accepted B");actor.SetTracked(true);Fit();watching=true;Cast(EditDimension.Agency);Later(14);}
+            else if(phase==13){Rest();Require(!actor.visual.gameObject.activeInHierarchy&&!controller.Dispatch(ParkAction.Awaken,anchor,true),"Lost target accepted B");actor.SetTracked(true);Fit();sampleIndex=0;watching=true;Cast(EditDimension.Agency);Later(14);}
             else if(phase==14){if(actor.Busy)return;Rest();Capture("05-retracked-return");watching=false;trace=null;holdValid=false;controller.ProcessHandSample(default,false);Require(controller.SelectVirtualStatue("Statue"),"Variant cleanup switch failed");Later(15);}
             else if(phase==15)
             {
