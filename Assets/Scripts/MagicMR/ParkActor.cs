@@ -941,8 +941,9 @@ namespace MagicMR
             // Older notes on each side start higher, so the next pair can rise
             // underneath them even when viewed obliquely. Trails inherit the lane.
             int pair=beat/2;
-            float offset=.158f+.152f*t+.009f*arc;
-            float height=.117f-.054f*pair+.166f*t+.008f*arc;
+            // Launch beyond the extended feet even on the low final pair.
+            float offset=.287f+.097f*t+.009f*arc;
+            float height=.158f-.054f*pair+.166f*t+.008f*arc;
             p.localPosition=new Vector3(side*offset,height,.012f*arc)-dance;
             float tilt=side*(10-23*t);
             p.rotation=(viewer?viewer.transform.rotation:transform.rotation)*Quaternion.Euler(0,0,tilt);
