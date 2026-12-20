@@ -45,7 +45,7 @@ namespace MagicMR
         readonly List<Vector3> circle = new List<Vector3>();
         float circleBegan;
         Vector3 swipeStart, swipeLast, swipeAxis;
-        float swipeBegan, swipePath;
+        float swipeBegan, swipePath, nextParkSwipe, nextParkGesture;
         bool swiping;
 
         // Park can keep a palm open between spells. Retain a short, allocation-free
@@ -64,7 +64,19 @@ namespace MagicMR
             swiping = true;
             float path = 0, largestStep = 0;
             var last = s.palm;
-            for (int i = 1; i <= palmCount; ++i)
+            // Match HCI instantaneous velocity, with independent stroke evidence
+            // below so an isolated tracking discontinuity cannot trigger a spell.
+            bool candidate = false;
+            if (palmCount > 0 && s.time >= nextParkSwipe)
+            {
+                var previous = palmHistory[(palmHead + palmHistory.Length - 1) % palmHistory.Length];
+                float dt = s.time - previous.time;
+                var move = s.palm - previous.palm;
+                float length = move.magnitude;
+                candidate = dt > 0 && length >= StudySpec.SwipeSpeedThreshold * Mathf.Max(dt, .0001f)
+                    && HorizontalEnough(move, length);
+            }
+            for (int i = 1; candidate && i <= palmCount; ++i)
             {
                 var start = palmHistory[(palmHead + palmHistory.Length - i) % palmHistory.Length];
                 float duration = s.time - start.time;
@@ -78,8 +90,7 @@ namespace MagicMR
                 var delta = s.palm - start.palm;
                 float distance = delta.magnitude;
                 if (distance < .10f || distance < .55f * duration || distance < .85f * path) continue;
-                var axis = start.swipeAxis.sqrMagnitude > .1f ? start.swipeAxis.normalized : Vector3.right;
-                if (Mathf.Abs(Vector3.Dot(delta, axis)) >= .9f * distance) return true;
+                if (HorizontalEnough(delta, distance)) return true;
             }
             palmHistory[palmHead] = s;
             palmHead = (palmHead + 1) % palmHistory.Length;
@@ -87,10 +98,16 @@ namespace MagicMR
             return false;
         }
 
+        static bool HorizontalEnough(Vector3 delta, float distance)
+        {
+            float minimum = StudySpec.SwipeMinHorizontalRatio * Mathf.Max(distance, .0001f);
+            return delta.x * delta.x + delta.z * delta.z >= minimum * minimum;
+        }
+
         public void Reset()
         {
             mode = Mode.Idle; circle.Clear(); swiping = false;
-            fistArmed = false; lastTime = lastFistFireTime = -100; cooldownUntil = 0;
+            fistArmed = false; lastTime = lastFistFireTime = -100; cooldownUntil = nextParkSwipe = nextParkGesture = 0;
             Status = "Show right hand";
         }
 
@@ -185,6 +202,12 @@ namespace MagicMR
         EditDimension Fire(EditDimension d, float time)
         {
             mode = Mode.Idle; circle.Clear(); swiping = false; fistArmed = false;
+            // Keep collecting stroke evidence before the deadline, but never
+            // dispatch a second Park action inside the HCI global cooldown.
+            if (palmHistory != null && time < nextParkGesture) {
+                Status = "Done - pause before next action";
+                return EditDimension.None;
+            }
             if (d == EditDimension.Deconstruction) {
                 if (time - lastFistFireTime <= FistRepeatCooldownSeconds) {
                     Status = "Done - pause before next fist-open";
@@ -192,6 +215,10 @@ namespace MagicMR
                 }
                 lastFistFireTime = time;
             }
+            if (palmHistory != null)
+                nextParkGesture = time + StudySpec.GlobalCooldownSeconds;
+            if (palmHistory != null && d == EditDimension.Rule)
+                nextParkSwipe = time + StudySpec.SwipeCooldownSeconds;
             cooldownUntil = time + RepeatCooldownSeconds; Status = "Recognized: " + d;
             return d;
         }
