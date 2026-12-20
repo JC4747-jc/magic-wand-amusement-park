@@ -770,6 +770,22 @@ public static partial class CalibratedRoomMagicChainChecks
     static bool LiveRoomRain => Live && FromBridge && !Plant && !Variants;
     static float rainStart=-1;
     static int recastStage;
+    static int repeatStages, lastRepeatFrame=-1;
+    static void ObserveLakeRepeat()
+    {
+        var room=target.GetComponent<RoomMagicVisual>();
+        var photo=room.PhotoTransfer;
+        if(!photo.Running || lastRepeatFrame==Time.frameCount)return;
+        lastRepeatFrame=Time.frameCount;
+        Require(room.WindowProgress>.99f && room.Window.gameObject.activeSelf,
+            "Lake vanished during repeat "+photo.Stage);
+        int bit=photo.Stage=="photo"?1:photo.Stage=="gather"?2:photo.Stage=="held"?4:8;
+        if((repeatStages&bit)==0){
+            repeatStages|=bit;
+            CaptureRainView($"repeat-{photo.Stage}.png",Time.unscaledTime-originalRainStart);
+        }
+        transitions.Add(FormattableString.Invariant($"LakeRepeat {Time.frameCount} {photo.Stage} {photo.Elapsed:R} {room.WindowProgress:R} {photo.LiveParticles} {room.Window.gameObject.activeSelf}"));
+    }
     static float originalRainStart;
     static readonly System.Reflection.FieldInfo RainClock=typeof(ParkActor).GetField("particleStart",
         System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
@@ -789,6 +805,7 @@ public static partial class CalibratedRoomMagicChainChecks
             target.RoomLampRequested && jelly.Visibility>.99f && target.confirmedPlane &&
             room.Window.position==wallWindowPosition && room.Window.rotation==wallWindowRotation,
             "Room recast changed an unrelated effect or placement at "+recastStage);
+        if(recastStage==2)Require(repeatStages==15,"Missing a repeat transfer phase");
         if(recastStage==7)CheckRainCleared();
         else Require(candy==24 && (recastStage==8 ? clock>originalRainStart : clock==originalRainStart),
             "Candy stopped or restarted at recast stage "+recastStage);
@@ -1989,6 +2006,7 @@ public static partial class CalibratedRoomMagicChainChecks
                 lastWindowRequest = target.RoomWindowRequested;
                 transitions.Add(FormattableString.Invariant($"Window requested={lastWindowRequest} at room time {now-started:R}s, reply {replyIndex}, {target.Feedback}."));
             }
+            if(LiveRoomRain && recastStage==2)ObserveLakeRepeat();
             if (handTrace != null) { AdvanceHand(now); return; }
             if (now < readyAt || target.Busy) { MaintainHand(now); return; }
             if (LiveRoomRain && recastStage>0){CheckRoomRecast(now);return;}

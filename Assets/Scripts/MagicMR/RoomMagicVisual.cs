@@ -130,7 +130,11 @@ namespace MagicMR
             }
             if(PhotoTransfer&&PhotoTransfer.Running){
                 if(!requested)PhotoTransfer.Cancel();
-                else {PhotoTransfer.Step(step);SetWindow(PhotoTransfer.Reveal);}
+                else {
+                    PhotoTransfer.Step(step);
+                    // A repeat cast sends fresh particles to the existing lake.
+                    SetWindow(Mathf.Max(opening,PhotoTransfer.Reveal));
+                }
             } else SetWindow(Mathf.MoveTowards(opening,requested?1:0,step/.65f));
             if(window&&window.gameObject.activeSelf&&landscapeRenderer){
                 landscapePhase=Mathf.Repeat(landscapePhase+step*.18f,Mathf.PI*2);
@@ -146,7 +150,7 @@ namespace MagicMR
             }else window.localScale=new Vector3(1,Mathf.SmoothStep(0,1,opening),1);
             window.gameObject.SetActive(opening>0);
         }
-        public void BeginPhotoScene(Vector3 hand){SetWindow(0);PhotoTransfer.Begin(hand);}
+        public void BeginPhotoScene(Vector3 hand){PhotoTransfer.Begin(hand);}
         public void CancelPhotoScene(){if(PhotoTransfer)PhotoTransfer.Cancel();}
         internal void PlaceOnWall(Vector3 bottomCenter, Quaternion rotation, float width)
         {
