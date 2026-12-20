@@ -178,7 +178,6 @@ namespace MagicMR
         float particleStart;
         ParkAction particleKind;
         bool built;
-        static readonly Color[] SeasonColors={new Color(.38f,.52f,.24f),new Color(.19f,.36f,.13f),new Color(.62f,.39f,.15f),new Color(.37f,.39f,.32f)};
 
         public void Build()
         {
@@ -268,12 +267,12 @@ namespace MagicMR
                 selectionHighlight.localPosition=new Vector3(highlightBounds.center.x,highlightBounds.min.y+.008f,highlightBounds.center.z);
                 float radius=Mathf.Clamp(highlightBounds.size.y*.13f,.05f,.16f);
                 var gold=new MaterialPropertyBlock();
-                gold.SetColor("_BaseColor",new Color(1f,.68f,.22f));
+                gold.SetColor("_BaseColor",new Color(1.78f,1.21f,.43f));
                 for(int i=0;i<4;i++) {
                     var arc=new GameObject("Tree selection arc").AddComponent<LineRenderer>();
                     arc.transform.SetParent(selectionHighlight,false);
                     arc.useWorldSpace=false;arc.sharedMaterial=sharedMaterial;arc.SetPropertyBlock(gold);
-                    arc.positionCount=17;arc.startWidth=.001f;arc.endWidth=.006f;
+                    arc.positionCount=17;arc.startWidth=.002f;arc.endWidth=.007f;
                     arc.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;arc.receiveShadows=false;
                     for(int j=0;j<17;j++) {
                         float angle=(i*90f+j*4f)*Mathf.Deg2Rad;
@@ -558,7 +557,8 @@ namespace MagicMR
                     shape=ParkFeedbackShape.Candy;
                     color=i%3==0?new Color(1,.56f,.72f):i%3==1?new Color(.45f,.94f,1):new Color(1,.81f,.42f);
                 }
-                if(scenario==ParkScenario.Tree && kind==ParkAction.Wind) { shape=ParkFeedbackShape.Leaf;color=SeasonColors[windSeason]; }
+                if(scenario==ParkScenario.Tree && kind==ParkAction.Wind) { shape=ParkFeedbackShape.Leaf;
+                    color=Color.Lerp(new Color(.32f,.61f,.12f),new Color(.78f,.96f,.27f),(i*7%17)/16f); }
                 if(IsSpringPetal(i)) {
                     shape=ParkFeedbackShape.Petal;
                     color=Color.Lerp(new Color(1,.26f,.47f),new Color(1,.85f,.76f),(i*7%17)/16f);

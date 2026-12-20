@@ -38,9 +38,39 @@ namespace MagicMR
             return result;
         }
 
+        static Mesh FoldedLeaf()
+        {
+            // Eight points around each closed section. Narrow stem, raised midrib and curled tip.
+            float[] y={-.56f,-.43f,-.39f,-.32f,-.26f,-.22f,-.12f,-.07f,.03f,.17f,.32f,.43f};
+            float[] width={.012f,.015f,.084f,.168f,.208f,.191f,.262f,.239f,.272f,.226f,.148f,.082f};
+            float[] across={1,.18f,0,-.18f,-1,-.18f,0,.18f};
+            var vertices=new Vector3[8*y.Length+2];
+            var indices=new List<int>();
+            int tip=vertices.Length-1;
+            vertices[tip-1]=new Vector3(.032f,-.58f,.068f);
+            vertices[tip]=new Vector3(.084f,.56f,.16f);
+            for(int row=0;row<y.Length;row++) {
+                float h=y[row],w=width[row];
+                for(int j=0;j<8;j++) {
+                    float x=across[j]*w;
+                    float ridge=(1-Mathf.Abs(across[j]))*.3f*w;
+                    float skin=j==0||j==4?0:j<4?.009f:-.009f;
+                    int a=row*8+j,b=row*8+(j+1)%8;
+                    vertices[a]=new Vector3(x+.18f*h*h+.04f*h,h,.33f*h*h+.08f*h+ridge+skin+x*h*.55f);
+                    if(row==0)indices.AddRange(new[]{tip-1,a,b});
+                    if(row+1<y.Length)indices.AddRange(new[]{a,a+8,b,b,a+8,b+8});
+                    else indices.AddRange(new[]{a,tip,b});
+                }
+            }
+            var mesh=new Mesh {name="ParkFeedback_Leaf",vertices=vertices,triangles=indices.ToArray()};
+            mesh.RecalculateNormals();mesh.RecalculateBounds();
+            return mesh;
+        }
+
         public static Mesh Get(ParkFeedbackShape shape)
         {
             if(cache.TryGetValue(shape,out var mesh) && mesh)return mesh;
+            if(shape==ParkFeedbackShape.Leaf)return cache[shape]=FoldedLeaf();
             if(shape==ParkFeedbackShape.Candy)return cache[shape]=WrappedCandy();
             var outline=new List<Vector2>();
             if(shape==ParkFeedbackShape.BeatNote) {
@@ -69,7 +99,7 @@ namespace MagicMR
                     float a=i*Mathf.PI*2/count;
                     if(shape==ParkFeedbackShape.Heart)outline.Add(new Vector2(16*Mathf.Pow(Mathf.Sin(a),3)/32,(13*Mathf.Cos(a)-5*Mathf.Cos(2*a)-2*Mathf.Cos(3*a)-Mathf.Cos(4*a))/32));
                     else if(shape==ParkFeedbackShape.Star) { float r=i%2==0?.5f:.22f; outline.Add(new Vector2(Mathf.Sin(a)*r,Mathf.Cos(a)*r)); }
-                    else outline.Add(new Vector2(Mathf.Sin(a)*(shape==ParkFeedbackShape.Leaf?.22f:.5f),Mathf.Cos(a)*.5f));
+                    else outline.Add(new Vector2(Mathf.Sin(a)*.5f,Mathf.Cos(a)*.5f));
                 }
             }
             // Ear clipping supports the concave heart/star silhouettes.
