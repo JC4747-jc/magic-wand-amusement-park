@@ -75,7 +75,7 @@ namespace MagicMR
         public float growthTime = .45f;
         public Vector3 windDirection = Vector3.right;
         public float windStrength = .2f;
-        bool autumnGust;
+        bool autumnGust, springGust;
         public string Feedback { get; private set; } = "Ready";
         public bool Busy => motion != null || (roomPortalMode&&roomPortals&&roomPortals.IsTravelling);
         public bool IsExiting {get;private set;}
@@ -506,7 +506,9 @@ namespace MagicMR
             if(scenario==ParkScenario.Tree && kind!=ParkAction.Wind)particleCount=Mathf.Min(particleCount,6);
             if(scenario==ParkScenario.Statue && kind==ParkAction.Awaken)particleCount=Mathf.Min(particleCount,6);
             int windSeason=(int)(Mathf.Repeat(seasonTime,1)*4)%4;
-            autumnGust=scenario==ParkScenario.Tree && !magicTree && kind==ParkAction.Wind && windSeason==2;
+            bool seasonalWind=scenario==ParkScenario.Tree && !magicTree && kind==ParkAction.Wind;
+            autumnGust=seasonalWind && windSeason==2;
+            springGust=seasonalWind && windSeason==0;
             if(scenario==ParkScenario.Tree && kind==ParkAction.Wind && windSeason==3)particleCount=0;
             for(int i=0;i<particleCount;i++) {
                 var shape=ParkFeedbackShape.Star; var color=Color.yellow;
@@ -531,7 +533,11 @@ namespace MagicMR
                     shape=ParkFeedbackShape.Candy;
                     color=i%3==0?new Color(1,.56f,.72f):i%3==1?new Color(.45f,.94f,1):new Color(1,.81f,.42f);
                 }
-                if(scenario==ParkScenario.Tree && kind==ParkAction.Wind) { shape=magicTree&&windSeason==0?ParkFeedbackShape.Petal:ParkFeedbackShape.Leaf;color=SeasonColors[windSeason]; }
+                if(scenario==ParkScenario.Tree && kind==ParkAction.Wind) { shape=ParkFeedbackShape.Leaf;color=SeasonColors[windSeason]; }
+                if(IsSpringPetal(i)) {
+                    shape=ParkFeedbackShape.Petal;
+                    color=Color.Lerp(new Color(1,.26f,.47f),new Color(1,.85f,.76f),(i*7%17)/16f);
+                }
                 if(autumnGust) {
                     shape=ParkFeedbackShape.Ginkgo;
                     color=Color.Lerp(new Color(.94f,.29f,.035f),new Color(1,.78f,.15f),(i*7%17)/16f);
@@ -923,6 +929,8 @@ namespace MagicMR
             p.localScale=Vector3.one*((shard?.024f:.048f)*Mathf.SmoothStep(0,1,time/.12f)*fade);
         }
 
+        bool IsSpringPetal(int index) => springGust && index%3!=0;
+
         void PoseSeasonLeaf(Transform p,int i,float age)
         {
             // The wind comes from a world-space hand. Keep gravity vertical after manual fitting.
@@ -953,6 +961,13 @@ namespace MagicMR
                 lateral=reach*Mathf.Sin(orbit)+.046f*t*Mathf.Sin(flutter);
             }
             float drop=(.6f+.27f*(i*11%23)/22f)*(1-t*(.32f+.68f*t));
+            // Petals catch a short updraft, then drift ahead of the heavier leaves.
+            if(IsSpringPetal(i)){
+                float lift=Mathf.Sin(Mathf.PI*t);
+                downwind+=(.12f+.06f*strength)*t;
+                lateral+=.078f*lift*Mathf.Sin(seed+7*t);
+                drop+=lift*(.095f+.038f*Mathf.Cos(seed+8*t));
+            }
             Vector3 offset=wind*downwind+across*lateral+Vector3.up*(drop+.018f*Mathf.Sin(flutter)*t);
             p.position=ConfirmedBottomWorld+offset*(height*representationFit.lossyScale.y);
             p.rotation=Quaternion.LookRotation(wind)*Quaternion.Euler(45*Mathf.Sin(flutter),i*47+t*220,seed*57+t*310);
