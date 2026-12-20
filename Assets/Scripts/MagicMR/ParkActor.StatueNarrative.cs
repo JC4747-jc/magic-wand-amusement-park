@@ -36,7 +36,7 @@ namespace MagicMR
             }
             narrativeTitle = NarrativeLabel("Chapter", .25f, .044f);
             narrativeText = NarrativeLabel("Narrative", .035f, .055f);
-            narrativeCredit = NarrativeLabel("Source", -.25f, .031f);
+            narrativeCredit = NarrativeLabel("Source", -.225f, .031f);
             narrativeRoot.gameObject.SetActive(false);
         }
 
@@ -82,11 +82,12 @@ namespace MagicMR
             var pages=new List<string>();
             foreach(var paragraph in content.Split(new[]{'\r','\n'},StringSplitOptions.RemoveEmptyEntries))
                 for(int offset=0;offset<paragraph.Length && pages.Count<8;offset+=180)
-                    pages.Add(NarrativeWrap(paragraph.Substring(offset,Mathf.Min(180,paragraph.Length-offset)),36));
+                    pages.Add(NarrativeWrap(paragraph.Substring(offset,Mathf.Min(180,paragraph.Length-offset)),25));
             narrativePages=pages.ToArray();
             string source=string.IsNullOrWhiteSpace(storySource)?"Source unspecified; history unverified":storySource;
-            narrativeCredit.text=NarrativeWrap(source.Substring(0,Mathf.Min(140,source.Length)),46);
-            FitNarrativeLabel(narrativeCredit,-.25f,.10f);
+            narrativeCredit.text=NarrativeWrap(source.Substring(0,Mathf.Min(140,source.Length)),34);
+            narrativeCredit.lineSpacing=.84f;
+            FitNarrativeLabel(narrativeCredit,-.225f,.17f);
             narrativePage=-1;narrativeStarted=Time.unscaledTime;
             narrativeRoot.gameObject.SetActive(true);
             // Repeated C restarts one owned source, never stacks narration clips.
@@ -144,7 +145,7 @@ namespace MagicMR
             var center=representationFit.TransformPoint(neutralBounds.center);
             var projected=viewer.WorldToViewportPoint(center);
             if(projected.z<=viewer.nearClipPlane)return;
-            float rightEdge=float.NegativeInfinity;
+            float rightEdge=float.NegativeInfinity, topEdge=float.NegativeInfinity;
             for(int corner=0;corner<8;corner++)
             {
                 var local=neutralBounds.center+Vector3.Scale(neutralBounds.extents,
@@ -152,10 +153,30 @@ namespace MagicMR
                 var point=viewer.WorldToViewportPoint(representationFit.TransformPoint(local));
                 if(point.z<=viewer.nearClipPlane)return;
                 rightEdge=Mathf.Max(rightEdge,point.x);
+                topEdge=Mathf.Max(topEdge,point.y);
             }
             float unitsToViewport=viewer.WorldToViewportPoint(center+viewer.transform.right).x-projected.x;
             if(!float.IsFinite(unitsToViewport)||unitsToViewport<=.000001f)return;
             float gap=representationFit.TransformVector(Vector3.up*Mathf.Max(.05f,neutralBounds.size.y)*.08f).magnitude;
+            // A miniature on the right leaves too little lateral space for text.
+            // Fit the fully unfolded page above its projected silhouette, at the
+            // same depth. Keep the left-side control strip clear in perspective.
+            float vertical=viewer.WorldToViewportPoint(center+viewer.transform.up).y-projected.y;
+            float heightBudget=.95f-topEdge;
+            if(!viewer.orthographic && projected.x>.57f && heightBudget>.27f && vertical>0)
+            {
+                float worldScale=Mathf.Min(.56f/vertical,heightBudget/(.8f*vertical),.56f/(1.1f*unitsToViewport));
+                float scale=worldScale/Mathf.Max(.0001f,representationFit.TransformVector(Vector3.right).magnitude);
+                if(scale>narrativeScale)
+                {
+                    float half=worldScale*.55f*unitsToViewport;
+                    projected.x=Mathf.Clamp(projected.x,.39f+half,.97f-half);
+                    projected.y=topEdge+.02f+worldScale*.4f*vertical;
+                    narrativeRoot.localScale=Vector3.one*scale;
+                    narrativeRoot.SetPositionAndRotation(viewer.ViewportToWorldPoint(projected),viewer.transform.rotation);
+                    return;
+                }
+            }
             float halfWidth=narrativeRoot.TransformVector(Vector3.right*.55f).magnitude;
             projected.x=rightEdge+(halfWidth+gap)*unitsToViewport;
             narrativeRoot.position=viewer.ViewportToWorldPoint(projected);

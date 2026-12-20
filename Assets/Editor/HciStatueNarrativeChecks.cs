@@ -58,7 +58,9 @@ public static class HciStatueNarrativeChecks
     static void CheckNarrativeLayout(){
         Require(reviewCamera&&Camera.main==reviewCamera,"Review camera is not the viewer");
         var labels=actor.GetComponentsInChildren<TextMesh>();
-        foreach(var slot in new[]{("Chapter",.20f,.30f),("Narrative",-.115f,.185f),("Source",-.30f,-.20f)}){
+        var credit=labels.Single(t=>t.name=="Source");
+        Require(credit.text.Split('\n').Length<=2 && credit.text.Replace('\n',' ')==actor.storySource,"Default source must fit in two complete lines");
+        foreach(var slot in new[]{("Chapter",.20f,.30f),("Narrative",-.115f,.185f),("Source",-.31f,-.14f)}){
             var label=labels.Single(t=>t.name==slot.Item1);var sheet=label.transform.parent;var bounds=label.GetComponent<Renderer>().localBounds;
             for(int x=0;x<2;x++)for(int y=0;y<2;y++)for(int z=0;z<2;z++){
                 var corner=new Vector3(x==0?bounds.min.x:bounds.max.x,y==0?bounds.min.y:bounds.max.y,z==0?bounds.min.z:bounds.max.z);
