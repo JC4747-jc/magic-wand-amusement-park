@@ -74,13 +74,41 @@ Shader "MagicMR/SwanLakeWindow"
                 float front=1.34*_Opening-sweep+.034*sin(uv.x*25+spread*9);
                 float rim=spread*(.98+scallop)-edge;
                 float coverage=min(rim,front)-.055*grain;
+                float lakeRim=0;
+                // Let the lower bank spill into the room. All masks use mesh UVs
+                // so the two eyes see the same beads, even on a tilted wall.
+                if(uv.y<.24 && _Opening>.42){
+                    float bank=smoothstep(.42,.88,_Opening);
+                    float x=uv.x-.54;
+                    float tongue=1-smoothstep(.05,.43,abs(x));
+                    float lip=.169-.078*tongue+.016*sin(uv.x*23+2*_LandscapePhase)
+                              +.008*sin(uv.x*54-4*_LandscapePhase);
+                    float depth=lip-uv.y;
+                    lakeRim=bank*smoothstep(-.036,.004,depth);
+                    float shore=-2*depth+.047*(.5-grain)+.008*sin(uv.x*137);
+                    // Sixteen rows per repeating tile. Integer scroll periods
+                    // keep the phase wrap continuous without an extra texture.
+                    float2 cell=uv*float2(56,90);
+                    cell.x+=.54*sin(uv.y*55+uv.x*21+3*_LandscapePhase)+.25*sin(uv.y*108-uv.x*37);
+                    float lane=Hash(float2(floor(cell.x),7));
+                    cell.y+=lane*13+_LandscapePhase*(16/6.2831853)*(1+floor(lane*2));
+                    float2 key=floor(cell);
+                    key.y-=16*floor(key.y/16);
+                    float seed=Hash(key);
+                    float2 bead=frac(cell)-.5+float2(Hash(key+13.7)-.5,seed-.5)*.36;
+                    float density=(1-smoothstep(.003,.089,depth))*smoothstep(.006,.041,uv.y);
+                    float drop=(.32*density-length(bead*float2(1,.92)))*.11;
+                    drop=min(drop,(density-seed*.86)*.06);
+                    float torn=min(coverage,max(shore,drop));
+                    coverage=lerp(coverage,torn,bank);
+                }
                 clip(coverage);
                 half3 color=SAMPLE_TEXTURE2D(_BaseMap,sampler_BaseMap,uv+i.wave.zw).rgb;
                 half crest=smoothstep(.52,1.12,i.wave.x);
                 color*=1+.16*i.wave.x;
                 color+=half3(.09,.17,.23)*crest*crest*i.wave.y;
                 float glint=(1-smoothstep(0,.026,coverage))*smoothstep(.79,.99,grain);
-                color+=half3(.34,.19,.08)*glint;
+                color+=lerp(half3(.34,.19,.08),half3(.07,.28,.45),lakeRim)*glint;
                 half foam=(1-smoothstep(0,.085,coverage))*(1-smoothstep(.72,1,_Opening));
                 color+=half3(.12,.38,.49)*foam*(.42+.58*grain);
                 return half4(color,1);
