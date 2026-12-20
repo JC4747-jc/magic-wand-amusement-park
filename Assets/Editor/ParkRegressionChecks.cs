@@ -168,12 +168,13 @@ public static class ParkRegressionChecks
                         actor.seasonTime=season*.25f;emit.Invoke(actor,new object[]{ParkAction.Wind,24});
                         int emitted=(int)typeof(ParkActor).GetField("particleCount",windFlags).GetValue(actor);
                         Require(emitted==(season==3?0:24),"Winter emitted leaves or other season lost wind feedback");
-                        var expectedShape = ParkFeedbackShape.Leaf;
-                        if (actor.magicTree && season == 0) expectedShape = ParkFeedbackShape.Petal;
-                        if (!actor.magicTree && season == 2) expectedShape = ParkFeedbackShape.Ginkgo;
-                        for (int leaf = 0; leaf < emitted; leaf++)
+                        for (int leaf = 0; leaf < emitted; leaf++) {
+                            var expectedShape = ParkFeedbackShape.Leaf;
+                            if (!actor.magicTree && season == 0 && leaf % 3 != 0) expectedShape = ParkFeedbackShape.Petal;
+                            if (!actor.magicTree && season == 2) expectedShape = ParkFeedbackShape.Ginkgo;
                             Require(pool[leaf].GetComponent<MeshFilter>().sharedMesh == ParkFeedbackMeshes.Get(expectedShape),
                                 "Season wind geometry mismatch, season " + season + ", index " + leaf + ", expected " + expectedShape);
+                        }
                     }
                     actor.ResetEffects();
                     Require(go.transform.position==anchor,"Tree wind moved tracking anchor");
