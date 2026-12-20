@@ -589,7 +589,7 @@ public static partial class CalibratedRoomMagicChainChecks
         handTrace = null;
         spellIndex++;
         if(LiveRoomRain && spellIndex==Spells.Length){
-            rainStart=now;
+            rainStart=recastStage==0?now:-1;
             readyAt=now+2.65f;
             return;
         }
@@ -645,7 +645,7 @@ public static partial class CalibratedRoomMagicChainChecks
             float age=now-rainStart;
             if(age<2.65f)CaptureRainView($"rain-{Mathf.FloorToInt(age*12):D2}.png",age);
         }
-        if(FromBridge && !Plant && !Variants && target && (spellIndex==2 || spellIndex==3))
+        if(recastStage==0 && FromBridge && !Plant && !Variants && target && (spellIndex==2 || spellIndex==3))
             SampleRoomView(now);
         if(FromBridge && !Plant && !Variants && spellIndex==2 && target){
             var transfer=target.GetComponent<RoomPhotoTransfer>();
@@ -769,6 +769,47 @@ public static partial class CalibratedRoomMagicChainChecks
 
     static bool LiveRoomRain => Live && FromBridge && !Plant && !Variants;
     static float rainStart=-1;
+    static int recastStage;
+    static float originalRainStart;
+    static readonly System.Reflection.FieldInfo RainClock=typeof(ParkActor).GetField("particleStart",
+        System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
+
+    static void CheckRoomRecast(float now)
+    {
+        if(now<nextHand)return;
+        MaintainHand(now);
+        var room=target.GetComponent<RoomMagicVisual>();
+        var jelly=target.GetComponentInChildren<NaturalJellyfish>(true);
+        var pool=(List<Transform>)typeof(ParkActor).GetField("pool",
+            System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance).GetValue(target);
+        int candy=pool.Count(p=>p.gameObject.activeSelf && p.GetComponent<MeshFilter>().sharedMesh.name=="ParkFeedback_Candy");
+        float clock=(float)RainClock.GetValue(target);
+        transitions.Add(FormattableString.Invariant($"Recast {recastStage} {target.RoomStyle} {room.WindowProgress:F3} {jelly.Visibility:F3} {candy} {clock:R} {recognized}"));
+        Require(target.RoomStyle==(recastStage<=5?2:1) && target.RoomWindowRequested && room.WindowProgress>.99f &&
+            target.RoomLampRequested && jelly.Visibility>.99f && target.confirmedPlane &&
+            room.Window.position==wallWindowPosition && room.Window.rotation==wallWindowRotation,
+            "Room recast changed an unrelated effect or placement at "+recastStage);
+        if(recastStage==7)CheckRainCleared();
+        else Require(candy==24 && (recastStage==8 ? clock>originalRainStart : clock==originalRainStart),
+            "Candy stopped or restarted at recast stage "+recastStage);
+        CaptureRainView($"recast-{recastStage}.png",recastStage==7?-1:now-clock);
+        if(recastStage==8){withholdingReplies=true;return;}
+        recastStage++;
+        if(recastStage<=3 || recastStage==8){
+            spellIndex=recastStage==8?3:recastStage-1;
+            StartSpell(now);
+        }else{
+            Require(controller.Dispatch(ParkAction.Undo,target.InteractionCenter,true),"Room undo rejected");
+            if(recastStage==7)CheckRainCleared();
+            else {
+                Require((float)RainClock.GetValue(target)==originalRainStart &&
+                    pool.Take(24).All(p=>p.gameObject.activeSelf) && pool.Take(24).Count(p=>p.lossyScale.x>.01f)>=16,
+                    "Undo hid the rain for a frame");
+                CaptureRainView($"instant-{recastStage}.png",now-originalRainStart);
+            }
+            readyAt=now+.75f;
+        }
+    }
     static void CaptureRainView(string key,float age)
     {
         if(stagedPhotoCaptures.ContainsKey(key))return;
@@ -1950,6 +1991,7 @@ public static partial class CalibratedRoomMagicChainChecks
             }
             if (handTrace != null) { AdvanceHand(now); return; }
             if (now < readyAt || target.Busy) { MaintainHand(now); return; }
+            if (LiveRoomRain && recastStage>0){CheckRoomRecast(now);return;}
             if (liveWaiting && PlantReadbackDue(now))
             {
                 if(plantWaitStart<0)plantWaitStart=now;
@@ -2024,6 +2066,14 @@ public static partial class CalibratedRoomMagicChainChecks
             if(Live && FromBridge && !Variants)
                 transitions.Add(FormattableString.Invariant($"RoomCapture {Time.frameCount} {replyIndex} {now-previousHand:R} {overviewMs:F3} {mainMs-overviewMs:F3} {readback.Elapsed.TotalMilliseconds-mainMs:F3}"));
             transitions.Add($"All four effects coexisted; {recognized} valid {(Live?"live":"recorded")} responses refreshed exactly one target.");
+            if(LiveRoomRain){
+                originalRainStart=(float)RainClock.GetValue(target);
+                rainStart=-1;
+                recastStage=1;
+                spellIndex=0;
+                StartSpell(now);
+                return;
+            }
             withholdingReplies = true;
         }
         catch (Exception failure)

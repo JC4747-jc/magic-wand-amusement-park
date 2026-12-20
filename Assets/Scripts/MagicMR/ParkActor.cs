@@ -138,7 +138,7 @@ namespace MagicMR
         internal void ObservePointFlowerHand(Vector3 hand){if(pointFlowerMode&&pointFlower)pointFlower.ObserveHand(hand);}
         public int Revision { get; private set; }
 
-        [Serializable] struct State { public int style, affection; public bool awake, rewarded, bubble, sealedTree, scar, wind, bloom, petComic; public float growth, season; }
+        [Serializable] struct State { public int style, affection; public bool awake, rewarded, bubble, sealedTree, scar, wind, bloom, petComic; public float growth, season, rainStart; }
         State state;
         readonly Stack<State> history = new Stack<State>();
         readonly List<Renderer> body = new List<Renderer>();
@@ -431,7 +431,7 @@ namespace MagicMR
                 case ParkAction.GrowUp: targetGrowth=Mathf.Clamp01(growthTime+.2f); targetSeason=seasonTime+.25f; break;
                 case ParkAction.GrowDown: targetGrowth=Mathf.Clamp01(growthTime-.2f); targetSeason=seasonTime-.25f; break;
                 case ParkAction.Reward:
-                    if(scenario==ParkScenario.Room){state.rewarded=true;Feedback="Room: candy rain below confirmed ceiling";Emit(ParkAction.Reward,24);break;}
+                    if(scenario==ParkScenario.Room){state.rewarded=true;Feedback="Room: candy rain below confirmed ceiling";Emit(ParkAction.Reward,24);state.rainStart=particleStart;break;}
                     if(scenario==ParkScenario.Statue){state.rewarded=true;Feedback="Virtual lotus wish tree unfolding on the confirmed ground";Emit(ParkAction.Reward,12);break;}
                     if(scenario==ParkScenario.Tree&&!magicTree) {
                         state.wind=true;treeGustUntil=Time.unscaledTime+2.4f;
@@ -569,7 +569,35 @@ namespace MagicMR
             if(visual)visual.gameObject.SetActive(value);
             if(!value)SetHighlighted(false);
         }
-        public void Undo() { Cancel(); if(history.Count>0) { state=history.Pop(); targetGrowth=growthTime=state.growth; targetSeason=seasonTime=state.season; targetColor=state.style==1?new Color(.15f,.16f,.2f):state.style==2?new Color(.9f,.3f,.5f):new Color(.25f,.65f,.4f); Revision++;ApplyGrowthPose();if(scenario==ParkScenario.Bugs){bugDefeatProgress=state.rewarded?1:0;ApplyBugDefeatPose();}ApplyVisibility(); } Feedback="Undo latest effect"; }
+        public void Undo()
+        {
+            Cancel();
+            if(history.Count>0)
+            {
+                state=history.Pop();
+                targetGrowth=growthTime=state.growth;
+                targetSeason=seasonTime=state.season;
+                targetColor=state.style==1?new Color(.15f,.16f,.2f):state.style==2?new Color(.9f,.3f,.5f):new Color(.25f,.65f,.4f);
+                Revision++;
+                ApplyGrowthPose();
+                if(scenario==ParkScenario.Bugs){bugDefeatProgress=state.rewarded?1:0;ApplyBugDefeatPose();}
+                if(scenario==ParkScenario.Room && state.rewarded && tracked && confirmedPlane && environmentAnchor)
+                {
+                    // Cancel clears the shared pool. Restore D at the original phase
+                    // so undoing another spell cannot restart the staggered drops.
+                    Emit(ParkAction.Reward,24);
+                    particleStart=state.rainStart;
+                    // Input may run after this frame's actor update.
+                    float age=Mathf.Max(0,Time.unscaledTime-particleStart);
+                    for(int i=0;i<particleCount;i++){
+                        PoseCandy(pool[i],i,age);
+                        pool[i].gameObject.SetActive(true);
+                    }
+                }
+                ApplyVisibility();
+            }
+            Feedback="Undo latest effect";
+        }
         void ApplyGrowthPose() {
             if(scenario==ParkScenario.Plant && branchRoot)branchRoot.localScale=new Vector3(1,Mathf.Lerp(.15f,1.4f,growthTime),1);
             if(scenario==ParkScenario.Tree){ApplyNaturalTreeGrowth();ApplyNaturalTreeSeason();}
