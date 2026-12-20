@@ -100,7 +100,7 @@ namespace MagicMR
         readonly List<string> expired=new List<string>();
         readonly List<Transform> buttons=new List<Transform>();
         readonly List<string> buttonActions=new List<string>();
-        readonly TabletopGestureRules rules=new TabletopGestureRules();
+        readonly TabletopGestureRules rules=new TabletopGestureRules(continuousPalm:true);
         readonly GestureReachWindow gestureReach=new GestureReachWindow();
         ParkActor gestureTarget;
         public EditDimension LastRecognizedDimension {get;private set;}

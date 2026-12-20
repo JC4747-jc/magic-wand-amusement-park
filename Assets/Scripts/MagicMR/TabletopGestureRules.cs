@@ -48,6 +48,45 @@ namespace MagicMR
         float swipeBegan, swipePath;
         bool swiping;
 
+        // Park can keep a palm open between spells. Retain a short, allocation-free
+        // history so the start of a stroke need not coincide with a timer boundary.
+        readonly Sample[] palmHistory;
+        int palmHead, palmCount;
+        public TabletopGestureRules() { }
+        public TabletopGestureRules(bool continuousPalm)
+        {
+            if (continuousPalm) palmHistory = new Sample[64];
+        }
+
+        bool HorizontalStroke(Sample s)
+        {
+            if (!swiping) palmCount = 0;
+            swiping = true;
+            float path = 0, largestStep = 0;
+            var last = s.palm;
+            for (int i = 1; i <= palmCount; ++i)
+            {
+                var start = palmHistory[(palmHead + palmHistory.Length - i) % palmHistory.Length];
+                float duration = s.time - start.time;
+                if (duration > .45f) break;
+                float step = Vector3.Distance(last, start.palm);
+                path += step;
+                largestStep = Mathf.Max(largestStep, step);
+                last = start.palm;
+                // One tracking jump followed by a stationary hand is not a sweep.
+                if (duration < .1f || path - largestStep < .03f) continue;
+                var delta = s.palm - start.palm;
+                float distance = delta.magnitude;
+                if (distance < .10f || distance < .55f * duration || distance < .85f * path) continue;
+                var axis = start.swipeAxis.sqrMagnitude > .1f ? start.swipeAxis.normalized : Vector3.right;
+                if (Mathf.Abs(Vector3.Dot(delta, axis)) >= .9f * distance) return true;
+            }
+            palmHistory[palmHead] = s;
+            palmHead = (palmHead + 1) % palmHistory.Length;
+            palmCount = Mathf.Min(palmCount + 1, palmHistory.Length);
+            return false;
+        }
+
         public void Reset()
         {
             mode = Mode.Idle; circle.Clear(); swiping = false;
@@ -122,6 +161,11 @@ namespace MagicMR
 
             if (s.open)
             {
+                if (palmHistory != null)
+                {
+                    Status = "Open palm - swipe horizontally";
+                    return HorizontalStroke(s) ? Fire(EditDimension.Rule, s.time) : EditDimension.None;
+                }
                 if (!swiping || s.time - swipeBegan > .45f)
                 { swiping = true; swipeStart = swipeLast = s.palm; swipeBegan = s.time; swipePath = 0;
                     swipeAxis=s.swipeAxis.sqrMagnitude>.1f?s.swipeAxis.normalized:Vector3.right; }
