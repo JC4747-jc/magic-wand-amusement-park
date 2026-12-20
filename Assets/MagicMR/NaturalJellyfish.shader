@@ -69,7 +69,7 @@ Shader "MagicMR/NaturalJellyfish"
                 half3 glow=lerp(half3(.08,.74,1),half3(1,.18,.55),pulse);
                 colour+=(vein*.6+rim*.28)*glow;
                 if(input.role>0.5 && input.role<2.5)
-                    colour+=glow*.18*pow(pulse,3);
+                    colour+=glow*.18*(pulse*pulse*pulse);
                 half alpha=saturate(input.colour.a*(.55+rim*.8)+vein*.075)*saturate(_Opacity);
                 // Keep the inner membrane visible from below, with less
                 // accumulation where front/back bell triangles overlap.

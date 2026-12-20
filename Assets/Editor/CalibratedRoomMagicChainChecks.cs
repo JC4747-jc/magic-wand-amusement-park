@@ -35,6 +35,8 @@ public static partial class CalibratedRoomMagicChainChecks
     static ParkController controller;
     static ParkStereoReceiver receiver;
     static ParkActor target;
+    static int gapStage, gapReplies;
+    static float gapStart;
     static GameObject roomDetectionPanel;
     static string[] replies;
     static ReplayConfig config;
@@ -573,6 +575,7 @@ public static partial class CalibratedRoomMagicChainChecks
 
     static void SampleRoomView(float now)
     {
+        double renderStart=EditorApplication.timeSinceStartup;
         var room=target.GetComponent<RoomMagicVisual>();
         var jelly=target.GetComponentInChildren<NaturalJellyfish>(true);
         float elapsed=now-readyAt+(spellIndex==2?2.65f:1.05f);
@@ -596,6 +599,8 @@ public static partial class CalibratedRoomMagicChainChecks
             stagedPhotoCaptures.Add(key,pixels);
             pixels=null;
             var transfer=room.PhotoTransfer;
+            if(spellIndex==3)
+                transitions.Add(FormattableString.Invariant($"LampSample {key} frameMs={Time.unscaledDeltaTime*1000:F2} readbackMs={(EditorApplication.timeSinceStartup-renderStart)*1000:F2} replies={recognized} tracked={target.tracked}"));
             transitions.Add(FormattableString.Invariant($"View {key} {elapsed:F4} {transfer.Stage} {transfer.Elapsed:F4} {transfer.LiveParticles} {room.WindowProgress:F4} {jelly.Visibility:F4}"));
         } finally {
             cam.targetTexture=prior;
@@ -1597,6 +1602,36 @@ public static partial class CalibratedRoomMagicChainChecks
                 Vector3.Distance(target.transform.position,anchor)<.001f,
             "Resumed observations changed the selected target or its spatial anchor.");
         CheckPassthroughRoom();
+        if(gapStage>0){
+            Require(target.tracked,"Gap test unexpectedly lost the object");
+            var lamp=target.GetComponentInChildren<NaturalJellyfish>(true);
+            if(gapStage==1){
+                MaintainHand(now);
+                if(target.Busy || now<gapStart+.6f)return;
+                Require(controller.Dispatch(ParkAction.Wind,anchor,true),"Gap probe C rejected: "+target.Feedback);
+                gapStage=2;
+                return;
+            }
+            if(gapStage==2){
+                MaintainHand(now);
+                if(lamp.Visibility<.3f)return;
+                Require(target.RoomLampRequested,"Gap probe lamp missing");
+                gapStart=previousHand;gapReplies=recognized;gapStage=3;
+                transitions.Add($"Gap probe started visibility={lamp.Visibility:F3}, tracked={target.tracked}");
+                return;
+            }
+            float age=now-gapStart;
+            if(age<TabletopGestureRules.MaximumSampleGapSeconds-.001f){
+                Require(target.RoomLampRequested,"Lamp vanished inside allowed hand gap");
+                return;
+            }
+            if(age<.2f || recognized==gapReplies)return;
+            Require(age<controller.lostAfter && !target.RoomLampRequested && lamp.Visibility==0 &&
+                target.Feedback=="Virtual effects stopped","Missing hand-only cleanup: "+target.Feedback);
+            transitions.Add(FormattableString.Invariant($"Hand gap {age:F4}s, replies advanced {recognized-gapReplies}, selected target tracked, lamp cleared."));
+            Finish(0,"PASS: saved BridgeStereoFusion acknowledged Room, routed to ParkRoom, replayed PICF over saved TCP, and verified four tracked effects, expiry, recovery and hand-only interruption.");
+            return;
+        }
         int restoredReplies = recognized - recoveryReplyCount;
         if (restoredReplies < 3)
         {
@@ -1637,6 +1672,7 @@ public static partial class CalibratedRoomMagicChainChecks
             controller.ProcessHandSample(default,false);
             Require(!interrupted.Running && interrupted.LiveParticles==0,"Tracking loss did not clear flight");
             transitions.Add("Explicit stale hand interrupted the second transfer and cleared particles.");
+            if(FromBridge){gapStage=1;gapStart=now;return;}
         }
         Finish(0,Live
             ? "PASS: saved BridgeStereoFusion sent live Room PICF, rendered four effects, and reacquired the same target."
