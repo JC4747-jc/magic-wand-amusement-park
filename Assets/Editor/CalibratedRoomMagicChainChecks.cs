@@ -515,6 +515,18 @@ public static partial class CalibratedRoomMagicChainChecks
             "Wall placement moved or invalidated the ceiling anchor.");
         wallWindowPosition=room.Window.position;
         wallWindowRotation=room.Window.rotation;
+        // Measure the rendered relief in the user-marked wall frame, not its transform scale.
+        var relief=room.LandscapeRenderer.GetComponent<MeshFilter>().sharedMesh;
+        var points=relief.vertices.Select(v=>room.LandscapeRenderer.transform.TransformPoint(v)).ToArray();
+        var wallNormal=wallWindowRotation*Vector3.forward;
+        float minX=points.Min(v=>Vector3.Dot(v-center,right));
+        float maxX=points.Max(v=>Vector3.Dot(v-center,right));
+        float clearance=points.Min(v=>Vector3.Dot(center-v,wallNormal));
+        float baseY=points.Min(v=>v.y-center.y);
+        Require(Mathf.Abs(minX+.20f)<.001f && Mathf.Abs(maxX-.20f)<.001f &&
+                Mathf.Abs(baseY)<.001f && clearance>.002f,"Wall relief missed marks or crossed the wall");
+        transitions.Add(FormattableString.Invariant($"Wall mesh left={minX:F5} right={maxX:F5} bottom={baseY:F5} clearance={clearance:F5}"));
+
         Require(Vector3.Distance(wallWindowPosition,center)>.016f&&
                 Vector3.Distance(wallWindowPosition,center)<.020f, "The window was not offset just in front of the wall.");
         target.transform.position+=right*.06f;
@@ -557,7 +569,7 @@ public static partial class CalibratedRoomMagicChainChecks
                 }
                 break;
             case EditDimension.Rule:
-                for (int n=1;n<=6;n++) samples.Add(Hand(open,.08f,near+Vector3.right*(n*.029f)));
+                for (int n=1;n<=6;n++) samples.Add(Hand(open,.08f,near));
                 break;
             case EditDimension.Deconstruction:
                 int count = Mathf.CeilToInt(TabletopGestureRules.FistMinimumSeconds / HandStep) + 1;
@@ -570,10 +582,20 @@ public static partial class CalibratedRoomMagicChainChecks
         nextHand = now;
     }
 
+    static float swipeBegan;
     static void AdvanceHand(float now)
     {
         if (now < nextHand) return;
         var sample = handTrace[handIndex++];
+        if (PlannedSpell == EditDimension.Rule && handIndex >= 2)
+        {
+            // Anchor to the initial neutral sample, then sweep at 1 m/s independent of render cadence.
+            if (handIndex == 2) swipeBegan = now;
+            var offset = handTrace[1].gesture.index - anchor;
+            float travel = Mathf.Min(.174f, now - swipeBegan);
+            sample = Hand(Vector4.one * .95f, .08f, offset + Vector3.right * travel);
+            transitions.Add(FormattableString.Invariant($"Swipe seconds={now-swipeBegan:F6} meters={travel:F6}"));
+        }
         sample.gesture.time = now;
         var outcome = SendHand(sample, now);
         heldHand = sample;
