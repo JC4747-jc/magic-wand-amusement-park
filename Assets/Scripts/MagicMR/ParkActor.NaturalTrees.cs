@@ -176,8 +176,11 @@ namespace MagicMR
             float newLeaves=Mathf.Max(earlySpring,springReturn)*.75f;
             float autumnLeaves=autumn*(1-springReturn)*.92f;
             mix=newLeaves+autumnLeaves;
+            // Cool the last retained leaves only after the main autumn shedding.
+            float frost=Mathf.SmoothStep(0,1,Mathf.InverseLerp(2.55f,3f,season));
+            var lateTint=Color.Lerp(new Color(.95f,.48f,.08f),new Color(.61f,.78f,.88f),frost);
             var fresh=new Color(.70f,.83f,.30f);
-            tint=mix>.00001f?(fresh*newLeaves+new Color(.95f,.48f,.08f)*autumnLeaves)/mix:fresh;
+            tint=mix>.00001f?(fresh*newLeaves+lateTint*autumnLeaves)/mix:fresh;
         }
         void ResetNaturalTreePose()
         {
