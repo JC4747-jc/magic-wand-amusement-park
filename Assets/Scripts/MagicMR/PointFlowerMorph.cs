@@ -41,18 +41,30 @@ namespace MagicMR
             material=new Material(shader){name="Owned point flower material"};var renderer=cloud.GetComponent<ParticleSystemRenderer>();renderer.sharedMaterial=material;renderer.shadowCastingMode=ShadowCastingMode.Off;renderer.receiveShadows=false;
             particles=new ParticleSystem.Particle[PointBudget];current=new Vector3[PointBudget];starts=new Vector3[PointBudget];targets=new Vector3[4][];flowerColors=new Color[PointBudget];
             for(int i=0;i<4;i++)targets[i]=new Vector3[PointBudget];
+            // Upright cup with curved outer petals and a taller inner whorl.
+            // Rotation about the stem preserves the silhouette from every side.
+            var crown=new Vector3(0,.024f,0);
             drift=new Vector3[PointBudget];
             for(int i=0;i<PointBudget;i++){
                 drift[i]=new Vector3(Sample((uint)i+31013),Sample((uint)i+43117),Sample((uint)i+56123));
                 float u=(i+.5f)/PointBudget;float angle=i*2.39996323f;
-                if(u<.76f){
-                    int petal=i%15,layer=petal/5;
-                    float v=Mathf.Sqrt(Sample((uint)i+731)),across=Sample((uint)i+17041)*2-1;
-                    float a=(petal%5)*Mathf.PI*2/5+layer*.48f+across*.38f*Mathf.Sin(v*Mathf.PI);
-                    float radius=.009f+(.105f-layer*.021f)*v;
-                    float height=.023f+layer*.018f+.038f*v*v+.01f*(1-across*across);
-                    targets[0][i]=new Vector3(Mathf.Cos(a)*radius,height,Mathf.Sin(a)*radius);
-                    flowerColors[i]=Color.Lerp(new Color(.9f,.20f,.48f),new Color(1,.72f,.82f),v);
+                if(i<148){
+                    float q=(i+.5f)/148f;
+                    float r=.024f*Mathf.Sqrt(q);
+                    targets[0][i]=crown+new Vector3(r*Mathf.Cos(angle),.064f-.024f*q,r*Mathf.Sin(angle));
+                    flowerColors[i]=Color.Lerp(new Color(1,.97f,.69f),new Color(1,.57f,.12f),q);
+                }else if(u<.76f){
+                    // Two offset whorls. Fill each oval uniformly with a golden-angle spiral.
+                    int k=i-148, petal=k%12, layer=petal/6, seed=k/12;
+                    float spin=seed*2.39996323f+petal*.41f;
+                    float disk=Mathf.Sqrt((seed+.5f)/118f);
+                    float v=.5f+.5f*disk*Mathf.Cos(spin), across=disk*Mathf.Sin(spin);
+                    float a=petal*(Mathf.PI/3f)+layer*.52f;
+                    float radius=.012f+(.097f-.042f*layer)*Mathf.Sin(v*1.48f);
+                    float width=across*(.035f-.010f*layer)*(.75f+.48f*v);
+                    float lift=.006f+layer*.016f+(.055f+.041f*layer)*v+.018f*across*across-.013f*Mathf.Sin(v*Mathf.PI);
+                    targets[0][i]=crown+new Vector3(Mathf.Cos(a)*radius-Mathf.Sin(a)*width,lift,Mathf.Sin(a)*radius+Mathf.Cos(a)*width);
+                    flowerColors[i]=Color.Lerp(new Color(.83f,.075f,.34f),new Color(1,.83f,.89f),v*.87f+layer*.12f);
                 }else if(u<.88f){
                     float v=(u-.76f)/.12f;targets[0][i]=new Vector3(Mathf.Cos(angle)*.006f,-.14f+v*.165f,Mathf.Sin(angle)*.006f);flowerColors[i]=new Color(.19f,.48f,.10f);
                 }else{
