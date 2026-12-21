@@ -1,0 +1,23 @@
+            var byId=Enumerable.Range(0,32).Select(i=>pool.Single(m=>m.name=="Pooled feedback "+i)).ToArray();
+            Require(byId.Select((m,i)=>m.gameObject.activeInHierarchy==(i<24)).All(ok=>ok),"Unexpected active slots.");
+            var hearts=byId.Take(24).Where((m,i)=>i%3==0).ToArray();
+            var tails=byId.Take(24).Where((m,i)=>i%3!=0).ToArray();
+            var small=hearts.Min(m=>m.transform.localScale.x);
+            var large=tails.Max(m=>m.transform.localScale.x);
+            trace.Add(FormattableString.Invariant($"Heart min={small:F5}, echo max={large:F5}, active above .04={byId.Take(24).Count(m=>m.transform.localScale.x>.04f)}."));
+            Require(small>.04f && small>large*1.4f && tails.All(m=>m.transform.localScale.x>0f),"Primary hearts and echoes indistinct.");
+            var boxes=hearts.Select(m=>{
+                var points=m.sharedMesh.vertices.Select(v=>Camera.main.WorldToViewportPoint(m.transform.TransformPoint(v))).ToArray();
+                Require(points.All(v=>v.z>0 && v.x>0 && v.x<1 && v.y>0 && v.y<1),"Heart clipped.");
+                return Rect.MinMaxRect(points.Min(v=>v.x),points.Min(v=>v.y),points.Max(v=>v.x),points.Max(v=>v.y));
+            }).ToArray();
+            int overlap=boxes.SelectMany((a,i)=>boxes.Skip(i+1).Where(b=>a.Overlaps(b))).Count();
+            float minPx=boxes.Min(b=>b.width)*1024;
+            trace.Add(FormattableString.Invariant($"Hearts at 1024px min={minPx:F3}, overlaps={overlap}."));
+            Require(overlap==0 && minPx>8,"Heart silhouette collision or unreadable width.");
+            var menu=Camera.main.transform.Find("Shared scene menu") as RectTransform;
+            Require(menu && menu.gameObject.activeInHierarchy,"Missing live menu.");
+            var menuX=Camera.main.WorldToViewportPoint(menu.TransformPoint(menu.rect.xMax,0f,0f)).x;
+            float gap=(boxes.Min(b=>b.xMin)-menuX)*1024;
+            trace.Add(FormattableString.Invariant($"Menu clearance={gap:F2}px."));
+            Require(gap>0,"Menu covers a primary heart.");
