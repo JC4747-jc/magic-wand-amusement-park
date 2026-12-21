@@ -1,0 +1,282 @@
+{
+  "source": "cb7f1a706df863146b3d551d97889434fd6899d0",
+  "sha256": "f14730b7311d733490460da1dd6ac91b1cd341614232c503c4a62fa7b1f299b1",
+  "arm64BuildId": "7860669eadaf64ba938a03b546ea82aac79de315",
+  "dag": "0cce5fb97208ccf9f6f14047c6f1bd24bd34b1e520609fe03e4524dc67b7e27c",
+  "sampleMinGiB": 4.396,
+  "preflight": "a27a6ae3fe8e6c84db1cf252429f47e01987eaeae2904608793d8ccb316000a1",
+  "receipt": "8b5a4cd1a2eb5ef6fa93ff2cdd9632f7e231e8239f4099ba969a8cdc2fd8ec42",
+  "methods": {
+    "PicoStereoCapture_SelectPair": {
+      "file": "5075fc8694bb68833f1cac739a4ad6923d07056c44ab1a029dd3274c268b6e35",
+      "body": "370e0f9827f3bf5e084b2acc47fbffa555770e1cf1b117a1de8d36c651a0d1cf",
+      "markers": [
+        "___captureTime",
+        "___1_lastL",
+        "___2_lastR",
+        "5000000",
+        "PairWindow_Match"
+      ]
+    },
+    "PairWindow_Match": {
+      "file": "5075fc8694bb68833f1cac739a4ad6923d07056c44ab1a029dd3274c268b6e35",
+      "body": "bad302b0cacd46ef99dcabba460d0dc43a44fa40c2dc210accb5aafc37310e6d",
+      "markers": [
+        "PairWindow_Push",
+        "PairWindow_Push",
+        "5000001",
+        "5000000",
+        "PairWindow_DiscardThrough",
+        "PairWindow_DiscardThrough"
+      ]
+    },
+    "U3CStartU3Ed__58_MoveNext": {
+      "file": "5075fc8694bb68833f1cac739a4ad6923d07056c44ab1a029dd3274c268b6e35",
+      "body": "5e017c13c20ebdecf1b84f3c5b1d7623eb83b6fb9f52f364a71a1899bb733397",
+      "markers": [
+        "PairWindow__ctor",
+        "PicoStereoCapture_SelectPair",
+        "ParkStereoReceiver_AcceptPair"
+      ]
+    },
+    "ParkStereoReceiver_InvalidateTracking": {
+      "file": "bb97e4143091d1f791e0fa29f0b4942b979c93797952e35151a19e21804b1d9c",
+      "body": "a8e4e08b382921a461307c18341e51c0ecd2b3d862f3c11a09984906e199989e",
+      "markers": [
+        "___capturePoseValid",
+        "___headTracked",
+        "___poses",
+        "ParkStereoReceiver_RejectHead",
+        "ParkController_ExpirePhysicalTargets"
+      ]
+    },
+    "ParkStereoReceiver_OnApplicationPause": {
+      "file": "bb97e4143091d1f791e0fa29f0b4942b979c93797952e35151a19e21804b1d9c",
+      "body": "b197173539df9511ac524064f2368cfdfe97229a5da5e9c6d4fb56ce7db787e8",
+      "markers": [
+        "___0_paused",
+        "ParkStereoReceiver_InvalidateTracking"
+      ]
+    },
+    "ParkStereoReceiver_Update": {
+      "file": "bb97e4143091d1f791e0fa29f0b4942b979c93797952e35151a19e21804b1d9c",
+      "body": "b78a23f62a8bc5b8399a49f3db98a181c60035a23de12621c70347e6c0708448",
+      "markers": [
+        "___devicePosition",
+        "___deviceRotation",
+        "ParkStereoReceiver_InvalidateTracking",
+        "ParkStereoReceiver_PollHeadSession"
+      ]
+    },
+    "ParkStereoReceiver_Receive": {
+      "file": "bb97e4143091d1f791e0fa29f0b4942b979c93797952e35151a19e21804b1d9c",
+      "body": "e7bd8c2fbc2ce5a29faad36dda038a7e0fcdc016d17cd50dc8c8b387a180d73e",
+      "markers": [
+        "RecognitionReplyPolicy_AcceptRecognition",
+        "___capturePoseValid",
+        "___headTracked",
+        "RecognitionReplyPolicy_AcceptSpatial",
+        "ParkController_Observe"
+      ]
+    },
+    "RoomPhotoTransfer_Draw": {
+      "file": "a5db51cd1570147a79c4533fb487ffdfeade0af9ba5715c2b36c0de0c0da9bab",
+      "body": "ed099abb7b9fd8485a6610e0431ac57b318624399e7453a2be5e73d5d355d72a",
+      "markers": [
+        "0.00499999989f",
+        "0.0170000009f",
+        "RoomWindowLandscape_LakePoint",
+        "0.519999981f",
+        "0.579999983f",
+        "cosf",
+        "29.0f",
+        "10.0f",
+        "1.20000005f",
+        "1.45000005f",
+        "Color32__ctor",
+        "(int32_t)131",
+        "(int32_t)229",
+        "(int32_t)255",
+        "Color32_Lerp",
+        "0.469999999f"
+      ]
+    },
+    "FullBodyBronzeBeast_LightStretch": {
+      "file": "8243204f40fb4f08e0c2c9a23381f6a863dd8acc55a6efcb0ca261478ee24f73",
+      "body": "c1b3008548992f58931710abfd46209af2b57b1fd18bf7cb1000d107225f8b99",
+      "markers": [
+        "Renderer_SetPropertyBlock",
+        "Renderer_HasPropertyBlock",
+        "FullBodyBronzeBeast_Tint",
+        "FullBodyBronzeBeast_Tint",
+        "FullBodyBronzeBeast_Tint"
+      ]
+    },
+    "FullBodyBronzeBeast_Tint": {
+      "file": "8243204f40fb4f08e0c2c9a23381f6a863dd8acc55a6efcb0ca261478ee24f73",
+      "body": "4fd056aed9f15da6e1c59b63206b5d1b15e1b6975ce442a9fa9c45cf5eeea17a",
+      "markers": [
+        "Material_GetColor",
+        "Color_Lerp",
+        "MaterialPropertyBlock_SetColor",
+        "Renderer_SetPropertyBlock"
+      ]
+    },
+    "FullBodyBronzeBeast_Sample": {
+      "file": "8243204f40fb4f08e0c2c9a23381f6a863dd8acc55a6efcb0ca261478ee24f73",
+      "body": "de8ea0bd83861793cd8e498ebceef218a5930ef772c59697b5e07edb328fb243",
+      "markers": [
+        "BronzeStretchMath_Amount",
+        "FullBodyBronzeBeast_LightStretch",
+        "Transform_set_localPosition",
+        "FullBodyBronzeBeast_Plant"
+      ]
+    },
+    "FullBodyBronzeBeast_ResetPose": {
+      "file": "8243204f40fb4f08e0c2c9a23381f6a863dd8acc55a6efcb0ca261478ee24f73",
+      "body": "361a363dbae941a3a63b14e9ccf38aecb84dc2c20e6f8a2ac874edc05b20a1d1",
+      "markers": [
+        "FullBodyBronzeBeast_LightStretch",
+        "FullBodyBronzeBeast_RestoreBones"
+      ]
+    },
+    "NaturalStatueStretch_SampleWristLights": {
+      "file": "25cc0b12927b95bbce546e2a8a1391785553dd2e0c1f43941b0dec779e487a96",
+      "body": "fca7afb338b88bf973bd43fd6b199a2ff58ceb5e640ebbe5b3e9736a84c5df67",
+      "markers": [
+        "WristLight_Clear",
+        "WristLight__ctor",
+        "WristLight_Push",
+        "WristLight_Push"
+      ]
+    },
+    "WristLight_Push": {
+      "file": "25cc0b12927b95bbce546e2a8a1391785553dd2e0c1f43941b0dec779e487a96",
+      "body": "763004e6f83d1f549241494c50a1328861b3092817c4ede5215d5ba5435b7691",
+      "markers": [
+        "Transform_InverseTransformPoint",
+        "Renderer_set_enabled",
+        "LineRenderer_SetPosition",
+        "LineRenderer_set_startWidth",
+        "LineRenderer_set_endWidth"
+      ]
+    },
+    "ParkActor_BuildPlantDialogue": {
+      "file": "a2fafdb1c23d7994a89123e3e47dc6cd8761412543ecce655585b8b5e052e2b6",
+      "body": "9bd36f3603972a0db047510ad815ae6bb71e96494f294972ad3e8645e4edf54c",
+      "markers": [
+        "___plantCaptionAnchor",
+        "TextMesh_set_richText",
+        "TextMesh_set_fontSize",
+        "___plantPanelHeight",
+        "___plantVoiceLine"
+      ]
+    },
+    "ParkActor_StepPlantDialogue": {
+      "file": "a2fafdb1c23d7994a89123e3e47dc6cd8761412543ecce655585b8b5e052e2b6",
+      "body": "37064328c92821701cc559892bc77f8ddc05cf7bd69b8d5d1ff047a8dcf6a1b9",
+      "markers": [
+        "___plantCaptionAnchor",
+        "___plantCrownCorners",
+        "Camera_WorldToViewportPoint",
+        "___plantPanelHeight",
+        "Mathf_SmoothStep",
+        "Camera_ViewportToWorldPoint",
+        "Transform_set_position",
+        "ParkActor_StepPlantVoice",
+        "___plantVoiceLine",
+        "Transform_set_localScale"
+      ]
+    },
+    "ParkActor_PoseDanceBeat": {
+      "file": "a2fafdb1c23d7994a89123e3e47dc6cd8761412543ecce655585b8b5e052e2b6",
+      "body": "c881ef52641b4eba8c1333270c588a888d505dd49bb5d323d65a6dcbbdf339c0",
+      "markers": [
+        "6.0f",
+        "0.287f",
+        "0.0970000029f",
+        "0.158000007f",
+        "0.0540000014f",
+        "Transform_set_rotation"
+      ]
+    },
+    "ParkActor_BuildSeasonTreeFace": {
+      "file": "a2fafdb1c23d7994a89123e3e47dc6cd8761412543ecce655585b8b5e052e2b6",
+      "body": "f9c4f578aa485cb1390dd015fa8fe3915026e8d00d86c5baaaf24429ac79acda",
+      "markers": [
+        "___faceUnit",
+        "1.24000001f",
+        "1.36000001f",
+        "___treeSmile",
+        "ParkActor_PoseTreeSmile"
+      ]
+    },
+    "ParkActor_PoseTreeSmile": {
+      "file": "a2fafdb1c23d7994a89123e3e47dc6cd8761412543ecce655585b8b5e052e2b6",
+      "body": "0dcfa4a4ccd27a5c21f9910f61f43ae8d85a79f9f8019c9b94f73591c94b8b03",
+      "markers": [
+        "___lastTreeJoy",
+        "___treeSmile",
+        "0.579999983f",
+        "___faceUnit",
+        "LineRenderer_SetPosition"
+      ]
+    },
+    "ParkActor_StepSeasonTreeFace": {
+      "file": "a2fafdb1c23d7994a89123e3e47dc6cd8761412543ecce655585b8b5e052e2b6",
+      "body": "e2b0e771a7eca20b3722d790973997e80aac39836208d78b5717c1399bd20be5",
+      "markers": [
+        "___treeWakeTime",
+        "0.319999993f",
+        "Transform_set_localScale",
+        "0.159999996f",
+        "0.449999988f",
+        "ParkActor_PoseTreeSmile"
+      ]
+    },
+    "CaptureTo2D_ResetCardToCenter": {
+      "file": "5075fc8694bb68833f1cac739a4ad6923d07056c44ab1a029dd3274c268b6e35",
+      "body": "0b80d2b8ac953ecbebbf7b23d1cde8ff556635d871207ee7fa3e44ab1f987d05",
+      "markers": [
+        "RectTransform_set_anchoredPosition",
+        "____cardInitialRotation",
+        "Transform_set_localRotation",
+        "____cardInitialScale",
+        "Transform_set_localScale"
+      ]
+    },
+    "U3CCaptureAndFlyRoutineU3Ed__24_MoveNext": {
+      "file": "5075fc8694bb68833f1cac739a4ad6923d07056c44ab1a029dd3274c268b6e35",
+      "body": "5f7806b396506e3933e16eab6a56ef14adf210cb95a2be3f5eeb43558389497f",
+      "markers": [
+        "CaptureTo2D_RefreshCardSnapshot",
+        "Time_get_unscaledTime",
+        "0.25999999f",
+        "Mathf_SmoothStep",
+        "Transform_set_localRotation",
+        "RectTransform_get_rect",
+        "Rect_get_center",
+        "Transform_TransformPoint",
+        "4.0f",
+        "Vector3_Lerp",
+        "Vector3_Distance",
+        "0.159999996f",
+        "Transform_set_position",
+        "14.0f",
+        "Transform_set_localRotation"
+      ]
+    },
+    "RoomMagicVisual_SetWindow": {
+      "file": "a5db51cd1570147a79c4533fb487ffdfeade0af9ba5715c2b36c0de0c0da9bab",
+      "body": "f06e7606d53dffd0df4be7965d20e373e06e48c087a8eaddf3145a2dd473ba9c",
+      "markers": [
+        "___styleOverlayMaterial",
+        "Material_SetFloat",
+        "Transform_get_worldToLocalMatrix",
+        "Material_SetMatrix",
+        "MaterialPropertyBlock_SetFloat"
+      ]
+    }
+  },
+  "scope": "Native ARM64 only, no APK or device approval"
+}
