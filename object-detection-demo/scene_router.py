@@ -35,6 +35,34 @@ def reject_ambiguous_bugs(detections):
     return [d for i, d in enumerate(detections) if i not in rejected]
 
 
+def suppress_partial_dogs(detections):
+    """Drop a weaker partial dog only when its three other edges match a larger box."""
+    kept = []
+    drop = set()
+    for index, box in sorted(enumerate(detections), key=lambda pair: -pair[1]['confidence']):
+        if box['class'] != 'Dog':
+            continue
+        x, y, r, b = box['bbox']
+        for full in kept:
+            if full['confidence'] <= box['confidence']:
+                continue
+            l, t, right, bottom = full['bbox']
+            w, h = right-l, bottom-t
+            if min(w, h, r-x, b-y) <= 0:
+                continue
+            area = (r-x)*(b-y)
+            overlap = max(0, min(r, right)-max(x, l))*max(0, min(b, bottom)-max(y, t))
+            if not (.60*w*h <= area < w*h and overlap >= .97*area):
+                continue
+            edges = (abs(x-l)/w, abs(y-t)/h, abs(r-right)/w, abs(b-bottom)/h)
+            if sum(distance <= .04 for distance in edges) >= 3:
+                drop.add(index)
+                break
+        else:
+            kept.append(box)
+    return [box for i, box in enumerate(detections) if i not in drop]
+
+
 class SceneRouter:
     def __init__(self, main_model, main_path, config_path, predict, decode, config, device, loader=None):
         self.main_model, self.main_path = main_model, Path(main_path).resolve()
@@ -147,6 +175,8 @@ class SceneRouter:
                 detections.append(detection)
             if scene == 'bugs':
                 detections = reject_ambiguous_bugs(detections)
+            if scene == 'pet' or (scene == 'discovery' and profile['routes'].get('Dog') == 'pet'):
+                detections = suppress_partial_dogs(detections)
             detections = suppress_overlaps(detections, dedup)
             if scene == 'discovery':
                 detections = filter_candidates(detections, thresholds, limit)

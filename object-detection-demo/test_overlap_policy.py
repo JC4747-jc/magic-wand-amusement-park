@@ -6,7 +6,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 from dataclasses import dataclass
-from scene_router import SceneRouter
+from scene_router import SceneRouter, suppress_partial_dogs
 from scene_protocol import load_profile, suppress_overlaps
 
 
@@ -72,4 +72,26 @@ class Policy(unittest.TestCase):
             later=self.infer('bugs',3,[box(24),box(1),box(2,.4)])
             self.assertEqual([d['instance_id'] for d in later],ids[::-1])
             self.assertNotIn(self.infer('bugs',4,[box(1)])[0]['instance_id'],ids)
+
+    def test_pet_partial_on_direct_and_discovery(self):
+        self.config['pet']['allowed'].append('Dog')
+        self.path.write_text(json.dumps(self.config))
+        self.router.main_model.names[2]='Dog'
+        for scene in ('pet','discovery'):
+            boxes=[box(3,.47,'Dog',7),box(0,.58,'Dog'),box(12,.8,'Dog')]
+            result=self.infer(scene,1,boxes)
+            self.assertEqual([x['x1'] for x in result],[0,12])
+            self.assertEqual(len({x['instance_id'] for x in result}),2)
+            self.assertTrue(all(x['target_scene']=='pet' for x in result))
+
+    def test_partial_dog_boundaries(self):
+        full=dict(bbox=[0,0,100,100],confidence=.8,**{'class':'Dog'})
+        small=dict(full,bbox=[30,0,100,100],confidence=.6)
+        for order in ([small,full],[full,small]):
+            self.assertEqual(suppress_partial_dogs(order),[full])
+        for other in [dict(small,confidence=.8),dict(small,confidence=.9),
+                      dict(small,**{'class':'Cat'}),dict(small,bbox=[25,0,105,100]),
+                      dict(small,bbox=[10,10,90,90]),dict(small,bbox=[50,0,100,100]),
+                      dict(small,bbox=[0,0,0,100]),dict(small,bbox=[70,0,170,100])]:
+            self.assertEqual(suppress_partial_dogs([full,other]),[full,other])
 
