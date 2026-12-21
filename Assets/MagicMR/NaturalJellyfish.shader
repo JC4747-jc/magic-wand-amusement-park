@@ -82,6 +82,12 @@ Shader "MagicMR/NaturalJellyfish"
                         p.xz+=(1-gather)*(tangent*side*fan*(.0032+.0048*tip+.0006*sin(wave))
                              +radial*(pleat*cup*(.010+.004*tip)+fan*side*.001*sin(wave+angle)));
                         float strandId=floor(input.uv.x*4);
+                        // Open the four membranes below their common attachment.
+                        // Ease out the baked lateral bend before adding a travelling twist.
+                        float openArm=smoothstep(.04,.74,along)*_Motion;
+                        float bend=sin(along*2.7+strandId*.7)*.025*along;
+                        float twist=.007*sin(wave+strandId*1.5707963);
+                        p.xz+=openArm*(radial*.035+tangent*(twist-bend*.82));
                         float stagger=.012+.012*sin(strandId*2.4+.8);
                         p.y+=smoothstep(.35,1,along)*stagger+gather*.007*side*side;
                         p.xz+=gather*tangent*.010*sin(wave+angle)*_Motion;
@@ -147,7 +153,7 @@ Shader "MagicMR/NaturalJellyfish"
                     half3 pearl=lerp(half3(.16,.87,1),half3(1,.43,.79),frac(arm*.5)*2);
                     half distal=smoothstep(.52,.94,input.uv.y);
                     colour+=pearl*(.28+.32*core+.82*lightTrail+.24*distal)*charge;
-                    alpha=lerp(alpha,saturate(_Opacity),charge*(.18+.14*core+.26*lightTrail+.16*distal));
+                    alpha=lerp(alpha,saturate(_Opacity),charge*(.10+.10*core+.18*lightTrail+.10*distal));
                 }
                 if(input.role>2.5)colour+=glow*(.46+.65*pulse);
                 // A pair of luminous crests climbs the bell on summon.
@@ -164,7 +170,7 @@ Shader "MagicMR/NaturalJellyfish"
                     alpha=lerp(alpha,1,energy*(.44*arc+.16*haze)*IS_FRONT_VFACE(front,1,.22));
                 }
                 if(input.role>1.5 && input.role<2.5)
-                    alpha*=1-smoothstep(.78,1,input.uv.y);
+                    alpha*=(.76+.18*smoothstep(.10,.62,input.uv.y))*(1-smoothstep(.78,1,input.uv.y));
                 return half4(colour*alpha,alpha);
             }
             ENDHLSL
