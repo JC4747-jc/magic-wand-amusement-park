@@ -362,7 +362,7 @@ namespace MagicMR
             var cam=Camera.main.transform; Vector3 point=cam.position+cam.forward*1.35f+cam.right*.5f-cam.up*.2f;
             string species=scenario==ParkScenario.Pet?(string.Equals(recognizedClass?.Trim(),"Dog",System.StringComparison.OrdinalIgnoreCase)?"Dog":"Cat"):scenario==ParkScenario.Bugs?(string.Equals(recognizedClass?.Trim(),"Spider",System.StringComparison.OrdinalIgnoreCase)?"Spider":"Cockroach"):scenario==ParkScenario.Statue?(string.Equals(recognizedClass?.Trim(),"BronzeBeast",System.StringComparison.OrdinalIgnoreCase)?"BronzeBeast":"Statue"):scenario.ToString();
             selected=Create("virtual:"+actors.Count,species,point,true);
-            selected.SetVirtualPreviewSize(scenario==ParkScenario.Room ? .82f : .35f);
+            selected.SetVirtualPreviewSize(scenario==ParkScenario.Room ? .82f : scenario==ParkScenario.Pet ? .48f : .35f);
             if(simulation)
                 selected.PlacePreviewCastPoint(cam.position,cam.forward,cam.right,cam.up);
             status="VIRTUAL TEST: point/pinch to select; no YOLO/depth claim";

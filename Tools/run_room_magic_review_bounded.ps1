@@ -137,7 +137,13 @@ try{
         $rss=0;$all=@(Get-CimInstance Win32_Process)
         foreach($owned in @(Get-OwnedBuildProcesses -Processes $all -RootProcessId $process.Id -RootCreationTime $birth)){
             $p=Get-Process -Id $owned.ProcessId -ErrorAction SilentlyContinue
-            if($p -and $job.Contains($p)){$rss+=$p.WorkingSet64/1MB}
+            if(!$p){continue}
+            try {
+                if($job.Contains($p)){$rss+=$p.WorkingSet64/1MB}
+            } catch {
+                # A worker can exit between Get-Process and querying its job membership.
+                if(!$p.HasExited){throw}
+            }
         }
         $growth=[Math]::Max(0,($freeBefore-$drive.AvailableFreeSpace)/1MB)
         $captureBytes=0
