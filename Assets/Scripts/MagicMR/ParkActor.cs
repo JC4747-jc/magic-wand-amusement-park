@@ -102,11 +102,11 @@ namespace MagicMR
         // Moving the headset must not move the spell or extend real-object reach.
         Vector3? previewCastPoint;
         internal void PlacePreviewCastPoint(Vector3 eye,Vector3 forward,Vector3 right,Vector3 up) {
-            if(!virtualTarget || (scenario!=ParkScenario.Room && scenario!=ParkScenario.Plant))return;
+            if(!virtualTarget)return;
             Vector3 point=eye+forward*.40f+right*.15f-up*.15f;
             if(FinitePoint(point))previewCastPoint=point;
         }
-        public bool UsesPreviewCastPoint=>virtualTarget && (scenario==ParkScenario.Room || scenario==ParkScenario.Plant) &&
+        public bool UsesPreviewCastPoint=>virtualTarget &&
             !roomPortalMode && !roomSnowMode && !sizeConfirmed && previewCastPoint.HasValue;
         public Vector3 InteractionCenter => roomPortalMode && roomPortals && roomPortals.UsesConfirmedSurface
             ? roomPortals.SurfaceInteractionCenter : UsesPreviewCastPoint?previewCastPoint.Value:transform.position;

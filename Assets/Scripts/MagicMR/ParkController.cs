@@ -363,7 +363,7 @@ namespace MagicMR
             string species=scenario==ParkScenario.Pet?(string.Equals(recognizedClass?.Trim(),"Dog",System.StringComparison.OrdinalIgnoreCase)?"Dog":"Cat"):scenario==ParkScenario.Bugs?(string.Equals(recognizedClass?.Trim(),"Spider",System.StringComparison.OrdinalIgnoreCase)?"Spider":"Cockroach"):scenario==ParkScenario.Statue?(string.Equals(recognizedClass?.Trim(),"BronzeBeast",System.StringComparison.OrdinalIgnoreCase)?"BronzeBeast":"Statue"):scenario.ToString();
             selected=Create("virtual:"+actors.Count,species,point,true);
             selected.SetVirtualPreviewSize(scenario==ParkScenario.Room ? .82f : .35f);
-            if(simulation && (scenario==ParkScenario.Room || scenario==ParkScenario.Plant))
+            if(simulation)
                 selected.PlacePreviewCastPoint(cam.position,cam.forward,cam.right,cam.up);
             status="VIRTUAL TEST: point/pinch to select; no YOLO/depth claim";
         }
@@ -671,6 +671,11 @@ namespace MagicMR
 #endif
         }
         string Hint() {
+            if(selected && selected.UsesPreviewCastPoint && scenario!=ParkScenario.Room && scenario!=ParkScenario.Plant) {
+                if(FitConfirmationPending || PlaneConfirmationPending)return "Finish Fit or Plane before casting.";
+                return "Start 40 cm forward, 15 cm right and down. Stay within 20 cm of that point.\n"+
+                    "A: pinch and release | B: index circle\nC: palm swipe | D: fist then open";
+            }
             if(scenario==ParkScenario.Plant && selected && selected.UsesPreviewCastPoint) {
                 if(FitConfirmationPending || PlaneConfirmationPending)return "Finish Fit or Plane before casting.";
                 return "Start 40 cm forward, 15 cm right and down. Stay within 20 cm of that point.\n"+
