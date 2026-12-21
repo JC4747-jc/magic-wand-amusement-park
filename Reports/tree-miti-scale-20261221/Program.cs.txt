@@ -1,0 +1,32 @@
+
+using System.Text.Json;
+
+var json = new JsonSerializerOptions { IncludeFields = true, WriteIndented = true };
+var input = JsonSerializer.Deserialize<Fixture[]>(File.ReadAllText(args[0]), json)!;
+var results = input.Select(item => {
+    var samples = new StereoPatchMatcher.Sample[9];
+    var estimate = StereoPatchMatcher.EstimateDepth(
+        File.ReadAllBytes(item.Left), File.ReadAllBytes(item.Right), 640, 480,
+        item.CenterX, item.CenterY, item.Fx, item.Baseline, item.SpreadX, item.SpreadY,
+        samples, item.CheckLeftRight);
+    var failure = new ReceiverGate(item.MinDepth, item.MaxDepth).Failure(estimate);
+    return new { item.Id, estimate, failure, samples };
+});
+Console.WriteLine(JsonSerializer.Serialize(results, json));
+
+record Fixture(string Id, string Left, string Right, float Fx, float Baseline,
+    int CenterX, int CenterY, int SpreadX, int SpreadY, float MinDepth, float MaxDepth, bool CheckLeftRight);
+
+sealed class ReceiverGate(float minDepth, float maxDepth)
+{
+    public string Failure(StereoPatchMatcher.Estimate estimate) => DepthFailure(estimate);
+            string DepthFailure(StereoPatchMatcher.Estimate estimate)
+        {
+            if(!estimate.valid)return estimate.reason;
+            if(estimate.acceptedSamples<5)return "too few consistent stereo patches";
+            if(estimate.confidence<.04f)return "low stereo confidence";
+            if(estimate.depthMeters<minDepth||estimate.depthMeters>maxDepth)
+                return FormattableString.Invariant($"target at {estimate.depthMeters:F2} m is outside interaction range ({minDepth:F2}-{maxDepth:F2} m)");
+            return null;
+        }
+}

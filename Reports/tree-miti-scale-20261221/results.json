@@ -1,0 +1,6705 @@
+{
+ "source": "dc7f7e7180ca519aed5b28f8eef0f8e4982e4159",
+ "probe": {
+  "Program.cs": "af934538400119b647a988244f3e03e1e78b7401db0403cb7b16b02b687c9236",
+  "Probe.csproj": "e170eb7256039ec6f19fac660a8cd3f30ad430174e6c92e36165ea9efd57e663",
+  "StereoPatchMatcher.cs": "7a2a18030a955834a828b0afcb1e2b9acff384a9afd1ecb0122af1e06e8fa51a",
+  "bin/Release/net11.0/Probe.dll": "e60c77582abfa0f7f700a0ea1184b24ad778b94c7e515133f23dc796d45008c3"
+ },
+ "receiver": "7f68645cbd3acbdd3c3ccc6d059347be7082835ce2bf10c90c56d821f87af7c1",
+ "runs": {
+  "pilot": {
+   "run": "tree-baseline-miti-scale-20261221",
+   "report": "fbac65ae1c7811af4923b8c0fb654da4a64307f83987bea9c471d4ff8f78c1b0",
+   "resources": "1383875f8a03e46322b03e0e0fe4432a83807b6362be461124323ed04c8b7945",
+   "plan": "0e6cacd8ba1206ae406554e1e994a25ee7000da0dbb664fc6c533e3779be5a74",
+   "runner": "ef2bd11ed00ec0791e0b09187379ebefe326f56e2a5c992e7da1e1f3ee5fcce8",
+   "minGiB": 4.9
+  },
+  "confirm": {
+   "run": "tree-baseline-miti-scale-confirm-20261221-2",
+   "report": "f33f1ce07a1f9e2377a7afd56b505c2e54ad80fd5af3648cb736bc48b2f8ea44",
+   "resources": "104eb26cf1b140f814f9207705f1f5a4cfbddd07ffe2fdb05d6a016bb598df5f",
+   "plan": "0c1394346089c571db545ad5cfc9f6e5abcab9632fa796d428d702713285b95c",
+   "runner": "4a4bcd766b58cef0f91ec268ce8143b5c5c8b4976478bb3a7d19d34237d8385a",
+   "minGiB": 4.885
+  },
+  "base": {
+   "run": "tree-baseline-miti-distance-20261221",
+   "report": "e6561420f6fd8096d3dc390a6849739feb4f935e90674d1cefff171a092aa6de",
+   "resources": "3bbac9f1937df1c7a3df54e3ed29e68cb9d7bc2e8a49e6509b216f3fd3923018",
+   "plan": "0e6cacd8ba1206ae406554e1e994a25ee7000da0dbb664fc6c533e3779be5a74",
+   "runner": "02287b030c4226ded395fa4ff2f96d41418af79c786014f935d2581d3c3b1ee7",
+   "minGiB": 4.699
+  }
+ },
+ "groups": {
+  "pilot-candidate-416": [
+   {
+    "id": "000001",
+    "boxes": [],
+    "inferenceMs": 5.019900010665879
+   },
+   {
+    "id": "000002",
+    "boxes": [],
+    "inferenceMs": 5.458100000396371
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 5.130599980475381
+   },
+   {
+    "id": "000004",
+    "boxes": [],
+    "inferenceMs": 5.269800021778792
+   },
+   {
+    "id": "000005",
+    "boxes": [],
+    "inferenceMs": 5.011500004911795
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 4.757999995490536
+   },
+   {
+    "id": "000007",
+    "boxes": [],
+    "inferenceMs": 5.621799995424226
+   },
+   {
+    "id": "000008",
+    "boxes": [],
+    "inferenceMs": 5.094699998153374
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 4.746400023577735
+   }
+  ],
+  "pilot-candidate-512": [
+   {
+    "id": "000001",
+    "boxes": [],
+    "inferenceMs": 11.230199976125732
+   },
+   {
+    "id": "000002",
+    "boxes": [],
+    "inferenceMs": 4.587499977787957
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 4.712499998277053
+   },
+   {
+    "id": "000004",
+    "boxes": [],
+    "inferenceMs": 4.508400015765801
+   },
+   {
+    "id": "000005",
+    "boxes": [],
+    "inferenceMs": 5.178499995963648
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 5.144599999766797
+   },
+   {
+    "id": "000007",
+    "boxes": [],
+    "inferenceMs": 4.590800002915785
+   },
+   {
+    "id": "000008",
+    "boxes": [],
+    "inferenceMs": 5.666299985023215
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 5.308599997079
+   }
+  ],
+  "pilot-candidate-800": [
+   {
+    "id": "000001",
+    "boxes": [
+     {
+      "xyxy": [
+       178.74771118164062,
+       61.690528869628906,
+       583.4635620117188,
+       407.7463073730469
+      ],
+      "confidence": 0.8128740191459656,
+      "iou": 0.22128566641624028,
+      "case": "pilot-candidate-800-0-0",
+      "failure": "Stereo matches disagree on disparity",
+      "depth": 0,
+      "samples": 0
+     }
+    ],
+    "inferenceMs": 14.308100013295189
+   },
+   {
+    "id": "000002",
+    "boxes": [
+     {
+      "xyxy": [
+       228.5929718017578,
+       71.799072265625,
+       475.8094177246094,
+       380.6842956542969
+      ],
+      "confidence": 0.889074981212616,
+      "iou": 0.9165534269472191,
+      "case": "pilot-candidate-800-1-0",
+      "failure": null,
+      "depth": 1.6450236,
+      "samples": 7
+     }
+    ],
+    "inferenceMs": 4.873699974268675
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 5.4558999836444855
+   },
+   {
+    "id": "000004",
+    "boxes": [],
+    "inferenceMs": 4.597499995725229
+   },
+   {
+    "id": "000005",
+    "boxes": [
+     {
+      "xyxy": [
+       291.6265563964844,
+       83.47562408447266,
+       638.28759765625,
+       405.7019958496094
+      ],
+      "confidence": 0.7304673194885254,
+      "iou": 0.22186905065722837,
+      "case": "pilot-candidate-800-4-0",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 6.6396000038366765
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 5.227999994531274
+   },
+   {
+    "id": "000007",
+    "boxes": [
+     {
+      "xyxy": [
+       119.6123046875,
+       113.12261199951172,
+       480.52105712890625,
+       401.60162353515625
+      ],
+      "confidence": 0.5699595212936401,
+      "iou": 0.46238971793569694,
+      "case": "pilot-candidate-800-6-0",
+      "failure": "too few consistent stereo patches",
+      "depth": 3.131171,
+      "samples": 3
+     }
+    ],
+    "inferenceMs": 4.674099996918812
+   },
+   {
+    "id": "000008",
+    "boxes": [
+     {
+      "xyxy": [
+       212.425048828125,
+       93.6432113647461,
+       451.19677734375,
+       412.716796875
+      ],
+      "confidence": 0.6118261814117432,
+      "iou": 0.7584799199252341,
+      "case": "pilot-candidate-800-7-0",
+      "failure": "too few consistent stereo patches",
+      "depth": 5.6978087,
+      "samples": 4
+     }
+    ],
+    "inferenceMs": 4.786400008015335
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 5.026800004998222
+   }
+  ],
+  "pilot-candidate-960": [
+   {
+    "id": "000001",
+    "boxes": [
+     {
+      "xyxy": [
+       189.0399627685547,
+       60.912681579589844,
+       590.831787109375,
+       415.5672302246094
+      ],
+      "confidence": 0.6894751191139221,
+      "iou": 0.21749184307965239,
+      "case": "pilot-candidate-960-0-0",
+      "failure": "too few consistent stereo patches",
+      "depth": 3.3097792,
+      "samples": 4
+     }
+    ],
+    "inferenceMs": 10.92390000121668
+   },
+   {
+    "id": "000002",
+    "boxes": [
+     {
+      "xyxy": [
+       217.62078857421875,
+       81.36287689208984,
+       474.99169921875,
+       406.088134765625
+      ],
+      "confidence": 0.9018345475196838,
+      "iou": 0.8044850941609187,
+      "case": "pilot-candidate-960-1-0",
+      "failure": null,
+      "depth": 1.6454104,
+      "samples": 7
+     },
+     {
+      "xyxy": [
+       18.4354248046875,
+       75.94405364990234,
+       247.2067108154297,
+       256.14410400390625
+      ],
+      "confidence": 0.565646231174469,
+      "iou": 0.028498442307995336,
+      "case": "pilot-candidate-960-1-1",
+      "failure": "Estimated depth is outside 0.20-10.0 m",
+      "depth": 30.323631,
+      "samples": 6
+     }
+    ],
+    "inferenceMs": 4.8408000147901475
+   },
+   {
+    "id": "000003",
+    "boxes": [
+     {
+      "xyxy": [
+       140.7913818359375,
+       95.819580078125,
+       528.7260131835938,
+       409.2945556640625
+      ],
+      "confidence": 0.6355032324790955,
+      "iou": 0.6059808708902801,
+      "case": "pilot-candidate-960-2-0",
+      "failure": null,
+      "depth": 1.9427943,
+      "samples": 6
+     }
+    ],
+    "inferenceMs": 4.759599978569895
+   },
+   {
+    "id": "000004",
+    "boxes": [],
+    "inferenceMs": 4.54560000798665
+   },
+   {
+    "id": "000005",
+    "boxes": [
+     {
+      "xyxy": [
+       323.2314147949219,
+       86.7381591796875,
+       634.9629516601562,
+       409.44830322265625
+      ],
+      "confidence": 0.5897625088691711,
+      "iou": 0.16580351941033228,
+      "case": "pilot-candidate-960-4-0",
+      "failure": null,
+      "depth": 0.9941592,
+      "samples": 7
+     }
+    ],
+    "inferenceMs": 4.391900001792237
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 4.605099995387718
+   },
+   {
+    "id": "000007",
+    "boxes": [
+     {
+      "xyxy": [
+       162.4327392578125,
+       112.50707244873047,
+       468.36932373046875,
+       408.91766357421875
+      ],
+      "confidence": 0.6010510325431824,
+      "iou": 0.5496583124215706,
+      "case": "pilot-candidate-960-6-0",
+      "failure": "too few consistent stereo patches",
+      "depth": 3.0648785,
+      "samples": 3
+     }
+    ],
+    "inferenceMs": 5.08490001084283
+   },
+   {
+    "id": "000008",
+    "boxes": [
+     {
+      "xyxy": [
+       202.5060272216797,
+       92.64962005615234,
+       446.55316162109375,
+       405.78192138671875
+      ],
+      "confidence": 0.9057103991508484,
+      "iou": 0.7276511305640139,
+      "case": "pilot-candidate-960-7-0",
+      "failure": "target at 5.64 m is outside interaction range (0.20-3.00 m)",
+      "depth": 5.639325,
+      "samples": 5
+     },
+     {
+      "xyxy": [
+       9.21722412109375,
+       79.53277587890625,
+       204.73574829101562,
+       288.85809326171875
+      ],
+      "confidence": 0.7375648021697998,
+      "iou": 0.0,
+      "case": "pilot-candidate-960-7-1",
+      "failure": "Stereo matches disagree on disparity",
+      "depth": 0,
+      "samples": 2
+     }
+    ],
+    "inferenceMs": 4.688000015448779
+   },
+   {
+    "id": "000009",
+    "boxes": [
+     {
+      "xyxy": [
+       62.06037521362305,
+       78.33915710449219,
+       383.785888671875,
+       408.53173828125
+      ],
+      "confidence": 0.6976163387298584,
+      "iou": 0.24039978157399738,
+      "case": "pilot-candidate-960-8-0",
+      "failure": "target at 7.50 m is outside interaction range (0.20-3.00 m)",
+      "depth": 7.500047,
+      "samples": 5
+     }
+    ],
+    "inferenceMs": 4.608099989127368
+   }
+  ],
+  "pilot-candidate-1280": [
+   {
+    "id": "000001",
+    "boxes": [],
+    "inferenceMs": 15.715599991381168
+   },
+   {
+    "id": "000002",
+    "boxes": [
+     {
+      "xyxy": [
+       26.84148406982422,
+       77.47958374023438,
+       243.52557373046875,
+       255.69033813476562
+      ],
+      "confidence": 0.9165753722190857,
+      "iou": 0.022559378995450418,
+      "case": "pilot-candidate-1280-1-0",
+      "failure": "Estimated depth is outside 0.20-10.0 m",
+      "depth": 30.764217,
+      "samples": 6
+     }
+    ],
+    "inferenceMs": 6.484799989266321
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 6.596000021090731
+   },
+   {
+    "id": "000004",
+    "boxes": [
+     {
+      "xyxy": [
+       242.00836181640625,
+       112.40179443359375,
+       542.2698364257812,
+       411.53228759765625
+      ],
+      "confidence": 0.7295056581497192,
+      "iou": 0.5410980504055296,
+      "case": "pilot-candidate-1280-3-0",
+      "failure": "Stereo matches disagree on disparity",
+      "depth": 0,
+      "samples": 2
+     }
+    ],
+    "inferenceMs": 7.554900017566979
+   },
+   {
+    "id": "000005",
+    "boxes": [],
+    "inferenceMs": 6.5784000034909695
+   },
+   {
+    "id": "000006",
+    "boxes": [
+     {
+      "xyxy": [
+       146.14852905273438,
+       150.7242431640625,
+       376.3346862792969,
+       405.0235595703125
+      ],
+      "confidence": 0.6135097742080688,
+      "iou": 0.7053094876404995,
+      "case": "pilot-candidate-1280-5-0",
+      "failure": "too few consistent stereo patches",
+      "depth": 2.7698731,
+      "samples": 4
+     }
+    ],
+    "inferenceMs": 6.692099996143952
+   },
+   {
+    "id": "000007",
+    "boxes": [],
+    "inferenceMs": 6.725599989295006
+   },
+   {
+    "id": "000008",
+    "boxes": [
+     {
+      "xyxy": [
+       13.584213256835938,
+       82.02545166015625,
+       201.2130889892578,
+       284.6982727050781
+      ],
+      "confidence": 0.927208662033081,
+      "iou": 0.0,
+      "case": "pilot-candidate-1280-7-0",
+      "failure": "Stereo matches disagree on disparity",
+      "depth": 0,
+      "samples": 2
+     },
+     {
+      "xyxy": [
+       188.1260986328125,
+       104.47344970703125,
+       483.37994384765625,
+       413.80889892578125
+      ],
+      "confidence": 0.5993711352348328,
+      "iou": 0.6034155854947443,
+      "case": "pilot-candidate-1280-7-1",
+      "failure": "target at 5.37 m is outside interaction range (0.20-3.00 m)",
+      "depth": 5.370469,
+      "samples": 5
+     }
+    ],
+    "inferenceMs": 7.234199991216883
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 7.087400008458644
+   }
+  ],
+  "pilot-confusers-416": [
+   {
+    "id": "000001",
+    "boxes": [],
+    "inferenceMs": 4.599500010954216
+   },
+   {
+    "id": "000002",
+    "boxes": [],
+    "inferenceMs": 4.9254999903496355
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 5.793599993921816
+   },
+   {
+    "id": "000004",
+    "boxes": [],
+    "inferenceMs": 4.982099984772503
+   },
+   {
+    "id": "000005",
+    "boxes": [],
+    "inferenceMs": 5.122300004586577
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 4.956499993568286
+   },
+   {
+    "id": "000007",
+    "boxes": [],
+    "inferenceMs": 5.007800005842
+   },
+   {
+    "id": "000008",
+    "boxes": [],
+    "inferenceMs": 4.896099999314174
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 5.109799996716902
+   }
+  ],
+  "pilot-confusers-512": [
+   {
+    "id": "000001",
+    "boxes": [],
+    "inferenceMs": 5.605799990007654
+   },
+   {
+    "id": "000002",
+    "boxes": [],
+    "inferenceMs": 5.406999989645556
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 7.678699999814853
+   },
+   {
+    "id": "000004",
+    "boxes": [],
+    "inferenceMs": 5.898999981582165
+   },
+   {
+    "id": "000005",
+    "boxes": [],
+    "inferenceMs": 4.712000023573637
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 4.858400003286079
+   },
+   {
+    "id": "000007",
+    "boxes": [],
+    "inferenceMs": 5.404399998951703
+   },
+   {
+    "id": "000008",
+    "boxes": [],
+    "inferenceMs": 4.905000008875504
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 7.1118999912869185
+   }
+  ],
+  "pilot-confusers-800": [
+   {
+    "id": "000001",
+    "boxes": [],
+    "inferenceMs": 5.719100008718669
+   },
+   {
+    "id": "000002",
+    "boxes": [
+     {
+      "xyxy": [
+       226.35317993164062,
+       75.4557876586914,
+       477.73394775390625,
+       401.0357666015625
+      ],
+      "confidence": 0.7473325729370117,
+      "iou": 0.8631241082552281,
+      "case": "pilot-confusers-800-1-0",
+      "failure": null,
+      "depth": 1.6387165,
+      "samples": 5
+     }
+    ],
+    "inferenceMs": 4.700600024079904
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 5.488700000569224
+   },
+   {
+    "id": "000004",
+    "boxes": [],
+    "inferenceMs": 4.66549998964183
+   },
+   {
+    "id": "000005",
+    "boxes": [],
+    "inferenceMs": 4.98259998857975
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 4.671900009270757
+   },
+   {
+    "id": "000007",
+    "boxes": [],
+    "inferenceMs": 4.591600009007379
+   },
+   {
+    "id": "000008",
+    "boxes": [],
+    "inferenceMs": 4.842199996346608
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 4.5341000077314675
+   }
+  ],
+  "pilot-confusers-960": [
+   {
+    "id": "000001",
+    "boxes": [],
+    "inferenceMs": 5.296299990732223
+   },
+   {
+    "id": "000002",
+    "boxes": [
+     {
+      "xyxy": [
+       224.56295776367188,
+       78.61662292480469,
+       488.8641357421875,
+       405.0335388183594
+      ],
+      "confidence": 0.7557886242866516,
+      "iou": 0.8053009219054712,
+      "case": "pilot-confusers-960-1-0",
+      "failure": null,
+      "depth": 1.6342801,
+      "samples": 9
+     }
+    ],
+    "inferenceMs": 4.489400016609579
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 4.740700009278953
+   },
+   {
+    "id": "000004",
+    "boxes": [],
+    "inferenceMs": 5.328300001565367
+   },
+   {
+    "id": "000005",
+    "boxes": [],
+    "inferenceMs": 4.895899997791275
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 5.070700019132346
+   },
+   {
+    "id": "000007",
+    "boxes": [],
+    "inferenceMs": 5.0788999942597
+   },
+   {
+    "id": "000008",
+    "boxes": [
+     {
+      "xyxy": [
+       178.69970703125,
+       91.71504974365234,
+       532.5252685546875,
+       417.42352294921875
+      ],
+      "confidence": 0.65968257188797,
+      "iou": 0.5022040915282576,
+      "case": "pilot-confusers-960-7-0",
+      "failure": "too few consistent stereo patches",
+      "depth": 5.6134706,
+      "samples": 3
+     }
+    ],
+    "inferenceMs": 4.590600001392886
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 4.957700002705678
+   }
+  ],
+  "pilot-confusers-1280": [
+   {
+    "id": "000001",
+    "boxes": [],
+    "inferenceMs": 8.011700003407896
+   },
+   {
+    "id": "000002",
+    "boxes": [],
+    "inferenceMs": 6.28049997612834
+   },
+   {
+    "id": "000003",
+    "boxes": [
+     {
+      "xyxy": [
+       9.589141845703125,
+       106.11294555664062,
+       323.416259765625,
+       417.9996032714844
+      ],
+      "confidence": 0.5898809432983398,
+      "iou": 0.2248483198460169,
+      "case": "pilot-confusers-1280-2-0",
+      "failure": "target at 3.61 m is outside interaction range (0.20-3.00 m)",
+      "depth": 3.6135547,
+      "samples": 5
+     }
+    ],
+    "inferenceMs": 6.270500016398728
+   },
+   {
+    "id": "000004",
+    "boxes": [
+     {
+      "xyxy": [
+       228.2490692138672,
+       107.70172119140625,
+       538.1881713867188,
+       412.46099853515625
+      ],
+      "confidence": 0.539735734462738,
+      "iou": 0.5145208323454047,
+      "case": "pilot-confusers-1280-3-0",
+      "failure": "Stereo matches disagree on disparity",
+      "depth": 0,
+      "samples": 2
+     }
+    ],
+    "inferenceMs": 6.6325000079814345
+   },
+   {
+    "id": "000005",
+    "boxes": [],
+    "inferenceMs": 6.278899993048981
+   },
+   {
+    "id": "000006",
+    "boxes": [
+     {
+      "xyxy": [
+       15.2977294921875,
+       193.06787109375,
+       321.1042785644531,
+       416.29595947265625
+      ],
+      "confidence": 0.5214315056800842,
+      "iou": 0.28639476495278166,
+      "case": "pilot-confusers-1280-5-0",
+      "failure": "too few consistent stereo patches",
+      "depth": 4.8063912,
+      "samples": 3
+     }
+    ],
+    "inferenceMs": 6.3208000210579485
+   },
+   {
+    "id": "000007",
+    "boxes": [],
+    "inferenceMs": 6.763299985323101
+   },
+   {
+    "id": "000008",
+    "boxes": [
+     {
+      "xyxy": [
+       207.93099975585938,
+       86.74871826171875,
+       507.6700134277344,
+       396.485595703125
+      ],
+      "confidence": 0.5196850895881653,
+      "iou": 0.5724857124317306,
+      "case": "pilot-confusers-1280-7-0",
+      "failure": "Stereo matches disagree on disparity",
+      "depth": 0,
+      "samples": 0
+     }
+    ],
+    "inferenceMs": 6.8703000142704695
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 6.963799998629838
+   }
+  ],
+  "pilot-prior-416": [
+   {
+    "id": "000001",
+    "boxes": [],
+    "inferenceMs": 5.050700012361631
+   },
+   {
+    "id": "000002",
+    "boxes": [
+     {
+      "xyxy": [
+       229.02734375,
+       74.22351837158203,
+       477.5093078613281,
+       355.25628662109375
+      ],
+      "confidence": 0.8793298602104187,
+      "iou": 0.9647403517263257,
+      "case": "pilot-prior-416-1-0",
+      "failure": null,
+      "depth": 1.636379,
+      "samples": 5
+     },
+     {
+      "xyxy": [
+       230.9773712158203,
+       71.56404876708984,
+       534.1812744140625,
+       414.21820068359375
+      ],
+      "confidence": 0.7046568989753723,
+      "iou": 0.675434743630847,
+      "case": "pilot-prior-416-1-1",
+      "failure": null,
+      "depth": 1.6166888,
+      "samples": 5
+     }
+    ],
+    "inferenceMs": 5.824299994856119
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 5.538500001421198
+   },
+   {
+    "id": "000004",
+    "boxes": [],
+    "inferenceMs": 5.320900003425777
+   },
+   {
+    "id": "000005",
+    "boxes": [],
+    "inferenceMs": 5.290399974910542
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 5.6647000019438565
+   },
+   {
+    "id": "000007",
+    "boxes": [],
+    "inferenceMs": 6.117399985669181
+   },
+   {
+    "id": "000008",
+    "boxes": [
+     {
+      "xyxy": [
+       222.78599548339844,
+       86.48456573486328,
+       640.0,
+       480.0
+      ],
+      "confidence": 0.5405158996582031,
+      "iou": 0.35251520930196983,
+      "case": "pilot-prior-416-7-0",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 5.562300008023158
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 4.910199990263209
+   }
+  ],
+  "pilot-prior-512": [
+   {
+    "id": "000001",
+    "boxes": [
+     {
+      "xyxy": [
+       207.5420379638672,
+       60.02906799316406,
+       632.9183959960938,
+       433.2141418457031
+      ],
+      "confidence": 0.5431635975837708,
+      "iou": 0.19523244340228804,
+      "case": "pilot-prior-512-0-0",
+      "failure": "Stereo matches disagree on disparity",
+      "depth": 0,
+      "samples": 0
+     }
+    ],
+    "inferenceMs": 7.3921000002883375
+   },
+   {
+    "id": "000002",
+    "boxes": [
+     {
+      "xyxy": [
+       227.61778259277344,
+       71.10008239746094,
+       484.8701477050781,
+       407.741455078125
+      ],
+      "confidence": 0.7839147448539734,
+      "iou": 0.8157106285832121,
+      "case": "pilot-prior-512-1-0",
+      "failure": null,
+      "depth": 1.6427586,
+      "samples": 7
+     },
+     {
+      "xyxy": [
+       225.5352020263672,
+       70.37723541259766,
+       640.0,
+       480.0
+      ],
+      "confidence": 0.6171286106109619,
+      "iou": 0.4160938068828774,
+      "case": "pilot-prior-512-1-1",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 5.364999989978969
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 5.663299991283566
+   },
+   {
+    "id": "000004",
+    "boxes": [
+     {
+      "xyxy": [
+       104.41856384277344,
+       131.47927856445312,
+       640.0,
+       480.0
+      ],
+      "confidence": 0.5112890005111694,
+      "iou": 0.260364728048348,
+      "case": "pilot-prior-512-3-0",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 4.964699997799471
+   },
+   {
+    "id": "000005",
+    "boxes": [],
+    "inferenceMs": 6.093400006648153
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 5.2167999965604395
+   },
+   {
+    "id": "000007",
+    "boxes": [
+     {
+      "xyxy": [
+       153.93734741210938,
+       111.8796157836914,
+       490.8059997558594,
+       396.93505859375
+      ],
+      "confidence": 0.691774845123291,
+      "iou": 0.4878309332569144,
+      "case": "pilot-prior-512-6-0",
+      "failure": "too few consistent stereo patches",
+      "depth": 3.134613,
+      "samples": 4
+     }
+    ],
+    "inferenceMs": 5.49969999701716
+   },
+   {
+    "id": "000008",
+    "boxes": [
+     {
+      "xyxy": [
+       12.163066864013672,
+       86.63446044921875,
+       639.7525024414062,
+       480.0
+      ],
+      "confidence": 0.7257649898529053,
+      "iou": 0.23443722516369586,
+      "case": "pilot-prior-512-7-0",
+      "failure": "clipped or small"
+     },
+     {
+      "xyxy": [
+       212.388427734375,
+       90.89682006835938,
+       621.659912109375,
+       480.0
+      ],
+      "confidence": 0.5269820690155029,
+      "iou": 0.36343122778414577,
+      "case": "pilot-prior-512-7-1",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 4.983099992386997
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 4.804700001841411
+   }
+  ],
+  "pilot-prior-800": [
+   {
+    "id": "000001",
+    "boxes": [
+     {
+      "xyxy": [
+       153.2703094482422,
+       62.67949295043945,
+       619.1387939453125,
+       414.465576171875
+      ],
+      "confidence": 0.8670966029167175,
+      "iou": 0.18910700515745418,
+      "case": "pilot-prior-800-0-0",
+      "failure": "too few consistent stereo patches",
+      "depth": 3.8611405,
+      "samples": 4
+     }
+    ],
+    "inferenceMs": 6.130099995061755
+   },
+   {
+    "id": "000002",
+    "boxes": [
+     {
+      "xyxy": [
+       227.6767120361328,
+       74.0970687866211,
+       486.0274963378906,
+       408.9600524902344
+      ],
+      "confidence": 0.9821338057518005,
+      "iou": 0.8165561601395754,
+      "case": "pilot-prior-800-1-0",
+      "failure": null,
+      "depth": 1.6342801,
+      "samples": 9
+     }
+    ],
+    "inferenceMs": 5.577400006586686
+   },
+   {
+    "id": "000003",
+    "boxes": [
+     {
+      "xyxy": [
+       190.00328063964844,
+       97.30976867675781,
+       569.999755859375,
+       397.7348327636719
+      ],
+      "confidence": 0.8397015929222107,
+      "iou": 0.6455124348734984,
+      "case": "pilot-prior-800-2-0",
+      "failure": "Stereo matches disagree on disparity",
+      "depth": 0,
+      "samples": 2
+     }
+    ],
+    "inferenceMs": 5.378600006224588
+   },
+   {
+    "id": "000004",
+    "boxes": [
+     {
+      "xyxy": [
+       209.45303344726562,
+       128.69615173339844,
+       601.5106201171875,
+       418.1600646972656
+      ],
+      "confidence": 0.6963787078857422,
+      "iou": 0.428244681864613,
+      "case": "pilot-prior-800-3-0",
+      "failure": "too few consistent stereo patches",
+      "depth": 2.1467514,
+      "samples": 4
+     }
+    ],
+    "inferenceMs": 4.926499997964129
+   },
+   {
+    "id": "000005",
+    "boxes": [
+     {
+      "xyxy": [
+       323.7830505371094,
+       90.99637603759766,
+       640.0,
+       415.9982604980469
+      ],
+      "confidence": 0.8849858045578003,
+      "iou": 0.16183190901880382,
+      "case": "pilot-prior-800-4-0",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 4.800099995918572
+   },
+   {
+    "id": "000006",
+    "boxes": [
+     {
+      "xyxy": [
+       26.399560928344727,
+       154.5740203857422,
+       365.4035339355469,
+       480.0
+      ],
+      "confidence": 0.6082166433334351,
+      "iou": 0.35848282059933595,
+      "case": "pilot-prior-800-5-0",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 4.698500008089468
+   },
+   {
+    "id": "000007",
+    "boxes": [
+     {
+      "xyxy": [
+       146.6576690673828,
+       107.07270812988281,
+       509.7685241699219,
+       405.4586486816406
+      ],
+      "confidence": 0.739494800567627,
+      "iou": 0.453642319716388,
+      "case": "pilot-prior-800-6-0",
+      "failure": "Stereo matches disagree on disparity",
+      "depth": 0,
+      "samples": 2
+     },
+     {
+      "xyxy": [
+       15.450757026672363,
+       116.98890686035156,
+       407.9026794433594,
+       418.2853088378906
+      ],
+      "confidence": 0.5030812621116638,
+      "iou": 0.4432931356920279,
+      "case": "pilot-prior-800-6-1",
+      "failure": "Stereo matches disagree on disparity",
+      "depth": 0,
+      "samples": 2
+     }
+    ],
+    "inferenceMs": 4.447700019227341
+   },
+   {
+    "id": "000008",
+    "boxes": [
+     {
+      "xyxy": [
+       200.64772033691406,
+       93.1290054321289,
+       573.8834838867188,
+       417.51446533203125
+      ],
+      "confidence": 0.8895270824432373,
+      "iou": 0.4780285961530361,
+      "case": "pilot-prior-800-7-0",
+      "failure": "Stereo matches disagree on disparity",
+      "depth": 0,
+      "samples": 1
+     }
+    ],
+    "inferenceMs": 4.9214999889954925
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 5.3650000190827996
+   }
+  ],
+  "pilot-prior-960": [
+   {
+    "id": "000001",
+    "boxes": [
+     {
+      "xyxy": [
+       198.3837890625,
+       45.24052047729492,
+       608.3446044921875,
+       413.7166442871094
+      ],
+      "confidence": 0.8432810306549072,
+      "iou": 0.2051624624450124,
+      "case": "pilot-prior-960-0-0",
+      "failure": "Stereo matches disagree on disparity",
+      "depth": 0,
+      "samples": 0
+     },
+     {
+      "xyxy": [
+       10.311442375183105,
+       66.00423431396484,
+       386.12890625,
+       410.1412353515625
+      ],
+      "confidence": 0.6428190469741821,
+      "iou": 0.239630048772115,
+      "case": "pilot-prior-960-0-1",
+      "failure": "target at 4.67 m is outside interaction range (0.20-3.00 m)",
+      "depth": 4.6712937,
+      "samples": 6
+     }
+    ],
+    "inferenceMs": 5.433799989987165
+   },
+   {
+    "id": "000002",
+    "boxes": [
+     {
+      "xyxy": [
+       216.4866180419922,
+       71.19560241699219,
+       483.0683288574219,
+       402.05584716796875
+      ],
+      "confidence": 0.9781414866447449,
+      "iou": 0.8009179903230312,
+      "case": "pilot-prior-960-1-0",
+      "failure": "too few consistent stereo patches",
+      "depth": 1.0964489,
+      "samples": 4
+     },
+     {
+      "xyxy": [
+       0.345947265625,
+       79.61259460449219,
+       398.4810485839844,
+       420.6531677246094
+      ],
+      "confidence": 0.6138943433761597,
+      "iou": 0.2995173736774712,
+      "case": "pilot-prior-960-1-1",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 4.11300000268966
+   },
+   {
+    "id": "000003",
+    "boxes": [
+     {
+      "xyxy": [
+       165.42880249023438,
+       102.50719451904297,
+       565.3026123046875,
+       398.5294189453125
+      ],
+      "confidence": 0.8235920667648315,
+      "iou": 0.622548319617277,
+      "case": "pilot-prior-960-2-0",
+      "failure": "too few consistent stereo patches",
+      "depth": 1.8877926,
+      "samples": 3
+     }
+    ],
+    "inferenceMs": 4.619199986336753
+   },
+   {
+    "id": "000004",
+    "boxes": [
+     {
+      "xyxy": [
+       26.26318359375,
+       79.9827880859375,
+       421.9041442871094,
+       409.68988037109375
+      ],
+      "confidence": 0.5986700654029846,
+      "iou": 0.220761239360403,
+      "case": "pilot-prior-960-3-0",
+      "failure": "Stereo matches disagree on disparity",
+      "depth": 0,
+      "samples": 0
+     },
+     {
+      "xyxy": [
+       242.84027099609375,
+       120.26310729980469,
+       591.628173828125,
+       412.30438232421875
+      ],
+      "confidence": 0.5450168251991272,
+      "iou": 0.4771232935737505,
+      "case": "pilot-prior-960-3-1",
+      "failure": null,
+      "depth": 1.8906491,
+      "samples": 5
+     }
+    ],
+    "inferenceMs": 4.5458000095095485
+   },
+   {
+    "id": "000005",
+    "boxes": [
+     {
+      "xyxy": [
+       216.6139373779297,
+       72.71257019042969,
+       628.2921752929688,
+       417.76702880859375
+      ],
+      "confidence": 0.8099502921104431,
+      "iou": 0.34384135281306577,
+      "case": "pilot-prior-960-4-0",
+      "failure": "too few consistent stereo patches",
+      "depth": 1.5105889,
+      "samples": 3
+     },
+     {
+      "xyxy": [
+       332.8453063964844,
+       91.58223724365234,
+       639.6309814453125,
+       411.5653076171875
+      ],
+      "confidence": 0.5719391703605652,
+      "iou": 0.14644835381112084,
+      "case": "pilot-prior-960-4-1",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 4.205400007776916
+   },
+   {
+    "id": "000006",
+    "boxes": [
+     {
+      "xyxy": [
+       294.3930969238281,
+       172.15121459960938,
+       629.0576171875,
+       413.80194091796875
+      ],
+      "confidence": 0.7830257415771484,
+      "iou": 0.17523195958145266,
+      "case": "pilot-prior-960-5-0",
+      "failure": "target at 4.84 m is outside interaction range (0.20-3.00 m)",
+      "depth": 4.8384795,
+      "samples": 5
+     },
+     {
+      "xyxy": [
+       46.67724609375,
+       155.870849609375,
+       371.66888427734375,
+       418.3758544921875
+      ],
+      "confidence": 0.7773114442825317,
+      "iou": 0.48448617002097394,
+      "case": "pilot-prior-960-5-1",
+      "failure": "too few consistent stereo patches",
+      "depth": 4.965952,
+      "samples": 3
+     },
+     {
+      "xyxy": [
+       193.29330444335938,
+       148.27267456054688,
+       367.3844909667969,
+       412.4510498046875
+      ],
+      "confidence": 0.7062602639198303,
+      "iou": 0.8736999182013134,
+      "case": "pilot-prior-960-5-2",
+      "failure": "too few consistent stereo patches",
+      "depth": 2.8986938,
+      "samples": 3
+     }
+    ],
+    "inferenceMs": 5.122299975482747
+   },
+   {
+    "id": "000007",
+    "boxes": [],
+    "inferenceMs": 4.288700001779944
+   },
+   {
+    "id": "000008",
+    "boxes": [
+     {
+      "xyxy": [
+       218.6599578857422,
+       94.27531433105469,
+       463.94757080078125,
+       409.8829345703125
+      ],
+      "confidence": 0.9260410666465759,
+      "iou": 0.7348969505879933,
+      "case": "pilot-prior-960-7-0",
+      "failure": "Stereo matches disagree on disparity",
+      "depth": 0,
+      "samples": 2
+     },
+     {
+      "xyxy": [
+       2.4136557579040527,
+       77.44340515136719,
+       210.1400146484375,
+       345.00579833984375
+      ],
+      "confidence": 0.8005768656730652,
+      "iou": 0.0,
+      "case": "pilot-prior-960-7-1",
+      "failure": "clipped or small"
+     },
+     {
+      "xyxy": [
+       133.5577850341797,
+       70.2664794921875,
+       485.2001953125,
+       418.5218200683594
+      ],
+      "confidence": 0.5887748599052429,
+      "iou": 0.4726062651703901,
+      "case": "pilot-prior-960-7-2",
+      "failure": "Stereo matches disagree on disparity",
+      "depth": 0,
+      "samples": 0
+     }
+    ],
+    "inferenceMs": 5.049599974881858
+   },
+   {
+    "id": "000009",
+    "boxes": [
+     {
+      "xyxy": [
+       5.678792476654053,
+       82.72763061523438,
+       363.721923828125,
+       413.12371826171875
+      ],
+      "confidence": 0.6351000070571899,
+      "iou": 0.2158821029241234,
+      "case": "pilot-prior-960-8-0",
+      "failure": "target at 7.55 m is outside interaction range (0.20-3.00 m)",
+      "depth": 7.5462337,
+      "samples": 6
+     }
+    ],
+    "inferenceMs": 4.4169999891892076
+   }
+  ],
+  "pilot-prior-1280": [
+   {
+    "id": "000001",
+    "boxes": [
+     {
+      "xyxy": [
+       312.36578369140625,
+       61.04998779296875,
+       619.6756591796875,
+       345.1795654296875
+      ],
+      "confidence": 0.7387155890464783,
+      "iou": 0.08869017831419643,
+      "case": "pilot-prior-1280-0-0",
+      "failure": "target at 3.69 m is outside interaction range (0.20-3.00 m)",
+      "depth": 3.68821,
+      "samples": 6
+     },
+     {
+      "xyxy": [
+       309.27789306640625,
+       129.74554443359375,
+       619.0294799804688,
+       419.19854736328125
+      ],
+      "confidence": 0.5373287796974182,
+      "iou": 0.09997962668805728,
+      "case": "pilot-prior-1280-0-1",
+      "failure": "too few consistent stereo patches",
+      "depth": 1.3509598,
+      "samples": 3
+     }
+    ],
+    "inferenceMs": 7.431000005453825
+   },
+   {
+    "id": "000002",
+    "boxes": [
+     {
+      "xyxy": [
+       40.4453125,
+       74.41830444335938,
+       257.71630859375,
+       260.0255432128906
+      ],
+      "confidence": 0.8857478499412537,
+      "iou": 0.048177747021660916,
+      "case": "pilot-prior-1280-1-0",
+      "failure": "Estimated depth is outside 0.20-10.0 m",
+      "depth": 29.911812,
+      "samples": 7
+     },
+     {
+      "xyxy": [
+       220.0225067138672,
+       71.34222412109375,
+       481.06158447265625,
+       354.60498046875
+      ],
+      "confidence": 0.8757778406143188,
+      "iou": 0.9082240985708737,
+      "case": "pilot-prior-1280-1-1",
+      "failure": null,
+      "depth": 1.622197,
+      "samples": 6
+     }
+    ],
+    "inferenceMs": 5.915699992328882
+   },
+   {
+    "id": "000003",
+    "boxes": [
+     {
+      "xyxy": [
+       327.12347412109375,
+       128.53927612304688,
+       630.80859375,
+       429.9415588378906
+      ],
+      "confidence": 0.722767174243927,
+      "iou": 0.28893346501724965,
+      "case": "pilot-prior-1280-2-0",
+      "failure": "too few consistent stereo patches",
+      "depth": 2.2257688,
+      "samples": 4
+     },
+     {
+      "xyxy": [
+       232.98997497558594,
+       107.18963623046875,
+       534.045654296875,
+       364.777587890625
+      ],
+      "confidence": 0.664930522441864,
+      "iou": 0.7012131661178024,
+      "case": "pilot-prior-1280-2-1",
+      "failure": null,
+      "depth": 2.0752966,
+      "samples": 5
+     }
+    ],
+    "inferenceMs": 6.196500005898997
+   },
+   {
+    "id": "000004",
+    "boxes": [
+     {
+      "xyxy": [
+       322.04608154296875,
+       75.00213623046875,
+       627.9671020507812,
+       337.9356384277344
+      ],
+      "confidence": 0.6732308864593506,
+      "iou": 0.3731805206167522,
+      "case": "pilot-prior-1280-3-0",
+      "failure": "Stereo matches disagree on disparity",
+      "depth": 0,
+      "samples": 2
+     }
+    ],
+    "inferenceMs": 5.977499997243285
+   },
+   {
+    "id": "000005",
+    "boxes": [
+     {
+      "xyxy": [
+       314.1585693359375,
+       100.13186645507812,
+       623.1128540039062,
+       372.7459716796875
+      ],
+      "confidence": 0.7794655561447144,
+      "iou": 0.18064959032785327,
+      "case": "pilot-prior-1280-4-0",
+      "failure": "too few consistent stereo patches",
+      "depth": 1.08001,
+      "samples": 3
+     }
+    ],
+    "inferenceMs": 6.252499995753169
+   },
+   {
+    "id": "000006",
+    "boxes": [
+     {
+      "xyxy": [
+       112.02468872070312,
+       150.3831024169922,
+       372.0103454589844,
+       403.54241943359375
+      ],
+      "confidence": 0.9432613253593445,
+      "iou": 0.6220857565141534,
+      "case": "pilot-prior-1280-5-0",
+      "failure": "too few consistent stereo patches",
+      "depth": 2.81897,
+      "samples": 4
+     },
+     {
+      "xyxy": [
+       306.58514404296875,
+       176.203369140625,
+       619.7636108398438,
+       417.24676513671875
+      ],
+      "confidence": 0.727371871471405,
+      "iou": 0.1483287749990684,
+      "case": "pilot-prior-1280-5-1",
+      "failure": "too few consistent stereo patches",
+      "depth": 5.0244026,
+      "samples": 3
+     },
+     {
+      "xyxy": [
+       179.43743896484375,
+       149.64437866210938,
+       376.69561767578125,
+       371.8684997558594
+      ],
+      "confidence": 0.6439905762672424,
+      "iou": 0.7261146588384815,
+      "case": "pilot-prior-1280-5-2",
+      "failure": "too few consistent stereo patches",
+      "depth": 2.7678995,
+      "samples": 4
+     }
+    ],
+    "inferenceMs": 6.136200012406334
+   },
+   {
+    "id": "000007",
+    "boxes": [
+     {
+      "xyxy": [
+       322.44769287109375,
+       96.10400390625,
+       631.3250122070312,
+       348.8077392578125
+      ],
+      "confidence": 0.5289274454116821,
+      "iou": 0.12396274923107022,
+      "case": "pilot-prior-1280-6-0",
+      "failure": "too few consistent stereo patches",
+      "depth": 6.9798756,
+      "samples": 3
+     },
+     {
+      "xyxy": [
+       117.48797607421875,
+       109.44049072265625,
+       411.3892822265625,
+       383.21429443359375
+      ],
+      "confidence": 0.5114597082138062,
+      "iou": 0.5340910681621769,
+      "case": "pilot-prior-1280-6-1",
+      "failure": "target at 3.22 m is outside interaction range (0.20-3.00 m)",
+      "depth": 3.2153695,
+      "samples": 6
+     }
+    ],
+    "inferenceMs": 6.046599999535829
+   },
+   {
+    "id": "000008",
+    "boxes": [
+     {
+      "xyxy": [
+       13.732070922851562,
+       72.66323852539062,
+       213.55154418945312,
+       333.45623779296875
+      ],
+      "confidence": 0.8869413733482361,
+      "iou": 0.0,
+      "case": "pilot-prior-1280-7-0",
+      "failure": "Stereo matches disagree on disparity",
+      "depth": 0,
+      "samples": 1
+     },
+     {
+      "xyxy": [
+       194.74945068359375,
+       86.8006591796875,
+       460.3394775390625,
+       382.86761474609375
+      ],
+      "confidence": 0.8757112622261047,
+      "iou": 0.6228491489725948,
+      "case": "pilot-prior-1280-7-1",
+      "failure": "too few consistent stereo patches",
+      "depth": 5.6842294,
+      "samples": 4
+     },
+     {
+      "xyxy": [
+       312.762939453125,
+       171.1819305419922,
+       626.4873046875,
+       424.05987548828125
+      ],
+      "confidence": 0.7664717435836792,
+      "iou": 0.2093835085075983,
+      "case": "pilot-prior-1280-7-2",
+      "failure": "Estimated depth is outside 0.20-10.0 m",
+      "depth": 13.204306,
+      "samples": 6
+     },
+     {
+      "xyxy": [
+       224.1005859375,
+       93.73339080810547,
+       444.61260986328125,
+       339.71929931640625
+      ],
+      "confidence": 0.5995091795921326,
+      "iou": 0.6590552425715461,
+      "case": "pilot-prior-1280-7-3",
+      "failure": "Stereo matches disagree on disparity",
+      "depth": 0,
+      "samples": 2
+     }
+    ],
+    "inferenceMs": 6.020000000717118
+   },
+   {
+    "id": "000009",
+    "boxes": [
+     {
+      "xyxy": [
+       292.33837890625,
+       72.44831848144531,
+       576.1768188476562,
+       235.5243682861328
+      ],
+      "confidence": 0.7005751132965088,
+      "iou": 0.06363168748668686,
+      "case": "pilot-prior-1280-8-0",
+      "failure": "too few consistent stereo patches",
+      "depth": 1.0903902,
+      "samples": 4
+     }
+    ],
+    "inferenceMs": 6.015700026182458
+   }
+  ],
+  "pilot-r2-416": [
+   {
+    "id": "000001",
+    "boxes": [],
+    "inferenceMs": 6.236500019440427
+   },
+   {
+    "id": "000002",
+    "boxes": [],
+    "inferenceMs": 4.945499997120351
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 4.981300007784739
+   },
+   {
+    "id": "000004",
+    "boxes": [],
+    "inferenceMs": 5.249799985904247
+   },
+   {
+    "id": "000005",
+    "boxes": [],
+    "inferenceMs": 6.220400013262406
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 5.506999994395301
+   },
+   {
+    "id": "000007",
+    "boxes": [],
+    "inferenceMs": 4.977300006430596
+   },
+   {
+    "id": "000008",
+    "boxes": [],
+    "inferenceMs": 5.818099976750091
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 5.070599989267066
+   }
+  ],
+  "pilot-r2-512": [
+   {
+    "id": "000001",
+    "boxes": [],
+    "inferenceMs": 5.824800027767196
+   },
+   {
+    "id": "000002",
+    "boxes": [
+     {
+      "xyxy": [
+       0.5106353759765625,
+       74.5770263671875,
+       619.7454833984375,
+       480.0
+      ],
+      "confidence": 0.5366811156272888,
+      "iou": 0.28138389889042686,
+      "case": "pilot-r2-512-1-0",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 5.404499999713153
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 5.06709999172017
+   },
+   {
+    "id": "000004",
+    "boxes": [],
+    "inferenceMs": 4.993399983504787
+   },
+   {
+    "id": "000005",
+    "boxes": [],
+    "inferenceMs": 6.0354000015649945
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 5.131699988851324
+   },
+   {
+    "id": "000007",
+    "boxes": [],
+    "inferenceMs": 5.200200015679002
+   },
+   {
+    "id": "000008",
+    "boxes": [
+     {
+      "xyxy": [
+       157.02346801757812,
+       84.43305969238281,
+       634.4940795898438,
+       480.0
+      ],
+      "confidence": 0.5614930987358093,
+      "iou": 0.3064304183339466,
+      "case": "pilot-r2-512-7-0",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 4.704699997091666
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 5.1444999990053475
+   }
+  ],
+  "pilot-r2-800": [
+   {
+    "id": "000001",
+    "boxes": [],
+    "inferenceMs": 6.387499975971878
+   },
+   {
+    "id": "000002",
+    "boxes": [
+     {
+      "xyxy": [
+       226.21243286132812,
+       69.89424133300781,
+       597.6864624023438,
+       416.89599609375
+      ],
+      "confidence": 0.7690852284431458,
+      "iou": 0.5480281393766454,
+      "case": "pilot-r2-800-1-0",
+      "failure": "too few consistent stereo patches",
+      "depth": 1.1413869,
+      "samples": 4
+     },
+     {
+      "xyxy": [
+       183.1962432861328,
+       70.351806640625,
+       619.2132568359375,
+       480.0
+      ],
+      "confidence": 0.6354392766952515,
+      "iou": 0.3955018384300977,
+      "case": "pilot-r2-800-1-1",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 4.842200025450438
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 5.097300017951056
+   },
+   {
+    "id": "000004",
+    "boxes": [],
+    "inferenceMs": 5.074000015156344
+   },
+   {
+    "id": "000005",
+    "boxes": [],
+    "inferenceMs": 4.564000002574176
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 4.703299986431375
+   },
+   {
+    "id": "000007",
+    "boxes": [],
+    "inferenceMs": 4.790400009369478
+   },
+   {
+    "id": "000008",
+    "boxes": [
+     {
+      "xyxy": [
+       216.36045837402344,
+       88.64228820800781,
+       579.7372436523438,
+       466.89434814453125
+      ],
+      "confidence": 0.5942355394363403,
+      "iou": 0.42107555296520144,
+      "case": "pilot-r2-800-7-0",
+      "failure": "Stereo matches disagree on disparity",
+      "depth": 0,
+      "samples": 2
+     }
+    ],
+    "inferenceMs": 5.207600013818592
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 4.968599998392165
+   }
+  ],
+  "pilot-r2-960": [
+   {
+    "id": "000001",
+    "boxes": [
+     {
+      "xyxy": [
+       159.8733367919922,
+       52.8857421875,
+       530.6463012695312,
+       414.16571044921875
+      ],
+      "confidence": 0.669384241104126,
+      "iou": 0.23136500040225283,
+      "case": "pilot-r2-960-0-0",
+      "failure": "target at 3.04 m is outside interaction range (0.20-3.00 m)",
+      "depth": 3.0371587,
+      "samples": 9
+     }
+    ],
+    "inferenceMs": 6.121200014604256
+   },
+   {
+    "id": "000002",
+    "boxes": [
+     {
+      "xyxy": [
+       167.36358642578125,
+       68.62992858886719,
+       500.2813720703125,
+       414.7635498046875
+      ],
+      "confidence": 0.9116915464401245,
+      "iou": 0.6130306703592391,
+      "case": "pilot-r2-960-1-0",
+      "failure": null,
+      "depth": 1.6588875,
+      "samples": 8
+     }
+    ],
+    "inferenceMs": 4.751000000396743
+   },
+   {
+    "id": "000003",
+    "boxes": [
+     {
+      "xyxy": [
+       126.6387939453125,
+       101.08272552490234,
+       521.8965454101562,
+       420.2358093261719
+      ],
+      "confidence": 0.5697636008262634,
+      "iou": 0.5841722228260293,
+      "case": "pilot-r2-960-2-0",
+      "failure": null,
+      "depth": 1.9212114,
+      "samples": 5
+     }
+    ],
+    "inferenceMs": 5.070199986221269
+   },
+   {
+    "id": "000004",
+    "boxes": [],
+    "inferenceMs": 4.549400007817894
+   },
+   {
+    "id": "000005",
+    "boxes": [],
+    "inferenceMs": 4.497699992498383
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 4.530399979557842
+   },
+   {
+    "id": "000007",
+    "boxes": [],
+    "inferenceMs": 4.9946999934036285
+   },
+   {
+    "id": "000008",
+    "boxes": [
+     {
+      "xyxy": [
+       155.3124237060547,
+       88.60881042480469,
+       520.42041015625,
+       422.25830078125
+      ],
+      "confidence": 0.7070406079292297,
+      "iou": 0.4751018365798507,
+      "case": "pilot-r2-960-7-0",
+      "failure": "too few consistent stereo patches",
+      "depth": 5.4689565,
+      "samples": 4
+     },
+     {
+      "xyxy": [
+       11.364665031433105,
+       84.58586120605469,
+       257.1058044433594,
+       414.4833984375
+      ],
+      "confidence": 0.5898708701133728,
+      "iou": 0.0687470227952051,
+      "case": "pilot-r2-960-7-1",
+      "failure": "Stereo matches disagree on disparity",
+      "depth": 0,
+      "samples": 2
+     }
+    ],
+    "inferenceMs": 4.530600010184571
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 7.0284999965224415
+   }
+  ],
+  "pilot-r2-1280": [
+   {
+    "id": "000001",
+    "boxes": [],
+    "inferenceMs": 8.266199991339818
+   },
+   {
+    "id": "000002",
+    "boxes": [
+     {
+      "xyxy": [
+       18.905593872070312,
+       69.46905517578125,
+       247.6119842529297,
+       259.93658447265625
+      ],
+      "confidence": 0.7988499402999878,
+      "iou": 0.029194138307115893,
+      "case": "pilot-r2-1280-1-0",
+      "failure": "Estimated depth is outside 0.20-10.0 m",
+      "depth": 30.42598,
+      "samples": 6
+     },
+     {
+      "xyxy": [
+       196.9949951171875,
+       64.05880737304688,
+       480.0146484375,
+       342.5574951171875
+      ],
+      "confidence": 0.7756937146186829,
+      "iou": 0.7873405573633013,
+      "case": "pilot-r2-1280-1-1",
+      "failure": null,
+      "depth": 1.6638699,
+      "samples": 8
+     }
+    ],
+    "inferenceMs": 6.856199994217604
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 6.30430001183413
+   },
+   {
+    "id": "000004",
+    "boxes": [],
+    "inferenceMs": 6.407399981981143
+   },
+   {
+    "id": "000005",
+    "boxes": [],
+    "inferenceMs": 5.9640000108629465
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 6.498000002466142
+   },
+   {
+    "id": "000007",
+    "boxes": [],
+    "inferenceMs": 5.93969997134991
+   },
+   {
+    "id": "000008",
+    "boxes": [
+     {
+      "xyxy": [
+       16.611297607421875,
+       80.50274658203125,
+       221.99029541015625,
+       318.701904296875
+      ],
+      "confidence": 0.8804661631584167,
+      "iou": 0.0,
+      "case": "pilot-r2-1280-7-0",
+      "failure": "Stereo matches disagree on disparity",
+      "depth": 0,
+      "samples": 2
+     },
+     {
+      "xyxy": [
+       173.6493377685547,
+       92.8076171875,
+       464.47259521484375,
+       372.3309326171875
+      ],
+      "confidence": 0.5576570630073547,
+      "iou": 0.5690850353525945,
+      "case": "pilot-r2-1280-7-1",
+      "failure": "too few consistent stereo patches",
+      "depth": 5.4274135,
+      "samples": 4
+     }
+    ],
+    "inferenceMs": 6.529300007969141
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 6.071100011467934
+   }
+  ],
+  "pilot-oiv7-416": [
+   {
+    "id": "000001",
+    "boxes": [],
+    "inferenceMs": 4.907199996523559
+   },
+   {
+    "id": "000002",
+    "boxes": [
+     {
+      "xyxy": [
+       230.32936096191406,
+       68.59213256835938,
+       479.36614990234375,
+       376.0278015136719
+      ],
+      "confidence": 0.7073770761489868,
+      "iou": 0.9203049017837234,
+      "case": "pilot-oiv7-416-1-0",
+      "failure": null,
+      "depth": 1.6901523,
+      "samples": 7
+     }
+    ],
+    "inferenceMs": 5.3847999952267855
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 5.375799984904006
+   },
+   {
+    "id": "000004",
+    "boxes": [],
+    "inferenceMs": 4.833399987546727
+   },
+   {
+    "id": "000005",
+    "boxes": [],
+    "inferenceMs": 5.156300001544878
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 5.322700017131865
+   },
+   {
+    "id": "000007",
+    "boxes": [
+     {
+      "xyxy": [
+       3.411301851272583,
+       102.56201934814453,
+       637.1987915039062,
+       418.6410827636719
+      ],
+      "confidence": 0.5396509170532227,
+      "iou": 0.2623201989180466,
+      "case": "pilot-oiv7-416-6-0",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 5.075399996712804
+   },
+   {
+    "id": "000008",
+    "boxes": [
+     {
+      "xyxy": [
+       23.942941665649414,
+       76.98920440673828,
+       200.84628295898438,
+       301.57611083984375
+      ],
+      "confidence": 0.7342082858085632,
+      "iou": 0.0,
+      "case": "pilot-oiv7-416-7-0",
+      "failure": "Stereo matches disagree on disparity",
+      "depth": 0,
+      "samples": 0
+     },
+     {
+      "xyxy": [
+       222.14454650878906,
+       91.68461608886719,
+       446.5439758300781,
+       411.6690979003906
+      ],
+      "confidence": 0.6011796593666077,
+      "iou": 0.7999518142711388,
+      "case": "pilot-oiv7-416-7-1",
+      "failure": "too few consistent stereo patches",
+      "depth": 6.3398457,
+      "samples": 4
+     }
+    ],
+    "inferenceMs": 5.445100017823279
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 5.515299999387935
+   }
+  ],
+  "pilot-oiv7-512": [
+   {
+    "id": "000001",
+    "boxes": [],
+    "inferenceMs": 7.955799985211343
+   },
+   {
+    "id": "000002",
+    "boxes": [
+     {
+      "xyxy": [
+       230.4230499267578,
+       70.5325698852539,
+       477.95989990234375,
+       373.47509765625
+      ],
+      "confidence": 0.6766246557235718,
+      "iou": 0.9388976534272436,
+      "case": "pilot-oiv7-512-1-0",
+      "failure": null,
+      "depth": 1.6402018,
+      "samples": 5
+     }
+    ],
+    "inferenceMs": 7.357800001045689
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 5.365099990740418
+   },
+   {
+    "id": "000004",
+    "boxes": [],
+    "inferenceMs": 5.136199994012713
+   },
+   {
+    "id": "000005",
+    "boxes": [],
+    "inferenceMs": 5.070800019893795
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 4.684999992605299
+   },
+   {
+    "id": "000007",
+    "boxes": [],
+    "inferenceMs": 5.994900013320148
+   },
+   {
+    "id": "000008",
+    "boxes": [
+     {
+      "xyxy": [
+       18.963260650634766,
+       76.83173370361328,
+       200.20831298828125,
+       304.32977294921875
+      ],
+      "confidence": 0.7568299770355225,
+      "iou": 0.0,
+      "case": "pilot-oiv7-512-7-0",
+      "failure": "Stereo matches disagree on disparity",
+      "depth": 0,
+      "samples": 1
+     },
+     {
+      "xyxy": [
+       224.60037231445312,
+       91.18598937988281,
+       443.8316345214844,
+       412.96807861328125
+      ],
+      "confidence": 0.725985586643219,
+      "iou": 0.8202661586356568,
+      "case": "pilot-oiv7-512-7-1",
+      "failure": "too few consistent stereo patches",
+      "depth": 6.3398457,
+      "samples": 4
+     }
+    ],
+    "inferenceMs": 5.0632000202313066
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 4.867299983743578
+   }
+  ],
+  "pilot-oiv7-800": [
+   {
+    "id": "000001",
+    "boxes": [],
+    "inferenceMs": 10.722299979534
+   },
+   {
+    "id": "000002",
+    "boxes": [],
+    "inferenceMs": 6.1953999975230545
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 6.017199979396537
+   },
+   {
+    "id": "000004",
+    "boxes": [],
+    "inferenceMs": 5.4543000005651265
+   },
+   {
+    "id": "000005",
+    "boxes": [],
+    "inferenceMs": 5.815999989863485
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 5.802300001960248
+   },
+   {
+    "id": "000007",
+    "boxes": [],
+    "inferenceMs": 5.7901000254787505
+   },
+   {
+    "id": "000008",
+    "boxes": [
+     {
+      "xyxy": [
+       26.39900016784668,
+       78.40742492675781,
+       198.9280242919922,
+       299.512939453125
+      ],
+      "confidence": 0.7642086148262024,
+      "iou": 0.0,
+      "case": "pilot-oiv7-800-7-0",
+      "failure": "Stereo matches disagree on disparity",
+      "depth": 0,
+      "samples": 0
+     },
+     {
+      "xyxy": [
+       221.62120056152344,
+       90.4520492553711,
+       443.71734619140625,
+       398.5883483886719
+      ],
+      "confidence": 0.6101112961769104,
+      "iou": 0.7775683736630326,
+      "case": "pilot-oiv7-800-7-1",
+      "failure": "too few consistent stereo patches",
+      "depth": 5.4703445,
+      "samples": 4
+     }
+    ],
+    "inferenceMs": 5.929899984039366
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 5.900199990719557
+   }
+  ],
+  "pilot-oiv7-960": [
+   {
+    "id": "000001",
+    "boxes": [],
+    "inferenceMs": 10.390100011136383
+   },
+   {
+    "id": "000002",
+    "boxes": [],
+    "inferenceMs": 6.687300017802045
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 6.641099986154586
+   },
+   {
+    "id": "000004",
+    "boxes": [],
+    "inferenceMs": 6.248899997444823
+   },
+   {
+    "id": "000005",
+    "boxes": [],
+    "inferenceMs": 6.53539999620989
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 6.4215000020340085
+   },
+   {
+    "id": "000007",
+    "boxes": [
+     {
+      "xyxy": [
+       65.974609375,
+       75.03617858886719,
+       624.1620483398438,
+       418.39306640625
+      ],
+      "confidence": 0.5066861510276794,
+      "iou": 0.2738831848238077,
+      "case": "pilot-oiv7-960-6-0",
+      "failure": "Estimated depth is outside 0.20-10.0 m",
+      "depth": 12.272311,
+      "samples": 4
+     }
+    ],
+    "inferenceMs": 6.532300001708791
+   },
+   {
+    "id": "000008",
+    "boxes": [
+     {
+      "xyxy": [
+       23.60986328125,
+       79.51595306396484,
+       198.7025146484375,
+       299.8101806640625
+      ],
+      "confidence": 0.7445136308670044,
+      "iou": 0.0,
+      "case": "pilot-oiv7-960-7-0",
+      "failure": "Only 1/9 textured matches",
+      "depth": 0,
+      "samples": 0
+     }
+    ],
+    "inferenceMs": 6.397099990863353
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 6.262300012167543
+   }
+  ],
+  "pilot-oiv7-1280": [
+   {
+    "id": "000001",
+    "boxes": [],
+    "inferenceMs": 13.61139997607097
+   },
+   {
+    "id": "000002",
+    "boxes": [],
+    "inferenceMs": 10.268299985909835
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 9.704299998702481
+   },
+   {
+    "id": "000004",
+    "boxes": [],
+    "inferenceMs": 9.490700002061203
+   },
+   {
+    "id": "000005",
+    "boxes": [],
+    "inferenceMs": 8.942099986597896
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 9.093300002859905
+   },
+   {
+    "id": "000007",
+    "boxes": [],
+    "inferenceMs": 9.525900008156896
+   },
+   {
+    "id": "000008",
+    "boxes": [
+     {
+      "xyxy": [
+       24.06561279296875,
+       78.27859497070312,
+       202.49951171875,
+       293.79217529296875
+      ],
+      "confidence": 0.6718934178352356,
+      "iou": 0.0,
+      "case": "pilot-oiv7-1280-7-0",
+      "failure": "Only 2/9 textured matches",
+      "depth": 0,
+      "samples": 0
+     }
+    ],
+    "inferenceMs": 9.061199991265312
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 9.186700015561655
+   }
+  ],
+  "confirm-candidate-416": [
+   {
+    "id": "000001",
+    "boxes": [],
+    "inferenceMs": 5.502400017576292
+   },
+   {
+    "id": "000002",
+    "boxes": [
+     {
+      "xyxy": [
+       58.69150161743164,
+       119.83328247070312,
+       404.8619689941406,
+       386.9376525878906
+      ],
+      "confidence": 0.5217025279998779,
+      "iou": 0.6969093092400158,
+      "case": "confirm-candidate-416-1-0",
+      "failure": "target at 3.01 m is outside interaction range (0.20-3.00 m)",
+      "depth": 3.008576,
+      "samples": 5
+     }
+    ],
+    "inferenceMs": 5.754699988756329
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 5.459400010295212
+   },
+   {
+    "id": "000004",
+    "boxes": [],
+    "inferenceMs": 5.265999992843717
+   },
+   {
+    "id": "000005",
+    "boxes": [],
+    "inferenceMs": 5.425699986517429
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 5.231799994362518
+   },
+   {
+    "id": "000007",
+    "boxes": [],
+    "inferenceMs": 5.340999981854111
+   },
+   {
+    "id": "000008",
+    "boxes": [],
+    "inferenceMs": 5.278199998429045
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 5.793999996967614
+   }
+  ],
+  "confirm-candidate-512": [
+   {
+    "id": "000001",
+    "boxes": [],
+    "inferenceMs": 11.123200005386025
+   },
+   {
+    "id": "000002",
+    "boxes": [
+     {
+      "xyxy": [
+       150.3671417236328,
+       116.24427795410156,
+       405.03759765625,
+       377.0568542480469
+      ],
+      "confidence": 0.7040367722511292,
+      "iou": 0.9523146039756153,
+      "case": "confirm-candidate-512-1-0",
+      "failure": "target at 3.01 m is outside interaction range (0.20-3.00 m)",
+      "depth": 3.0105302,
+      "samples": 6
+     }
+    ],
+    "inferenceMs": 5.328300001565367
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 7.867500011343509
+   },
+   {
+    "id": "000004",
+    "boxes": [],
+    "inferenceMs": 5.090599996037781
+   },
+   {
+    "id": "000005",
+    "boxes": [],
+    "inferenceMs": 5.849700013641268
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 5.366700002923608
+   },
+   {
+    "id": "000007",
+    "boxes": [
+     {
+      "xyxy": [
+       55.43540954589844,
+       78.19332122802734,
+       387.5762939453125,
+       346.0923767089844
+      ],
+      "confidence": 0.5501466989517212,
+      "iou": 0.41101827970887406,
+      "case": "confirm-candidate-512-6-0",
+      "failure": "target at 8.52 m is outside interaction range (0.20-3.00 m)",
+      "depth": 8.51618,
+      "samples": 7
+     }
+    ],
+    "inferenceMs": 4.899799998383969
+   },
+   {
+    "id": "000008",
+    "boxes": [],
+    "inferenceMs": 8.927499991841614
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 5.553900002269074
+   }
+  ],
+  "confirm-candidate-640": [
+   {
+    "id": "000001",
+    "boxes": [],
+    "inferenceMs": 11.559100006707013
+   },
+   {
+    "id": "000002",
+    "boxes": [
+     {
+      "xyxy": [
+       118.18899536132812,
+       118.3950424194336,
+       411.1111755371094,
+       373.1856384277344
+      ],
+      "confidence": 0.854364812374115,
+      "iou": 0.8698312667965783,
+      "case": "confirm-candidate-640-1-0",
+      "failure": null,
+      "depth": 2.9845684,
+      "samples": 8
+     }
+    ],
+    "inferenceMs": 6.2710999918635935
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 5.030899978009984
+   },
+   {
+    "id": "000004",
+    "boxes": [
+     {
+      "xyxy": [
+       15.2115478515625,
+       72.16952514648438,
+       471.3584899902344,
+       391.8018798828125
+      ],
+      "confidence": 0.628829300403595,
+      "iou": 0.34060515223205845,
+      "case": "confirm-candidate-640-3-0",
+      "failure": "Stereo matches disagree on disparity",
+      "depth": 0,
+      "samples": 1
+     }
+    ],
+    "inferenceMs": 5.747900024289265
+   },
+   {
+    "id": "000005",
+    "boxes": [],
+    "inferenceMs": 5.877099989447743
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 5.247599998256192
+   },
+   {
+    "id": "000007",
+    "boxes": [],
+    "inferenceMs": 5.457199993543327
+   },
+   {
+    "id": "000008",
+    "boxes": [],
+    "inferenceMs": 5.481600004713982
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 5.143399990629405
+   }
+  ],
+  "confirm-candidate-800": [
+   {
+    "id": "000001",
+    "boxes": [],
+    "inferenceMs": 14.812000008532777
+   },
+   {
+    "id": "000002",
+    "boxes": [
+     {
+      "xyxy": [
+       110.0879898071289,
+       116.55779266357422,
+       415.5724792480469,
+       375.8724060058594
+      ],
+      "confidence": 0.8294248580932617,
+      "iou": 0.8309404845176591,
+      "case": "confirm-candidate-800-1-0",
+      "failure": null,
+      "depth": 2.9813209,
+      "samples": 7
+     }
+    ],
+    "inferenceMs": 6.00650001433678
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 5.488399998284876
+   },
+   {
+    "id": "000004",
+    "boxes": [
+     {
+      "xyxy": [
+       1.263330101966858,
+       70.8187026977539,
+       455.3471374511719,
+       400.3864440917969
+      ],
+      "confidence": 0.83587247133255,
+      "iou": 0.3318379137453748,
+      "case": "confirm-candidate-800-3-0",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 5.402100010542199
+   },
+   {
+    "id": "000005",
+    "boxes": [],
+    "inferenceMs": 5.060099996626377
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 4.980600002454594
+   },
+   {
+    "id": "000007",
+    "boxes": [
+     {
+      "xyxy": [
+       35.48945236206055,
+       78.30078125,
+       400.84552001953125,
+       402.4186096191406
+      ],
+      "confidence": 0.7816872596740723,
+      "iou": 0.44078288220269907,
+      "case": "confirm-candidate-800-6-0",
+      "failure": "Stereo matches disagree on disparity",
+      "depth": 0,
+      "samples": 0
+     }
+    ],
+    "inferenceMs": 5.381900002248585
+   },
+   {
+    "id": "000008",
+    "boxes": [],
+    "inferenceMs": 7.741900015389547
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 6.020800006808713
+   }
+  ],
+  "confirm-candidate-960": [
+   {
+    "id": "000001",
+    "boxes": [
+     {
+      "xyxy": [
+       243.4171600341797,
+       159.8507080078125,
+       534.4620361328125,
+       407.3326110839844
+      ],
+      "confidence": 0.6857740879058838,
+      "iou": 0.6780664405673573,
+      "case": "confirm-candidate-960-0-0",
+      "failure": "too few consistent stereo patches",
+      "depth": 1.0160623,
+      "samples": 3
+     }
+    ],
+    "inferenceMs": 12.062399997375906
+   },
+   {
+    "id": "000002",
+    "boxes": [
+     {
+      "xyxy": [
+       85.725341796875,
+       116.738037109375,
+       441.13690185546875,
+       373.546630859375
+      ],
+      "confidence": 0.9224889278411865,
+      "iou": 0.7207889449111597,
+      "case": "confirm-candidate-960-1-0",
+      "failure": null,
+      "depth": 2.9965813,
+      "samples": 6
+     }
+    ],
+    "inferenceMs": 5.0922999798785895
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 5.077899986645207
+   },
+   {
+    "id": "000004",
+    "boxes": [
+     {
+      "xyxy": [
+       16.76717185974121,
+       53.26346969604492,
+       423.9048767089844,
+       405.7054443359375
+      ],
+      "confidence": 0.9104197025299072,
+      "iou": 0.3460810066501346,
+      "case": "confirm-candidate-960-3-0",
+      "failure": "too few consistent stereo patches",
+      "depth": 2.8081076,
+      "samples": 3
+     },
+     {
+      "xyxy": [
+       341.9345703125,
+       60.57535934448242,
+       640.0,
+       408.90185546875
+      ],
+      "confidence": 0.5781528949737549,
+      "iou": 0.15239475538967476,
+      "case": "confirm-candidate-960-3-1",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 5.758700019214302
+   },
+   {
+    "id": "000005",
+    "boxes": [
+     {
+      "xyxy": [
+       217.197998046875,
+       53.406822204589844,
+       620.5494384765625,
+       413.43841552734375
+      ],
+      "confidence": 0.5375757813453674,
+      "iou": 0.14164787611311588,
+      "case": "confirm-candidate-960-4-0",
+      "failure": "Stereo matches disagree on disparity",
+      "depth": 0,
+      "samples": 2
+     }
+    ],
+    "inferenceMs": 5.173299985472113
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 5.475099984323606
+   },
+   {
+    "id": "000007",
+    "boxes": [
+     {
+      "xyxy": [
+       24.57930564880371,
+       82.95362854003906,
+       428.6356201171875,
+       407.7088317871094
+      ],
+      "confidence": 0.8715149164199829,
+      "iou": 0.4092395613796871,
+      "case": "confirm-candidate-960-6-0",
+      "failure": "too few consistent stereo patches",
+      "depth": 8.443093,
+      "samples": 4
+     },
+     {
+      "xyxy": [
+       438.45330810546875,
+       106.4708251953125,
+       639.2360229492188,
+       385.269287109375
+      ],
+      "confidence": 0.5274976491928101,
+      "iou": 0.0,
+      "case": "confirm-candidate-960-6-1",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 6.191799999214709
+   },
+   {
+    "id": "000008",
+    "boxes": [
+     {
+      "xyxy": [
+       21.647380828857422,
+       86.65444946289062,
+       411.3870544433594,
+       409.271240234375
+      ],
+      "confidence": 0.5256134271621704,
+      "iou": 0.48949255679619835,
+      "case": "confirm-candidate-960-7-0",
+      "failure": "Stereo matches disagree on disparity",
+      "depth": 0,
+      "samples": 1
+     }
+    ],
+    "inferenceMs": 5.5441999866161495
+   },
+   {
+    "id": "000009",
+    "boxes": [
+     {
+      "xyxy": [
+       265.0561828613281,
+       57.701416015625,
+       640.0,
+       416.93359375
+      ],
+      "confidence": 0.5073451399803162,
+      "iou": 0.224828443717392,
+      "case": "confirm-candidate-960-8-0",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 5.05669999984093
+   }
+  ],
+  "confirm-candidate-1280": [
+   {
+    "id": "000001",
+    "boxes": [
+     {
+      "xyxy": [
+       243.20428466796875,
+       107.937255859375,
+       538.6995849609375,
+       413.77227783203125
+      ],
+      "confidence": 0.6637607216835022,
+      "iou": 0.5404280236944643,
+      "case": "confirm-candidate-1280-0-0",
+      "failure": "too few consistent stereo patches",
+      "depth": 3.7055142,
+      "samples": 3
+     }
+    ],
+    "inferenceMs": 11.774100014008582
+   },
+   {
+    "id": "000002",
+    "boxes": [
+     {
+      "xyxy": [
+       97.6435546875,
+       109.991943359375,
+       393.7633056640625,
+       394.61187744140625
+      ],
+      "confidence": 0.7020957469940186,
+      "iou": 0.7355930675951442,
+      "case": "confirm-candidate-1280-1-0",
+      "failure": "target at 3.14 m is outside interaction range (0.20-3.00 m)",
+      "depth": 3.1421,
+      "samples": 7
+     }
+    ],
+    "inferenceMs": 7.673000014619902
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 6.798899994464591
+   },
+   {
+    "id": "000004",
+    "boxes": [],
+    "inferenceMs": 6.579000008059666
+   },
+   {
+    "id": "000005",
+    "boxes": [
+     {
+      "xyxy": [
+       6.6065673828125,
+       107.3431396484375,
+       315.63592529296875,
+       418.835205078125
+      ],
+      "confidence": 0.5064921379089355,
+      "iou": 0.0821187559097712,
+      "case": "confirm-candidate-1280-4-0",
+      "failure": "target at 5.33 m is outside interaction range (0.20-3.00 m)",
+      "depth": 5.3313136,
+      "samples": 6
+     }
+    ],
+    "inferenceMs": 6.329800002276897
+   },
+   {
+    "id": "000006",
+    "boxes": [
+     {
+      "xyxy": [
+       16.01531982421875,
+       112.12513732910156,
+       326.16424560546875,
+       411.38671875
+      ],
+      "confidence": 0.5426257848739624,
+      "iou": 0.15545907173957227,
+      "case": "confirm-candidate-1280-5-0",
+      "failure": "target at 4.03 m is outside interaction range (0.20-3.00 m)",
+      "depth": 4.0295277,
+      "samples": 5
+     }
+    ],
+    "inferenceMs": 6.787499994970858
+   },
+   {
+    "id": "000007",
+    "boxes": [
+     {
+      "xyxy": [
+       51.692413330078125,
+       77.6795654296875,
+       357.78717041015625,
+       362.7087097167969
+      ],
+      "confidence": 0.656167209148407,
+      "iou": 0.4187149342116007,
+      "case": "confirm-candidate-1280-6-0",
+      "failure": "target at 8.41 m is outside interaction range (0.20-3.00 m)",
+      "depth": 8.408151,
+      "samples": 9
+     }
+    ],
+    "inferenceMs": 6.334500008961186
+   },
+   {
+    "id": "000008",
+    "boxes": [],
+    "inferenceMs": 7.69700002274476
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 6.317299994407222
+   }
+  ],
+  "confirm-confusers-416": [
+   {
+    "id": "000001",
+    "boxes": [],
+    "inferenceMs": 5.107500008307397
+   },
+   {
+    "id": "000002",
+    "boxes": [],
+    "inferenceMs": 5.259099998511374
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 5.311699991580099
+   },
+   {
+    "id": "000004",
+    "boxes": [],
+    "inferenceMs": 6.1852000071667135
+   },
+   {
+    "id": "000005",
+    "boxes": [],
+    "inferenceMs": 5.88050001533702
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 5.631300009554252
+   },
+   {
+    "id": "000007",
+    "boxes": [],
+    "inferenceMs": 5.5333999916911125
+   },
+   {
+    "id": "000008",
+    "boxes": [],
+    "inferenceMs": 5.827899993164465
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 5.920700001297519
+   }
+  ],
+  "confirm-confusers-512": [
+   {
+    "id": "000001",
+    "boxes": [],
+    "inferenceMs": 6.006599985994399
+   },
+   {
+    "id": "000002",
+    "boxes": [],
+    "inferenceMs": 5.366800003685057
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 6.284800008870661
+   },
+   {
+    "id": "000004",
+    "boxes": [],
+    "inferenceMs": 5.568399996263906
+   },
+   {
+    "id": "000005",
+    "boxes": [],
+    "inferenceMs": 5.876599985640496
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 5.183899978874251
+   },
+   {
+    "id": "000007",
+    "boxes": [],
+    "inferenceMs": 7.925500016426668
+   },
+   {
+    "id": "000008",
+    "boxes": [],
+    "inferenceMs": 5.315400019753724
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 6.809200014686212
+   }
+  ],
+  "confirm-confusers-640": [
+   {
+    "id": "000001",
+    "boxes": [],
+    "inferenceMs": 6.356400001095608
+   },
+   {
+    "id": "000002",
+    "boxes": [],
+    "inferenceMs": 5.16940001398325
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 4.991800000425428
+   },
+   {
+    "id": "000004",
+    "boxes": [],
+    "inferenceMs": 5.346199992345646
+   },
+   {
+    "id": "000005",
+    "boxes": [],
+    "inferenceMs": 7.558000012068078
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 5.118100001709536
+   },
+   {
+    "id": "000007",
+    "boxes": [],
+    "inferenceMs": 5.218400008743629
+   },
+   {
+    "id": "000008",
+    "boxes": [],
+    "inferenceMs": 6.102199986344203
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 5.476599995745346
+   }
+  ],
+  "confirm-confusers-800": [
+   {
+    "id": "000001",
+    "boxes": [],
+    "inferenceMs": 6.482700002379715
+   },
+   {
+    "id": "000002",
+    "boxes": [
+     {
+      "xyxy": [
+       123.12080383300781,
+       115.0809097290039,
+       461.89697265625,
+       406.141845703125
+      ],
+      "confidence": 0.6925718784332275,
+      "iou": 0.6746943579208895,
+      "case": "confirm-confusers-800-1-0",
+      "failure": "target at 3.45 m is outside interaction range (0.20-3.00 m)",
+      "depth": 3.4450579,
+      "samples": 5
+     }
+    ],
+    "inferenceMs": 5.125800002133474
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 5.4404000111389905
+   },
+   {
+    "id": "000004",
+    "boxes": [],
+    "inferenceMs": 5.343400000128895
+   },
+   {
+    "id": "000005",
+    "boxes": [],
+    "inferenceMs": 7.19470001058653
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 5.018399999244139
+   },
+   {
+    "id": "000007",
+    "boxes": [],
+    "inferenceMs": 8.274499996332452
+   },
+   {
+    "id": "000008",
+    "boxes": [],
+    "inferenceMs": 5.433999991510063
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 5.562400008784607
+   }
+  ],
+  "confirm-confusers-960": [
+   {
+    "id": "000001",
+    "boxes": [
+     {
+      "xyxy": [
+       247.26329040527344,
+       165.3622283935547,
+       507.619873046875,
+       409.2746276855469
+      ],
+      "confidence": 0.6293896436691284,
+      "iou": 0.769083005002719,
+      "case": "confirm-confusers-960-0-0",
+      "failure": "Stereo matches disagree on disparity",
+      "depth": 0,
+      "samples": 2
+     }
+    ],
+    "inferenceMs": 5.494599987287074
+   },
+   {
+    "id": "000002",
+    "boxes": [
+     {
+      "xyxy": [
+       114.2254638671875,
+       114.522216796875,
+       444.468994140625,
+       400.85784912109375
+      ],
+      "confidence": 0.7412480711936951,
+      "iou": 0.7039197867574369,
+      "case": "confirm-confusers-960-1-0",
+      "failure": "target at 3.23 m is outside interaction range (0.20-3.00 m)",
+      "depth": 3.2340257,
+      "samples": 5
+     }
+    ],
+    "inferenceMs": 4.865700000664219
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 4.794800013769418
+   },
+   {
+    "id": "000004",
+    "boxes": [],
+    "inferenceMs": 4.680899990489706
+   },
+   {
+    "id": "000005",
+    "boxes": [],
+    "inferenceMs": 5.199200008064508
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 4.977599979611114
+   },
+   {
+    "id": "000007",
+    "boxes": [
+     {
+      "xyxy": [
+       47.771446228027344,
+       82.82177734375,
+       402.3315124511719,
+       427.2694091796875
+      ],
+      "confidence": 0.5389148592948914,
+      "iou": 0.4403680987339237,
+      "case": "confirm-confusers-960-6-0",
+      "failure": "too few consistent stereo patches",
+      "depth": 3.7372923,
+      "samples": 3
+     }
+    ],
+    "inferenceMs": 5.709500022931024
+   },
+   {
+    "id": "000008",
+    "boxes": [],
+    "inferenceMs": 5.569100001594052
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 4.95599998976104
+   }
+  ],
+  "confirm-confusers-1280": [
+   {
+    "id": "000001",
+    "boxes": [
+     {
+      "xyxy": [
+       246.54864501953125,
+       166.4658203125,
+       517.2832641601562,
+       416.22210693359375
+      ],
+      "confidence": 0.6473013162612915,
+      "iou": 0.7222963721558878,
+      "case": "confirm-confusers-1280-0-0",
+      "failure": "Stereo matches disagree on disparity",
+      "depth": 0,
+      "samples": 2
+     }
+    ],
+    "inferenceMs": 7.84509998629801
+   },
+   {
+    "id": "000002",
+    "boxes": [],
+    "inferenceMs": 6.165500002680346
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 6.140599987702444
+   },
+   {
+    "id": "000004",
+    "boxes": [],
+    "inferenceMs": 6.1406999884638935
+   },
+   {
+    "id": "000005",
+    "boxes": [
+     {
+      "xyxy": [
+       8.4700927734375,
+       119.85211181640625,
+       322.2298583984375,
+       418.1055908203125
+      ],
+      "confidence": 0.5013349056243896,
+      "iou": 0.09775886602352764,
+      "case": "confirm-confusers-1280-4-0",
+      "failure": "target at 5.27 m is outside interaction range (0.20-3.00 m)",
+      "depth": 5.266209,
+      "samples": 6
+     }
+    ],
+    "inferenceMs": 6.146300002001226
+   },
+   {
+    "id": "000006",
+    "boxes": [
+     {
+      "xyxy": [
+       9.2220458984375,
+       115.60795593261719,
+       320.9339599609375,
+       421.12103271484375
+      ],
+      "confidence": 0.5046123266220093,
+      "iou": 0.13882116443189374,
+      "case": "confirm-confusers-1280-5-0",
+      "failure": "Stereo matches disagree on disparity",
+      "depth": 0,
+      "samples": 2
+     }
+    ],
+    "inferenceMs": 6.500400020740926
+   },
+   {
+    "id": "000007",
+    "boxes": [
+     {
+      "xyxy": [
+       45.3350830078125,
+       69.90927124023438,
+       355.81256103515625,
+       341.12384033203125
+      ],
+      "confidence": 0.5595791339874268,
+      "iou": 0.370043708084551,
+      "case": "confirm-confusers-1280-6-0",
+      "failure": "target at 8.51 m is outside interaction range (0.20-3.00 m)",
+      "depth": 8.5100565,
+      "samples": 7
+     }
+    ],
+    "inferenceMs": 6.339200015645474
+   },
+   {
+    "id": "000008",
+    "boxes": [],
+    "inferenceMs": 6.523399992147461
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 5.900199990719557
+   }
+  ],
+  "confirm-prior-416": [
+   {
+    "id": "000001",
+    "boxes": [
+     {
+      "xyxy": [
+       219.1505126953125,
+       161.9644012451172,
+       640.0,
+       480.0
+      ],
+      "confidence": 0.5309749841690063,
+      "iou": 0.36489937385417304,
+      "case": "confirm-prior-416-0-0",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 9.808299975702539
+   },
+   {
+    "id": "000002",
+    "boxes": [
+     {
+      "xyxy": [
+       146.10028076171875,
+       111.30770111083984,
+       469.613037109375,
+       391.4510498046875
+      ],
+      "confidence": 0.90113365650177,
+      "iou": 0.7290534099794576,
+      "case": "confirm-prior-416-1-0",
+      "failure": "target at 3.22 m is outside interaction range (0.20-3.00 m)",
+      "depth": 3.2240064,
+      "samples": 5
+     },
+     {
+      "xyxy": [
+       145.67108154296875,
+       111.2842788696289,
+       640.0,
+       399.9501037597656
+      ],
+      "confidence": 0.5155636668205261,
+      "iou": 0.4646973241957133,
+      "case": "confirm-prior-416-1-1",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 8.401200000662357
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 6.82140002027154
+   },
+   {
+    "id": "000004",
+    "boxes": [],
+    "inferenceMs": 6.489000021247193
+   },
+   {
+    "id": "000005",
+    "boxes": [
+     {
+      "xyxy": [
+       0.0,
+       53.43423843383789,
+       640.0,
+       480.0
+      ],
+      "confidence": 0.905097484588623,
+      "iou": 0.0753474092294556,
+      "case": "confirm-prior-416-4-0",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 5.325300007825717
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 5.046500009484589
+   },
+   {
+    "id": "000007",
+    "boxes": [
+     {
+      "xyxy": [
+       77.90259552001953,
+       83.65262603759766,
+       372.5998840332031,
+       332.6399230957031
+      ],
+      "confidence": 0.6430034041404724,
+      "iou": 0.44133148022680263,
+      "case": "confirm-prior-416-6-0",
+      "failure": "target at 8.50 m is outside interaction range (0.20-3.00 m)",
+      "depth": 8.495548,
+      "samples": 7
+     }
+    ],
+    "inferenceMs": 5.550500005483627
+   },
+   {
+    "id": "000008",
+    "boxes": [],
+    "inferenceMs": 6.412300019292161
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 4.916899983072653
+   }
+  ],
+  "confirm-prior-512": [
+   {
+    "id": "000001",
+    "boxes": [
+     {
+      "xyxy": [
+       240.76553344726562,
+       158.13369750976562,
+       640.0,
+       480.0
+      ],
+      "confidence": 0.7263950705528259,
+      "iou": 0.3800774614140579,
+      "case": "confirm-prior-512-0-0",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 6.62870000815019
+   },
+   {
+    "id": "000002",
+    "boxes": [
+     {
+      "xyxy": [
+       144.70111083984375,
+       109.47943878173828,
+       418.057373046875,
+       387.2953796386719
+      ],
+      "confidence": 0.9474576115608215,
+      "iou": 0.8764894608977126,
+      "case": "confirm-prior-512-1-0",
+      "failure": "target at 3.08 m is outside interaction range (0.20-3.00 m)",
+      "depth": 3.0768328,
+      "samples": 7
+     }
+    ],
+    "inferenceMs": 5.430499993963167
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 5.615999980363995
+   },
+   {
+    "id": "000004",
+    "boxes": [],
+    "inferenceMs": 5.384399992180988
+   },
+   {
+    "id": "000005",
+    "boxes": [
+     {
+      "xyxy": [
+       0.0,
+       45.42335510253906,
+       640.0,
+       480.0
+      ],
+      "confidence": 0.7785347104072571,
+      "iou": 0.07395847286635394,
+      "case": "confirm-prior-512-4-0",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 5.000600009225309
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 5.485900008352473
+   },
+   {
+    "id": "000007",
+    "boxes": [
+     {
+      "xyxy": [
+       65.49339294433594,
+       77.7817153930664,
+       365.86102294921875,
+       347.95697021484375
+      ],
+      "confidence": 0.8278369903564453,
+      "iou": 0.43107614640599207,
+      "case": "confirm-prior-512-6-0",
+      "failure": "target at 8.53 m is outside interaction range (0.20-3.00 m)",
+      "depth": 8.529199,
+      "samples": 8
+     }
+    ],
+    "inferenceMs": 5.29809997533448
+   },
+   {
+    "id": "000008",
+    "boxes": [
+     {
+      "xyxy": [
+       176.37367248535156,
+       58.834266662597656,
+       615.7359619140625,
+       415.0738220214844
+      ],
+      "confidence": 0.5654916167259216,
+      "iou": 0.44978787146320715,
+      "case": "confirm-prior-512-7-0",
+      "failure": "too few consistent stereo patches",
+      "depth": 1.263648,
+      "samples": 3
+     }
+    ],
+    "inferenceMs": 5.012800014810637
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 5.240999977104366
+   }
+  ],
+  "confirm-prior-640": [
+   {
+    "id": "000001",
+    "boxes": [
+     {
+      "xyxy": [
+       224.5638427734375,
+       164.29638671875,
+       640.0,
+       480.0
+      ],
+      "confidence": 0.5750147104263306,
+      "iou": 0.3723846840242974,
+      "case": "confirm-prior-640-0-0",
+      "failure": "clipped or small"
+     },
+     {
+      "xyxy": [
+       240.31915283203125,
+       165.97828674316406,
+       617.4736328125,
+       480.0
+      ],
+      "confidence": 0.5207597613334656,
+      "iou": 0.4123791563076945,
+      "case": "confirm-prior-640-0-1",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 5.653400003211573
+   },
+   {
+    "id": "000002",
+    "boxes": [
+     {
+      "xyxy": [
+       142.27093505859375,
+       115.24468994140625,
+       444.8095703125,
+       376.35894775390625
+      ],
+      "confidence": 0.917755663394928,
+      "iou": 0.8411229820344936,
+      "case": "confirm-prior-640-1-0",
+      "failure": "target at 3.31 m is outside interaction range (0.20-3.00 m)",
+      "depth": 3.309503,
+      "samples": 6
+     }
+    ],
+    "inferenceMs": 7.587100000819191
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 5.115900014061481
+   },
+   {
+    "id": "000004",
+    "boxes": [
+     {
+      "xyxy": [
+       13.386199951171875,
+       68.06964111328125,
+       426.6947326660156,
+       398.16094970703125
+      ],
+      "confidence": 0.6938596963882446,
+      "iou": 0.3639973773445297,
+      "case": "confirm-prior-640-3-0",
+      "failure": "too few consistent stereo patches",
+      "depth": 2.3957026,
+      "samples": 4
+     }
+    ],
+    "inferenceMs": 5.154400016181171
+   },
+   {
+    "id": "000005",
+    "boxes": [
+     {
+      "xyxy": [
+       18.408935546875,
+       60.8507080078125,
+       630.1094970703125,
+       480.0
+      ],
+      "confidence": 0.6454132795333862,
+      "iou": 0.08022813112108125,
+      "case": "confirm-prior-640-4-0",
+      "failure": "clipped or small"
+     },
+     {
+      "xyxy": [
+       32.343994140625,
+       59.83148193359375,
+       625.8095703125,
+       432.9815979003906
+      ],
+      "confidence": 0.5178635120391846,
+      "iou": 0.09288705161621315,
+      "case": "confirm-prior-640-4-1",
+      "failure": "Stereo matches disagree on disparity",
+      "depth": 0,
+      "samples": 2
+     }
+    ],
+    "inferenceMs": 6.506400008220226
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 4.990900022676215
+   },
+   {
+    "id": "000007",
+    "boxes": [
+     {
+      "xyxy": [
+       65.8516845703125,
+       77.45770263671875,
+       400.19598388671875,
+       415.9906005859375
+      ],
+      "confidence": 0.8708100318908691,
+      "iou": 0.4751536519547014,
+      "case": "confirm-prior-640-6-0",
+      "failure": "Stereo matches disagree on disparity",
+      "depth": 0,
+      "samples": 0
+     }
+    ],
+    "inferenceMs": 5.122000002302229
+   },
+   {
+    "id": "000008",
+    "boxes": [
+     {
+      "xyxy": [
+       195.253662109375,
+       60.053466796875,
+       640.0,
+       415.58880615234375
+      ],
+      "confidence": 0.5304700136184692,
+      "iou": 0.40075470092672544,
+      "case": "confirm-prior-640-7-0",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 5.9284999733790755
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 4.939300008118153
+   }
+  ],
+  "confirm-prior-800": [
+   {
+    "id": "000001",
+    "boxes": [
+     {
+      "xyxy": [
+       230.5110321044922,
+       158.5944366455078,
+       622.8936767578125,
+       436.4408874511719
+      ],
+      "confidence": 0.7548211216926575,
+      "iou": 0.4479824615577167,
+      "case": "confirm-prior-800-0-0",
+      "failure": "too few consistent stereo patches",
+      "depth": 2.6242979,
+      "samples": 3
+     },
+     {
+      "xyxy": [
+       239.02957153320312,
+       158.6513671875,
+       606.76318359375,
+       480.0
+      ],
+      "confidence": 0.5441516637802124,
+      "iou": 0.41330044331499827,
+      "case": "confirm-prior-800-0-1",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 7.164699985878542
+   },
+   {
+    "id": "000002",
+    "boxes": [
+     {
+      "xyxy": [
+       127.29853820800781,
+       115.84270477294922,
+       425.0461120605469,
+       377.0357666015625
+      ],
+      "confidence": 0.9779003262519836,
+      "iou": 0.8507059766832361,
+      "case": "confirm-prior-800-1-0",
+      "failure": "target at 3.04 m is outside interaction range (0.20-3.00 m)",
+      "depth": 3.0417118,
+      "samples": 7
+     }
+    ],
+    "inferenceMs": 5.4789999849163
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 5.4290000116452575
+   },
+   {
+    "id": "000004",
+    "boxes": [
+     {
+      "xyxy": [
+       11.41123104095459,
+       98.072509765625,
+       434.1416015625,
+       412.75079345703125
+      ],
+      "confidence": 0.6710198521614075,
+      "iou": 0.37331590401827475,
+      "case": "confirm-prior-800-3-0",
+      "failure": "too few consistent stereo patches",
+      "depth": 2.5666661,
+      "samples": 4
+     },
+     {
+      "xyxy": [
+       139.94482421875,
+       67.51171875,
+       582.3170166015625,
+       407.2536315917969
+      ],
+      "confidence": 0.5672125220298767,
+      "iou": 0.3304226182917205,
+      "case": "confirm-prior-800-3-1",
+      "failure": null,
+      "depth": 2.0399163,
+      "samples": 9
+     }
+    ],
+    "inferenceMs": 5.253499984974042
+   },
+   {
+    "id": "000005",
+    "boxes": [
+     {
+      "xyxy": [
+       190.30825805664062,
+       63.68974685668945,
+       611.7337646484375,
+       417.5669860839844
+      ],
+      "confidence": 0.8666374683380127,
+      "iou": 0.13793066932576248,
+      "case": "confirm-prior-800-4-0",
+      "failure": "Stereo matches disagree on disparity",
+      "depth": 0,
+      "samples": 2
+     }
+    ],
+    "inferenceMs": 6.5469000255689025
+   },
+   {
+    "id": "000006",
+    "boxes": [
+     {
+      "xyxy": [
+       145.6321258544922,
+       53.9968376159668,
+       625.9066162109375,
+       392.80181884765625
+      ],
+      "confidence": 0.8231663107872009,
+      "iou": 0.16253748278050598,
+      "case": "confirm-prior-800-5-0",
+      "failure": "Stereo matches disagree on disparity",
+      "depth": 0,
+      "samples": 1
+     }
+    ],
+    "inferenceMs": 5.6761000014375895
+   },
+   {
+    "id": "000007",
+    "boxes": [
+     {
+      "xyxy": [
+       42.03461837768555,
+       78.43292236328125,
+       398.5351257324219,
+       420.6300964355469
+      ],
+      "confidence": 0.9404393434524536,
+      "iou": 0.4408514790793858,
+      "case": "confirm-prior-800-6-0",
+      "failure": "too few consistent stereo patches",
+      "depth": 3.7471123,
+      "samples": 3
+     }
+    ],
+    "inferenceMs": 5.308899999363348
+   },
+   {
+    "id": "000008",
+    "boxes": [
+     {
+      "xyxy": [
+       197.0915985107422,
+       64.5899887084961,
+       640.0,
+       408.38946533203125
+      ],
+      "confidence": 0.7780545353889465,
+      "iou": 0.41112863623860807,
+      "case": "confirm-prior-800-7-0",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 5.608300009043887
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 5.207700014580041
+   }
+  ],
+  "confirm-prior-960": [
+   {
+    "id": "000001",
+    "boxes": [
+     {
+      "xyxy": [
+       236.92608642578125,
+       160.43905639648438,
+       556.3426513671875,
+       415.6097106933594
+      ],
+      "confidence": 0.6736133694648743,
+      "iou": 0.5992216459063233,
+      "case": "confirm-prior-960-0-0",
+      "failure": "too few consistent stereo patches",
+      "depth": 0.94268084,
+      "samples": 3
+     }
+    ],
+    "inferenceMs": 6.0119000263512135
+   },
+   {
+    "id": "000002",
+    "boxes": [
+     {
+      "xyxy": [
+       135.845703125,
+       114.40771484375,
+       418.9012145996094,
+       379.64471435546875
+      ],
+      "confidence": 0.9873870015144348,
+      "iou": 0.8865988537628026,
+      "case": "confirm-prior-960-1-0",
+      "failure": "target at 3.06 m is outside interaction range (0.20-3.00 m)",
+      "depth": 3.06055,
+      "samples": 7
+     }
+    ],
+    "inferenceMs": 5.191699980059639
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 4.870400007348508
+   },
+   {
+    "id": "000004",
+    "boxes": [
+     {
+      "xyxy": [
+       227.73187255859375,
+       67.14095306396484,
+       638.7017822265625,
+       411.43402099609375
+      ],
+      "confidence": 0.6575800776481628,
+      "iou": 0.3509687198908701,
+      "case": "confirm-prior-960-3-0",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 4.782400006661192
+   },
+   {
+    "id": "000005",
+    "boxes": [
+     {
+      "xyxy": [
+       221.57089233398438,
+       47.89005661010742,
+       620.064697265625,
+       412.22698974609375
+      ],
+      "confidence": 0.623186469078064,
+      "iou": 0.14168031680167417,
+      "case": "confirm-prior-960-4-0",
+      "failure": "Stereo matches disagree on disparity",
+      "depth": 0,
+      "samples": 2
+     }
+    ],
+    "inferenceMs": 5.308000021614134
+   },
+   {
+    "id": "000006",
+    "boxes": [
+     {
+      "xyxy": [
+       220.2133026123047,
+       45.614501953125,
+       632.7220458984375,
+       421.1812438964844
+      ],
+      "confidence": 0.7804694175720215,
+      "iou": 0.17071534165376412,
+      "case": "confirm-prior-960-5-0",
+      "failure": "Stereo matches disagree on disparity",
+      "depth": 0,
+      "samples": 0
+     }
+    ],
+    "inferenceMs": 5.1478999957907945
+   },
+   {
+    "id": "000007",
+    "boxes": [
+     {
+      "xyxy": [
+       218.202880859375,
+       96.71916198730469,
+       631.1839599609375,
+       420.992431640625
+      ],
+      "confidence": 0.7815720438957214,
+      "iou": 0.28814574852496294,
+      "case": "confirm-prior-960-6-0",
+      "failure": "Stereo matches disagree on disparity",
+      "depth": 0,
+      "samples": 0
+     },
+     {
+      "xyxy": [
+       43.1983642578125,
+       77.919189453125,
+       407.8219909667969,
+       425.4501953125
+      ],
+      "confidence": 0.6628135442733765,
+      "iou": 0.42441478965382906,
+      "case": "confirm-prior-960-6-1",
+      "failure": "Stereo matches disagree on disparity",
+      "depth": 0,
+      "samples": 0
+     }
+    ],
+    "inferenceMs": 5.455500009702519
+   },
+   {
+    "id": "000008",
+    "boxes": [
+     {
+      "xyxy": [
+       225.271484375,
+       57.04984664916992,
+       635.6356811523438,
+       399.3597106933594
+      ],
+      "confidence": 0.9015601873397827,
+      "iou": 0.3715557093803926,
+      "case": "confirm-prior-960-7-0",
+      "failure": "too few consistent stereo patches",
+      "depth": 1.0910608,
+      "samples": 3
+     }
+    ],
+    "inferenceMs": 4.885400005150586
+   },
+   {
+    "id": "000009",
+    "boxes": [
+     {
+      "xyxy": [
+       223.07608032226562,
+       52.769859313964844,
+       635.9994506835938,
+       421.203125
+      ],
+      "confidence": 0.6855807900428772,
+      "iou": 0.27331041773671033,
+      "case": "confirm-prior-960-8-0",
+      "failure": null,
+      "depth": 0.95977163,
+      "samples": 5
+     }
+    ],
+    "inferenceMs": 6.073600001400337
+   }
+  ],
+  "confirm-prior-1280": [
+   {
+    "id": "000001",
+    "boxes": [
+     {
+      "xyxy": [
+       312.24383544921875,
+       85.927734375,
+       625.4447021484375,
+       356.76544189453125
+      ],
+      "confidence": 0.7944866418838501,
+      "iou": 0.2990476177449899,
+      "case": "confirm-prior-1280-0-0",
+      "failure": "too few consistent stereo patches",
+      "depth": 2.619545,
+      "samples": 3
+     },
+     {
+      "xyxy": [
+       233.96617126464844,
+       159.37826538085938,
+       524.081787109375,
+       421.4506530761719
+      ],
+      "confidence": 0.5615050196647644,
+      "iou": 0.6423670914638785,
+      "case": "confirm-prior-1280-0-1",
+      "failure": null,
+      "depth": 2.3044128,
+      "samples": 5
+     }
+    ],
+    "inferenceMs": 8.2037000101991
+   },
+   {
+    "id": "000002",
+    "boxes": [
+     {
+      "xyxy": [
+       139.66326904296875,
+       120.650634765625,
+       416.5771484375,
+       385.8626708984375
+      ],
+      "confidence": 0.9475030899047852,
+      "iou": 0.8691008602440793,
+      "case": "confirm-prior-1280-1-0",
+      "failure": "target at 3.12 m is outside interaction range (0.20-3.00 m)",
+      "depth": 3.1220307,
+      "samples": 5
+     }
+    ],
+    "inferenceMs": 5.945200013229623
+   },
+   {
+    "id": "000003",
+    "boxes": [
+     {
+      "xyxy": [
+       279.73968505859375,
+       91.90951538085938,
+       579.6226196289062,
+       348.119873046875
+      ],
+      "confidence": 0.6580173373222351,
+      "iou": 0.18357954447725142,
+      "case": "confirm-prior-1280-2-0",
+      "failure": "Stereo matches disagree on disparity",
+      "depth": 0,
+      "samples": 1
+     }
+    ],
+    "inferenceMs": 6.452200002968311
+   },
+   {
+    "id": "000004",
+    "boxes": [
+     {
+      "xyxy": [
+       324.474853515625,
+       61.65447998046875,
+       635.5802001953125,
+       358.34991455078125
+      ],
+      "confidence": 0.8671959042549133,
+      "iou": 0.20258323205586865,
+      "case": "confirm-prior-1280-3-0",
+      "failure": "too few consistent stereo patches",
+      "depth": 2.6906412,
+      "samples": 3
+     },
+     {
+      "xyxy": [
+       8.228271484375,
+       66.19625854492188,
+       301.99578857421875,
+       366.6641540527344
+      ],
+      "confidence": 0.7306538224220276,
+      "iou": 0.15860544782739042,
+      "case": "confirm-prior-1280-3-1",
+      "failure": null,
+      "depth": 2.8000417,
+      "samples": 6
+     }
+    ],
+    "inferenceMs": 5.9049999981652945
+   },
+   {
+    "id": "000005",
+    "boxes": [
+     {
+      "xyxy": [
+       322.6781005859375,
+       127.90203857421875,
+       633.68017578125,
+       423.3336181640625
+      ],
+      "confidence": 0.7137119770050049,
+      "iou": 0.09104986173062612,
+      "case": "confirm-prior-1280-4-0",
+      "failure": "too few consistent stereo patches",
+      "depth": 4.2911325,
+      "samples": 3
+     }
+    ],
+    "inferenceMs": 8.34150001173839
+   },
+   {
+    "id": "000006",
+    "boxes": [
+     {
+      "xyxy": [
+       325.6405029296875,
+       57.49627685546875,
+       636.1380615234375,
+       363.30023193359375
+      ],
+      "confidence": 0.796260416507721,
+      "iou": 0.09491148125022943,
+      "case": "confirm-prior-1280-5-0",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 5.858000018633902
+   },
+   {
+    "id": "000007",
+    "boxes": [
+     {
+      "xyxy": [
+       44.52288818359375,
+       78.47268676757812,
+       353.1859130859375,
+       356.32373046875
+      ],
+      "confidence": 0.749765932559967,
+      "iou": 0.3939478694460261,
+      "case": "confirm-prior-1280-6-0",
+      "failure": "target at 8.57 m is outside interaction range (0.20-3.00 m)",
+      "depth": 8.572574,
+      "samples": 7
+     }
+    ],
+    "inferenceMs": 5.927599995629862
+   },
+   {
+    "id": "000008",
+    "boxes": [
+     {
+      "xyxy": [
+       319.54278564453125,
+       67.14505004882812,
+       631.210205078125,
+       346.36761474609375
+      ],
+      "confidence": 0.5397154688835144,
+      "iou": 0.19495019973003827,
+      "case": "confirm-prior-1280-7-0",
+      "failure": "too few consistent stereo patches",
+      "depth": 0.9043176,
+      "samples": 3
+     }
+    ],
+    "inferenceMs": 5.9628000017255545
+   },
+   {
+    "id": "000009",
+    "boxes": [
+     {
+      "xyxy": [
+       328.24273681640625,
+       56.5771484375,
+       637.83984375,
+       363.44158935546875
+      ],
+      "confidence": 0.7878051400184631,
+      "iou": 0.10655714466623445,
+      "case": "confirm-prior-1280-8-0",
+      "failure": "clipped or small"
+     },
+     {
+      "xyxy": [
+       0.0,
+       79.88809204101562,
+       293.6198425292969,
+       380.734130859375
+      ],
+      "confidence": 0.5214054584503174,
+      "iou": 0.15542003438493399,
+      "case": "confirm-prior-1280-8-1",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 6.0153000231366605
+   }
+  ],
+  "confirm-r2-416": [
+   {
+    "id": "000001",
+    "boxes": [],
+    "inferenceMs": 6.050299998605624
+   },
+   {
+    "id": "000002",
+    "boxes": [],
+    "inferenceMs": 7.622600009199232
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 5.137600004673004
+   },
+   {
+    "id": "000004",
+    "boxes": [],
+    "inferenceMs": 5.3368000080809
+   },
+   {
+    "id": "000005",
+    "boxes": [],
+    "inferenceMs": 5.157200008397922
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 6.006999989040196
+   },
+   {
+    "id": "000007",
+    "boxes": [],
+    "inferenceMs": 5.826600012369454
+   },
+   {
+    "id": "000008",
+    "boxes": [],
+    "inferenceMs": 5.371899984311312
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 5.22999998065643
+   }
+  ],
+  "confirm-r2-512": [
+   {
+    "id": "000001",
+    "boxes": [],
+    "inferenceMs": 6.679700018139556
+   },
+   {
+    "id": "000002",
+    "boxes": [],
+    "inferenceMs": 5.645800003549084
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 5.710199999157339
+   },
+   {
+    "id": "000004",
+    "boxes": [],
+    "inferenceMs": 5.503899999894202
+   },
+   {
+    "id": "000005",
+    "boxes": [],
+    "inferenceMs": 5.599900003289804
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 5.874700000276789
+   },
+   {
+    "id": "000007",
+    "boxes": [],
+    "inferenceMs": 5.053200002294034
+   },
+   {
+    "id": "000008",
+    "boxes": [],
+    "inferenceMs": 5.526699998881668
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 5.57819998357445
+   }
+  ],
+  "confirm-r2-640": [
+   {
+    "id": "000001",
+    "boxes": [],
+    "inferenceMs": 6.057099992176518
+   },
+   {
+    "id": "000002",
+    "boxes": [],
+    "inferenceMs": 4.781900002853945
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 5.916800000704825
+   },
+   {
+    "id": "000004",
+    "boxes": [],
+    "inferenceMs": 5.236800003331155
+   },
+   {
+    "id": "000005",
+    "boxes": [],
+    "inferenceMs": 5.4462999978568405
+   },
+   {
+    "id": "000006",
+    "boxes": [
+     {
+      "xyxy": [
+       17.7330322265625,
+       63.04595947265625,
+       563.066650390625,
+       480.0
+      ],
+      "confidence": 0.5913305878639221,
+      "iou": 0.11631678185345558,
+      "case": "confirm-r2-640-5-0",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 6.404100015060976
+   },
+   {
+    "id": "000007",
+    "boxes": [
+     {
+      "xyxy": [
+       6.6767578125,
+       71.342041015625,
+       596.4596557617188,
+       480.0
+      ],
+      "confidence": 0.688298761844635,
+      "iou": 0.2231396443322101,
+      "case": "confirm-r2-640-6-0",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 5.220999999437481
+   },
+   {
+    "id": "000008",
+    "boxes": [],
+    "inferenceMs": 7.349199993768707
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 7.589000015286729
+   }
+  ],
+  "confirm-r2-800": [
+   {
+    "id": "000001",
+    "boxes": [
+     {
+      "xyxy": [
+       240.08750915527344,
+       158.3554229736328,
+       609.9304809570312,
+       480.0
+      ],
+      "confidence": 0.6967664361000061,
+      "iou": 0.4105651209076063,
+      "case": "confirm-r2-800-0-0",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 8.026499999687076
+   },
+   {
+    "id": "000002",
+    "boxes": [
+     {
+      "xyxy": [
+       78.82491302490234,
+       109.22228240966797,
+       476.5067443847656,
+       456.4787292480469
+      ],
+      "confidence": 0.6962407827377319,
+      "iou": 0.48199975792509087,
+      "case": "confirm-r2-800-1-0",
+      "failure": "too few consistent stereo patches",
+      "depth": 3.2734187,
+      "samples": 4
+     }
+    ],
+    "inferenceMs": 5.667100020218641
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 5.569199973251671
+   },
+   {
+    "id": "000004",
+    "boxes": [
+     {
+      "xyxy": [
+       0.0,
+       63.066688537597656,
+       404.7853088378906,
+       426.3133850097656
+      ],
+      "confidence": 0.5832404494285583,
+      "iou": 0.30269123208527354,
+      "case": "confirm-r2-800-3-0",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 5.561400001170114
+   },
+   {
+    "id": "000005",
+    "boxes": [],
+    "inferenceMs": 5.150000011781231
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 5.030700005590916
+   },
+   {
+    "id": "000007",
+    "boxes": [
+     {
+      "xyxy": [
+       13.07724666595459,
+       73.31133270263672,
+       429.6087951660156,
+       423.2459411621094
+      ],
+      "confidence": 0.6103249788284302,
+      "iou": 0.36897256563830966,
+      "case": "confirm-r2-800-6-0",
+      "failure": "too few consistent stereo patches",
+      "depth": 8.59403,
+      "samples": 4
+     },
+     {
+      "xyxy": [
+       10.986035346984863,
+       71.09917449951172,
+       482.4156188964844,
+       480.0
+      ],
+      "confidence": 0.5640978813171387,
+      "iou": 0.27899347972421856,
+      "case": "confirm-r2-800-6-1",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 5.485800007591024
+   },
+   {
+    "id": "000008",
+    "boxes": [],
+    "inferenceMs": 5.6345000048168
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 4.811799997696653
+   }
+  ],
+  "confirm-r2-960": [
+   {
+    "id": "000001",
+    "boxes": [
+     {
+      "xyxy": [
+       244.85940551757812,
+       164.4319610595703,
+       524.1027221679688,
+       430.3955993652344
+      ],
+      "confidence": 0.5907005667686462,
+      "iou": 0.6576133215825468,
+      "case": "confirm-r2-960-0-0",
+      "failure": "too few consistent stereo patches",
+      "depth": 1.4386576,
+      "samples": 3
+     }
+    ],
+    "inferenceMs": 5.7419000077061355
+   },
+   {
+    "id": "000002",
+    "boxes": [
+     {
+      "xyxy": [
+       83.698486328125,
+       110.25997161865234,
+       436.5364685058594,
+       415.138427734375
+      ],
+      "confidence": 0.7159044742584229,
+      "iou": 0.6187722391888518,
+      "case": "confirm-r2-960-1-0",
+      "failure": "target at 3.06 m is outside interaction range (0.20-3.00 m)",
+      "depth": 3.0607946,
+      "samples": 6
+     }
+    ],
+    "inferenceMs": 4.919700004393235
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 5.139799992321059
+   },
+   {
+    "id": "000004",
+    "boxes": [
+     {
+      "xyxy": [
+       0.0,
+       57.1622314453125,
+       379.9065856933594,
+       412.5533142089844
+      ],
+      "confidence": 0.7422225475311279,
+      "iou": 0.2697730546037193,
+      "case": "confirm-r2-960-3-0",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 4.678500001318753
+   },
+   {
+    "id": "000005",
+    "boxes": [],
+    "inferenceMs": 5.223699990892783
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 4.595000005792826
+   },
+   {
+    "id": "000007",
+    "boxes": [
+     {
+      "xyxy": [
+       11.724853515625,
+       75.51644134521484,
+       395.88818359375,
+       423.16607666015625
+      ],
+      "confidence": 0.7888085842132568,
+      "iou": 0.4026903178399569,
+      "case": "confirm-r2-960-6-0",
+      "failure": "too few consistent stereo patches",
+      "depth": 8.184047,
+      "samples": 4
+     }
+    ],
+    "inferenceMs": 4.582199995638803
+   },
+   {
+    "id": "000008",
+    "boxes": [],
+    "inferenceMs": 5.692000006092712
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 5.004199978429824
+   }
+  ],
+  "confirm-r2-1280": [
+   {
+    "id": "000001",
+    "boxes": [
+     {
+      "xyxy": [
+       246.45843505859375,
+       155.427490234375,
+       472.6170654296875,
+       417.888916015625
+      ],
+      "confidence": 0.7716745138168335,
+      "iou": 0.7936677443256207,
+      "case": "confirm-r2-1280-0-0",
+      "failure": "Stereo matches disagree on disparity",
+      "depth": 0,
+      "samples": 2
+     }
+    ],
+    "inferenceMs": 8.407700021052733
+   },
+   {
+    "id": "000002",
+    "boxes": [
+     {
+      "xyxy": [
+       75.79193115234375,
+       118.549072265625,
+       382.21746826171875,
+       373.85455322265625
+      ],
+      "confidence": 0.6135217547416687,
+      "iou": 0.7100681910557166,
+      "case": "confirm-r2-1280-1-0",
+      "failure": "target at 3.11 m is outside interaction range (0.20-3.00 m)",
+      "depth": 3.1148157,
+      "samples": 6
+     }
+    ],
+    "inferenceMs": 5.851399997482076
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 6.528800004161894
+   },
+   {
+    "id": "000004",
+    "boxes": [
+     {
+      "xyxy": [
+       10.134674072265625,
+       60.539703369140625,
+       302.5287170410156,
+       340.2610778808594
+      ],
+      "confidence": 0.6002498269081116,
+      "iou": 0.14931983107389407,
+      "case": "confirm-r2-1280-3-0",
+      "failure": "too few consistent stereo patches",
+      "depth": 2.842203,
+      "samples": 4
+     }
+    ],
+    "inferenceMs": 6.89839999540709
+   },
+   {
+    "id": "000005",
+    "boxes": [],
+    "inferenceMs": 8.172800007741898
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 6.53540002531372
+   },
+   {
+    "id": "000007",
+    "boxes": [
+     {
+      "xyxy": [
+       13.59295654296875,
+       78.76806640625,
+       320.44287109375,
+       354.247314453125
+      ],
+      "confidence": 0.7326434254646301,
+      "iou": 0.29963176896321897,
+      "case": "confirm-r2-1280-6-0",
+      "failure": "target at 9.50 m is outside interaction range (0.20-3.00 m)",
+      "depth": 9.499538,
+      "samples": 8
+     }
+    ],
+    "inferenceMs": 6.8171999882906675
+   },
+   {
+    "id": "000008",
+    "boxes": [],
+    "inferenceMs": 6.20639999397099
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 6.125600019004196
+   }
+  ],
+  "confirm-oiv7-416": [
+   {
+    "id": "000001",
+    "boxes": [],
+    "inferenceMs": 4.881000000750646
+   },
+   {
+    "id": "000002",
+    "boxes": [],
+    "inferenceMs": 5.230500013567507
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 5.531300004804507
+   },
+   {
+    "id": "000004",
+    "boxes": [],
+    "inferenceMs": 5.727800016757101
+   },
+   {
+    "id": "000005",
+    "boxes": [],
+    "inferenceMs": 5.269200017210096
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 5.45080000301823
+   },
+   {
+    "id": "000007",
+    "boxes": [],
+    "inferenceMs": 5.453599995234981
+   },
+   {
+    "id": "000008",
+    "boxes": [
+     {
+      "xyxy": [
+       4.296687126159668,
+       60.334014892578125,
+       639.0347900390625,
+       419.7078857421875
+      ],
+      "confidence": 0.5820956826210022,
+      "iou": 0.30862534764778804,
+      "case": "confirm-oiv7-416-7-0",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 6.105000007664785
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 7.273299997905269
+   }
+  ],
+  "confirm-oiv7-512": [
+   {
+    "id": "000001",
+    "boxes": [],
+    "inferenceMs": 7.851300004404038
+   },
+   {
+    "id": "000002",
+    "boxes": [
+     {
+      "xyxy": [
+       146.1882781982422,
+       110.43319702148438,
+       407.24346923828125,
+       398.218994140625
+      ],
+      "confidence": 0.51277756690979,
+      "iou": 0.8783595111737739,
+      "case": "confirm-oiv7-512-1-0",
+      "failure": "target at 3.09 m is outside interaction range (0.20-3.00 m)",
+      "depth": 3.087508,
+      "samples": 6
+     }
+    ],
+    "inferenceMs": 5.062400014139712
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 5.314900015946478
+   },
+   {
+    "id": "000004",
+    "boxes": [
+     {
+      "xyxy": [
+       220.7183837890625,
+       109.7233657836914,
+       427.4696350097656,
+       382.56402587890625
+      ],
+      "confidence": 0.5421278476715088,
+      "iou": 0.8694296160192485,
+      "case": "confirm-oiv7-512-3-0",
+      "failure": null,
+      "depth": 2.0659478,
+      "samples": 6
+     }
+    ],
+    "inferenceMs": 5.648500024108216
+   },
+   {
+    "id": "000005",
+    "boxes": [
+     {
+      "xyxy": [
+       4.91912841796875,
+       63.82781982421875,
+       640.0,
+       419.587158203125
+      ],
+      "confidence": 0.5290743708610535,
+      "iou": 0.09104350120942586,
+      "case": "confirm-oiv7-512-4-0",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 6.393499992555007
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 5.873399990377948
+   },
+   {
+    "id": "000007",
+    "boxes": [],
+    "inferenceMs": 5.264699982944876
+   },
+   {
+    "id": "000008",
+    "boxes": [],
+    "inferenceMs": 5.725099996197969
+   },
+   {
+    "id": "000009",
+    "boxes": [
+     {
+      "xyxy": [
+       4.7408294677734375,
+       62.17491149902344,
+       638.7169189453125,
+       417.0794677734375
+      ],
+      "confidence": 0.5301487445831299,
+      "iou": 0.18479917643252045,
+      "case": "confirm-oiv7-512-8-0",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 6.299600005149841
+   }
+  ],
+  "confirm-oiv7-640": [
+   {
+    "id": "000001",
+    "boxes": [],
+    "inferenceMs": 8.516000001691282
+   },
+   {
+    "id": "000002",
+    "boxes": [
+     {
+      "xyxy": [
+       140.3144073486328,
+       110.47650146484375,
+       408.87164306640625,
+       399.63873291015625
+      ],
+      "confidence": 0.5022199153900146,
+      "iou": 0.8571453271642038,
+      "case": "confirm-oiv7-640-1-0",
+      "failure": "target at 3.20 m is outside interaction range (0.20-3.00 m)",
+      "depth": 3.1953773,
+      "samples": 7
+     }
+    ],
+    "inferenceMs": 5.2946000068914145
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 5.638000002363697
+   },
+   {
+    "id": "000004",
+    "boxes": [],
+    "inferenceMs": 7.980599999427795
+   },
+   {
+    "id": "000005",
+    "boxes": [],
+    "inferenceMs": 5.422899994300678
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 5.7557999971322715
+   },
+   {
+    "id": "000007",
+    "boxes": [],
+    "inferenceMs": 5.257099983282387
+   },
+   {
+    "id": "000008",
+    "boxes": [
+     {
+      "xyxy": [
+       5.7218017578125,
+       61.8447265625,
+       639.55859375,
+       417.34259033203125
+      ],
+      "confidence": 0.5497428178787231,
+      "iou": 0.3124339496049877,
+      "case": "confirm-oiv7-640-7-0",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 6.163599988212809
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 5.74270001379773
+   }
+  ],
+  "confirm-oiv7-800": [
+   {
+    "id": "000001",
+    "boxes": [],
+    "inferenceMs": 10.15630000620149
+   },
+   {
+    "id": "000002",
+    "boxes": [],
+    "inferenceMs": 6.261900009121746
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 5.943999974988401
+   },
+   {
+    "id": "000004",
+    "boxes": [],
+    "inferenceMs": 5.964699987089261
+   },
+   {
+    "id": "000005",
+    "boxes": [
+     {
+      "xyxy": [
+       6.328418254852295,
+       65.54619598388672,
+       524.8033447265625,
+       415.9232482910156
+      ],
+      "confidence": 0.50511234998703,
+      "iou": 0.11323244326860876,
+      "case": "confirm-oiv7-800-4-0",
+      "failure": "Stereo matches disagree on disparity",
+      "depth": 0,
+      "samples": 2
+     }
+    ],
+    "inferenceMs": 6.148099986603484
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 6.394299998646602
+   },
+   {
+    "id": "000007",
+    "boxes": [],
+    "inferenceMs": 6.294799997704104
+   },
+   {
+    "id": "000008",
+    "boxes": [],
+    "inferenceMs": 6.375800003297627
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 5.72639997699298
+   }
+  ],
+  "confirm-oiv7-960": [
+   {
+    "id": "000001",
+    "boxes": [],
+    "inferenceMs": 12.78019999153912
+   },
+   {
+    "id": "000002",
+    "boxes": [],
+    "inferenceMs": 6.616099999519065
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 6.668100017122924
+   },
+   {
+    "id": "000004",
+    "boxes": [
+     {
+      "xyxy": [
+       6.208455562591553,
+       62.837158203125,
+       453.9737243652344,
+       413.15252685546875
+      ],
+      "confidence": 0.5818676948547363,
+      "iou": 0.3165899471561704,
+      "case": "confirm-oiv7-960-3-0",
+      "failure": null,
+      "depth": 2.7616308,
+      "samples": 5
+     },
+     {
+      "xyxy": [
+       113.7677001953125,
+       61.6107177734375,
+       640.0,
+       416.0806579589844
+      ],
+      "confidence": 0.5292097330093384,
+      "iou": 0.2662255923176429,
+      "case": "confirm-oiv7-960-3-1",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 6.837399996584281
+   },
+   {
+    "id": "000005",
+    "boxes": [],
+    "inferenceMs": 6.81239998084493
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 6.835200008936226
+   },
+   {
+    "id": "000007",
+    "boxes": [],
+    "inferenceMs": 7.293000002391636
+   },
+   {
+    "id": "000008",
+    "boxes": [],
+    "inferenceMs": 7.369300001300871
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 6.7177000164519995
+   }
+  ],
+  "confirm-oiv7-1280": [
+   {
+    "id": "000001",
+    "boxes": [],
+    "inferenceMs": 14.411599986488
+   },
+   {
+    "id": "000002",
+    "boxes": [],
+    "inferenceMs": 10.563399991951883
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 10.021399997640401
+   },
+   {
+    "id": "000004",
+    "boxes": [
+     {
+      "xyxy": [
+       195.7213134765625,
+       62.974639892578125,
+       613.34033203125,
+       409.582763671875
+      ],
+      "confidence": 0.5948600769042969,
+      "iou": 0.34307392355180183,
+      "case": "confirm-oiv7-1280-3-0",
+      "failure": null,
+      "depth": 2.068765,
+      "samples": 6
+     },
+     {
+      "xyxy": [
+       54.540771484375,
+       65.15380859375,
+       465.37213134765625,
+       399.17791748046875
+      ],
+      "confidence": 0.5672717690467834,
+      "iou": 0.36188061033303803,
+      "case": "confirm-oiv7-1280-3-1",
+      "failure": "too few consistent stereo patches",
+      "depth": 3.1310704,
+      "samples": 4
+     }
+    ],
+    "inferenceMs": 10.640599997714162
+   },
+   {
+    "id": "000005",
+    "boxes": [],
+    "inferenceMs": 9.89399998798035
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 9.590699977707118
+   },
+   {
+    "id": "000007",
+    "boxes": [],
+    "inferenceMs": 9.511700016446412
+   },
+   {
+    "id": "000008",
+    "boxes": [],
+    "inferenceMs": 9.325399994850159
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 9.434400009922683
+   }
+  ],
+  "pilot-candidate-640": [
+   {
+    "id": "000001",
+    "boxes": [],
+    "inferenceMs": 5.28640000266023
+   },
+   {
+    "id": "000002",
+    "boxes": [],
+    "inferenceMs": 4.93219998315908
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 4.549599980236962
+   },
+   {
+    "id": "000004",
+    "boxes": [],
+    "inferenceMs": 4.6104000066407025
+   },
+   {
+    "id": "000005",
+    "boxes": [],
+    "inferenceMs": 4.562000016449019
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 4.514700005529448
+   },
+   {
+    "id": "000007",
+    "boxes": [
+     {
+      "xyxy": [
+       109.19390869140625,
+       112.45849609375,
+       507.17401123046875,
+       399.8436279296875
+      ],
+      "confidence": 0.5845680236816406,
+      "iou": 0.4183396616143149,
+      "case": "pilot-candidate-640-6-0",
+      "failure": "Stereo matches disagree on disparity",
+      "depth": 0,
+      "samples": 2
+     }
+    ],
+    "inferenceMs": 4.880899999989197
+   },
+   {
+    "id": "000008",
+    "boxes": [],
+    "inferenceMs": 5.0718999991659075
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 6.154400005470961
+   }
+  ],
+  "pilot-confusers-640": [
+   {
+    "id": "000001",
+    "boxes": [],
+    "inferenceMs": 5.151700024725869
+   },
+   {
+    "id": "000002",
+    "boxes": [
+     {
+      "xyxy": [
+       223.6699981689453,
+       75.4193115234375,
+       597.5409545898438,
+       480.0
+      ],
+      "confidence": 0.5368725657463074,
+      "iou": 0.46702067618829846,
+      "case": "pilot-confusers-640-1-0",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 5.141900008311495
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 4.303599998820573
+   },
+   {
+    "id": "000004",
+    "boxes": [],
+    "inferenceMs": 4.882900015218183
+   },
+   {
+    "id": "000005",
+    "boxes": [],
+    "inferenceMs": 6.838800007244572
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 6.384399981470779
+   },
+   {
+    "id": "000007",
+    "boxes": [],
+    "inferenceMs": 6.650499999523163
+   },
+   {
+    "id": "000008",
+    "boxes": [],
+    "inferenceMs": 7.856900017941371
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 7.853600021917373
+   }
+  ],
+  "pilot-prior-640": [
+   {
+    "id": "000001",
+    "boxes": [
+     {
+      "xyxy": [
+       193.09043884277344,
+       61.596893310546875,
+       624.51318359375,
+       426.3659362792969
+      ],
+      "confidence": 0.7400184869766235,
+      "iou": 0.19693757781333146,
+      "case": "pilot-prior-640-0-0",
+      "failure": "too few consistent stereo patches",
+      "depth": 1.1896901,
+      "samples": 4
+     }
+    ],
+    "inferenceMs": 7.440899993525818
+   },
+   {
+    "id": "000002",
+    "boxes": [
+     {
+      "xyxy": [
+       227.6475830078125,
+       68.0404052734375,
+       621.1657104492188,
+       408.332763671875
+      ],
+      "confidence": 0.7798663973808289,
+      "iou": 0.5275286447230795,
+      "case": "pilot-prior-640-1-0",
+      "failure": null,
+      "depth": 1.6637969,
+      "samples": 5
+     },
+     {
+      "xyxy": [
+       229.57293701171875,
+       67.79901123046875,
+       488.65386962890625,
+       402.0845947265625
+      ],
+      "confidence": 0.6923312544822693,
+      "iou": 0.8156613563474046,
+      "case": "pilot-prior-640-1-1",
+      "failure": null,
+      "depth": 1.6371062,
+      "samples": 7
+     }
+    ],
+    "inferenceMs": 6.373200012603775
+   },
+   {
+    "id": "000003",
+    "boxes": [
+     {
+      "xyxy": [
+       99.80877685546875,
+       100.6737060546875,
+       623.1260986328125,
+       421.05108642578125
+      ],
+      "confidence": 0.6273686289787292,
+      "iou": 0.4395349229537097,
+      "case": "pilot-prior-640-2-0",
+      "failure": null,
+      "depth": 1.8715365,
+      "samples": 5
+     }
+    ],
+    "inferenceMs": 8.910900010960177
+   },
+   {
+    "id": "000004",
+    "boxes": [],
+    "inferenceMs": 6.07160001527518
+   },
+   {
+    "id": "000005",
+    "boxes": [
+     {
+      "xyxy": [
+       250.1248779296875,
+       95.50288391113281,
+       640.0,
+       480.0
+      ],
+      "confidence": 0.5408540368080139,
+      "iou": 0.25375063869045394,
+      "case": "pilot-prior-640-4-0",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 6.61090001813136
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 6.010200013406575
+   },
+   {
+    "id": "000007",
+    "boxes": [
+     {
+      "xyxy": [
+       125.0682373046875,
+       108.38099670410156,
+       522.6888427734375,
+       409.6180419921875
+      ],
+      "confidence": 0.924502432346344,
+      "iou": 0.41969817626549766,
+      "case": "pilot-prior-640-6-0",
+      "failure": "too few consistent stereo patches",
+      "depth": 3.1326523,
+      "samples": 3
+     }
+    ],
+    "inferenceMs": 6.736999988788739
+   },
+   {
+    "id": "000008",
+    "boxes": [
+     {
+      "xyxy": [
+       42.27227783203125,
+       94.34733581542969,
+       618.16552734375,
+       480.0
+      ],
+      "confidence": 0.8761258721351624,
+      "iou": 0.26059146306219844,
+      "case": "pilot-prior-640-7-0",
+      "failure": "clipped or small"
+     },
+     {
+      "xyxy": [
+       209.658935546875,
+       85.98281860351562,
+       618.9029541015625,
+       424.6734924316406
+      ],
+      "confidence": 0.7689786553382874,
+      "iou": 0.4175542700871557,
+      "case": "pilot-prior-640-7-1",
+      "failure": "Stereo matches disagree on disparity",
+      "depth": 0,
+      "samples": 2
+     }
+    ],
+    "inferenceMs": 8.150100009515882
+   },
+   {
+    "id": "000009",
+    "boxes": [
+     {
+      "xyxy": [
+       1.91314697265625,
+       138.5814208984375,
+       624.6484985351562,
+       480.0
+      ],
+      "confidence": 0.6114963293075562,
+      "iou": 0.12011471398989779,
+      "case": "pilot-prior-640-8-0",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 6.370699993567541
+   }
+  ],
+  "pilot-r2-640": [
+   {
+    "id": "000001",
+    "boxes": [],
+    "inferenceMs": 7.158699998399243
+   },
+   {
+    "id": "000002",
+    "boxes": [
+     {
+      "xyxy": [
+       225.46875,
+       68.7015380859375,
+       607.9686279296875,
+       480.0
+      ],
+      "confidence": 0.6341452598571777,
+      "iou": 0.4490292168874511,
+      "case": "pilot-r2-640-1-0",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 6.302599998889491
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 6.461000011768192
+   },
+   {
+    "id": "000004",
+    "boxes": [],
+    "inferenceMs": 6.103099993197247
+   },
+   {
+    "id": "000005",
+    "boxes": [],
+    "inferenceMs": 7.573400012915954
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 8.640899992315099
+   },
+   {
+    "id": "000007",
+    "boxes": [],
+    "inferenceMs": 6.37829999323003
+   },
+   {
+    "id": "000008",
+    "boxes": [
+     {
+      "xyxy": [
+       169.77587890625,
+       99.71966552734375,
+       584.084228515625,
+       480.0
+      ],
+      "confidence": 0.6700191497802734,
+      "iou": 0.359927997973085,
+      "case": "pilot-r2-640-7-0",
+      "failure": "clipped or small"
+     }
+    ],
+    "inferenceMs": 7.238599995616823
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 6.5082999935839325
+   }
+  ],
+  "pilot-oiv7-640": [
+   {
+    "id": "000001",
+    "boxes": [],
+    "inferenceMs": 6.700400001136586
+   },
+   {
+    "id": "000002",
+    "boxes": [
+     {
+      "xyxy": [
+       231.69317626953125,
+       70.48715209960938,
+       476.05889892578125,
+       377.4347839355469
+      ],
+      "confidence": 0.592645525932312,
+      "iou": 0.9224892020200832,
+      "case": "pilot-oiv7-640-1-0",
+      "failure": null,
+      "depth": 1.6600517,
+      "samples": 8
+     }
+    ],
+    "inferenceMs": 6.607399991480634
+   },
+   {
+    "id": "000003",
+    "boxes": [],
+    "inferenceMs": 8.02430001203902
+   },
+   {
+    "id": "000004",
+    "boxes": [],
+    "inferenceMs": 6.2787999922875315
+   },
+   {
+    "id": "000005",
+    "boxes": [],
+    "inferenceMs": 6.607299990719184
+   },
+   {
+    "id": "000006",
+    "boxes": [],
+    "inferenceMs": 6.64510001661256
+   },
+   {
+    "id": "000007",
+    "boxes": [],
+    "inferenceMs": 9.125299984589219
+   },
+   {
+    "id": "000008",
+    "boxes": [
+     {
+      "xyxy": [
+       19.729110717773438,
+       77.63312530517578,
+       201.94741821289062,
+       303.043212890625
+      ],
+      "confidence": 0.742659866809845,
+      "iou": 0.0,
+      "case": "pilot-oiv7-640-7-0",
+      "failure": "Only 1/9 textured matches",
+      "depth": 0,
+      "samples": 0
+     },
+     {
+      "xyxy": [
+       223.38121032714844,
+       91.60641479492188,
+       440.2293701171875,
+       412.302734375
+      ],
+      "confidence": 0.5962002873420715,
+      "iou": 0.8289029761522256,
+      "case": "pilot-oiv7-640-7-1",
+      "failure": "too few consistent stereo patches",
+      "depth": 5.683938,
+      "samples": 3
+     }
+    ],
+    "inferenceMs": 6.302199995843694
+   },
+   {
+    "id": "000009",
+    "boxes": [],
+    "inferenceMs": 6.64210002287291
+   }
+  ]
+ },
+ "cases": 175,
+ "caseHash": "7c58e3205876ad9839b1f6005218a257d37e0e29c53b5c4495f20b01f674c1a6",
+ "response": "7f27797407e873053c63380483e33870554da384159054aad15ea0b8ff592ce3",
+ "summary": {
+  "confirm-candidate-1280": {
+   "hits": [
+    "000001",
+    "000002"
+   ],
+   "located": [],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 6.787499994970858
+  },
+  "confirm-candidate-416": {
+   "hits": [
+    "000002"
+   ],
+   "located": [],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 5.425699986517429
+  },
+  "confirm-candidate-512": {
+   "hits": [
+    "000002"
+   ],
+   "located": [],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 5.553900002269074
+  },
+  "confirm-candidate-640": {
+   "hits": [
+    "000002"
+   ],
+   "located": [
+    "000002"
+   ],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 5.481600004713982
+  },
+  "confirm-candidate-800": {
+   "hits": [
+    "000002"
+   ],
+   "located": [
+    "000002"
+   ],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 5.488399998284876
+  },
+  "confirm-candidate-960": {
+   "hits": [
+    "000001",
+    "000002"
+   ],
+   "located": [
+    "000002"
+   ],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 5.475099984323606
+  },
+  "confirm-confusers-1280": {
+   "hits": [
+    "000001"
+   ],
+   "located": [],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 6.165500002680346
+  },
+  "confirm-confusers-416": {
+   "hits": [],
+   "located": [],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 5.631300009554252
+  },
+  "confirm-confusers-512": {
+   "hits": [],
+   "located": [],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 5.876599985640496
+  },
+  "confirm-confusers-640": {
+   "hits": [],
+   "located": [],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 5.346199992345646
+  },
+  "confirm-confusers-800": {
+   "hits": [
+    "000002"
+   ],
+   "located": [],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 5.4404000111389905
+  },
+  "confirm-confusers-960": {
+   "hits": [
+    "000001",
+    "000002"
+   ],
+   "located": [],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 4.977599979611114
+  },
+  "confirm-oiv7-1280": {
+   "hits": [],
+   "located": [],
+   "unmatchedLocatedBoxes": [
+    "000004"
+   ],
+   "multi": [],
+   "medianMs": 9.89399998798035
+  },
+  "confirm-oiv7-416": {
+   "hits": [],
+   "located": [],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 5.453599995234981
+  },
+  "confirm-oiv7-512": {
+   "hits": [
+    "000002",
+    "000004"
+   ],
+   "located": [
+    "000004"
+   ],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 5.725099996197969
+  },
+  "confirm-oiv7-640": {
+   "hits": [
+    "000002"
+   ],
+   "located": [],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 5.74270001379773
+  },
+  "confirm-oiv7-800": {
+   "hits": [],
+   "located": [],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 6.261900009121746
+  },
+  "confirm-oiv7-960": {
+   "hits": [],
+   "located": [],
+   "unmatchedLocatedBoxes": [
+    "000004"
+   ],
+   "multi": [],
+   "medianMs": 6.835200008936226
+  },
+  "confirm-prior-1280": {
+   "hits": [
+    "000001",
+    "000002"
+   ],
+   "located": [
+    "000001"
+   ],
+   "unmatchedLocatedBoxes": [
+    "000004"
+   ],
+   "multi": [],
+   "medianMs": 5.9628000017255545
+  },
+  "confirm-prior-416": {
+   "hits": [
+    "000002"
+   ],
+   "located": [],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 6.412300019292161
+  },
+  "confirm-prior-512": {
+   "hits": [
+    "000002"
+   ],
+   "located": [],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 5.384399992180988
+  },
+  "confirm-prior-640": {
+   "hits": [
+    "000002"
+   ],
+   "located": [],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 5.154400016181171
+  },
+  "confirm-prior-800": {
+   "hits": [
+    "000002"
+   ],
+   "located": [],
+   "unmatchedLocatedBoxes": [
+    "000004"
+   ],
+   "multi": [],
+   "medianMs": 5.4789999849163
+  },
+  "confirm-prior-960": {
+   "hits": [
+    "000001",
+    "000002"
+   ],
+   "located": [],
+   "unmatchedLocatedBoxes": [
+    "000009"
+   ],
+   "multi": [],
+   "medianMs": 5.191699980059639
+  },
+  "confirm-r2-1280": {
+   "hits": [
+    "000001",
+    "000002"
+   ],
+   "located": [],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 6.53540002531372
+  },
+  "confirm-r2-416": {
+   "hits": [],
+   "located": [],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 5.371899984311312
+  },
+  "confirm-r2-512": {
+   "hits": [],
+   "located": [],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 5.599900003289804
+  },
+  "confirm-r2-640": {
+   "hits": [],
+   "located": [],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 5.916800000704825
+  },
+  "confirm-r2-800": {
+   "hits": [],
+   "located": [],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 5.561400001170114
+  },
+  "confirm-r2-960": {
+   "hits": [
+    "000001",
+    "000002"
+   ],
+   "located": [],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 5.004199978429824
+  },
+  "pilot-candidate-1280": {
+   "hits": [
+    "000004",
+    "000006",
+    "000008"
+   ],
+   "located": [],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 6.725599989295006
+  },
+  "pilot-candidate-416": {
+   "hits": [],
+   "located": [],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 5.094699998153374
+  },
+  "pilot-candidate-512": {
+   "hits": [],
+   "located": [],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 5.144599999766797
+  },
+  "pilot-candidate-640": {
+   "hits": [],
+   "located": [],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 4.880899999989197
+  },
+  "pilot-candidate-800": {
+   "hits": [
+    "000002",
+    "000008"
+   ],
+   "located": [
+    "000002"
+   ],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 5.026800004998222
+  },
+  "pilot-candidate-960": {
+   "hits": [
+    "000002",
+    "000003",
+    "000007",
+    "000008"
+   ],
+   "located": [
+    "000002",
+    "000003"
+   ],
+   "unmatchedLocatedBoxes": [
+    "000005"
+   ],
+   "multi": [],
+   "medianMs": 4.688000015448779
+  },
+  "pilot-confusers-1280": {
+   "hits": [
+    "000004",
+    "000008"
+   ],
+   "located": [],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 6.6325000079814345
+  },
+  "pilot-confusers-416": {
+   "hits": [],
+   "located": [],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 4.982099984772503
+  },
+  "pilot-confusers-512": {
+   "hits": [],
+   "located": [],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 5.406999989645556
+  },
+  "pilot-confusers-640": {
+   "hits": [],
+   "located": [],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 6.384399981470779
+  },
+  "pilot-confusers-800": {
+   "hits": [
+    "000002"
+   ],
+   "located": [
+    "000002"
+   ],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 4.700600024079904
+  },
+  "pilot-confusers-960": {
+   "hits": [
+    "000002",
+    "000008"
+   ],
+   "located": [
+    "000002"
+   ],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 4.957700002705678
+  },
+  "pilot-oiv7-1280": {
+   "hits": [],
+   "located": [],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 9.490700002061203
+  },
+  "pilot-oiv7-416": {
+   "hits": [
+    "000002",
+    "000008"
+   ],
+   "located": [
+    "000002"
+   ],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 5.322700017131865
+  },
+  "pilot-oiv7-512": {
+   "hits": [
+    "000002",
+    "000008"
+   ],
+   "located": [
+    "000002"
+   ],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 5.136199994012713
+  },
+  "pilot-oiv7-640": {
+   "hits": [
+    "000002",
+    "000008"
+   ],
+   "located": [
+    "000002"
+   ],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 6.64210002287291
+  },
+  "pilot-oiv7-800": {
+   "hits": [
+    "000008"
+   ],
+   "located": [],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 5.900199990719557
+  },
+  "pilot-oiv7-960": {
+   "hits": [],
+   "located": [],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 6.532300001708791
+  },
+  "pilot-prior-1280": {
+   "hits": [
+    "000002",
+    "000003",
+    "000006",
+    "000007",
+    "000008"
+   ],
+   "located": [
+    "000002",
+    "000003"
+   ],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 6.046599999535829
+  },
+  "pilot-prior-416": {
+   "hits": [
+    "000002"
+   ],
+   "located": [
+    "000002"
+   ],
+   "unmatchedLocatedBoxes": [],
+   "multi": [
+    "000002"
+   ],
+   "medianMs": 5.538500001421198
+  },
+  "pilot-prior-512": {
+   "hits": [
+    "000002"
+   ],
+   "located": [
+    "000002"
+   ],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 5.364999989978969
+  },
+  "pilot-prior-640": {
+   "hits": [
+    "000002"
+   ],
+   "located": [
+    "000002"
+   ],
+   "unmatchedLocatedBoxes": [
+    "000003"
+   ],
+   "multi": [
+    "000002"
+   ],
+   "medianMs": 6.61090001813136
+  },
+  "pilot-prior-800": {
+   "hits": [
+    "000002",
+    "000003"
+   ],
+   "located": [
+    "000002"
+   ],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 4.926499997964129
+  },
+  "pilot-prior-960": {
+   "hits": [
+    "000002",
+    "000003",
+    "000006",
+    "000008"
+   ],
+   "located": [],
+   "unmatchedLocatedBoxes": [
+    "000004"
+   ],
+   "multi": [],
+   "medianMs": 4.5458000095095485
+  },
+  "pilot-r2-1280": {
+   "hits": [
+    "000002",
+    "000008"
+   ],
+   "located": [
+    "000002"
+   ],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 6.407399981981143
+  },
+  "pilot-r2-416": {
+   "hits": [],
+   "located": [],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 5.249799985904247
+  },
+  "pilot-r2-512": {
+   "hits": [],
+   "located": [],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 5.1444999990053475
+  },
+  "pilot-r2-640": {
+   "hits": [],
+   "located": [],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 6.5082999935839325
+  },
+  "pilot-r2-800": {
+   "hits": [
+    "000002"
+   ],
+   "located": [],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 4.968599998392165
+  },
+  "pilot-r2-960": {
+   "hits": [
+    "000002",
+    "000003"
+   ],
+   "located": [
+    "000002",
+    "000003"
+   ],
+   "unmatchedLocatedBoxes": [],
+   "multi": [],
+   "medianMs": 4.751000000396743
+  }
+ },
+ "dual": [
+  {
+   "group": "pilot-prior-416",
+   "id": "000002",
+   "overlap": 0.663368067032894,
+   "depthGap": 0.019690200000000102,
+   "bothMatch": true
+  },
+  {
+   "group": "pilot-prior-640",
+   "id": "000002",
+   "overlap": 0.6459808632903445,
+   "depthGap": 0.026690699999999845,
+   "bothMatch": true
+  }
+ ]
+}
