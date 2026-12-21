@@ -1,0 +1,90 @@
+{
+  "counts": {
+    "dev-eval": 3,
+    "train-candidate": 6
+  },
+  "runs": [
+    {
+      "run": "silverfish-20261221-r1",
+      "weights": "005097ff9bbf0657600b7f936a879d851b6fb9c7145e95c005d2f7f619dc8bbe",
+      "inputs": "43fc2dbb5a8a0aaeb0b1c8c150865cb1a0080c0e9182f18a03b1e2a04bb2777b",
+      "report": "be380e950f89c6ca4d88c67beeea11fbe0a82898c88e384c99c09d010f84c518",
+      "resources": "fe48e91c4314d5205fd49191cdeb321af935cce859cbaa527b3101d48d002250",
+      "runner": "85cf08cca9e86f2e2f00b3908ab680da67f044d28ced49a06cf15c37a557d6d4",
+      "minSampleFreeGiB": 6.16,
+      "results": [
+        {
+          "image_id": "inat-photo-424795616",
+          "predictions": []
+        },
+        {
+          "image_id": "inat-photo-415151235",
+          "predictions": []
+        },
+        {
+          "image_id": "inat-photo-402354490",
+          "predictions": []
+        },
+        {
+          "image_id": "inat-photo-398995277",
+          "predictions": []
+        },
+        {
+          "image_id": "inat-photo-396614941",
+          "predictions": []
+        },
+        {
+          "image_id": "inat-photo-396457227",
+          "predictions": []
+        }
+      ]
+    },
+    {
+      "run": "silverfish-20261221-r2",
+      "weights": "005097ff9bbf0657600b7f936a879d851b6fb9c7145e95c005d2f7f619dc8bbe",
+      "inputs": "53f971359def59ce8e5eee13797dceb93fd05257b503fa802e930913abacfdc7",
+      "report": "ae4527ba4a34cc1ff7fdd19de4f99701b26e87135750d060690092cc73df3262",
+      "resources": "942c005652f657039730ac5b83c8a2e37909e41d4ac6fdede3709389faae04d0",
+      "runner": "7ee9ab8963842f45f0b970dc043ad1d823f27391adf382cb3fdeabc70b8072fc",
+      "minSampleFreeGiB": 6.098,
+      "results": [
+        {
+          "image_id": "inat-photo-768534151",
+          "predictions": []
+        },
+        {
+          "image_id": "inat-photo-753166052",
+          "predictions": []
+        },
+        {
+          "image_id": "inat-photo-738851333",
+          "predictions": [
+            {
+              "species": "Cockroach",
+              "xyxy": [
+                157.85931396484375,
+                177.4697723388672,
+                535.1066284179688,
+                360.33489990234375
+              ],
+              "confidence": 0.613473117351532
+            },
+            {
+              "species": "Cockroach",
+              "xyxy": [
+                159.94573974609375,
+                111.80892944335938,
+                562.6492309570312,
+                367.1944274902344
+              ],
+              "confidence": 0.6033645272254944
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "failed_negative": "inat-photo-738851333",
+  "independent": false,
+  "deployed": false
+}
