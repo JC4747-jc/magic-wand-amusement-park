@@ -98,8 +98,18 @@ namespace MagicMR
         public bool RoomSnowMode=>roomSnowMode;
         public bool PointFlowerMode=>pointFlowerMode;
         public RoomPortalPuzzle RoomPortals=>roomPortals;
+        // Virtual Magic Window only. Store the cast point once, in world space.
+        // Moving the headset must not move the spell or extend real-object reach.
+        Vector3? previewCastPoint;
+        internal void PlaceRoomPreviewCastPoint(Vector3 eye,Vector3 forward,Vector3 right,Vector3 up) {
+            if(!virtualTarget || scenario!=ParkScenario.Room)return;
+            Vector3 point=eye+forward*.40f+right*.15f-up*.15f;
+            if(FinitePoint(point))previewCastPoint=point;
+        }
+        public bool UsesPreviewCastPoint=>virtualTarget && scenario==ParkScenario.Room &&
+            !roomPortalMode && !roomSnowMode && !sizeConfirmed && previewCastPoint.HasValue;
         public Vector3 InteractionCenter => roomPortalMode && roomPortals && roomPortals.UsesConfirmedSurface
-            ? roomPortals.SurfaceInteractionCenter : transform.position;
+            ? roomPortals.SurfaceInteractionCenter : UsesPreviewCastPoint?previewCastPoint.Value:transform.position;
         internal void SetRoomReferenceVisible(bool visible)
         {
             foreach (var renderer in body)

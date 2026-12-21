@@ -159,6 +159,13 @@ namespace MagicMR
         public bool FitConfirmationPending=>fitTarget!=null;
         bool suppressPinchRelease;
         bool rightHandUiCapture,leftHandUiCapture;
+        // XR Dynamic can precede the shared menu Update. Claim this sample
+        // without clicking. Only the menu releases capture after a held pinch.
+        public System.Func<bool> RightHandOverUi { get; set; }
+        void CaptureCurrentRoomUi(bool fresh) {
+            if(fresh && scenario==ParkScenario.Room && !rightHandUiCapture && RightHandOverUi!=null && RightHandOverUi())
+                rightHandUiCapture=true;
+        }
         public void SetLeftHandUiCapture(bool captured) { leftHandUiCapture=captured; }
         public void SetRightHandUiCapture(bool captured) { rightHandUiCapture=captured; }
         bool StepFists(bool rightClosed,bool leftClosed,float now,out ParkAction action) {
@@ -324,6 +331,8 @@ namespace MagicMR
             string species=scenario==ParkScenario.Pet?(string.Equals(recognizedClass?.Trim(),"Dog",System.StringComparison.OrdinalIgnoreCase)?"Dog":"Cat"):scenario==ParkScenario.Bugs?(string.Equals(recognizedClass?.Trim(),"Spider",System.StringComparison.OrdinalIgnoreCase)?"Spider":"Cockroach"):scenario==ParkScenario.Statue?(string.Equals(recognizedClass?.Trim(),"BronzeBeast",System.StringComparison.OrdinalIgnoreCase)?"BronzeBeast":"Statue"):scenario.ToString();
             selected=Create("virtual:"+actors.Count,species,point,true);
             selected.SetVirtualPreviewSize(scenario==ParkScenario.Room ? .82f : .35f);
+            if(simulation && scenario==ParkScenario.Room)
+                selected.PlaceRoomPreviewCastPoint(cam.position,cam.forward,cam.right,cam.up);
             status="VIRTUAL TEST: point/pinch to select; no YOLO/depth claim";
         }
         public void Observe(string id,string cls,Vector3 point)
@@ -628,7 +637,39 @@ namespace MagicMR
             if(ParkDesktopInput.ClickDown && !ParkDesktopInput.PointerCapturedByUi && Camera.main) { var ray=Camera.main.ScreenPointToRay(ParkDesktopInput.Pointer); Point(ray.origin,ray.direction,true); }
 #endif
         }
-        string Hint() => selected&&selected.PointFlowerMode?"Point with your index finger to move nearby points. A colors | B breathing | C morph | D scatter/regroup":selected&&selected.RoomSnowMode?"Snow room: A on/off | B gather | C wind | D freeze/unfreeze":selected&&selected.RoomPortalMode?"Portal room: Plane places both doors | A pick/release | B open/close | C send seed | D celebrate\nCast within 20 cm of the interaction centre; Undo/Reset: controls.":"Same as lighter: pinch-release A | point-circle B | palm-swipe C | fist-open D\nMove hand within 20 cm; UI Fit/Plane owns input while confirming. Undo/Reset: controls.";
+        string Hint() {
+            if(scenario==ParkScenario.Room && selected && !selected.RoomSnowMode && !selected.RoomPortalMode) {
+                if(FitConfirmationPending || PlaneConfirmationPending)
+                    return "Finish Fit or Plane before casting. Open your hand after confirming.";
+                if(rightHandUiCapture)return "Menu active. Release the pinch and move off the buttons before casting.";
+                return "A Style: pinch, release under 0.5 s\nB Lake: close an 8-12 cm index circle in 1 s\nC Jelly: open palm, sweep 18 cm in 0.2 s\nD Candy: Plane, fist then open";
+            }
+            return selected&&selected.PointFlowerMode?"Point with your index finger to move nearby points. A colors | B breathing | C morph | D scatter/regroup":selected&&selected.RoomSnowMode?"Snow room: A on/off | B gather | C wind | D freeze/unfreeze":selected&&selected.RoomPortalMode?"Portal room: Plane places both doors | A pick/release | B open/close | C send seed | D celebrate\nCast within 20 cm of the interaction centre; Undo/Reset: controls.":"Same as lighter: pinch-release A | point-circle B | palm-swipe C | fist-open D\nMove hand within 20 cm; UI Fit/Plane owns input while confirming. Undo/Reset: controls.";
+        }
+        string lastDirection;
+        int lastRangeCm=-1;
+        string lastRangeMessage;
+        // The preview anchor stays fixed in world space. Express the correction
+        // in the current view, including when the hand has passed the anchor.
+        static string Correction(Vector3 v) {
+            float x=Mathf.Abs(v.x),y=Mathf.Abs(v.y),z=Mathf.Abs(v.z);
+            if(z>=x && z>=y)return v.z>0?"forward":"back toward you";
+            if(x>=y)return v.x>0?"right":"left";
+            return v.y>0?"up":"down";
+        }
+        string VirtualRangeHint(float metres,bool preview,Vector3 offset) {
+            if(!float.IsFinite(metres))return "Waiting for a valid virtual target";
+            int cm=Mathf.CeilToInt(metres*100f);
+            var eye=preview?Camera.main:null;
+            string direction=eye?Correction(eye.transform.InverseTransformDirection(offset)):preview?"closer":null;
+            if(cm!=lastRangeCm || lastRangeMessage==null || direction!=lastDirection) {
+                lastRangeCm=cm;
+                lastDirection=direction;
+                lastRangeMessage=preview?"Cast point: "+cm+" cm away. Move hand "+direction+". Aim within 20 cm."
+                    :"Hand to virtual target: "+cm+" cm. Cast within 20 cm.";
+            }
+            return lastRangeMessage;
+        }
 
         // This is the live recognition path, also replayable with synthetic joint-derived frames.
         public EditDimension ProcessMagicSample(TabletopHandSample frame,bool fresh) {
@@ -644,9 +685,12 @@ namespace MagicMR
             selected.ObservePointFlowerHand(frame.gesture.index);
             var center=selected.InteractionCenter;
             var query=frame.ClosestTo(center);
-            if(!gestureReach.Observe(true,Vector3.Distance(query,center),frame.gesture.time)) {
+            float metres=Vector3.Distance(query,center);
+            if(!gestureReach.Observe(true,metres,frame.gesture.time)) {
                 rules.Interrupt();status=selected.RoomPortalMode&&selected.RoomPortals&&selected.RoomPortals.UsesConfirmedSurface
-                    ? "Move hand within 20 cm of the placed portal centre" : "Move hand within 20 cm of selected real target";return EditDimension.None;
+                    ? "Move hand within 20 cm of the placed portal centre"
+                    : selected.virtualTarget ? VirtualRangeHint(metres,selected.UsesPreviewCastPoint,center-query) : "Move hand within 20 cm of selected real target";
+                return EditDimension.None;
             }
             selected.ObserveExperienceHand(frame.gesture.index,frame.gesture.time);
             var dimension=rules.Step(frame.gesture);status=rules.Status;
@@ -662,7 +706,19 @@ namespace MagicMR
         public EditDimension ProcessHandSample(TabletopHandSample frame,bool fresh) {
             LastRecognizedDimension=EditDimension.None;LastMagicAccepted=false;
             if(rightHandUiCapture)waitForPinchRelease=true;
-            if(!fresh||!frame.Valid||rightHandUiCapture) {ResetHandInteraction();lastHandSampleAt=-1;return EditDimension.None;}
+            if(!fresh||!frame.Valid) {ResetHandInteraction();lastHandSampleAt=-1;return EditDimension.None;}
+            if(rightHandUiCapture) {
+                // A tracked hand hovering over Stop still owns the UI, but is not a lost hand.
+                // Cancel gesture recognition without cutting off the room's exit animation.
+                if(scenario==ParkScenario.Room && selected && selected.tracked &&
+                    !selected.RoomPortalMode && !selected.RoomSnowMode &&
+                    (lastHandSampleAt<0 || (frame.gesture.time>=lastHandSampleAt &&
+                     frame.gesture.time-lastHandSampleAt<=TabletopGestureRules.MaximumSampleGapSeconds))) {
+                    lastHandSampleAt=frame.gesture.time;
+                    ResetHandState(false);
+                } else {ResetHandInteraction();lastHandSampleAt=-1;}
+                return EditDimension.None;
+            }
             lastHandSampleAt=frame.gesture.time;
             var index=frame.gesture.index;
             bool pinch=frame.gesture.pinch<=TabletopGestureRules.PinchEnterMeters;
@@ -705,6 +761,7 @@ namespace MagicMR
             var recorder=ParkHandEvidence.Active;
             bool recording=!simulation&&recorder!=null;
             bool fresh=(flags&XRHandSubsystem.UpdateSuccessFlags.RightHandJoints)!=0;
+            CaptureCurrentRoomUi(fresh);
             ParkHandEvidence.Row observation=recording?CaptureHandContext(fresh):default;
             TabletopHandSample frame=default;
             bool valid=false;

@@ -91,6 +91,7 @@ namespace MagicMR {
             previewSender=null;
             sentImages.Clear();sentImageOrder.Clear();
             ReleaseGenerated(matchedTexture);matchedTexture=null;
+            if(controller && controller.RightHandOverUi==RightHandOverUi)controller.RightHandOverUi=null;
             if(controller)controller.SetRightHandUiCapture(false);
             rightUiCapture=false;leftUiCapture=false;uiPinchArmed=false;leftUiPinchArmed=false;
             if(controller)controller.SetLeftHandUiCapture(false);
@@ -114,6 +115,7 @@ namespace MagicMR {
         void EnsureInterface() {
             if(interfaceInitialized||!Camera.main)return;
             interfaceInitialized=true;
+            if(controller)controller.RightHandOverUi=RightHandOverUi;
             statusRoot=ControlPanel("Shared status",.385f,420);
             // Main TargetLockDebugUI uses yellow 24px status; PicoCameraPreviewUI uses black .65 background.
             status=Label(statusRoot.transform,"Status",new Vector2(440,390),24);status.color=Color.yellow;
@@ -534,7 +536,12 @@ namespace MagicMR {
             bool petChoice=controller && controller.scenario==ParkScenario.Pet;
             var focus=(treeChoice || roomChoice || plantChoice || petChoice) && !simulated ? controller.selected : null;
             bool focused=focus && focus.tracked && !focus.virtualTarget;
-            if(status)status.text=(replayMode?"REPLAY / SIMULATION":simulated?"VIRTUAL SIMULATION":"LIVE TCP")+" | "+(controller?controller.Profile:"lighter")+
+            if(status && roomChoice && controller.simulation && controller.selected &&
+                controller.selected.UsesPreviewCastPoint) {
+                status.text=PreviewPanel(ParkHandTracking.Status,rightUiCapture,leftUiCapture,
+                    controller.InteractionStatus,controller.GestureHint,Time.unscaledTime<actionFeedbackUntil?actionFeedback:null);
+            }
+            else if(status)status.text=(replayMode?"REPLAY / SIMULATION":simulated?"VIRTUAL SIMULATION":"LIVE TCP")+" | "+(controller?controller.Profile:"lighter")+
                 "\nConnection: "+(transport && transport.IsConnected?"connected":"disconnected")+
                 "\nTarget class: "+(controller?controller.TargetClasses:"Lighter")+
                 "\nRecognition: "+(fresh?Feedback:"stale / waiting")+
@@ -570,13 +577,18 @@ namespace MagicMR {
 #endif
             SetHover(rightTarget?rightTarget:leftTarget?leftTarget:desktopTarget);
         }
-        Button ProcessUiHand(XRHand hand,ref bool captured,ref bool armed) {
+        bool RightHandOverUi() {
+            var current=ParkHandTracking.Current;
+            return current!=null && HitUiHand(current.rightHand,out _)!=null;
+        }
+        Button HitUiHand(XRHand hand,out float pinch) {
+            pinch=-1f;
             if(!hand.isTracked || !hand.GetJoint(XRHandJointID.IndexTip).TryGetPose(out var index) ||
                 !hand.GetJoint(XRHandJointID.ThumbTip).TryGetPose(out var thumb) ||
-                !FiniteUiPoint(index.position) || !FiniteUiPoint(thumb.position) || !Camera.main) {captured=false;armed=false;return null;}
+                !FiniteUiPoint(index.position) || !FiniteUiPoint(thumb.position) || !Camera.main) return null;
             var origin=Camera.main.transform.parent;
             Vector3 world=origin?origin.TransformPoint(index.position):index.position;
-            if(!FiniteUiPoint(world)) {captured=false;armed=false;return null;}
+            if(!FiniteUiPoint(world)) return null;
             bool rayValid=hand.GetJoint(XRHandJointID.IndexMetacarpal).TryGetPose(out var metacarpal) &&
                 hand.GetJoint(XRHandJointID.IndexProximal).TryGetPose(out var proximal);
             Ray ray=default;
@@ -589,7 +601,12 @@ namespace MagicMR {
             Button target=null;float nearest=float.MaxValue;
             foreach(var button in buttons)ConsiderButton(button,world,ray,rayValid,ref target,ref nearest);
             foreach(var box in boxes)if(box)ConsiderButton(box.GetComponent<Button>(),world,ray,rayValid,ref target,ref nearest);
-            float pinch=Vector3.Distance(index.position,thumb.position);
+            pinch=Vector3.Distance(index.position,thumb.position);
+            return target;
+        }
+        Button ProcessUiHand(XRHand hand,ref bool captured,ref bool armed) {
+            var target=HitUiHand(hand,out float pinch);
+            if(pinch<0f) {captured=false;armed=false;return null;}
             if(pinch>.045f)captured=false;
             if(target)captured=true;
             // Apply ownership before a click invokes a scene command.
@@ -609,6 +626,13 @@ namespace MagicMR {
             distance=0;if(!rect || !rect.gameObject.activeInHierarchy)return false;
             var plane=new Plane(rect.forward,rect.position);
             return plane.Raycast(ray,out distance) && float.IsFinite(distance) && distance>=0 && distance<=3 && rect.rect.Contains(rect.InverseTransformPoint(ray.GetPoint(distance)));
+        }
+        static string PreviewPanel(string hands,bool rightUi,bool leftUi,string interaction,string hint,string feedback) {
+            string focus=rightUi?"R: UI | Move off menu to cast":hands.Contains("R: lost")||hands.Contains("unavailable")
+                ?"Show your right hand":CompactStatus(interaction);
+            return "VIRTUAL SIMULATION | Room\nLocation: NOT MEASURED\n"+
+                hands+(leftUi?" | L: UI":"")+"\n"+focus+"\n"+
+                (string.IsNullOrEmpty(feedback)?"":CompactStatus(feedback)+"\n")+hint;
         }
         static string CompactStatus(string value) {
             if(string.IsNullOrEmpty(value))return "waiting";
