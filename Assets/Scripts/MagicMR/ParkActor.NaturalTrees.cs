@@ -78,7 +78,7 @@ namespace MagicMR
                 float angle = side * Mathf.PI + t * 2.35f;
                 var radial = new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0);
                 float radius = Mathf.Lerp(.018f, .023f, t);
-                float halfWidth = .0019f * Mathf.SmoothStep(0, 1, t) * Mathf.SmoothStep(0, 1, (1-t)*6);
+                float halfWidth = .0033f * Mathf.SmoothStep(0, 1, t * 2.2f) * Mathf.SmoothStep(0, 1, (1-t)*6);
                 int v = 2 * (side * (steps + 1) + j);
                 vertices[v] = radial * (radius - halfWidth);
                 vertices[v+1] = radial * (radius + halfWidth);
@@ -110,7 +110,17 @@ namespace MagicMR
             if (!willowTrailRenderer) BuildWillowTrails();
             var trails = willowTrailRenderer.transform;
             trails.localRotation = Quaternion.AngleAxis(now * 95f, Vector3.forward);
-            trails.localScale = Vector3.one * Mathf.Lerp(.76f, 1f, breath);
+            // Keep the paired arcs readable at a distance without moving the mark off the bark.
+            // Use the head centre for both eyes and cap the size relative to the tree.
+            var viewer = Camera.main;
+            float magnification = 1f;
+            if (viewer && !viewer.orthographic)
+            {
+                float distance = Vector3.Distance(viewer.transform.position, scar.position);
+                float radius = scar.TransformVector(Vector3.right * .021f).magnitude;
+                magnification = Mathf.Clamp(distance * .027f / Mathf.Max(radius, .0001f), 1f, 4.5f);
+            }
+            trails.localScale = Vector3.one * (magnification * Mathf.Lerp(.82f, 1f, breath));
             block.Clear();
             block.SetColor("_BaseColor", Color.Lerp(new Color(1.9f,.76f,.17f), new Color(2.4f,1.52f,.49f), breath));
             willowTrailRenderer.SetPropertyBlock(block);
