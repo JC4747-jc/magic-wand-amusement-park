@@ -645,9 +645,9 @@ namespace MagicMR
             fistHeld=frame.gesture.fist;
             if(selected&&!selected.tracked) {
                 ResetHandInteraction();
-                // A missing insect can retain its ID for recovery. A fresh pinch may
+                // A missing target can retain its ID for recovery. A fresh pinch may
                 // still select a visible neighbour, but must never cast on this sample.
-                if(scenario==ParkScenario.Bugs && began && !FitConfirmationPending && !PlaneConfirmationPending)
+                if(began && !FitConfirmationPending && !PlaneConfirmationPending)
                     Point(index,index-frame.indexBase,true);
                 return EditDimension.None;
             }
