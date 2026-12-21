@@ -33,6 +33,7 @@ class InsectConflictTests(unittest.TestCase):
 class Config:
     conf: float = .4
     max_det: int = 1
+    imgsz: int = 640
 
 
 class SceneRouterTests(unittest.TestCase):
@@ -64,6 +65,25 @@ class SceneRouterTests(unittest.TestCase):
 
     def infer(self, scene, frame_id=1):
         return self.router.infer(SimpleNamespace(scene=scene, frame_id=frame_id, image=None))[0]
+
+    def test_size_is_local_to_profile_and_discovery_source(self):
+        self.profiles['plant']['inference_size'] = 960
+        self.config_path.write_text(json.dumps(self.profiles))
+        self.router.prewarm('plant', None)
+        for scene in ('plant', 'pet', 'discovery', 'discovery', 'discovery'):
+            self.assertEqual(self.infer(scene)['status'], 'OK')
+        self.assertEqual([cfg.imgsz for _, cfg, _ in self.calls], [960,960,640,640,960,640])
+        self.assertEqual(self.router.config.imgsz, 640)
+
+    def test_invalid_size_or_conflicting_shared_sizes(self):
+        for size in [True, 960.0, '960', None, 0, 641, 992]:
+            self.profiles['plant']['inference_size'] = size
+            self.config_path.write_text(json.dumps(self.profiles))
+            self.assertIn('Invalid inference size', self.infer('plant')['status'])
+        self.profiles['plant'].update(inference_size=960, weights='pet.pt')
+        self.config_path.write_text(json.dumps(self.profiles))
+        self.assertIn('Conflicting inference sizes', self.infer('discovery')['status'])
+        self.assertFalse(self.calls)
 
     def test_warmup_does_not_consume_ids_and_reconnect_resets_tracking(self):
         digest = self.router.prewarm('pet', None)

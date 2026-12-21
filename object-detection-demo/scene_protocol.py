@@ -30,6 +30,10 @@ def load_profile(name, config=None):
     if name not in profiles:
         raise ValueError('SCENE_NOT_CONFIGURED: ' + name)
     result = profiles[name]
+    if 'inference_size' in result:
+        size = result['inference_size']
+        if type(size) is not int or not 320 <= size <= 960 or size % 32:
+            raise ValueError('Invalid inference size: ' + name)
     if 'deduplicate_overlaps' in result:
         enabled = result['deduplicate_overlaps']
         if type(enabled) is not bool or (enabled and name not in ('bugs','statue')):

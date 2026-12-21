@@ -125,6 +125,8 @@ class SceneRouter:
         model, profile, digest = self._model(path, profile)
         config = replace(self.config, conf=profile.get('confidence', self.config.conf),
                          max_det=detection_limit(profile.get('max_det', 8)))
+        if 'inference_size' in profile:
+            config = replace(config, imgsz=profile['inference_size'])
         return path, model, profile, digest, config
 
     def prewarm(self, scene, image):
@@ -154,6 +156,8 @@ class SceneRouter:
                 thresholds = {label: value if value is not None else self.config.conf for label, value in profile['class_confidence'].items()}
                 limit = detection_limit(profile['max_det'])
                 config = replace(self.config, conf=min(thresholds.values()), max_det=inference_limit(thresholds, limit))
+                if source.get('inference_size') is not None:
+                    config = replace(config, imgsz=source['inference_size'])
                 validation = '; '.join(f'{s}:{v}' for s, v in sorted(source['validation'].items()))
                 tracker = source['tracker']
                 path = source['path']

@@ -39,7 +39,10 @@ class DiscoveryPool:
             source=next((s for s in self.sources if s['path']==path),None)
             if source is None:
                 source={'path':path,'sha256':digest,'aliases':{},'allowed':set(),'scenes':set(),'validation':{},'confidence':{},'limits':{},'tracker':InstanceTracker(ttl=3.0)}
+                source['inference_size'] = p.get('inference_size')
                 self.sources.append(source)
+            elif source['inference_size'] != p.get('inference_size'):
+                raise ValueError('Conflicting inference sizes for shared discovery weights')
             source['aliases'].update(p.get('aliases',{}));source['scenes'].add(scene)
             source['allowed'].update(p.get('allowed',p.get('aliases',{}).values()))
             source['validation'][scene]=p.get('validation','MAIN_BASELINE')

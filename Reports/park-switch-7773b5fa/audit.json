@@ -1,0 +1,1435 @@
+{
+ "time": "2026-12-22T06:38:55.019850+08:00",
+ "parent": "addc84906e81f02a42b6ef4bad615aec7880593d",
+ "baseline": {
+  "object-detection-demo/scene_protocol.py": "e3d274060efcd35a488a7178945685f3af37966af0a11d1927dddb47c6dc53f6",
+  "object-detection-demo/scene_router.py": "16a0c81a3fa0031d651b0b173f18c7a2f1a3ab7bc029d613799cba51ec7f4da8",
+  "object-detection-demo/discovery.py": "5b3eca0f82f5f728286538a1306a0cbc8cd0aa809c931bc9a51dad467a8aa679",
+  "object-detection-demo/test_scene_router.py": "3e0a77fa2a31ca37abc6c5a620a1dd83d7bf9ab10e5642ea4fdf28d63faa1157",
+  "object-detection-demo/tcp_server.py": "890ab0c9e9c42d0c64c59e292109c0b574c283feaf2aa8de0c58fefb0e2c6b03",
+  "object-detection-demo/scene_profiles.json": "4c3a776c4133c60ff9be810630c1aa7002775230f98a03bb3fdfa020d78f8781",
+  "object-detection-demo/model_artifact.py": "521b330e8b38ee6a93fe6475e168d8dc90aa9a6bcad035db8d17e07ee1060cab",
+  "object-detection-demo/detector_config.py": "b047405f41cd10523d6e51ab25ee8a1673a8219de8ce4ece7a684277b2f5640b",
+  "object-detection-demo/pose_availability.py": "10eef6f52a4ae9afca8b16e51be2179b83c0a30d1b498ac98cd969d0129367ee",
+  "object-detection-demo/pose_bridge.py": "4344a1121e91de64898d861d2d60acae33ccfe09851d4d8d3153cf1f23be43cb",
+  "object-detection-demo/pet_head_bridge.py": "2a2604533d5f92c3d7d8a53238efa56eb57ecd0789a5cb13de2dcca25c68919b",
+  "object-detection-demo/pet_head_geometry.py": "7c96cdd5ae0fc94eaa381138ccc9d8ce0030b0de5338097de973f73833573fc9",
+  "object-detection-demo/weights/best_yolo26n_assgn2_v6_50e.pt": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+  "object-detection-demo/test_discovery.py": "d001a2b298dcb4ac7d96e8fad42569aab9f8d8d1797181c3f891008db6fb065d",
+  "object-detection-demo/test_model_artifact.py": "f5f3dba44303ad3f4756a61279b4079dd866c40cde664e66dc1d343a490aabab",
+  "object-detection-demo/test_profile_validation.py": "1b70d60a2403e57531a24b28c49cc5f2f4907aee4ba2b0dcd56d2d174711e4bf",
+  "Reports/park-candidates-7773b5fa/pins.json": "da34da28d5415b3792b87eb4a8c60ecc146d6ecbf8386a034119484afd1a3c97",
+  "Reports/park-candidates-7773b5fa/candidate.py": "40eeeac649375b4e09ecf11df2809670932491906b3b7e7dd71f24f622ac7f89",
+  "Reports/park-wire-7773b5fa/wire.py": "c61977f572651609be4de85fde6927d640bd4b012f471e84d83a9d6b464d0a01",
+  "Reports/scene-switch-20261221/probe.py": "0a216029253b3793e54d5d16697af6b29bcb1981617b8aa21ac761a5358708d0",
+  "Assets/Scripts/Perception/ParkStereoReceiver.cs": "7e9b1acdd33af25f3ade660eaa1e76b4922ba4a7e4beccbd6daa1c8b2340ead9"
+ },
+ "sha256": {
+  "object-detection-demo/scene_protocol.py": "572161ba751277c13fca21147f24d9aa405572e343e83f4b613145165aaede21",
+  "object-detection-demo/scene_router.py": "566b74b4f0a783915eb074d9960731870763bdb92f66bc192fa6ac1d17428fb9",
+  "object-detection-demo/discovery.py": "b91a3a354fdb05ba31c6e81ab4e248a1732c1a953c31a73e7b182f1be399c036",
+  "object-detection-demo/test_scene_router.py": "2d192f562af3c3cbcd1de68c2d41660d4a4280b078eefbbe88b3a66f4fa38ac8",
+  "object-detection-demo/tcp_server.py": "890ab0c9e9c42d0c64c59e292109c0b574c283feaf2aa8de0c58fefb0e2c6b03",
+  "object-detection-demo/scene_profiles.json": "4c3a776c4133c60ff9be810630c1aa7002775230f98a03bb3fdfa020d78f8781",
+  "object-detection-demo/model_artifact.py": "521b330e8b38ee6a93fe6475e168d8dc90aa9a6bcad035db8d17e07ee1060cab",
+  "object-detection-demo/detector_config.py": "b047405f41cd10523d6e51ab25ee8a1673a8219de8ce4ece7a684277b2f5640b",
+  "object-detection-demo/pose_availability.py": "10eef6f52a4ae9afca8b16e51be2179b83c0a30d1b498ac98cd969d0129367ee",
+  "object-detection-demo/pose_bridge.py": "8eca00819297c51c98793e2f794bc92ff489268152877efd925e07de928673ec",
+  "object-detection-demo/pet_head_bridge.py": "2a2604533d5f92c3d7d8a53238efa56eb57ecd0789a5cb13de2dcca25c68919b",
+  "object-detection-demo/pet_head_geometry.py": "7c96cdd5ae0fc94eaa381138ccc9d8ce0030b0de5338097de973f73833573fc9",
+  "object-detection-demo/weights/best_yolo26n_assgn2_v6_50e.pt": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+  "object-detection-demo/test_discovery.py": "d001a2b298dcb4ac7d96e8fad42569aab9f8d8d1797181c3f891008db6fb065d",
+  "object-detection-demo/test_model_artifact.py": "f5f3dba44303ad3f4756a61279b4079dd866c40cde664e66dc1d343a490aabab",
+  "object-detection-demo/test_profile_validation.py": "1b70d60a2403e57531a24b28c49cc5f2f4907aee4ba2b0dcd56d2d174711e4bf",
+  "Reports/park-candidates-7773b5fa/pins.json": "da34da28d5415b3792b87eb4a8c60ecc146d6ecbf8386a034119484afd1a3c97",
+  "Reports/park-candidates-7773b5fa/candidate.py": "40eeeac649375b4e09ecf11df2809670932491906b3b7e7dd71f24f622ac7f89",
+  "Reports/park-wire-7773b5fa/wire.py": "c61977f572651609be4de85fde6927d640bd4b012f471e84d83a9d6b464d0a01",
+  "Reports/scene-switch-20261221/probe.py": "0a216029253b3793e54d5d16697af6b29bcb1981617b8aa21ac761a5358708d0",
+  "Assets/Scripts/Perception/ParkStereoReceiver.cs": "7e9b1acdd33af25f3ade660eaa1e76b4922ba4a7e4beccbd6daa1c8b2340ead9",
+  "Reports/park-switch-7773b5fa/probe.py": "cdb5e3b1d5159d1f5ec46e610c7329361f86703e6f28744b9df3d40e35cc889c",
+  "Reports/park-switch-7773b5fa/unit.txt": "7e0174100c82e7130ab71159546ec48cf02f920cf3a6585d8b382974aee7b659"
+ },
+ "observations": {
+  "r2": {
+   "default_size": 640,
+   "profiles": {
+    "tree": {
+     "allowed": [
+      "Tree"
+     ],
+     "aliases": {
+      "tree": "Tree"
+     },
+     "max_det": 8,
+     "weights": "C:/Users/Administrator/Documents/ChatGPT/mr/.codex-tmp/yolo-training/artifacts/tree-win-716-fit-20261219/best.pt",
+     "validation": "DEV_REPLAY_ONLY_PICO_PENDING"
+    },
+    "bugs": {
+     "allowed": [
+      "Cockroach",
+      "Spider"
+     ],
+     "aliases": {
+      "cockroach": "Cockroach",
+      "spider": "Spider"
+     },
+     "max_det": 8,
+     "deduplicate_overlaps": true,
+     "weights": "C:/Users/Administrator/Documents/ChatGPT/mr/.codex-tmp/yolo-training/artifacts/bugs-win-positive-20261221-r1/best.pt",
+     "validation": "DEV_REPLAY_ONLY_PICO_PENDING"
+    },
+    "statue": {
+     "allowed": [
+      "Statue"
+     ],
+     "aliases": {
+      "sculpture": "Statue"
+     },
+     "confidence": 0.399,
+     "max_det": 32,
+     "weights": "D:/MagicMRTraining/public-statue-hci-picf-v2-20261123/candidate-m/yolov8m-oiv7.pt",
+     "validation": "DEV_REPLAY_ONLY_PICO_PENDING"
+    }
+   },
+   "minimum_free_gib": 5.215,
+   "maximum_rss_mib": 1117.54,
+   "hashes": {
+    "rows.json": "b680265cee267c294e4149799b49bf64dcfc14ce0be6cb7c7e3218757f8ddbfd",
+    "resources.json": "89cba9754e64dd5fd8aab02adc39544fb17ed137d214de4eaddad193df4e0522",
+    "service.log": "5a0c85f4f02896a032b4b77cc4f45270a825afebbb72d47045657cdd75c615a6",
+    "profiles.json": "c28c6fee372718c7170371d6beb26aaeb9b7e6730888e2c4bb6795db56c20ad9"
+   },
+   "frames": [
+    [
+     "tree",
+     "tree",
+     134.94,
+     []
+    ],
+    [
+     "tree",
+     "tree",
+     30.61,
+     []
+    ],
+    [
+     "tree",
+     "tree",
+     32.87,
+     []
+    ],
+    [
+     "bugs",
+     "bugs",
+     169.25,
+     [
+      [
+       "Spider",
+       0.76964,
+       "107c882e23e4:left:1"
+      ],
+      [
+       "Spider",
+       0.73662,
+       "107c882e23e4:left:2"
+      ]
+     ]
+    ],
+    [
+     "bugs",
+     "bugs",
+     31.69,
+     [
+      [
+       "Spider",
+       0.76964,
+       "107c882e23e4:left:1"
+      ],
+      [
+       "Spider",
+       0.73662,
+       "107c882e23e4:left:2"
+      ]
+     ]
+    ],
+    [
+     "bugs",
+     "bugs",
+     31.67,
+     [
+      [
+       "Spider",
+       0.76964,
+       "107c882e23e4:left:1"
+      ],
+      [
+       "Spider",
+       0.73662,
+       "107c882e23e4:left:2"
+      ]
+     ]
+    ],
+    [
+     "statue",
+     "statue",
+     453.69,
+     [
+      [
+       "Statue",
+       0.66163,
+       "d3339a7a22f4:left:1"
+      ]
+     ]
+    ],
+    [
+     "statue",
+     "statue",
+     200.61,
+     [
+      [
+       "Statue",
+       0.66163,
+       "d3339a7a22f4:left:1"
+      ]
+     ]
+    ],
+    [
+     "statue",
+     "statue",
+     204.75,
+     [
+      [
+       "Statue",
+       0.66163,
+       "d3339a7a22f4:left:1"
+      ]
+     ]
+    ],
+    [
+     "bugs",
+     "tree",
+     206.38,
+     []
+    ],
+    [
+     "statue",
+     "bugs",
+     167.83,
+     [
+      [
+       "Cockroach",
+       0.70207,
+       "107c882e23e4:left:3"
+      ]
+     ]
+    ],
+    [
+     "tree",
+     "statue",
+     424.6,
+     []
+    ],
+    [
+     "statue",
+     "statue",
+     406.65,
+     [
+      [
+       "Statue",
+       0.66163,
+       "c83112b7666b:left:1"
+      ]
+     ]
+    ],
+    [
+     "statue",
+     "statue",
+     190.69,
+     [
+      [
+       "Statue",
+       0.66163,
+       "c83112b7666b:left:1"
+      ]
+     ]
+    ],
+    [
+     "statue",
+     "statue",
+     198.08,
+     [
+      [
+       "Statue",
+       0.66163,
+       "c83112b7666b:left:1"
+      ]
+     ]
+    ],
+    [
+     "tree",
+     "tree",
+     187.35,
+     []
+    ],
+    [
+     "tree",
+     "tree",
+     29.9,
+     []
+    ],
+    [
+     "tree",
+     "tree",
+     31.2,
+     []
+    ],
+    [
+     "bugs",
+     "bugs",
+     160.56,
+     [
+      [
+       "Spider",
+       0.76964,
+       "5a2f3619dbd0:left:1"
+      ],
+      [
+       "Spider",
+       0.73662,
+       "5a2f3619dbd0:left:2"
+      ]
+     ]
+    ],
+    [
+     "bugs",
+     "bugs",
+     31.82,
+     [
+      [
+       "Spider",
+       0.76964,
+       "5a2f3619dbd0:left:1"
+      ],
+      [
+       "Spider",
+       0.73662,
+       "5a2f3619dbd0:left:2"
+      ]
+     ]
+    ],
+    [
+     "bugs",
+     "bugs",
+     30.58,
+     [
+      [
+       "Spider",
+       0.76964,
+       "5a2f3619dbd0:left:1"
+      ],
+      [
+       "Spider",
+       0.73662,
+       "5a2f3619dbd0:left:2"
+      ]
+     ]
+    ],
+    [
+     "bugs",
+     "statue",
+     444.89,
+     []
+    ],
+    [
+     "statue",
+     "tree",
+     206.93,
+     []
+    ],
+    [
+     "tree",
+     "bugs",
+     161.57,
+     []
+    ]
+   ]
+  },
+  "r3": {
+   "default_size": 768,
+   "profiles": {
+    "tree": {
+     "allowed": [
+      "Tree"
+     ],
+     "aliases": {
+      "tree": "Tree"
+     },
+     "max_det": 8,
+     "weights": "C:/Users/Administrator/Documents/ChatGPT/mr/.codex-tmp/yolo-training/artifacts/tree-win-716-fit-20261219/best.pt",
+     "validation": "DEV_REPLAY_ONLY_PICO_PENDING"
+    },
+    "bugs": {
+     "allowed": [
+      "Cockroach",
+      "Spider"
+     ],
+     "aliases": {
+      "cockroach": "Cockroach",
+      "spider": "Spider"
+     },
+     "max_det": 8,
+     "deduplicate_overlaps": true,
+     "weights": "C:/Users/Administrator/Documents/ChatGPT/mr/.codex-tmp/yolo-training/artifacts/bugs-win-positive-20261221-r1/best.pt",
+     "validation": "DEV_REPLAY_ONLY_PICO_PENDING"
+    },
+    "statue": {
+     "allowed": [
+      "Statue"
+     ],
+     "aliases": {
+      "sculpture": "Statue"
+     },
+     "confidence": 0.399,
+     "max_det": 32,
+     "weights": "D:/MagicMRTraining/public-statue-hci-picf-v2-20261123/candidate-m/yolov8m-oiv7.pt",
+     "validation": "DEV_REPLAY_ONLY_PICO_PENDING"
+    }
+   },
+   "minimum_free_gib": 5.198,
+   "maximum_rss_mib": 1163.57,
+   "hashes": {
+    "rows.json": "c75531d4622ab30f1a4733df261a8d7ab003316f853bf05d9725c39a77a24dbe",
+    "resources.json": "9831dc5882793412d7b2740718e453b4ff5b115f4ef758c3f0ef76f635021459",
+    "service.log": "4d36f4397332cc412263fd4a863e594e8eda9dc335eb29ff9eeef143e3eea502",
+    "profiles.json": "c28c6fee372718c7170371d6beb26aaeb9b7e6730888e2c4bb6795db56c20ad9"
+   },
+   "frames": [
+    [
+     "tree",
+     "tree",
+     143.87,
+     [
+      [
+       "Tree",
+       0.50991,
+       "ca5ba3a6f2ac:left:1"
+      ]
+     ]
+    ],
+    [
+     "tree",
+     "tree",
+     49.97,
+     [
+      [
+       "Tree",
+       0.50991,
+       "ca5ba3a6f2ac:left:1"
+      ]
+     ]
+    ],
+    [
+     "tree",
+     "tree",
+     42.99,
+     [
+      [
+       "Tree",
+       0.50991,
+       "ca5ba3a6f2ac:left:1"
+      ]
+     ]
+    ],
+    [
+     "bugs",
+     "bugs",
+     192.96,
+     [
+      [
+       "Spider",
+       0.80072,
+       "f98406867c88:left:1"
+      ],
+      [
+       "Spider",
+       0.7314,
+       "f98406867c88:left:2"
+      ]
+     ]
+    ],
+    [
+     "bugs",
+     "bugs",
+     45.55,
+     [
+      [
+       "Spider",
+       0.80072,
+       "f98406867c88:left:1"
+      ],
+      [
+       "Spider",
+       0.7314,
+       "f98406867c88:left:2"
+      ]
+     ]
+    ],
+    [
+     "bugs",
+     "bugs",
+     45.85,
+     [
+      [
+       "Spider",
+       0.80072,
+       "f98406867c88:left:1"
+      ],
+      [
+       "Spider",
+       0.7314,
+       "f98406867c88:left:2"
+      ]
+     ]
+    ],
+    [
+     "statue",
+     "statue",
+     541.27,
+     [
+      [
+       "Statue",
+       0.63115,
+       "37c1ff1793dd:left:1"
+      ]
+     ]
+    ],
+    [
+     "statue",
+     "statue",
+     283.89,
+     [
+      [
+       "Statue",
+       0.63115,
+       "37c1ff1793dd:left:1"
+      ]
+     ]
+    ],
+    [
+     "statue",
+     "statue",
+     281.25,
+     [
+      [
+       "Statue",
+       0.63115,
+       "37c1ff1793dd:left:1"
+      ]
+     ]
+    ],
+    [
+     "bugs",
+     "tree",
+     203.45,
+     [
+      [
+       "Tree",
+       0.57503,
+       "ca5ba3a6f2ac:left:2"
+      ]
+     ]
+    ],
+    [
+     "statue",
+     "bugs",
+     174.41,
+     [
+      [
+       "Cockroach",
+       0.61774,
+       "f98406867c88:left:3"
+      ]
+     ]
+    ],
+    [
+     "tree",
+     "statue",
+     527.72,
+     []
+    ],
+    [
+     "statue",
+     "statue",
+     485.82,
+     [
+      [
+       "Statue",
+       0.63115,
+       "8f941f7792d8:left:1"
+      ]
+     ]
+    ],
+    [
+     "statue",
+     "statue",
+     308.46,
+     [
+      [
+       "Statue",
+       0.63115,
+       "8f941f7792d8:left:1"
+      ]
+     ]
+    ],
+    [
+     "statue",
+     "statue",
+     294.0,
+     [
+      [
+       "Statue",
+       0.63115,
+       "8f941f7792d8:left:1"
+      ]
+     ]
+    ],
+    [
+     "tree",
+     "tree",
+     208.44,
+     [
+      [
+       "Tree",
+       0.50991,
+       "9a21ef0a3112:left:1"
+      ]
+     ]
+    ],
+    [
+     "tree",
+     "tree",
+     41.5,
+     [
+      [
+       "Tree",
+       0.50991,
+       "9a21ef0a3112:left:1"
+      ]
+     ]
+    ],
+    [
+     "tree",
+     "tree",
+     45.29,
+     [
+      [
+       "Tree",
+       0.50991,
+       "9a21ef0a3112:left:1"
+      ]
+     ]
+    ],
+    [
+     "bugs",
+     "bugs",
+     179.38,
+     [
+      [
+       "Spider",
+       0.80072,
+       "4e7a25f588e4:left:1"
+      ],
+      [
+       "Spider",
+       0.7314,
+       "4e7a25f588e4:left:2"
+      ]
+     ]
+    ],
+    [
+     "bugs",
+     "bugs",
+     45.66,
+     [
+      [
+       "Spider",
+       0.80072,
+       "4e7a25f588e4:left:1"
+      ],
+      [
+       "Spider",
+       0.7314,
+       "4e7a25f588e4:left:2"
+      ]
+     ]
+    ],
+    [
+     "bugs",
+     "bugs",
+     40.76,
+     [
+      [
+       "Spider",
+       0.80072,
+       "4e7a25f588e4:left:1"
+      ],
+      [
+       "Spider",
+       0.7314,
+       "4e7a25f588e4:left:2"
+      ]
+     ]
+    ],
+    [
+     "bugs",
+     "statue",
+     535.28,
+     []
+    ],
+    [
+     "statue",
+     "tree",
+     179.68,
+     []
+    ],
+    [
+     "tree",
+     "bugs",
+     174.14,
+     []
+    ]
+   ]
+  },
+  "r4": {
+   "default_size": 960,
+   "profiles": {
+    "tree": {
+     "allowed": [
+      "Tree"
+     ],
+     "aliases": {
+      "tree": "Tree"
+     },
+     "max_det": 8,
+     "weights": "C:/Users/Administrator/Documents/ChatGPT/mr/.codex-tmp/yolo-training/artifacts/tree-win-716-fit-20261219/best.pt",
+     "validation": "DEV_REPLAY_ONLY_PICO_PENDING"
+    },
+    "bugs": {
+     "allowed": [
+      "Cockroach",
+      "Spider"
+     ],
+     "aliases": {
+      "cockroach": "Cockroach",
+      "spider": "Spider"
+     },
+     "max_det": 8,
+     "deduplicate_overlaps": true,
+     "weights": "C:/Users/Administrator/Documents/ChatGPT/mr/.codex-tmp/yolo-training/artifacts/bugs-win-positive-20261221-r1/best.pt",
+     "validation": "DEV_REPLAY_ONLY_PICO_PENDING"
+    },
+    "statue": {
+     "allowed": [
+      "Statue"
+     ],
+     "aliases": {
+      "sculpture": "Statue"
+     },
+     "confidence": 0.399,
+     "max_det": 32,
+     "weights": "D:/MagicMRTraining/public-statue-hci-picf-v2-20261123/candidate-m/yolov8m-oiv7.pt",
+     "validation": "DEV_REPLAY_ONLY_PICO_PENDING"
+    }
+   },
+   "minimum_free_gib": 4.99,
+   "maximum_rss_mib": 1187.7,
+   "hashes": {
+    "rows.json": "9feb964a5f2bafc136c390eda4aff0ed4c9399af8773c6a5bb742c0e4b6f7943",
+    "resources.json": "b1b4dc23f9b7ec411bd03ed8a0786d95edb7c15dc5513eb8a647a5e43cc7a9cc",
+    "service.log": "8f1716efe5bfbe7ec19680829070e9b8e57719d3093440e2df6c27da23229bd0",
+    "profiles.json": "c28c6fee372718c7170371d6beb26aaeb9b7e6730888e2c4bb6795db56c20ad9"
+   },
+   "frames": [
+    [
+     "tree",
+     "tree",
+     171.84,
+     [
+      [
+       "Tree",
+       0.63554,
+       "a67d3890365e:left:1"
+      ],
+      [
+       "Tree",
+       0.49635,
+       "a67d3890365e:left:2"
+      ]
+     ]
+    ],
+    [
+     "tree",
+     "tree",
+     66.04,
+     [
+      [
+       "Tree",
+       0.63554,
+       "a67d3890365e:left:1"
+      ],
+      [
+       "Tree",
+       0.49635,
+       "a67d3890365e:left:2"
+      ]
+     ]
+    ],
+    [
+     "tree",
+     "tree",
+     66.28,
+     [
+      [
+       "Tree",
+       0.63554,
+       "a67d3890365e:left:1"
+      ],
+      [
+       "Tree",
+       0.49635,
+       "a67d3890365e:left:2"
+      ]
+     ]
+    ],
+    [
+     "bugs",
+     "bugs",
+     198.48,
+     [
+      [
+       "Spider",
+       0.89028,
+       "f4b5e8455b45:left:1"
+      ],
+      [
+       "Spider",
+       0.50904,
+       "f4b5e8455b45:left:2"
+      ]
+     ]
+    ],
+    [
+     "bugs",
+     "bugs",
+     61.45,
+     [
+      [
+       "Spider",
+       0.89028,
+       "f4b5e8455b45:left:1"
+      ],
+      [
+       "Spider",
+       0.50904,
+       "f4b5e8455b45:left:2"
+      ]
+     ]
+    ],
+    [
+     "bugs",
+     "bugs",
+     61.16,
+     [
+      [
+       "Spider",
+       0.89028,
+       "f4b5e8455b45:left:1"
+      ],
+      [
+       "Spider",
+       0.50904,
+       "f4b5e8455b45:left:2"
+      ]
+     ]
+    ],
+    [
+     "statue",
+     "statue",
+     728.55,
+     [
+      [
+       "Statue",
+       0.64295,
+       "c580e3a04245:left:1"
+      ]
+     ]
+    ],
+    [
+     "statue",
+     "statue",
+     457.38,
+     [
+      [
+       "Statue",
+       0.64295,
+       "c580e3a04245:left:1"
+      ]
+     ]
+    ],
+    [
+     "statue",
+     "statue",
+     482.1,
+     [
+      [
+       "Statue",
+       0.64295,
+       "c580e3a04245:left:1"
+      ]
+     ]
+    ],
+    [
+     "bugs",
+     "tree",
+     235.14,
+     []
+    ],
+    [
+     "statue",
+     "bugs",
+     202.78,
+     []
+    ],
+    [
+     "tree",
+     "statue",
+     678.76,
+     []
+    ],
+    [
+     "statue",
+     "statue",
+     631.35,
+     [
+      [
+       "Statue",
+       0.64295,
+       "50fd62f61d76:left:1"
+      ]
+     ]
+    ],
+    [
+     "statue",
+     "statue",
+     460.53,
+     [
+      [
+       "Statue",
+       0.64295,
+       "50fd62f61d76:left:1"
+      ]
+     ]
+    ],
+    [
+     "statue",
+     "statue",
+     452.56,
+     [
+      [
+       "Statue",
+       0.64295,
+       "50fd62f61d76:left:1"
+      ]
+     ]
+    ],
+    [
+     "tree",
+     "tree",
+     215.47,
+     [
+      [
+       "Tree",
+       0.63554,
+       "7e5fbc13c3f2:left:1"
+      ],
+      [
+       "Tree",
+       0.49635,
+       "7e5fbc13c3f2:left:2"
+      ]
+     ]
+    ],
+    [
+     "tree",
+     "tree",
+     59.91,
+     [
+      [
+       "Tree",
+       0.63554,
+       "7e5fbc13c3f2:left:1"
+      ],
+      [
+       "Tree",
+       0.49635,
+       "7e5fbc13c3f2:left:2"
+      ]
+     ]
+    ],
+    [
+     "tree",
+     "tree",
+     59.98,
+     [
+      [
+       "Tree",
+       0.63554,
+       "7e5fbc13c3f2:left:1"
+      ],
+      [
+       "Tree",
+       0.49635,
+       "7e5fbc13c3f2:left:2"
+      ]
+     ]
+    ],
+    [
+     "bugs",
+     "bugs",
+     188.74,
+     [
+      [
+       "Spider",
+       0.89028,
+       "c4e5e314f89a:left:1"
+      ],
+      [
+       "Spider",
+       0.50904,
+       "c4e5e314f89a:left:2"
+      ]
+     ]
+    ],
+    [
+     "bugs",
+     "bugs",
+     58.14,
+     [
+      [
+       "Spider",
+       0.89028,
+       "c4e5e314f89a:left:1"
+      ],
+      [
+       "Spider",
+       0.50904,
+       "c4e5e314f89a:left:2"
+      ]
+     ]
+    ],
+    [
+     "bugs",
+     "bugs",
+     60.73,
+     [
+      [
+       "Spider",
+       0.89028,
+       "c4e5e314f89a:left:1"
+      ],
+      [
+       "Spider",
+       0.50904,
+       "c4e5e314f89a:left:2"
+      ]
+     ]
+    ],
+    [
+     "bugs",
+     "statue",
+     706.04,
+     []
+    ],
+    [
+     "statue",
+     "tree",
+     219.43,
+     []
+    ],
+    [
+     "tree",
+     "bugs",
+     200.23,
+     []
+    ]
+   ]
+  },
+  "r5": {
+   "default_size": 640,
+   "profiles": {
+    "tree": {
+     "allowed": [
+      "Tree"
+     ],
+     "aliases": {
+      "tree": "Tree"
+     },
+     "max_det": 8,
+     "weights": "C:/Users/Administrator/Documents/ChatGPT/mr/.codex-tmp/yolo-training/artifacts/tree-win-716-fit-20261219/best.pt",
+     "validation": "DEV_REPLAY_ONLY_PICO_PENDING",
+     "inference_size": 960
+    },
+    "bugs": {
+     "allowed": [
+      "Cockroach",
+      "Spider"
+     ],
+     "aliases": {
+      "cockroach": "Cockroach",
+      "spider": "Spider"
+     },
+     "max_det": 8,
+     "deduplicate_overlaps": true,
+     "weights": "C:/Users/Administrator/Documents/ChatGPT/mr/.codex-tmp/yolo-training/artifacts/bugs-win-positive-20261221-r1/best.pt",
+     "validation": "DEV_REPLAY_ONLY_PICO_PENDING",
+     "inference_size": 960
+    },
+    "statue": {
+     "allowed": [
+      "Statue"
+     ],
+     "aliases": {
+      "sculpture": "Statue"
+     },
+     "confidence": 0.399,
+     "max_det": 32,
+     "weights": "D:/MagicMRTraining/public-statue-hci-picf-v2-20261123/candidate-m/yolov8m-oiv7.pt",
+     "validation": "DEV_REPLAY_ONLY_PICO_PENDING",
+     "inference_size": 640
+    }
+   },
+   "minimum_free_gib": 5.058,
+   "maximum_rss_mib": 1098.32,
+   "hashes": {
+    "rows.json": "39c48e6ec88df01b46b19ad76fa2b0d22f835d1919f0e9f8cc86cee06a07d5e6",
+    "resources.json": "014b6cf0709cdbe4cb58e5f0bfb5aa5ba2778fa8225b26049979e701c1231328",
+    "service.log": "ac960473a32a1a0312a8fbc39259276d20c840107b2ed420537b532fd0cbd650",
+    "profiles.json": "09980995d8a799f85c091eaec7649b236a72c5ad4f19855f0fd0ef82b1c7d9c2"
+   },
+   "frames": [
+    [
+     "tree",
+     "tree",
+     166.87,
+     [
+      [
+       "Tree",
+       0.63554,
+       "f219910543ec:left:1"
+      ],
+      [
+       "Tree",
+       0.49635,
+       "f219910543ec:left:2"
+      ]
+     ]
+    ],
+    [
+     "tree",
+     "tree",
+     61.5,
+     [
+      [
+       "Tree",
+       0.63554,
+       "f219910543ec:left:1"
+      ],
+      [
+       "Tree",
+       0.49635,
+       "f219910543ec:left:2"
+      ]
+     ]
+    ],
+    [
+     "tree",
+     "tree",
+     63.31,
+     [
+      [
+       "Tree",
+       0.63554,
+       "f219910543ec:left:1"
+      ],
+      [
+       "Tree",
+       0.49635,
+       "f219910543ec:left:2"
+      ]
+     ]
+    ],
+    [
+     "bugs",
+     "bugs",
+     194.19,
+     [
+      [
+       "Spider",
+       0.89028,
+       "b25d60a535d6:left:1"
+      ],
+      [
+       "Spider",
+       0.50904,
+       "b25d60a535d6:left:2"
+      ]
+     ]
+    ],
+    [
+     "bugs",
+     "bugs",
+     62.52,
+     [
+      [
+       "Spider",
+       0.89028,
+       "b25d60a535d6:left:1"
+      ],
+      [
+       "Spider",
+       0.50904,
+       "b25d60a535d6:left:2"
+      ]
+     ]
+    ],
+    [
+     "bugs",
+     "bugs",
+     61.69,
+     [
+      [
+       "Spider",
+       0.89028,
+       "b25d60a535d6:left:1"
+      ],
+      [
+       "Spider",
+       0.50904,
+       "b25d60a535d6:left:2"
+      ]
+     ]
+    ],
+    [
+     "statue",
+     "statue",
+     450.44,
+     [
+      [
+       "Statue",
+       0.66163,
+       "1ba2e14b3d76:left:1"
+      ]
+     ]
+    ],
+    [
+     "statue",
+     "statue",
+     199.39,
+     [
+      [
+       "Statue",
+       0.66163,
+       "1ba2e14b3d76:left:1"
+      ]
+     ]
+    ],
+    [
+     "statue",
+     "statue",
+     198.26,
+     [
+      [
+       "Statue",
+       0.66163,
+       "1ba2e14b3d76:left:1"
+      ]
+     ]
+    ],
+    [
+     "bugs",
+     "tree",
+     208.28,
+     []
+    ],
+    [
+     "statue",
+     "bugs",
+     197.76,
+     []
+    ],
+    [
+     "tree",
+     "statue",
+     442.07,
+     []
+    ],
+    [
+     "statue",
+     "statue",
+     400.39,
+     [
+      [
+       "Statue",
+       0.66163,
+       "e21662bdc62b:left:1"
+      ]
+     ]
+    ],
+    [
+     "statue",
+     "statue",
+     190.14,
+     [
+      [
+       "Statue",
+       0.66163,
+       "e21662bdc62b:left:1"
+      ]
+     ]
+    ],
+    [
+     "statue",
+     "statue",
+     187.88,
+     [
+      [
+       "Statue",
+       0.66163,
+       "e21662bdc62b:left:1"
+      ]
+     ]
+    ],
+    [
+     "tree",
+     "tree",
+     209.07,
+     [
+      [
+       "Tree",
+       0.63554,
+       "6497ed712d6c:left:1"
+      ],
+      [
+       "Tree",
+       0.49635,
+       "6497ed712d6c:left:2"
+      ]
+     ]
+    ],
+    [
+     "tree",
+     "tree",
+     59.91,
+     [
+      [
+       "Tree",
+       0.63554,
+       "6497ed712d6c:left:1"
+      ],
+      [
+       "Tree",
+       0.49635,
+       "6497ed712d6c:left:2"
+      ]
+     ]
+    ],
+    [
+     "tree",
+     "tree",
+     64.57,
+     [
+      [
+       "Tree",
+       0.63554,
+       "6497ed712d6c:left:1"
+      ],
+      [
+       "Tree",
+       0.49635,
+       "6497ed712d6c:left:2"
+      ]
+     ]
+    ],
+    [
+     "bugs",
+     "bugs",
+     190.44,
+     [
+      [
+       "Spider",
+       0.89028,
+       "21cd835e0584:left:1"
+      ],
+      [
+       "Spider",
+       0.50904,
+       "21cd835e0584:left:2"
+      ]
+     ]
+    ],
+    [
+     "bugs",
+     "bugs",
+     62.3,
+     [
+      [
+       "Spider",
+       0.89028,
+       "21cd835e0584:left:1"
+      ],
+      [
+       "Spider",
+       0.50904,
+       "21cd835e0584:left:2"
+      ]
+     ]
+    ],
+    [
+     "bugs",
+     "bugs",
+     61.26,
+     [
+      [
+       "Spider",
+       0.89028,
+       "21cd835e0584:left:1"
+      ],
+      [
+       "Spider",
+       0.50904,
+       "21cd835e0584:left:2"
+      ]
+     ]
+    ],
+    [
+     "bugs",
+     "statue",
+     446.63,
+     []
+    ],
+    [
+     "statue",
+     "tree",
+     209.94,
+     []
+    ],
+    [
+     "tree",
+     "bugs",
+     201.38,
+     []
+    ]
+   ]
+  }
+ }
+}
