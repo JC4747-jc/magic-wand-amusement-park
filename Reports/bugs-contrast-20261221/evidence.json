@@ -1,0 +1,894 @@
+{
+  "run": "contrast-20261221-r1",
+  "report": "48330ac091208df695c3df8b20561a115bd4a3bbaee24c4cbb427472d441eed8",
+  "guard": "1fb846301716d9bc24388cfedf4bce85bf95e5a5367bc4a1cbd7eab277be44bd",
+  "models": [
+    {
+      "tag": "original",
+      "best": "005097ff9bbf0657600b7f936a879d851b6fb9c7145e95c005d2f7f619dc8bbe",
+      "sets": {
+        "dev-eval": {
+          "frames": {
+            "inat-photo-554187722": {
+              "image": "3c4da48520e2199cdf8054826bb4f0c1a2478fd5589bf708333fc8287512e6be",
+              "truth": [
+                [
+                  "Spider",
+                  [
+                    175.0,
+                    45.0,
+                    462.0,
+                    393.0
+                  ]
+                ]
+              ],
+              "detections": [
+                [
+                  "Spider",
+                  0.9327468872070312,
+                  [
+                    179.6390380859375,
+                    39.231170654296875,
+                    458.2413330078125,
+                    390.8544006347656
+                  ]
+                ]
+              ],
+              "counts": {
+                "Cockroach": {
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 0
+                },
+                "Spider": {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0
+                }
+              }
+            },
+            "inat-photo-625863741": {
+              "image": "ada79ab32423a0f140dfdcbcfa34605e30b57ae7b5aff92c07ad04a323ff28b7",
+              "truth": [
+                [
+                  "Spider",
+                  [
+                    140.0,
+                    80.00000016,
+                    473.0,
+                    368.00000016
+                  ]
+                ]
+              ],
+              "detections": [
+                [
+                  "Spider",
+                  0.6917974352836609,
+                  [
+                    181.65753173828125,
+                    76.86322021484375,
+                    464.902587890625,
+                    371.4144287109375
+                  ]
+                ]
+              ],
+              "counts": {
+                "Cockroach": {
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 0
+                },
+                "Spider": {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0
+                }
+              }
+            },
+            "inat-photo-640964060": {
+              "image": "ef2b20e07788d2d03ea8ed53a63a56e667d8aecfe045d0258c722e41cea00cab",
+              "truth": [
+                [
+                  "Cockroach",
+                  [
+                    194.99999999999997,
+                    134.99999999999997,
+                    455.99999999999994,
+                    386.99999999999994
+                  ]
+                ]
+              ],
+              "detections": [],
+              "counts": {
+                "Cockroach": {
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 1
+                },
+                "Spider": {
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 0
+                }
+              }
+            },
+            "inat-photo-647738957": {
+              "image": "dcd721e9f12217fa78eefb60fe91c6c88628c19bb528ef17a1b14059461f4199",
+              "truth": [
+                [
+                  "Cockroach",
+                  [
+                    88.99999999999999,
+                    198.0,
+                    389.0,
+                    473.99999999999994
+                  ]
+                ]
+              ],
+              "detections": [
+                [
+                  "Cockroach",
+                  0.7790651917457581,
+                  [
+                    98.30203247070312,
+                    197.85716247558594,
+                    392.7913513183594,
+                    430.9466552734375
+                  ]
+                ]
+              ],
+              "counts": {
+                "Cockroach": {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0
+                },
+                "Spider": {
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 0
+                }
+              }
+            },
+            "inat-photo-735968772": {
+              "image": "440cff24dbbefd026ee566e719941ae0156015a1db8cdb43493aa9b721c6b467",
+              "truth": [
+                [
+                  "Spider",
+                  [
+                    256.0,
+                    70.99999992000001,
+                    378.0,
+                    383.99999976
+                  ]
+                ]
+              ],
+              "detections": [
+                [
+                  "Spider",
+                  0.45744913816452026,
+                  [
+                    248.7989501953125,
+                    72.60983276367188,
+                    384.64788818359375,
+                    384.24090576171875
+                  ]
+                ]
+              ],
+              "counts": {
+                "Cockroach": {
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 0
+                },
+                "Spider": {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0
+                }
+              }
+            }
+          },
+          "classes": {
+            "Cockroach": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 1
+            },
+            "Spider": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "max_det": 8,
+          "inputs": {
+            "scene_profiles.json": "4c3a776c4133c60ff9be810630c1aa7002775230f98a03bb3fdfa020d78f8781",
+            "score_six_boxes.py": "b401a6471bba4a267f277af4d8178ec9cc75546623a36c20f4830135100af526",
+            "tcp_server.py": "10607c9a6a03bfb4e8875b3107f85608e382b90415e232dace093b2bf678acdd",
+            "detector_config.py": "b047405f41cd10523d6e51ab25ee8a1673a8219de8ce4ece7a684277b2f5640b",
+            "scene_protocol.py": "34470897e578a1caa9a63541cf2ed6e895416da94e520a4cc2d45dbaafab9ee6",
+            "scene_router.py": "40cd347bdf06a58266be18b7d0a1915554137c3412e4215c4675a16040737743",
+            "discovery.py": "5b3eca0f82f5f728286538a1306a0cbc8cd0aa809c931bc9a51dad467a8aa679",
+            "model_artifact.py": "521b330e8b38ee6a93fe6475e168d8dc90aa9a6bcad035db8d17e07ee1060cab"
+          },
+          "at_half": {
+            "Cockroach": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 1
+            },
+            "Spider": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 1
+            }
+          }
+        },
+        "train-candidate": {
+          "frames": {
+            "inat-photo-592774278": {
+              "image": "a199614f91c4ee4678fe6666096906a0fa7b71aae2dc239de816eaa417d090f1",
+              "truth": [
+                [
+                  "Spider",
+                  [
+                    150.0,
+                    143.00000015999998,
+                    436.0,
+                    422.00000016
+                  ]
+                ]
+              ],
+              "detections": [
+                [
+                  "Spider",
+                  0.9778456091880798,
+                  [
+                    151.00100708007812,
+                    136.9639892578125,
+                    438.1014709472656,
+                    422.8779296875
+                  ]
+                ]
+              ],
+              "counts": {
+                "Cockroach": {
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 0
+                },
+                "Spider": {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0
+                }
+              }
+            },
+            "inat-photo-618595329": {
+              "image": "8049616517f518a433c0629d38ec0264b5b34d5cc8802990cc7f6c1f53b82a7c",
+              "truth": [
+                [
+                  "Spider",
+                  [
+                    306.99999999999994,
+                    132.99999984,
+                    424.0,
+                    216.99999984000002
+                  ]
+                ]
+              ],
+              "detections": [
+                [
+                  "Spider",
+                  0.5780023336410522,
+                  [
+                    308.5591735839844,
+                    132.33026123046875,
+                    428.1411437988281,
+                    222.3997802734375
+                  ]
+                ]
+              ],
+              "counts": {
+                "Cockroach": {
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 0
+                },
+                "Spider": {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0
+                }
+              }
+            },
+            "inat-photo-638442930": {
+              "image": "8b399146151aba77a892d3999ad07d156e9070ffcfe80b258899ec44315aeb1c",
+              "truth": [
+                [
+                  "Cockroach",
+                  [
+                    220.0,
+                    171.00000024,
+                    370.0,
+                    337.00000008000006
+                  ]
+                ]
+              ],
+              "detections": [],
+              "counts": {
+                "Cockroach": {
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 1
+                },
+                "Spider": {
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 0
+                }
+              }
+            },
+            "inat-photo-653812537": {
+              "image": "0cc4819373601e251ee41f765d9d1c617cd02bbc4dd2e7a2c804a8c66f9ae1d9",
+              "truth": [
+                [
+                  "Cockroach",
+                  [
+                    238.0,
+                    169.00000008,
+                    399.00000000000006,
+                    307.99999992
+                  ]
+                ]
+              ],
+              "detections": [
+                [
+                  "Cockroach",
+                  0.5885458588600159,
+                  [
+                    250.05747985839844,
+                    167.9888916015625,
+                    398.064208984375,
+                    312.24969482421875
+                  ]
+                ]
+              ],
+              "counts": {
+                "Cockroach": {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0
+                },
+                "Spider": {
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 0
+                }
+              }
+            },
+            "inat-photo-693750209": {
+              "image": "6416ede7031f281123fcfa0db197e8bf87903ef476793da690963a251c48ee0f",
+              "truth": [
+                [
+                  "Spider",
+                  [
+                    382.0,
+                    127.99999992,
+                    453.0,
+                    220.00000008
+                  ]
+                ]
+              ],
+              "detections": [],
+              "counts": {
+                "Cockroach": {
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 0
+                },
+                "Spider": {
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 1
+                }
+              }
+            }
+          },
+          "classes": {
+            "Cockroach": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 1
+            },
+            "Spider": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 1
+            }
+          },
+          "max_det": 8,
+          "inputs": {
+            "scene_profiles.json": "4c3a776c4133c60ff9be810630c1aa7002775230f98a03bb3fdfa020d78f8781",
+            "score_six_boxes.py": "b401a6471bba4a267f277af4d8178ec9cc75546623a36c20f4830135100af526",
+            "tcp_server.py": "10607c9a6a03bfb4e8875b3107f85608e382b90415e232dace093b2bf678acdd",
+            "detector_config.py": "b047405f41cd10523d6e51ab25ee8a1673a8219de8ce4ece7a684277b2f5640b",
+            "scene_protocol.py": "34470897e578a1caa9a63541cf2ed6e895416da94e520a4cc2d45dbaafab9ee6",
+            "scene_router.py": "40cd347bdf06a58266be18b7d0a1915554137c3412e4215c4675a16040737743",
+            "discovery.py": "5b3eca0f82f5f728286538a1306a0cbc8cd0aa809c931bc9a51dad467a8aa679",
+            "model_artifact.py": "521b330e8b38ee6a93fe6475e168d8dc90aa9a6bcad035db8d17e07ee1060cab"
+          },
+          "at_half": {
+            "Cockroach": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 1
+            },
+            "Spider": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "tag": "silver",
+      "best": "185c29586ab0f07fee5f845fe6daccf7bc648996916d4ab27a331347bcaa5f1b",
+      "sets": {
+        "dev-eval": {
+          "frames": {
+            "inat-photo-554187722": {
+              "image": "3c4da48520e2199cdf8054826bb4f0c1a2478fd5589bf708333fc8287512e6be",
+              "truth": [
+                [
+                  "Spider",
+                  [
+                    175.0,
+                    45.0,
+                    462.0,
+                    393.0
+                  ]
+                ]
+              ],
+              "detections": [
+                [
+                  "Spider",
+                  0.8800927996635437,
+                  [
+                    178.62472534179688,
+                    54.6268310546875,
+                    457.6419372558594,
+                    393.302490234375
+                  ]
+                ]
+              ],
+              "counts": {
+                "Cockroach": {
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 0
+                },
+                "Spider": {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0
+                }
+              }
+            },
+            "inat-photo-625863741": {
+              "image": "ada79ab32423a0f140dfdcbcfa34605e30b57ae7b5aff92c07ad04a323ff28b7",
+              "truth": [
+                [
+                  "Spider",
+                  [
+                    140.0,
+                    80.00000016,
+                    473.0,
+                    368.00000016
+                  ]
+                ]
+              ],
+              "detections": [
+                [
+                  "Spider",
+                  0.429728239774704,
+                  [
+                    174.87078857421875,
+                    74.32748413085938,
+                    469.07879638671875,
+                    361.23394775390625
+                  ]
+                ]
+              ],
+              "counts": {
+                "Cockroach": {
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 0
+                },
+                "Spider": {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0
+                }
+              }
+            },
+            "inat-photo-640964060": {
+              "image": "ef2b20e07788d2d03ea8ed53a63a56e667d8aecfe045d0258c722e41cea00cab",
+              "truth": [
+                [
+                  "Cockroach",
+                  [
+                    194.99999999999997,
+                    134.99999999999997,
+                    455.99999999999994,
+                    386.99999999999994
+                  ]
+                ]
+              ],
+              "detections": [],
+              "counts": {
+                "Cockroach": {
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 1
+                },
+                "Spider": {
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 0
+                }
+              }
+            },
+            "inat-photo-647738957": {
+              "image": "dcd721e9f12217fa78eefb60fe91c6c88628c19bb528ef17a1b14059461f4199",
+              "truth": [
+                [
+                  "Cockroach",
+                  [
+                    88.99999999999999,
+                    198.0,
+                    389.0,
+                    473.99999999999994
+                  ]
+                ]
+              ],
+              "detections": [
+                [
+                  "Spider",
+                  0.5906874537467957,
+                  [
+                    90.99151611328125,
+                    169.2481231689453,
+                    400.56829833984375,
+                    477.29180908203125
+                  ]
+                ]
+              ],
+              "counts": {
+                "Cockroach": {
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 1
+                },
+                "Spider": {
+                  "tp": 0,
+                  "fp": 1,
+                  "fn": 0
+                }
+              }
+            },
+            "inat-photo-735968772": {
+              "image": "440cff24dbbefd026ee566e719941ae0156015a1db8cdb43493aa9b721c6b467",
+              "truth": [
+                [
+                  "Spider",
+                  [
+                    256.0,
+                    70.99999992000001,
+                    378.0,
+                    383.99999976
+                  ]
+                ]
+              ],
+              "detections": [
+                [
+                  "Spider",
+                  0.40828120708465576,
+                  [
+                    258.05377197265625,
+                    68.4268798828125,
+                    391.5401611328125,
+                    384.993408203125
+                  ]
+                ]
+              ],
+              "counts": {
+                "Cockroach": {
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 0
+                },
+                "Spider": {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0
+                }
+              }
+            }
+          },
+          "classes": {
+            "Cockroach": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 2
+            },
+            "Spider": {
+              "tp": 3,
+              "fp": 1,
+              "fn": 0
+            }
+          },
+          "max_det": 8,
+          "inputs": {
+            "scene_profiles.json": "4c3a776c4133c60ff9be810630c1aa7002775230f98a03bb3fdfa020d78f8781",
+            "score_six_boxes.py": "b401a6471bba4a267f277af4d8178ec9cc75546623a36c20f4830135100af526",
+            "tcp_server.py": "10607c9a6a03bfb4e8875b3107f85608e382b90415e232dace093b2bf678acdd",
+            "detector_config.py": "b047405f41cd10523d6e51ab25ee8a1673a8219de8ce4ece7a684277b2f5640b",
+            "scene_protocol.py": "34470897e578a1caa9a63541cf2ed6e895416da94e520a4cc2d45dbaafab9ee6",
+            "scene_router.py": "40cd347bdf06a58266be18b7d0a1915554137c3412e4215c4675a16040737743",
+            "discovery.py": "5b3eca0f82f5f728286538a1306a0cbc8cd0aa809c931bc9a51dad467a8aa679",
+            "model_artifact.py": "521b330e8b38ee6a93fe6475e168d8dc90aa9a6bcad035db8d17e07ee1060cab"
+          },
+          "at_half": {
+            "Cockroach": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 2
+            },
+            "Spider": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 2
+            }
+          }
+        },
+        "train-candidate": {
+          "frames": {
+            "inat-photo-592774278": {
+              "image": "a199614f91c4ee4678fe6666096906a0fa7b71aae2dc239de816eaa417d090f1",
+              "truth": [
+                [
+                  "Spider",
+                  [
+                    150.0,
+                    143.00000015999998,
+                    436.0,
+                    422.00000016
+                  ]
+                ]
+              ],
+              "detections": [
+                [
+                  "Spider",
+                  0.7632917165756226,
+                  [
+                    149.2830810546875,
+                    134.947021484375,
+                    430.722412109375,
+                    424.49359130859375
+                  ]
+                ]
+              ],
+              "counts": {
+                "Cockroach": {
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 0
+                },
+                "Spider": {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0
+                }
+              }
+            },
+            "inat-photo-618595329": {
+              "image": "8049616517f518a433c0629d38ec0264b5b34d5cc8802990cc7f6c1f53b82a7c",
+              "truth": [
+                [
+                  "Spider",
+                  [
+                    306.99999999999994,
+                    132.99999984,
+                    424.0,
+                    216.99999984000002
+                  ]
+                ]
+              ],
+              "detections": [
+                [
+                  "Spider",
+                  0.4636611342430115,
+                  [
+                    311.2010498046875,
+                    129.23849487304688,
+                    429.8101806640625,
+                    214.39071655273438
+                  ]
+                ]
+              ],
+              "counts": {
+                "Cockroach": {
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 0
+                },
+                "Spider": {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0
+                }
+              }
+            },
+            "inat-photo-638442930": {
+              "image": "8b399146151aba77a892d3999ad07d156e9070ffcfe80b258899ec44315aeb1c",
+              "truth": [
+                [
+                  "Cockroach",
+                  [
+                    220.0,
+                    171.00000024,
+                    370.0,
+                    337.00000008000006
+                  ]
+                ]
+              ],
+              "detections": [
+                [
+                  "Cockroach",
+                  0.5886010527610779,
+                  [
+                    211.63092041015625,
+                    175.55596923828125,
+                    389.6033935546875,
+                    322.40240478515625
+                  ]
+                ]
+              ],
+              "counts": {
+                "Cockroach": {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0
+                },
+                "Spider": {
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 0
+                }
+              }
+            },
+            "inat-photo-653812537": {
+              "image": "0cc4819373601e251ee41f765d9d1c617cd02bbc4dd2e7a2c804a8c66f9ae1d9",
+              "truth": [
+                [
+                  "Cockroach",
+                  [
+                    238.0,
+                    169.00000008,
+                    399.00000000000006,
+                    307.99999992
+                  ]
+                ]
+              ],
+              "detections": [
+                [
+                  "Cockroach",
+                  0.7119658589363098,
+                  [
+                    244.80833435058594,
+                    167.99163818359375,
+                    400.74951171875,
+                    303.69647216796875
+                  ]
+                ]
+              ],
+              "counts": {
+                "Cockroach": {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0
+                },
+                "Spider": {
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 0
+                }
+              }
+            },
+            "inat-photo-693750209": {
+              "image": "6416ede7031f281123fcfa0db197e8bf87903ef476793da690963a251c48ee0f",
+              "truth": [
+                [
+                  "Spider",
+                  [
+                    382.0,
+                    127.99999992,
+                    453.0,
+                    220.00000008
+                  ]
+                ]
+              ],
+              "detections": [
+                [
+                  "Spider",
+                  0.7492746710777283,
+                  [
+                    383.8392333984375,
+                    134.68600463867188,
+                    453.70361328125,
+                    219.18731689453125
+                  ]
+                ]
+              ],
+              "counts": {
+                "Cockroach": {
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 0
+                },
+                "Spider": {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0
+                }
+              }
+            }
+          },
+          "classes": {
+            "Cockroach": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "Spider": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "max_det": 8,
+          "inputs": {
+            "scene_profiles.json": "4c3a776c4133c60ff9be810630c1aa7002775230f98a03bb3fdfa020d78f8781",
+            "score_six_boxes.py": "b401a6471bba4a267f277af4d8178ec9cc75546623a36c20f4830135100af526",
+            "tcp_server.py": "10607c9a6a03bfb4e8875b3107f85608e382b90415e232dace093b2bf678acdd",
+            "detector_config.py": "b047405f41cd10523d6e51ab25ee8a1673a8219de8ce4ece7a684277b2f5640b",
+            "scene_protocol.py": "34470897e578a1caa9a63541cf2ed6e895416da94e520a4cc2d45dbaafab9ee6",
+            "scene_router.py": "40cd347bdf06a58266be18b7d0a1915554137c3412e4215c4675a16040737743",
+            "discovery.py": "5b3eca0f82f5f728286538a1306a0cbc8cd0aa809c931bc9a51dad467a8aa679",
+            "model_artifact.py": "521b330e8b38ee6a93fe6475e168d8dc90aa9a6bcad035db8d17e07ee1060cab"
+          },
+          "at_half": {
+            "Cockroach": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "Spider": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 1
+            }
+          }
+        }
+      }
+    }
+  ],
+  "minSampleGiB": 6.003,
+  "independent": false,
+  "production": false
+}
