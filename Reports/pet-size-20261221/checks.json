@@ -1,0 +1,923 @@
+{
+  "parent": "59d021776d47e681b29fa3a763e9fb70a4aa6fdf",
+  "baseline": "bcab81738cd86e90dc9fa805d41f221a7c4e67b66ea9704b9c74758b2460eed7",
+  "runs": {
+    "occlusion-640": {
+      "hashes": {
+        "inputs.json": "a9e9e6968bbd6353255cac0dd66866abed767207563ec7de8f5ce3ad3b585bd1",
+        "profiles.json": "6ddcdf50c461656b65cf6b957dfcf9f3c73aaf214c5cc828f662d19668a18ec9",
+        "resources.json": "5a4e380de0b52a2369500873db89a2496c245329ca4ce0d31799c1858755c4e0",
+        "rows.json": "ba317cef7e7d3f5db9eacec3c7bcbeb6ccb7cef069a6f5756bd9692f5653fe53",
+        "service.log": "ce82f0037aaf9a09ada74fcdf1dad6195368c870385500b4fe6f889779554687"
+      },
+      "negativeHashes": {
+        "inputs.json": "28cf682cee67a64e42257319f78c129af2478a7030a79170a43e98ee3f855499",
+        "profiles.json": "6ddcdf50c461656b65cf6b957dfcf9f3c73aaf214c5cc828f662d19668a18ec9",
+        "resources.json": "46a6ef373f1b0b5699d9f4731745d7ebf9cc52adf6d8f64dea94ae9945395b5c",
+        "rows.json": "e95037007147971b1fddce72b5ff4a012d97f7cc059e756b677b7b4b4dab7858",
+        "service.log": "6bd5ef4b129d65a9fa058626ec5089a69c047b937a3033bd08ad9369f0965243"
+      },
+      "minFreeGiB": 6.163,
+      "video": {
+        "Cat": {
+          "tp": 20,
+          "fp": 0,
+          "fn": 10
+        },
+        "Dog": {
+          "tp": 26,
+          "fp": 6,
+          "fn": 4
+        }
+      },
+      "mixed": {
+        "Cat": {
+          "tp": 26,
+          "fp": 3,
+          "fn": 7
+        },
+        "Dog": {
+          "tp": 24,
+          "fp": 2,
+          "fn": 5
+        }
+      },
+      "tracks": {
+        "dog023": [
+          null,
+          "0bbbf7330956:left:1",
+          null,
+          "0bbbf7330956:left:1",
+          "0bbbf7330956:left:1",
+          "0bbbf7330956:left:1"
+        ],
+        "dog031": [
+          "0bbbf7330956:left:1",
+          "0bbbf7330956:left:1",
+          "0bbbf7330956:left:1",
+          "0bbbf7330956:left:1",
+          "0bbbf7330956:left:1",
+          null
+        ],
+        "dog030": [
+          null,
+          "0bbbf7330956:left:1",
+          "0bbbf7330956:left:1",
+          "0bbbf7330956:left:1",
+          "0bbbf7330956:left:1",
+          "0bbbf7330956:left:1"
+        ],
+        "cat026": [
+          "0bbbf7330956:left:2",
+          "0bbbf7330956:left:2",
+          "0bbbf7330956:left:2",
+          "0bbbf7330956:left:2",
+          null,
+          null
+        ],
+        "cat053": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cat014": [
+          "0bbbf7330956:left:5",
+          "0bbbf7330956:left:5",
+          "0bbbf7330956:left:5",
+          "0bbbf7330956:left:5",
+          "0bbbf7330956:left:5",
+          "0bbbf7330956:left:5"
+        ],
+        "cat040": [
+          "0bbbf7330956:left:6",
+          null,
+          "0bbbf7330956:left:6",
+          "0bbbf7330956:left:6",
+          "0bbbf7330956:left:6",
+          "0bbbf7330956:left:6"
+        ],
+        "cat024": [
+          "0bbbf7330956:left:2",
+          "0bbbf7330956:left:2",
+          "0bbbf7330956:left:2",
+          null,
+          "0bbbf7330956:left:2",
+          "0bbbf7330956:left:2"
+        ],
+        "dog034": [
+          "0bbbf7330956:left:7",
+          "0bbbf7330956:left:7",
+          "0bbbf7330956:left:7",
+          "0bbbf7330956:left:7",
+          "0bbbf7330956:left:7",
+          "0bbbf7330956:left:7"
+        ],
+        "dog021": [
+          "0bbbf7330956:left:1",
+          "0bbbf7330956:left:1",
+          "0bbbf7330956:left:1",
+          "0bbbf7330956:left:1",
+          "0bbbf7330956:left:8",
+          "0bbbf7330956:left:10"
+        ]
+      },
+      "complete": [
+        "cat014",
+        "dog034"
+      ],
+      "negative": [
+        "commons-113518510"
+      ],
+      "mixedMs": [
+        80.39,
+        107.92
+      ],
+      "farCats": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 8
+      },
+      "isolated": {
+        "dog023": [
+          null,
+          "1",
+          null,
+          "1",
+          "1",
+          "1"
+        ],
+        "dog031": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          null
+        ],
+        "dog030": [
+          null,
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "cat026": [
+          "1",
+          "1",
+          "1",
+          "1",
+          null,
+          null
+        ],
+        "cat053": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cat014": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "cat040": [
+          "1",
+          null,
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "cat024": [
+          "1",
+          "1",
+          "1",
+          null,
+          "1",
+          "1"
+        ],
+        "dog034": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "dog021": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "3"
+        ]
+      },
+      "stable": [
+        "cat014",
+        "dog034"
+      ],
+      "switches": 1
+    },
+    "occlusion-736": {
+      "hashes": {
+        "inputs.json": "5ba298fab044f0b6541285dd819066e6988ea5e0973518e81b7e5a816760df29",
+        "profiles.json": "6ddcdf50c461656b65cf6b957dfcf9f3c73aaf214c5cc828f662d19668a18ec9",
+        "resources.json": "13a804cfef0a08084ae207c96b174738bae9deeb01c91f612a7dd9e9738b12b4",
+        "rows.json": "126c0deb00169b22c6dad17932081eb07c0fd6eed71e9f23247310f68dba3146",
+        "service.log": "d836cd01770a39e07a649f3e6325421962d4a18e8e982416c170aa2f1836dfcd"
+      },
+      "negativeHashes": {
+        "inputs.json": "13a1dba1cfa0c04108c0320d44386ee1a44489d210709ba9d1efc367a1071c6d",
+        "profiles.json": "6ddcdf50c461656b65cf6b957dfcf9f3c73aaf214c5cc828f662d19668a18ec9",
+        "resources.json": "98993db987dbeb32127e63c08fca86ddc6678f69ddc8480a793f1a7568e9cc1b",
+        "rows.json": "d29fc34b1a77e2c49665a6237870f984c41f1c9f09355cc8fd4ec3b331cdf6de",
+        "service.log": "c07a7d7bc72aaff12dd6a9e66537e61720b0f13c5f753731e642748c7c9e0906"
+      },
+      "minFreeGiB": 5.952,
+      "video": {
+        "Cat": {
+          "tp": 22,
+          "fp": 1,
+          "fn": 8
+        },
+        "Dog": {
+          "tp": 22,
+          "fp": 7,
+          "fn": 8
+        }
+      },
+      "mixed": {
+        "Cat": {
+          "tp": 26,
+          "fp": 5,
+          "fn": 7
+        },
+        "Dog": {
+          "tp": 25,
+          "fp": 2,
+          "fn": 4
+        }
+      },
+      "tracks": {
+        "dog023": [
+          null,
+          "160928f17602:left:1",
+          "160928f17602:left:1",
+          "160928f17602:left:1",
+          "160928f17602:left:1",
+          "160928f17602:left:1"
+        ],
+        "dog031": [
+          null,
+          "160928f17602:left:1",
+          null,
+          null,
+          null,
+          null
+        ],
+        "dog030": [
+          null,
+          "160928f17602:left:1",
+          "160928f17602:left:1",
+          "160928f17602:left:1",
+          "160928f17602:left:1",
+          "160928f17602:left:1"
+        ],
+        "cat026": [
+          "160928f17602:left:3",
+          "160928f17602:left:3",
+          "160928f17602:left:3",
+          "160928f17602:left:3",
+          null,
+          "160928f17602:left:3"
+        ],
+        "cat053": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          "160928f17602:left:5"
+        ],
+        "cat014": [
+          "160928f17602:left:6",
+          "160928f17602:left:6",
+          "160928f17602:left:6",
+          "160928f17602:left:6",
+          "160928f17602:left:6",
+          "160928f17602:left:6"
+        ],
+        "cat040": [
+          "160928f17602:left:8",
+          null,
+          "160928f17602:left:8",
+          "160928f17602:left:8",
+          null,
+          "160928f17602:left:8"
+        ],
+        "cat024": [
+          "160928f17602:left:9",
+          "160928f17602:left:9",
+          "160928f17602:left:9",
+          "160928f17602:left:9",
+          "160928f17602:left:9",
+          "160928f17602:left:9"
+        ],
+        "dog034": [
+          "160928f17602:left:11",
+          "160928f17602:left:11",
+          "160928f17602:left:11",
+          "160928f17602:left:11",
+          "160928f17602:left:11",
+          "160928f17602:left:12"
+        ],
+        "dog021": [
+          null,
+          "160928f17602:left:12",
+          "160928f17602:left:12",
+          "160928f17602:left:12",
+          "160928f17602:left:12",
+          "160928f17602:left:13"
+        ]
+      },
+      "complete": [
+        "cat014",
+        "cat024"
+      ],
+      "negative": [],
+      "mixedMs": [
+        131.28,
+        165.75
+      ],
+      "farCats": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 6
+      },
+      "isolated": {
+        "dog023": [
+          null,
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "dog031": [
+          null,
+          "1",
+          null,
+          null,
+          null,
+          null
+        ],
+        "dog030": [
+          null,
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "cat026": [
+          "2",
+          "2",
+          "2",
+          "2",
+          null,
+          "2"
+        ],
+        "cat053": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          "2"
+        ],
+        "cat014": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "cat040": [
+          "2",
+          null,
+          "2",
+          "2",
+          null,
+          "2"
+        ],
+        "cat024": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "dog034": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "3"
+        ],
+        "dog021": [
+          null,
+          "2",
+          "2",
+          "2",
+          "2",
+          "2"
+        ]
+      },
+      "stable": [
+        "cat014",
+        "cat024"
+      ],
+      "switches": 1
+    },
+    "candidate-640": {
+      "hashes": {
+        "inputs.json": "86c688a82f6283272ebb7cc83982e174af3068909e23d7f5458baa6cb78840ff",
+        "profiles.json": "5e1386cf3e4b351d2265abbc204f4f86ac0c2dd47d9eb6e7a9fb071d7556c5af",
+        "resources.json": "7a078ac104cc386744daf0a9872b5e8171be30edb89d0ba6f9a94958ba595c97",
+        "rows.json": "f720c97c5d1f9aabf9514941411d11a57720195f96732154e2eae0cc0877e1fc",
+        "service.log": "402cd50d91eba40645f85e1fa144c0c5cd0d185513bbd75b5ebad89f3c60bbc1"
+      },
+      "negativeHashes": {
+        "inputs.json": "6dc4fc8010a6436b37147d36fb7a02f7e0e562ab588fcc0a591c4b38b6b595d0",
+        "profiles.json": "5e1386cf3e4b351d2265abbc204f4f86ac0c2dd47d9eb6e7a9fb071d7556c5af",
+        "resources.json": "ccd431ae43238bf5132a6c5db9d5ca96dcd90c9a8ebd0bf1a96b204b46195c34",
+        "rows.json": "ce31a3826b32e102d5e07ef43f9f554fcebd800b05920a4d4847804fc899c46b",
+        "service.log": "30e0dd5e10d675acdb5f67452857aebf3a35ea1f89e09a98c91f65835dc3e0f8"
+      },
+      "minFreeGiB": 6.069,
+      "video": {
+        "Cat": {
+          "tp": 20,
+          "fp": 1,
+          "fn": 10
+        },
+        "Dog": {
+          "tp": 30,
+          "fp": 16,
+          "fn": 0
+        }
+      },
+      "mixed": {
+        "Cat": {
+          "tp": 25,
+          "fp": 6,
+          "fn": 8
+        },
+        "Dog": {
+          "tp": 25,
+          "fp": 8,
+          "fn": 4
+        }
+      },
+      "tracks": {
+        "dog023": [
+          "efed007d6e7b:left:1",
+          "efed007d6e7b:left:1",
+          "efed007d6e7b:left:1",
+          "efed007d6e7b:left:1",
+          "efed007d6e7b:left:1",
+          "efed007d6e7b:left:1"
+        ],
+        "dog031": [
+          "efed007d6e7b:left:1",
+          "efed007d6e7b:left:1",
+          "efed007d6e7b:left:1",
+          "efed007d6e7b:left:1",
+          "efed007d6e7b:left:1",
+          "efed007d6e7b:left:1"
+        ],
+        "dog030": [
+          "efed007d6e7b:left:1",
+          "efed007d6e7b:left:1",
+          "efed007d6e7b:left:1",
+          "efed007d6e7b:left:1",
+          "efed007d6e7b:left:1",
+          "efed007d6e7b:left:1"
+        ],
+        "cat026": [
+          "efed007d6e7b:left:2",
+          "efed007d6e7b:left:2",
+          "efed007d6e7b:left:2",
+          "efed007d6e7b:left:2",
+          null,
+          null
+        ],
+        "cat053": [
+          null,
+          null,
+          "efed007d6e7b:left:6",
+          "efed007d6e7b:left:6",
+          "efed007d6e7b:left:6",
+          null
+        ],
+        "cat014": [
+          "efed007d6e7b:left:7",
+          "efed007d6e7b:left:7",
+          "efed007d6e7b:left:7",
+          "efed007d6e7b:left:7",
+          "efed007d6e7b:left:7",
+          "efed007d6e7b:left:7"
+        ],
+        "cat040": [
+          "efed007d6e7b:left:6",
+          null,
+          "efed007d6e7b:left:6",
+          "efed007d6e7b:left:6",
+          null,
+          "efed007d6e7b:left:6"
+        ],
+        "cat024": [
+          null,
+          "efed007d6e7b:left:10",
+          "efed007d6e7b:left:10",
+          null,
+          null,
+          "efed007d6e7b:left:10"
+        ],
+        "dog034": [
+          "efed007d6e7b:left:9",
+          "efed007d6e7b:left:9",
+          "efed007d6e7b:left:9",
+          "efed007d6e7b:left:9",
+          "efed007d6e7b:left:9",
+          "efed007d6e7b:left:9"
+        ],
+        "dog021": [
+          "efed007d6e7b:left:9",
+          "efed007d6e7b:left:9",
+          "efed007d6e7b:left:9",
+          "efed007d6e7b:left:9",
+          "efed007d6e7b:left:9",
+          "efed007d6e7b:left:9"
+        ]
+      },
+      "complete": [
+        "dog023",
+        "dog031",
+        "dog030",
+        "cat014",
+        "dog034",
+        "dog021"
+      ],
+      "negative": [
+        "0e428d64951ff7db",
+        "8430381c8cb8dd3b",
+        "commons-9952780",
+        "commons-113518510"
+      ],
+      "mixedMs": [
+        81.5,
+        117.21
+      ],
+      "farCats": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 5
+      },
+      "isolated": {
+        "dog023": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "dog031": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "dog030": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "cat026": [
+          "1",
+          "1",
+          "1",
+          "1",
+          null,
+          null
+        ],
+        "cat053": [
+          null,
+          null,
+          "3",
+          "3",
+          "3",
+          null
+        ],
+        "cat014": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "cat040": [
+          "1",
+          null,
+          "1",
+          "1",
+          null,
+          "1"
+        ],
+        "cat024": [
+          null,
+          "1",
+          "1",
+          null,
+          null,
+          "1"
+        ],
+        "dog034": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "dog021": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+        ]
+      },
+      "stable": [
+        "dog023",
+        "dog031",
+        "dog030",
+        "cat014",
+        "dog034",
+        "dog021"
+      ],
+      "switches": 0
+    },
+    "candidate-736": {
+      "hashes": {
+        "inputs.json": "c606de278a1926904e37f8bedd3e23ab0827dfc42438609ff842651b935013fa",
+        "profiles.json": "5e1386cf3e4b351d2265abbc204f4f86ac0c2dd47d9eb6e7a9fb071d7556c5af",
+        "resources.json": "13f4e660094190bd7733753456df593c014b0fdc71b415497b4f9422f0bb5b84",
+        "rows.json": "e3a222fb26eb9dc22e47e27b790590aed419abeb3f4d292365718663c60429db",
+        "service.log": "572199c5b68f23e98fd0092383b6d4c976aa34b56cf7c83a43fedaf179ad28ca"
+      },
+      "negativeHashes": {
+        "inputs.json": "a1f35b9cd068a9c018ceab234ce1a73b356e36e578614894d49e2bb41c7ef318",
+        "profiles.json": "5e1386cf3e4b351d2265abbc204f4f86ac0c2dd47d9eb6e7a9fb071d7556c5af",
+        "resources.json": "9a675f05466e0953477e02ec969ed71f1457298baf6e2876a38662b99c018afd",
+        "rows.json": "f96ba8ef1617b1be5487ff9d12472c772baf1e9c2e2e44f6ccc5488c5d80fa48",
+        "service.log": "95785bbb3e67ad809590fdf490b30cd1230a87719b7599df0feebc54d3791c58"
+      },
+      "minFreeGiB": 6.177,
+      "video": {
+        "Cat": {
+          "tp": 18,
+          "fp": 0,
+          "fn": 12
+        },
+        "Dog": {
+          "tp": 27,
+          "fp": 19,
+          "fn": 3
+        }
+      },
+      "mixed": {
+        "Cat": {
+          "tp": 19,
+          "fp": 8,
+          "fn": 14
+        },
+        "Dog": {
+          "tp": 23,
+          "fp": 6,
+          "fn": 6
+        }
+      },
+      "tracks": {
+        "dog023": [
+          "476907c14ea1:left:1",
+          "476907c14ea1:left:1",
+          null,
+          "476907c14ea1:left:1",
+          "476907c14ea1:left:1",
+          "476907c14ea1:left:1"
+        ],
+        "dog031": [
+          "476907c14ea1:left:1",
+          "476907c14ea1:left:1",
+          "476907c14ea1:left:1",
+          null,
+          "476907c14ea1:left:1",
+          null
+        ],
+        "dog030": [
+          "476907c14ea1:left:1",
+          "476907c14ea1:left:1",
+          "476907c14ea1:left:1",
+          "476907c14ea1:left:1",
+          "476907c14ea1:left:1",
+          "476907c14ea1:left:1"
+        ],
+        "cat026": [
+          "476907c14ea1:left:4",
+          "476907c14ea1:left:4",
+          null,
+          null,
+          null,
+          null
+        ],
+        "cat053": [
+          "476907c14ea1:left:4",
+          null,
+          null,
+          "476907c14ea1:left:7",
+          "476907c14ea1:left:7",
+          "476907c14ea1:left:7"
+        ],
+        "cat014": [
+          "476907c14ea1:left:12",
+          "476907c14ea1:left:12",
+          "476907c14ea1:left:12",
+          "476907c14ea1:left:12",
+          "476907c14ea1:left:12",
+          "476907c14ea1:left:12"
+        ],
+        "cat040": [
+          "476907c14ea1:left:7",
+          null,
+          "476907c14ea1:left:7",
+          "476907c14ea1:left:7",
+          null,
+          null
+        ],
+        "cat024": [
+          null,
+          "476907c14ea1:left:15",
+          null,
+          null,
+          "476907c14ea1:left:15",
+          "476907c14ea1:left:15"
+        ],
+        "dog034": [
+          "476907c14ea1:left:14",
+          "476907c14ea1:left:14",
+          "476907c14ea1:left:14",
+          "476907c14ea1:left:14",
+          "476907c14ea1:left:16",
+          "476907c14ea1:left:16"
+        ],
+        "dog021": [
+          "476907c14ea1:left:16",
+          "476907c14ea1:left:16",
+          "476907c14ea1:left:16",
+          "476907c14ea1:left:16",
+          "476907c14ea1:left:16",
+          "476907c14ea1:left:16"
+        ]
+      },
+      "complete": [
+        "dog030",
+        "cat014",
+        "dog021"
+      ],
+      "negative": [
+        "0e428d64951ff7db",
+        "cbc6b2d540711845",
+        "commons-113518510"
+      ],
+      "mixedMs": [
+        104.14,
+        124.93
+      ],
+      "farCats": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 6
+      },
+      "isolated": {
+        "dog023": [
+          "1",
+          "1",
+          null,
+          "1",
+          "1",
+          "1"
+        ],
+        "dog031": [
+          "1",
+          "1",
+          "1",
+          null,
+          "1",
+          null
+        ],
+        "dog030": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "cat026": [
+          "2",
+          "2",
+          null,
+          null,
+          null,
+          null
+        ],
+        "cat053": [
+          "1",
+          null,
+          null,
+          "4",
+          "4",
+          "4"
+        ],
+        "cat014": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "cat040": [
+          "1",
+          null,
+          "1",
+          "1",
+          null,
+          null
+        ],
+        "cat024": [
+          null,
+          "1",
+          null,
+          null,
+          "1",
+          "1"
+        ],
+        "dog034": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "2",
+          "2"
+        ],
+        "dog021": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+        ]
+      },
+      "stable": [
+        "dog030",
+        "cat014",
+        "dog021"
+      ],
+      "switches": 1
+    }
+  }
+}
