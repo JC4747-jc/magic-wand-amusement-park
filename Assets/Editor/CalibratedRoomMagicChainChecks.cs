@@ -14,6 +14,7 @@ using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using Unity.XR.CoreUtils;
+using Unity.XR.PXR;
 
 [InitializeOnLoad]
 public static partial class CalibratedRoomMagicChainChecks
@@ -44,6 +45,10 @@ public static partial class CalibratedRoomMagicChainChecks
     static int recoveryReplyCount = -1;
     static bool capturedPalm, capturedRelease;
     static Texture2D livePhoto;
+    static byte[] liveRgba,liveLeft,liveRight;
+    static XrCameraIntrinsics liveK;
+    static XrCameraExtrinsics liveE;
+    static int sentRecognized;
     static bool liveWaiting, liveWarmed;
     static float liveSentAt;
     static readonly List<string> liveReplies = new();
@@ -199,7 +204,8 @@ public static partial class CalibratedRoomMagicChainChecks
         Require(receiver && receiver.sender && receiver.transport && receiver.sender.FlipVerticallyBeforeEncode,
             "Expected saved room receiver and matching byte-row convention.");
         // Only the hardware loop is disabled. All observed positions arrive via Receive.
-        receiver.enabled = false;
+        if(Live) receiver.EditorReplayHead=ReplayHead;
+        else receiver.enabled=false;
         receiver.discoveryMode = false;
         controller.simulation = false;
         receiver.RecognitionAccepted += _ => recognized++;
@@ -230,6 +236,12 @@ public static partial class CalibratedRoomMagicChainChecks
                 var flipped = new Color32[pixels.Length];
                 for (int row=0; row<480; row++)
                     Array.Copy(pixels,row*640,flipped,(479-row)*640,640);
+                liveRgba=new byte[flipped.Length*4];
+                for(int i=0;i<flipped.Length;i++){
+                    var pixel=flipped[i];
+                    liveRgba[4*i]=pixel.r;liveRgba[4*i+1]=pixel.g;
+                    liveRgba[4*i+2]=pixel.b;liveRgba[4*i+3]=255;
+                }
                 livePhoto.SetPixels32(flipped);
                 livePhoto.Apply();
                 receiver.sender.SceneProfile=(byte)((int)controller.scenario+1);
@@ -248,14 +260,23 @@ public static partial class CalibratedRoomMagicChainChecks
             replies = Enumerable.Range(1, config.hostSeconds.Length)
                 .Select(index => File.ReadAllText(Path.Combine(Input, $"reply-{index}.json"))).ToArray();
         var k = config.intrinsics;
-        CalibratedParkReplayChecks.Set(receiver, "left", File.ReadAllBytes(Path.Combine(Input, "left.gray")));
-        CalibratedParkReplayChecks.Set(receiver, "right", File.ReadAllBytes(Path.Combine(Input, "right.gray")));
-        CalibratedParkReplayChecks.Set(receiver, "intrinsics", new Vector4(k[0], k[1], k[2], k[3]));
-        CalibratedParkReplayChecks.Set(receiver, "baseline", config.baselineMetres);
-        CalibratedParkReplayChecks.Set(receiver, "capturePose", ReplayHead);
-        // Match the optical reflection fixture in StereoIntegrationChecks for the room and plant.
-        var rotation = !Variants ? Quaternion.Euler(180,0,0) : Quaternion.identity;
-        CalibratedParkReplayChecks.Set(receiver, "cameraPose", new Pose(new Vector3(.03f,.01f,0), rotation));
+        if(Live){
+            liveLeft=File.ReadAllBytes(Path.Combine(Input,"left.gray"));
+            liveRight=File.ReadAllBytes(Path.Combine(Input,"right.gray"));
+            liveK.focalLength.X=k[0]; liveK.focalLength.Y=k[1];
+            liveK.principalPoint.X=k[2]; liveK.principalPoint.Y=k[3];
+            liveE.pose.Position.X=.03f;liveE.pose.Position.Y=.01f;
+            liveE.pose.Orientation.X=1;
+        } else {
+            CalibratedParkReplayChecks.Set(receiver, "left", File.ReadAllBytes(Path.Combine(Input, "left.gray")));
+            CalibratedParkReplayChecks.Set(receiver, "right", File.ReadAllBytes(Path.Combine(Input, "right.gray")));
+            CalibratedParkReplayChecks.Set(receiver, "intrinsics", new Vector4(k[0], k[1], k[2], k[3]));
+            CalibratedParkReplayChecks.Set(receiver, "baseline", config.baselineMetres);
+            CalibratedParkReplayChecks.Set(receiver, "capturePose", ReplayHead);
+            // Match the optical reflection fixture in StereoIntegrationChecks for the room and plant.
+            var rotation = !Variants ? Quaternion.Euler(180,0,0) : Quaternion.identity;
+            CalibratedParkReplayChecks.Set(receiver, "cameraPose", new Pose(new Vector3(.03f,.01f,0), rotation));
+        }
         replyIndex = 1; // Cold request excluded; use the measured warm ages.
         if(Live && FromBridge)WarmBridgeCapture();
         started = nextReply = Time.unscaledTime;
@@ -280,14 +301,14 @@ public static partial class CalibratedRoomMagicChainChecks
         }
         // Avoid starting a new location request just before synchronous GPU readback.
         if (PlantReadbackDue(now) || (!Plant && needsRoomWall && Time.unscaledTime>=readyAt)) return;
-        if (!receiver.sender.TrySendTexture(livePhoto,respectSenderRateLimit:false)) return;
+        long exposure=receiver.EditorExposureNs;
+        if(exposure<=0)return;
+        uint previous=receiver.sender.LastSentFrameId;
+        sentRecognized=recognized;
+        receiver.AcceptPair(liveRgba,liveLeft,liveRight,liveK,liveE,config.baselineMetres,exposure);
+        if(receiver.sender.LastSentFrameId==previous)return;
         liveSentAt=now;
         liveWaiting=true;
-        CalibratedParkReplayChecks.Set(receiver, "waiting", true);
-        CalibratedParkReplayChecks.Set(receiver, "expected", receiver.sender.LastSentFrameId);
-        CalibratedParkReplayChecks.Set(receiver, "capturedAt", Time.realtimeSinceStartup);
-        CalibratedParkReplayChecks.Set(receiver, "capturePoseValid", true);
-        CalibratedParkReplayChecks.Set(receiver, "headTracked", true);
         nextReply=now+.14f;
     }
 
@@ -332,7 +353,11 @@ public static partial class CalibratedRoomMagicChainChecks
         if (!liveWarmed)
         {
             liveWarmed=true;
-            transitions.Add("The first live reply loaded the real model; spatial timing starts on the warm frames.");
+            transitions.Add("First live reply processed by the saved receiver.");
+        }
+        transitions.Add(FormattableString.Invariant($"Pair {f.frame_id} {f.timestamp} {recognized-sentRecognized} {receiver.AcceptedResultAge:F4} {receiver.Status}"));
+        if(!target && !receiver.Status.StartsWith("TRANSLATION_ONLY")){
+            Require(receiver.Status.StartsWith("LOCATION_RESULT_STALE") || receiver.Status=="DETECTION_STALE","Unexpected startup status "+receiver.Status);
             return;
         }
 
@@ -342,8 +367,7 @@ public static partial class CalibratedRoomMagicChainChecks
         var id=f.detections.OrderByDescending(d => d.centerX).First().instance_id;
         if (target) Require(target.instanceId==id, "The live detector changed the selected candidate ID.");
         if (Plant && replyIndex==1) RecordPlantCandidates(f);
-        var before=recognized;
-        receiver.Receive(raw);
+        var before=sentRecognized;
         Require(recognized==before+1, "A warm live reply was skipped by the saved receiver.");
         CheckRecognizedActor(id,before);
         replyIndex++;

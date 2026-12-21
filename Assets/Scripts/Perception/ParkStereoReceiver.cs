@@ -72,15 +72,30 @@ namespace Perception
             controller?.ExpirePhysicalTargets();
         }
         void OnDestroy() { if(texture)Destroy(texture); clock?.Dispose(); }
+#if UNITY_EDITOR
+        // Fixed head pose for calibrated editor tests without an XR device.
+        [NonSerialized] public Pose? EditorReplayHead;
+        public long EditorExposureNs => poses.Count<2 ? 0 :
+            poses[poses.Count-2].ns+(poses[poses.Count-1].ns-poses[poses.Count-2].ns)/2;
+#endif
         void Update()
         {
-            var device=InputDevices.GetDeviceAtXRNode(XRNode.CenterEye);
-            bool tracked=device.TryGetFeatureValue(CommonUsages.isTracked,out bool valid) && valid;
-            headTracked=tracked;
-            if(tracked && device.TryGetFeatureValue(CommonUsages.devicePosition,out Vector3 p) && device.TryGetFeatureValue(CommonUsages.deviceRotation,out Quaternion q)) {
-                var root=Camera.main?Camera.main.transform.parent:null;
-                poses.Add(new Sample {ns=Now(),pose=new Pose(root?root.TransformPoint(p):p,root?root.rotation*q:q)}); if(poses.Count>180)poses.RemoveAt(0);
-            } else InvalidateTracking();
+#if UNITY_EDITOR
+            if(EditorReplayHead.HasValue) {
+                headTracked=true;
+                poses.Add(new Sample {ns=Now(),pose=EditorReplayHead.Value});
+                if(poses.Count>180)poses.RemoveAt(0);
+            } else
+#endif
+            {
+                var device=InputDevices.GetDeviceAtXRNode(XRNode.CenterEye);
+                bool tracked=device.TryGetFeatureValue(CommonUsages.isTracked,out bool valid) && valid;
+                headTracked=tracked;
+                if(tracked && device.TryGetFeatureValue(CommonUsages.devicePosition,out Vector3 p) && device.TryGetFeatureValue(CommonUsages.deviceRotation,out Quaternion q)) {
+                    var root=Camera.main?Camera.main.transform.parent:null;
+                    poses.Add(new Sample {ns=Now(),pose=new Pose(root?root.TransformPoint(p):p,root?root.rotation*q:q)}); if(poses.Count>180)poses.RemoveAt(0);
+                } else InvalidateTracking();
+            }
             if(!transport || !transport.IsConnected) { waiting=false; Status="PC_DISCONNECTED"; controller?.ExpirePhysicalTargets(); }
             else if(waiting && Time.realtimeSinceStartup-capturedAt>maxRecognitionAge) { waiting=false; Status="DETECTION_STALE"; controller?.ExpirePhysicalTargets(); }
             else if(waiting && Time.realtimeSinceStartup-capturedAt>maxAge) {Status="LOCATION_RESULT_STALE: recognition pending";controller?.ExpirePhysicalTargets();}
