@@ -1,0 +1,38 @@
+const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm')
+const src=fs.readFileSync(__dirname+'/PICO-7377ddd5.html','utf8')
+const proof=JSON.parse(fs.readFileSync(__dirname+'/evidence.json'))
+assert(!/ab264215|db9dde8c|https?:\/\//.test(src))
+function fields(tags) {
+ return Array.from(src.matchAll(tags), ([tag])=>{
+ const dataset=Object.fromEntries([...tag.matchAll(/data-(\w+)="([^"]+)"/g)].map(m=>m.slice(1)))
+ const select={value:'未测'},input={value:''}
+ return {dataset,select,input,querySelector:k=>({select,input})[k]}
+ })
+}
+const main=fields(/<article data-id=[^>]+>/g),extra=fields(/<div data-check=[^>]+>/g)
+assert.equal(new Set(main.map(r=>r.dataset.id)).size,28)
+assert.deepEqual(extra.map(r=>r.dataset.check),['Statue-preview','Statue-fit','BronzeBeast-preview','BronzeBeast-fit'])
+assert.equal((src.match(/<select /g)||[]).length,32)
+let saved,refresh,file
+const ui={device:{value:'simulation'},comments:{value:'test'},save:{},count:{}}
+const document={querySelectorAll:k=>({'article':main,'[data-check]':extra})[k],getElementById:k=>ui[k],
+ addEventListener:(k,f)=>{if(k==='change')refresh=f},createElement:()=>({click(){file=this.download}})}
+vm.runInNewContext(src.split('<script>')[1].split('</script>')[0],{document,Blob,URL:{createObjectURL:b=>{saved=b;return 'blob:test'}},setTimeout:()=>{}},{timeout:1000})
+async function test(){
+ ui.save.onclick()
+ const empty=JSON.parse(await saved.text())
+ assert([...empty.observations,...empty.gardenChecks].every(x=>x.result==='未测'))
+ main.find(x=>x.dataset.id==='Statue-D').select.value='画面异常'
+ extra[3].select.value='位置偏移';extra[3].input.value='右侧 00:18'
+ refresh()
+ assert.equal(ui.count.textContent,'已记录 1 / 28　花园 1 / 4')
+ ui.save.onclick()
+ const r=JSON.parse(await saved.text())
+ assert.match(file,/^PICO-7377ddd5-\d+\.json$/)
+ assert.equal(r.apkSha256,proof.apk);assert.equal(r.commit,proof.source)
+ assert.equal(r.observations.find(x=>x.id==='Statue-D').result,'画面异常')
+ assert.equal(r.gardenChecks[3].note,'右侧 00:18')
+ assert.equal(r.gardenChecks[3].result,'位置偏移')
+ console.log('PASS simulated export 28+4')
+}
+test().catch(e=>{console.error(e);process.exitCode=1})
