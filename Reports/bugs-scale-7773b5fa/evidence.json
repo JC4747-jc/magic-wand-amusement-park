@@ -1,0 +1,144 @@
+{
+  "base": "e04bd3bde37ed298325e7385a12dc2ba10316d0a",
+  "at": "2026-12-22T06:47:40.707791+08:00",
+  "sha256": {
+    "object-detection-demo/scene_protocol.py": "572161ba751277c13fca21147f24d9aa405572e343e83f4b613145165aaede21",
+    "object-detection-demo/scene_router.py": "566b74b4f0a783915eb074d9960731870763bdb92f66bc192fa6ac1d17428fb9",
+    "object-detection-demo/discovery.py": "b91a3a354fdb05ba31c6e81ab4e248a1732c1a953c31a73e7b182f1be399c036",
+    "object-detection-demo/tcp_server.py": "4a56d5eed44c97e8c389e15420716a2e4c77a9fc177ce03214a9c34d4403662b",
+    "object-detection-demo/Start-ParkBridge.ps1": "04f4f96b8e77430590f04b2958999cc1b827bf7669236e4098e84dae36b7fe0d",
+    "object-detection-demo/scene_profiles.json": "4c3a776c4133c60ff9be810630c1aa7002775230f98a03bb3fdfa020d78f8781",
+    "object-detection-demo/model_artifact.py": "521b330e8b38ee6a93fe6475e168d8dc90aa9a6bcad035db8d17e07ee1060cab",
+    "object-detection-demo/detector_config.py": "b047405f41cd10523d6e51ab25ee8a1673a8219de8ce4ece7a684277b2f5640b",
+    "object-detection-demo/weights/best_yolo26n_assgn2_v6_50e.pt": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+    "Reports/park-candidates-7773b5fa/pins.json": "da34da28d5415b3792b87eb4a8c60ecc146d6ecbf8386a034119484afd1a3c97",
+    "Reports/park-candidates-7773b5fa/candidate.py": "40eeeac649375b4e09ecf11df2809670932491906b3b7e7dd71f24f622ac7f89",
+    "Reports/park-wire-7773b5fa/wire.py": "c61977f572651609be4de85fde6927d640bd4b012f471e84d83a9d6b464d0a01",
+    "Reports/park-warm-7773b5fa/probe.py": "09bebf912fa7f11b6ac4a39d99e71bf56ca18950d5fef4a7af3522f4f780e9f0",
+    "Assets/Scripts/Perception/ParkStereoReceiver.cs": "7e9b1acdd33af25f3ade660eaa1e76b4922ba4a7e4beccbd6daa1c8b2340ead9",
+    "Assets/Scripts/Perception/DiscoverySelection.cs": "34eb2fc5fe22f2f00b47f6610ef8aac3bfab55632fa3a57fa2562859c9a6de11",
+    "Reports/tree-context-20261221/plan.json": "06ff90c19bd3f028d0eacc77672b99ee324883f4802450b1f68a950334c5d087",
+    "Reports/bugs-neighbors-20261221/candidate.json": "ea231a5d2ab30de9e9c13f28ed7487e52fe2086b5a742024aea014a017fdac66",
+    "Reports/statue-calibrated-hci-20261123/picf-result.json": "a87de004ee231a4b4ff8e738cc564a3f33b1f8a8f7c67e419a1dc83b5fb6308e",
+    "Reports/bugs-scale-7773b5fa/probe.py": "bba004c9117c043e3aa67d6db2f6e2b8f3f11c4996b0dbe78e37efd1733e2b00",
+    "Reports/bugs-scale-7773b5fa/audit.py": "d329239b9650c5ec8d99e7bd95447f0759e2e956849d839e5f985969bcf2be2c",
+    "Reports/bugs-scale-7773b5fa/scores.json": "e319884ef19c4f36c41b4b0b3cdd70a77b08f3f47737c1d7a36f2abc3567d04b"
+  },
+  "scope": "Observed development images only. Visual check of reported boxes, not independent blind review. Never move validation images into training.",
+  "reviewed_false_positives": {
+    "room/commons-79056416": {
+      "object": "wall clock",
+      "sha256": "35110ff6d1ab9572c88d41585ad0b31fa90cbcda4cc90e67c2462da1cfc91ca0",
+      "detections": {
+        "s640": [
+          [
+            "Spider",
+            0.7505079507827759,
+            [
+              172.6778564453125,
+              15.460360527038574,
+              262.45770263671875,
+              116.80621337890625
+            ]
+          ]
+        ]
+      }
+    },
+    "statue/commons-18799247": {
+      "object": "monument with wheel",
+      "sha256": "a75cc341032442a0cce32b6ba765fe221c50fee8e142bcf59e3fd26ce100546e",
+      "detections": {
+        "s800": [
+          [
+            "Cockroach",
+            0.6599169969558716,
+            [
+              195.856201171875,
+              36.767234802246094,
+              281.0151672363281,
+              226.50094604492188
+            ]
+          ]
+        ]
+      }
+    },
+    "statue/commons-38053624": {
+      "object": "seated statue",
+      "sha256": "811df239eaaef5118716f2e00fa6b6098776c7d2ce4b5a661eebae5ef614207b",
+      "detections": {
+        "s640": [
+          [
+            "Cockroach",
+            0.7196434140205383,
+            [
+              74.11714935302734,
+              110.3923568725586,
+              329.313720703125,
+              363.5483703613281
+            ]
+          ]
+        ]
+      }
+    },
+    "statue/commons-50353448": {
+      "object": "standing statue",
+      "sha256": "f66be7e6986d63e50ef3f187136d276e70210fdc7502e83909458a336923cf01",
+      "detections": {
+        "s640silver": [
+          [
+            "Cockroach",
+            0.651164174079895,
+            [
+              141.14500427246094,
+              55.1312370300293,
+              280.30694580078125,
+              312.98858642578125
+            ]
+          ]
+        ]
+      }
+    },
+    "eth3d/pair-496-497-left": {
+      "object": "museum sculpture",
+      "sha256": "54b62e87bfcb6a1c8aaa648f51bb7125233f5d715dfbf161d4f0bc5fe7b91295",
+      "detections": {
+        "s640": [
+          [
+            "Cockroach",
+            0.702070415019989,
+            [
+              280.53582763671875,
+              164.09719848632812,
+              444.68145751953125,
+              324.83111572265625
+            ]
+          ]
+        ],
+        "s640silver": [
+          [
+            "Cockroach",
+            0.6788237690925598,
+            [
+              273.4598388671875,
+              166.94647216796875,
+              421.4552001953125,
+              318.7076416015625
+            ]
+          ]
+        ],
+        "s800": [
+          [
+            "Cockroach",
+            0.7325305342674255,
+            [
+              279.5728454589844,
+              172.75439453125,
+              429.10675048828125,
+              344.7369689941406
+            ]
+          ]
+        ]
+      }
+    }
+  }
+}
