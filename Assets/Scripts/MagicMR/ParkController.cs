@@ -233,6 +233,30 @@ namespace MagicMR
                 buttons.Add(b.transform); buttonActions.Add(actions[i]);
             }
             if(simulation)SpawnVirtual();
+            else PreparePlant();
+        }
+
+        // Build once during scene startup, before the first timed stereo reply.
+        // No detector ID, selection or tracking entry exists until Create consumes it.
+        ParkActor preparedPlant;
+        void PreparePlant()
+        {
+            if (scenario != ParkScenario.Plant || simulation || !actorPrefab ||
+                preparedPlant || actors.Count != 0 || maxInstances < 1) return;
+#if UNITY_EDITOR
+            double startedAt = Time.realtimeSinceStartupAsDouble;
+#endif
+            preparedPlant = Instantiate(actorPrefab, Vector3.zero, Quaternion.identity);
+            preparedPlant.name = "Prepared plant";
+            preparedPlant.instanceId = null;
+            preparedPlant.species = "PottedPlant";
+            preparedPlant.virtualTarget = false;
+            preparedPlant.gameObject.SetActive(false);
+            preparedPlant.Build();
+            preparedPlant.SetTracked(false);
+#if UNITY_EDITOR
+            Debug.Log(System.FormattableString.Invariant($"[PlantPrepare] elapsed_ms={(Time.realtimeSinceStartupAsDouble-startedAt)*1000:F3}"));
+#endif
         }
         public bool Allows(string cls)
         {
@@ -248,7 +272,15 @@ namespace MagicMR
         }
         ParkActor Create(string id,string cls,Vector3 position,bool virtualTarget)
         {
-            var actor=Instantiate(actorPrefab,position,Quaternion.identity); actor.name="Anchor_"+id; actor.species=cls; actor.instanceId=id; actor.virtualTarget=virtualTarget; actor.gameObject.SetActive(true); actor.Build();
+            ParkActor actor;
+            if (!virtualTarget && scenario == ParkScenario.Plant && preparedPlant)
+            {
+                actor = preparedPlant;
+                preparedPlant = null;
+                actor.transform.SetPositionAndRotation(position, Quaternion.identity);
+            }
+            else actor = Instantiate(actorPrefab,position,Quaternion.identity);
+            actor.name="Anchor_"+id; actor.species=cls; actor.instanceId=id; actor.virtualTarget=virtualTarget; actor.gameObject.SetActive(true); actor.Build();
             if(sharedInterface && actor.label)actor.label.gameObject.SetActive(false);
             actors.Add(id,actor); seen[id]=Time.unscaledTime; confirmations[id]=0; if(!virtualTarget)actor.SetTracked(false); return actor;
         }
@@ -527,6 +559,7 @@ namespace MagicMR
         }
         void Clear(bool animateExit=true)
         {
+            if (preparedPlant) { Destroy(preparedPlant.gameObject); preparedPlant = null; }
             ResetHandInteraction();
             CancelSurfaceRequest();fitTarget=null;fitHasBottom=false;suppressPinchRelease=false;
             foreach(var pair in surfaceAnchors) {
