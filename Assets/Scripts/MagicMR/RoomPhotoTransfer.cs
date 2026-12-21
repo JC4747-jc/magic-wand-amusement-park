@@ -106,15 +106,26 @@ namespace MagicMR
                 colors[i]=photo.GetPixelBilinear(u,v);
             }
         }
-        public void Begin(Vector3 hand)
+#if UNITY_EDITOR
+        // Sample the same particle paths without advancing a live gesture or the game clock.
+        public void SamplePreview(Vector3 hand, Camera view, float seconds)
+        {
+            if(!view || !float.IsFinite(seconds))return;
+            BeginFrom(hand,view);
+            Elapsed=Mathf.Clamp(seconds,0,Duration);
+            if(Elapsed>=Duration){Cancel();return;}
+            Draw();
+        }
+#endif
+        public void Begin(Vector3 hand)=>BeginFrom(hand,Camera.main);
+        void BeginFrom(Vector3 hand,Camera mainCamera)
         {
             if(!TabletopHandSample.Finite(hand)||!window||!landscape)return;
             Prepare();Cancel();particleAnchor=focus=hand;Elapsed=0;Running=true;
             sceneScale=lakeArtwork?1:Mathf.Clamp(window.parent.lossyScale.y,.1f,3);
-            var mainCamera=Camera.main;
             var right=mainCamera?mainCamera.transform.right:window.parent.right;
             cardOrigin=hand+(right*.12f+Vector3.up*.12f)*sceneScale;
-            var camera=Camera.main;cardRotation=camera?Quaternion.LookRotation(cardOrigin-camera.transform.position,camera.transform.up):window.rotation;
+            cardRotation=mainCamera?Quaternion.LookRotation(cardOrigin-mainCamera.transform.position,mainCamera.transform.up):window.rotation;
             card.SetPositionAndRotation(cardOrigin,cardRotation);card.localScale=Vector3.one;
             // Keep the preview proportional to the fitted room; the photograph
             // must not become a full-size panel through miniature furniture.
