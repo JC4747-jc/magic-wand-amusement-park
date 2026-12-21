@@ -191,7 +191,7 @@ namespace MagicMR
             // Carry the last sparks to the widening banks as the mountain reflection emerges.
             float clearing=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.21f,.60f,opening));
             float soften=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.025f,.31f,opening));
-            // Borrow a sparse subset of the photo for two helixes around the palm.
+            // Borrow a quarter of the photo for two helices around the palm.
             float charge=lake ? Mathf.SmoothStep(0,1,Mathf.InverseLerp(.54f,.84f,Elapsed))
                 * (1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(ReleaseAt,1.33f,Elapsed))) : 0;
             for (int i = 0; i < ParticleBudget; i++)
@@ -203,8 +203,9 @@ namespace MagicMR
                 if (lake)
                 {
                     float h = imagePoints[i].y / .325f;
-                    float spiral = angle + 6 * h + Elapsed * 7;
-                    float radius = .005f + .017f * (1 - 4 * h * h);
+                    // Fold the light into three tapered filaments around a common axis.
+                    float spiral = (i%3)*2.0943951f + 8*h + Elapsed*5 + .32f*Mathf.Sin(angle);
+                    float radius = (.002f + .020f * (1 - 4 * h * h))*(.75f+.25f*Mathf.Cos(angle));
                     held = particleAnchor + cardRotation * new Vector3(radius * Mathf.Cos(spiral) + .018f * h,
                         .095f * h + .04f, radius * Mathf.Sin(spiral));
                 }
@@ -234,7 +235,7 @@ namespace MagicMR
                         envelope=4*travel*(1-travel);
                         // Each mote advances around the path at its own flight time.
                         float turn=stream*2.0943951f+travel*5.8f+.28f*(seed-.5f);
-                        float radius=spread*envelope*(.72f+.28f*seed)*(1-.68f*lead);
+                        float radius=spread*envelope*(.84f+.16f*seed)*(1-.68f*lead);
                         var bend=side*Mathf.Cos(turn)+releaseAxis*(.68f*Mathf.Sin(turn));
                         // Keep the stream narrow in flight. Unfold into the
                         // wall only on approach so the photo grid stays hidden.
@@ -254,7 +255,9 @@ namespace MagicMR
                             var shore=RoomWindowLandscape.LakePoint(.5f+.5f*x*reach,.5f+.5f*y*reach);
                             destination=Vector3.Lerp(destination,wall.MultiplyPoint3x4(origin+shore),bank);
                         }
-                        position=Vector3.Lerp(held,destination,travel)+bend*radius
+                        // Draw the loose palm strands inward before they fan out at the wall.
+                        var thread=Vector3.Lerp(held,particleAnchor+cardRotation*new Vector3(0,.04f,0),.86f*envelope);
+                        position=Vector3.Lerp(thread,destination,travel)+bend*radius
                             +releaseAxis*(.115f*envelope);
                         // Break up the sampling lattice while it fans out, then
                         // settle each point back onto its own lake texel.
@@ -301,26 +304,31 @@ namespace MagicMR
                 else color.a = alpha;
                 // Keep a blue-white core between the two charged orbits.
                 // Fade per mote as it leaves the palm, before the wall unfurls.
-                if(lake && size>0 && i%7!=0){
+                if(lake && size>0 && i%4!=0){
                     float core = releasing ? 1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(0,.58f,travel))
                                            : Mathf.SmoothStep(0,1,Mathf.InverseLerp(.52f,1,gather));
                     float crest = .5f+.5f*Mathf.Cos(imagePoints[i].y*29f-Elapsed*10f);
-                    size *= 1+core*(1.20f+1.45f*crest);
+                    size *= 1+core*(.18f+.63f*crest);
                     if(i%13!=0) color=Color32.Lerp(color,new Color32(131,229,255,color.a),core*(.4f+.47f*crest));
                 }
-                if(charge>0 && i%7==0){
-                    float h=imagePoints[i].y/.325f;
-                    float phase=Elapsed*8f+h*8f+(i%2)*Mathf.PI;
-                    float reach=.046f+.012f*Mathf.Cos(h*5);
+                if(charge>0 && i%4==0){
+                    // Interleave both strands by arc sample instead of stacking a row of pixels.
+                    float h=(i/8+.5f)/(ParticleBudget/8)-.5f;
+                    bool gold=(i&4)==0;
+                    float phase=Elapsed*6f+h*8f+(gold?0:Mathf.PI);
+                    float taper=1-4*h*h;
+                    float reach=.021f+.033f*taper;
                     var orbit=particleAnchor+cardRotation*new Vector3(reach*Mathf.Cos(phase),
-                        .053f+.142f*h,reach*Mathf.Sin(phase));
+                        .046f+.142f*h,reach*Mathf.Sin(phase));
                     float mix=charge*(releasing?1:gather);
                     position=Vector3.Lerp(position,orbit,mix);
-                    size=Mathf.Lerp(size,.008f+.003f*Mathf.Sin(angle+Elapsed*11f),mix);
-                    color=Color32.Lerp(color,i%2==0?new Color32(255,196,107,255):new Color32(136,232,255,255),mix);
+                    float wave=.5f+.5f*Mathf.Cos(phase*2-Elapsed*16f);
+                    size=Mathf.Lerp(size,.0016f+taper*(.0021f+.0017f*wave),mix);
+                    var tint=gold?new Color32(255,183,93,255):new Color32(92,227,255,255);
+                    color=Color32.Lerp(color,Color32.Lerp(tint,new Color32(255,253,230,255),wave*wave*.72f),mix);
                 }
                 buffer[i].position = position;
-                buffer[i].startSize = size*(1+(i%17==0?2.35f:1.05f)*envelope);
+                buffer[i].startSize = size*(1+(i%17==0?1.15f:.12f)*envelope);
                 buffer[i].startColor = color;
                 buffer[i].startLifetime = 10;
                 buffer[i].remainingLifetime = 10;
