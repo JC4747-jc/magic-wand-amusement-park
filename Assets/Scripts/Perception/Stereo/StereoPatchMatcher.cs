@@ -49,6 +49,27 @@ public static class StereoPatchMatcher
     static readonly int[] SampleOffsetX = { -24, 0, 24, -24, 0, 24, -24, 0, 24 };
     static readonly int[] SampleOffsetY = { -16, -16, -16, 0, 0, 0, 16, 16, 16 };
 
+    // One scratch area per calling thread. No array from it escapes EstimateDepth.
+    sealed class Scratch
+    {
+        public readonly float[] disparity = new float[9], confidence = new float[9],
+            vertical = new float[9], sorted = new float[9];
+        public readonly int[] costs = new int[MaxDisparity + 1], offsets = new int[MaxDisparity + 1];
+        public readonly int[] rightSums = new int[2 * MaxVerticalOffset + 1];
+    }
+    [ThreadStatic] static Scratch threadScratch;
+    static readonly string[] InsufficientMatches =
+        { "Only 0/9 textured matches", "Only 1/9 textured matches", "Only 2/9 textured matches" };
+
+    // Mean-adjusted byte differences are in [-510, 510]. Avoid a branch for
+    // each pixel in the inner loop (up to 742k differences per detection).
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+    static int Magnitude(int delta)
+    {
+        int sign = delta >> 31;
+        return (delta ^ sign) - sign;
+    }
+
     static bool ReturnsToSource(byte[] left, byte[] right, int width, int height,
         int x, int y, int disparity, int verticalOffset)
     {
@@ -75,6 +96,7 @@ public static class StereoPatchMatcher
         int centerX, int centerY, float focalLengthPixels, float baselineMeters, int spreadX = 24, int spreadY = 16,
         Sample[] samples = null, bool checkLeftRight = false)
     {
+        if (samples != null) Array.Clear(samples, 0, samples.Length);
         var result = new Estimate
         {
             attemptedSamples = SampleOffsetX.Length,
@@ -93,9 +115,10 @@ public static class StereoPatchMatcher
             return result;
         }
 
-        var disparities = new float[SampleOffsetX.Length];
-        var confidences = new float[SampleOffsetX.Length];
-        var verticalOffsets = new float[SampleOffsetX.Length];
+        var scratch = threadScratch ??= new Scratch();
+        var disparities = scratch.disparity;
+        var confidences = scratch.confidence;
+        var verticalOffsets = scratch.vertical;
         int count = 0;
         for (int i = 0; i < SampleOffsetX.Length; i++)
         {
@@ -122,7 +145,7 @@ public static class StereoPatchMatcher
         result.matchedSamples = count;
         if (count < 3)
         {
-            result.reason = "Only " + count + "/" + SampleOffsetX.Length + " textured matches";
+            result.reason = InsufficientMatches[count];
             return result;
         }
 
@@ -131,16 +154,14 @@ public static class StereoPatchMatcher
         if (samples != null)
             for (int i = 0; i < Math.Min(samples.Length, SampleOffsetX.Length); i++)
                 samples[i].inlier = samples[i].valid && Math.Abs(samples[i].disparity - medianDisparity) <= tolerance;
-        var acceptedDisparities = new float[count];
-        var acceptedConfidences = new float[count];
-        var acceptedVerticalOffsets = new float[count];
+        // Compact in place. The write index never passes the current read index.
         int accepted = 0;
         for (int i = 0; i < count; i++)
         {
             if (Math.Abs(disparities[i] - medianDisparity) > tolerance) continue;
-            acceptedDisparities[accepted] = disparities[i];
-            acceptedConfidences[accepted] = confidences[i];
-            acceptedVerticalOffsets[accepted] = verticalOffsets[i];
+            disparities[accepted] = disparities[i];
+            confidences[accepted] = confidences[i];
+            verticalOffsets[accepted] = verticalOffsets[i];
             accepted++;
         }
 
@@ -152,12 +173,12 @@ public static class StereoPatchMatcher
             return result;
         }
 
-        float disparity = Median(acceptedDisparities, accepted);
+        float disparity = Median(disparities, accepted);
         float depth = focalLengthPixels * baselineMeters / disparity;
         result.disparityPixels = disparity;
         result.depthMeters = depth;
-        result.confidence = Median(acceptedConfidences, accepted);
-        result.verticalOffsetPixels = Median(acceptedVerticalOffsets, accepted);
+        result.confidence = Median(confidences, accepted);
+        result.verticalOffsetPixels = Median(verticalOffsets, accepted);
         if (!Finite(depth) || depth < 0.20f || depth > 10f)
         {
             result.reason = "Estimated depth is outside 0.20-10.0 m";
@@ -167,9 +188,9 @@ public static class StereoPatchMatcher
         result.valid = true;
         result.disparityPixels = disparity;
         result.depthMeters = depth;
-        result.confidence = Median(acceptedConfidences, accepted);
+        result.confidence = Median(confidences, accepted);
         result.validRatio = accepted / (float)SampleOffsetX.Length;
-        result.verticalOffsetPixels = Median(acceptedVerticalOffsets, accepted);
+        result.verticalOffsetPixels = Median(verticalOffsets, accepted);
         result.acceptedSamples = accepted;
         result.reason = "OK";
         return result;
@@ -199,8 +220,9 @@ public static class StereoPatchMatcher
         result.reason = "LOW_TEXTURE";
         if (result.texture < MinimumTexture) return result;
 
-        var costs = new int[maxDisparity + 1];
-        var offsets = new int[maxDisparity + 1];
+        var scratch = threadScratch ??= new Scratch();
+        var costs = scratch.costs;
+        var offsets = scratch.offsets;
         for (int d = 0; d <= maxDisparity; d++) costs[d] = int.MaxValue;
 
         for (int disparity = MinDisparity; disparity <= maxDisparity; disparity++)
@@ -209,10 +231,27 @@ public static class StereoPatchMatcher
             for (int dy = -MaxVerticalOffset; dy <= MaxVerticalOffset; dy++)
             {
                 int rightY = y + dy;
+                int slot = dy + MaxVerticalOffset;
                 int rightSum = 0;
-                for (int py = -PatchRadiusY; py <= PatchRadiusY; py++)
-                    for (int px = -PatchRadiusX; px <= PatchRadiusX; px++)
-                        rightSum += right[(rightY + py) * width + rightX + px];
+                if (disparity == MinDisparity)
+                {
+                    for (int py = -PatchRadiusY; py <= PatchRadiusY; py++)
+                        for (int px = -PatchRadiusX; px <= PatchRadiusX; px++)
+                            rightSum += right[(rightY + py) * width + rightX + px];
+                }
+                else
+                {
+                    // The reverse check slides in the opposite direction.
+                    rightSum = scratch.rightSums[slot];
+                    int entering = rightX + direction * PatchRadiusX;
+                    int leaving = rightX - direction * (PatchRadiusX + 1);
+                    for (int py = -PatchRadiusY; py <= PatchRadiusY; py++)
+                    {
+                        int row = (rightY + py) * width;
+                        rightSum += right[row + entering] - right[row + leaving];
+                    }
+                }
+                scratch.rightSums[slot] = rightSum;
                 int rightMean = rightSum / sampleCount;
                 int cost = 0;
                 for (int py = -PatchRadiusY; py <= PatchRadiusY; py++)
@@ -223,7 +262,7 @@ public static class StereoPatchMatcher
                     {
                         int a = left[leftRow + x + px] - leftMean;
                         int b = right[rightRow + rightX + px] - rightMean;
-                        cost += Math.Abs(a - b);
+                        cost += Magnitude(a - b);
                     }
                 }
                 if (cost < costs[disparity])
@@ -281,9 +320,17 @@ public static class StereoPatchMatcher
 
     static float Median(float[] values, int count)
     {
-        var copy = new float[count];
-        Array.Copy(values, copy, count);
-        Array.Sort(copy);
+        var copy = threadScratch.sorted;
+        for (int i = 0; i < count; i++)
+        {
+            int j = i;
+            while (j > 0 && copy[j - 1] > values[i])
+            {
+                copy[j] = copy[j - 1];
+                j--;
+            }
+            copy[j] = values[i];
+        }
         int middle = count / 2;
         return count % 2 == 0 ? (copy[middle - 1] + copy[middle]) * 0.5f : copy[middle];
     }
