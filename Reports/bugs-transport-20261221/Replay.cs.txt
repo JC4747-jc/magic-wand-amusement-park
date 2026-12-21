@@ -1,0 +1,312 @@
+#if UNITY_EDITOR
+using System;
+using System.IO;
+using System.Linq;
+using System.Collections.Generic;
+using System.Globalization;
+using MagicMR;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+
+// Synthetic joint-derived samples, actual player time, production hand/action
+// pipeline. CPU candidate via TCP, synthetic stereo and hand poses; no real YOLO/PICO claim.
+[InitializeOnLoad]
+public static class HciBugOutcomeChecks
+{
+    const string Key="MagicMR.HciBugOutcome";
+    static bool UsePixel=>SessionState.GetBool(Key+".Pixel",true);
+    static string Output=>Path.GetFullPath(UsePixel?".codex-tmp/hci-bug-outcome":".codex-tmp/hci-bug-outcome-natural");
+    static readonly List<string> joints=new List<string>{"species,trace,index,time,raw,actual,accepted,status"};
+    static readonly List<string> poses=new List<string>{"species,phase,frame,time,busy,rotationTravel,score,skinVisible,feedback,coins,anchorError,rewardAge"};
+    static readonly List<string> results=new List<string>();
+    static ParkController controller;
+    static ParkActor actor;
+    static NaturalInsectRig rig;
+    static Mesh original;
+    static MeshFilter[] pool;
+    static Camera camera;
+    static Vector3 anchor,rigScale;
+    static Quaternion anchorRotation,previousRotation;
+    static List<TabletopHandSample> trace;
+    static TabletopGestureRules reference;
+    static TabletopHandSample held;
+    static EditDimension expected;
+    static bool allow,accept,holdValid,watchC,watchD,capturedC,capturedD;
+    static int phase,species,errors,traceIndex,rawEvents,actualEvents,totalCasts,stableFrames,holdSamples,duplicateRevision,observedFrame=-1;
+    static float sampleAt,travel,maxAnchorError,rewardVisibleAt=-1;
+    static double started,next;
+    static string Species=>species==0?"Cockroach":"Spider";
+    static HciBugOutcomeChecks()
+    {
+        EditorApplication.update+=Tick;
+        Application.logMessageReceived+=(m,s,t)=>{if(SessionState.GetBool(Key,false)&&(t==LogType.Error||t==LogType.Exception||t==LogType.Assert))errors++;};
+    }
+    public static void Run()=>Start(true);
+    public static void RunNatural()=>Start(false);
+    static void Start(bool pixel)
+    {
+        Require(Application.isBatchMode,"Bounded isolated editor required");SessionState.SetBool(Key+".Pixel",pixel);Directory.CreateDirectory(Output);
+        File.WriteAllText(Output+"/result.txt","RUNNING\n");SessionState.SetBool(Key,true);SessionState.SetBool(Key+".Done",false);
+        EditorSceneManager.OpenScene("Assets/Scenes/BridgeStereoFusion.unity",OpenSceneMode.Single);EditorApplication.EnterPlaymode();
+    }
+    static void Require(bool ok,string message){if(!ok)throw new Exception(message);}
+    static void Later(int value,double delay=.1){phase=value;next=EditorApplication.timeSinceStartup+delay;}
+    static float Style(){var b=new MaterialPropertyBlock();rig.Skin.GetPropertyBlock(b);return b.GetFloat("_Style");}
+    static int Feedback(string shape=null){int count=0;foreach(var p in pool)if(p&&p.gameObject.activeInHierarchy&&(shape==null||p.sharedMesh.name=="ParkFeedback_"+shape))count++;return count;}
+    static void Save(){File.WriteAllLines(Output+"/joints.csv",joints);File.WriteAllLines(Output+"/poses.csv",poses);File.WriteAllLines(Output+"/measurements.txt",results);}
+    static void Fail(Exception e){SessionState.SetBool(Key,false);Save();File.WriteAllText(Output+"/result.txt","FAIL "+e);Debug.LogException(e);EditorApplication.Exit(2);}
+    static void Fit(){Require(actor.ConfirmOrientation(0)&&actor.FitRepresentation(anchor,anchor+Vector3.up*.08f,true),"Manual test fit rejected");anchorRotation=actor.transform.rotation;}
+    static TabletopHandSample Frame(string shape,float pinch=.08f,Vector3 delta=default)
+    {
+        var extensions=shape=="point"?new Vector4(.95f,.55f,.55f,.55f):shape=="fist"?Vector4.one*.55f:Vector4.one*.95f;var p=anchor+Vector3.up*.05f+delta;
+        return TabletopHandSample.Create(0,p,p+Vector3.up*.04f,p+Vector3.up*.04f+Vector3.right*pinch,p-Vector3.up*.02f,extensions,Vector3.right,pinch);
+    }
+    static void Cast(EditDimension dimension,bool targetAllowed=true,bool expectedAcceptance=true)
+    {
+        controller.ProcessHandSample(default,false);holdValid=false;traceIndex=rawEvents=actualEvents=0;sampleAt=Time.unscaledTime;
+        expected=dimension;allow=targetAllowed;accept=expectedAcceptance;reference=new TabletopGestureRules(continuousPalm:true);trace=new List<TabletopHandSample>{Frame("open"),Frame("open")};
+        if(dimension==EditDimension.Appearance){for(int n=0;n<8;n++)trace.Add(Frame("open",.02f));trace.Add(Frame("open"));}
+        // Bridge can render at 24 Hz. Complete the 16 cm sweep in four samples
+        // (0.96 m/s at 24 Hz), then hold for four samples to catch repeated casts.
+        else if(dimension==EditDimension.Agency){for(int n=0;n<=32;n++){float a=n/32f*Mathf.PI*2;trace.Add(Frame("point",.08f,new Vector3(Mathf.Cos(a),Mathf.Sin(a),0)*.04f));}}
+        else if(dimension==EditDimension.Rule){for(int n=1;n<=8;n++)trace.Add(Frame("open",.08f,Vector3.right*(Mathf.Min(n,4)*(.16f/4))));}
+        else{for(int n=0;n<6;n++)trace.Add(Frame("fist",.02f));trace.Add(Frame("open"));}
+    }
+    public static void Sample()
+    {
+        if(!SessionState.GetBool(Key,false))return;stableFrames=Time.unscaledDeltaTime<.05f?stableFrames+1:0;
+        try
+        {
+            if(controller&&phase>=3&&phase<=22&&phase!=15&&Time.unscaledTime-last>.08f)Supply();
+            if(controller&&Time.unscaledTime>=sampleAt)
+            {
+                sampleAt=Time.unscaledTime+.03f;
+                if(trace!=null)
+                {
+                    var frame=trace[traceIndex++];frame.gesture.time=Time.unscaledTime;
+                    var raw=traceIndex==1?EditDimension.None:reference.Step(frame.gesture);
+                    var actual=controller.ProcessHandSample(frame,true);
+                    if(raw!=EditDimension.None){rawEvents++;Require(raw==expected,"Wrong reference gesture");}
+                    Require(actual==(allow?raw:EditDimension.None),"Gesture/policy mismatch: "+raw+"/"+actual+" "+controller.InteractionStatus);
+                    if(actual!=EditDimension.None){actualEvents++;totalCasts++;Require(controller.LastMagicAccepted==accept,"Unexpected acceptance: "+controller.InteractionStatus);}
+                    joints.Add(string.Format(CultureInfo.InvariantCulture,"{0},{1},{2},{3:F6},{4},{5},{6},{7}",Species,expected,traceIndex,frame.gesture.time,raw,actual,controller.LastMagicAccepted,controller.InteractionStatus.Replace(',',';')));
+                    held=frame;holdValid=true;
+                    if(traceIndex==trace.Count){Require(rawEvents==1&&actualEvents==(allow?1:0),"Trace event count mismatch");trace=null;}
+                }
+                else if(holdValid){held.gesture.time=Time.unscaledTime;Require(controller.ProcessHandSample(held,true)==EditDimension.None,"Held sample repeated a spell");holdSamples++;}
+            }
+            if(actor&&(phase==21||phase==22)&&actor.Busy)results.Add(Species+" dance "+Time.frameCount+" "+actor.visual.localPosition.x);
+            if(phase==31||!actor||observedFrame==Time.frameCount)return;observedFrame=Time.frameCount;
+            float error=Vector3.Distance(actor.transform.position,anchor);maxAnchorError=Mathf.Max(maxAnchorError,error);
+            Require(error<.00001f&&Quaternion.Angle(actor.transform.rotation,anchorRotation)<.01f,"Effect moved recognition anchor "+error+" phase "+phase);
+            if(watchC){travel+=Vector3.Angle(previousRotation*Vector3.forward,actor.visual.localRotation*Vector3.forward);previousRotation=actor.visual.localRotation;Require(actor.VirtualScore==0,"C awarded D score");}
+            if(watchD&&actor.VirtualScore==100&&rewardVisibleAt<0)rewardVisibleAt=Time.unscaledTime;
+            if(watchC||watchD)poses.Add(string.Format(CultureInfo.InvariantCulture,"{0},{1},{2},{3:F6},{4},{5:F3},{6},{7},{8},{9},{10:E4},{11:F6}",Species,phase,Time.frameCount,Time.unscaledTime,actor.Busy,travel,actor.VirtualScore,rig.Skin.enabled,Feedback(),Feedback("Coin"),error,rewardVisibleAt<0?-1:Time.unscaledTime-rewardVisibleAt));
+        }catch(Exception e){Fail(e);}
+    }
+    static void FrameCamera()
+    {
+        // Fit after actual frames have settled the skinned bounds. Keep this
+        // camera fixed for C, D and Undo so it cannot cancel their motion.
+        var bounds=rig.Skin.bounds;var center=anchor+Vector3.up*.2f;
+        float radius=Mathf.Max(.5f,bounds.extents.magnitude+Vector3.Distance(bounds.center,center));
+        camera.orthographicSize=radius*1.05f;camera.transform.position=center+new Vector3(.15f,.20f,-.25f).normalized*2;camera.transform.LookAt(center);
+        results.Add(Species+": fixed render radius="+radius.ToString("F4",CultureInfo.InvariantCulture));
+    }
+    static void CheckSpread(bool reward)
+    {
+        int large=0,small=0;
+        float low=float.PositiveInfinity,high=float.NegativeInfinity;
+        foreach(var mesh in pool){
+            if(!mesh.gameObject.activeInHierarchy)continue;
+            var item=mesh.transform;
+            if(reward){
+                if(mesh.sharedMesh.name=="ParkFeedback_Coin"){
+                    large++;
+                    low=Mathf.Min(low,item.localPosition.y);
+                }else{
+                    small++;
+                    high=Mathf.Max(high,item.localPosition.y);
+                }
+            }else{
+                Require(Vector3.Dot(actor.visual.localRotation*item.localRotation*Vector3.forward,Vector3.forward)>.85f,"Star face inherited spin");
+                if(item.localScale.x>.03f)large++;else small++;
+                float radius=new Vector2(item.localPosition.x,item.localPosition.z).magnitude;
+                low=Mathf.Min(low,radius);
+                high=Mathf.Max(high,radius);
+            }
+        }
+        if(reward) Require(large==16 && small==8 && low-high>.06f,"Coin and debris bands merged");
+        else Require(large==8 && small==16 && low>.12f,"Star trails crowded");
+        results.Add(string.Format(CultureInfo.InvariantCulture,"{0}: {1} large={2} small={3} low={4:F4} high={5:F4}",Species,reward?"D min coin / max shard height":"C orbit radii",large,small,low,high));
+    }
+    static void Capture(string name)
+    {
+        var rt=RenderTexture.GetTemporary(960,640,24);var old=RenderTexture.active;var target=camera.targetTexture;Texture2D image=null;
+        try{camera.targetTexture=rt;camera.Render();if(name=="warmup"||!UsePixel&&(name=="00-before-C"||name=="03-Undo-restored"))return;RenderTexture.active=rt;image=new Texture2D(960,640,TextureFormat.RGB24,false);image.ReadPixels(new Rect(0,0,960,640),0,0);image.Apply();File.WriteAllBytes(Output+"/"+Species+"-"+name+".png",image.EncodeToPNG());}
+        finally{RenderTexture.active=old;camera.targetTexture=target;if(image)UnityEngine.Object.Destroy(image);RenderTexture.ReleaseTemporary(rt);}
+    }
+    static void StartC(int value)
+    {
+        travel=0;previousRotation=actor.visual.localRotation;watchC=true;capturedC=false;Cast(EditDimension.Rule);Later(value,0);
+    }
+    // Desktop-only observations at the receiver/controller boundary. The saved
+    static Perception.ParkStereoReceiver rx;
+    static byte[] rgba,left,right;
+    static float last;
+    static long serial;
+    static int good;
+    static bool pending;
+    static void Reply(string line){
+        File.AppendAllText(Output+"/frames.tsv",Species+"\t"+rx.sender.LastSentFrameId+"\t"+rx.sender.LastSentTimestampMs+"\t"+rx.Status+"\t"+line+"\n");
+        pending=false;
+        if(rx.Status.StartsWith("TRANSLATION_ONLY: UNVALIDATED"))good++;
+    }
+    static void Supply(){
+        if(!rx.transport.IsConnected||Time.unscaledTime-last<.14f||rx.EditorExposureNs<=0)return;
+        var k=new Unity.XR.PXR.XrCameraIntrinsics();
+        k.focalLength.X=k.focalLength.Y=500;k.principalPoint.X=320;k.principalPoint.Y=240;
+        var e=new Unity.XR.PXR.XrCameraExtrinsics();e.pose.Orientation.W=1;
+        var prior=rx.sender.LastSentFrameId;
+        rx.AcceptPair(rgba,left,right,k,e,.064f,rx.EditorExposureNs);
+        if(rx.sender.LastSentFrameId==prior)return;
+        serial++;last=Time.unscaledTime;pending=true;
+    }
+    static void Load(){
+        good=0;
+        if(!rx){
+            rx=(Perception.ParkStereoReceiver)controller.receiver;
+            Require(rx.enabled && rx.sender.FlipVerticallyBeforeEncode,"Saved receiver inactive or unexpected flip");
+            rx.discoveryMode=false;
+            var transport=rx.transport;
+            transport.AutoConnect=false;transport.DisconnectSocket();
+            void Set(string key,object val)=>typeof(Perception.TcpClient).GetField(key,System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance).SetValue(transport,val);
+            Set("m_AutoReconnect",false);Set("m_Host","127.0.0.1");Set("m_Port",5005);
+            transport.LineReceived+=Reply;
+            transport.ConnectIfNeeded();
+        }
+        var cam=Camera.main.transform;
+        rx.EditorReplayHead=new Pose(cam.position,cam.rotation*Quaternion.Euler(0,180,0));
+        var path="D:/MagicMRTraining/yolo-cuda-20261118/datasets/six-candidate-dc27bb2691f4/bugs/valid/images/inat-photo-"+(species==0?"773551260":"700644731")+".jpg";
+        var tex=new Texture2D(2,2,TextureFormat.RGB24,false);
+        Require(tex.LoadImage(File.ReadAllBytes(path))&&tex.width==640&&tex.height==480,"bad photo");
+        var pixels=tex.GetPixels32();UnityEngine.Object.Destroy(tex);
+        left=new byte[640*480];right=new byte[left.Length];rgba=new byte[left.Length*4];
+        for(int y=0;y<480;y++)for(int x=0;x<640;x++){
+            int i=y*640+x;
+            var c=pixels[(479-y)*640+x];
+            rgba[i*4]=c.r;rgba[i*4+1]=c.g;rgba[i*4+2]=c.b;rgba[i*4+3]=255;
+            left[i]=(byte)((c.r*3+c.g*6+c.b)/10);
+            if(x>=40)right[i-40]=left[i];
+        }
+    }
+    static bool Select(){
+        var target=UnityEngine.Object.FindObjectsByType<ParkActor>(FindObjectsSortMode.None).SingleOrDefault(a=>a.species==Species&&a.tracked);
+        Require(!controller.selected,"unexpected automatic selection");
+        if(!target)return false;
+        actor=target;
+        Require(good>=3&&!actor.virtualTarget,"early or virtual tracking");
+        anchor=actor.transform.position;anchorRotation=actor.transform.rotation;
+        var v=anchor-Vector3.forward*.09f;
+        var pinch=TabletopHandSample.Create(Time.unscaledTime,v-Vector3.up*.03f,v,v+Vector3.right*.02f,v-Vector3.forward*.04f,new Vector4(.95f,.55f,.55f,.55f),Vector3.right,.02f);
+        Require(controller.ProcessHandSample(pinch,true)==EditDimension.None&&controller.selected==actor,"pinch failed");
+        results.Add(Species+" "+actor.instanceId+" selected "+rx.Status+" "+anchor+" valid="+good);
+        return true;
+    }
+    static void Tick()
+    {
+        if(!SessionState.GetBool(Key,false))return;EditorApplication.QueuePlayerLoopUpdate();
+        if(!EditorApplication.isPlaying){if(SessionState.GetBool(Key+".Done",false)&&!EditorApplication.isPlayingOrWillChangePlaymode){SessionState.SetBool(Key,false);EditorApplication.Exit(0);}return;}
+        try
+        {
+            if(phase==0)
+            {
+                started=EditorApplication.timeSinceStartup;QualitySettings.vSyncCount=0;Application.targetFrameRate=60;
+                Later(-1,.3);return;
+            }
+            if(phase<0) {
+                Require(EditorApplication.timeSinceStartup-started<25,"Bridge entry timeout");
+                if(EditorApplication.timeSinceStartup<next)return;
+                if(phase==-1){
+                    var button=UnityEngine.Object.FindObjectsByType<UnityEngine.UI.Button>(FindObjectsSortMode.None).SingleOrDefault(b=>b.name=="Bugs");
+                    if(!button)return;
+                    button.onClick.Invoke();Later(-2,.6);return;
+                }
+                if(phase==-2){
+                    if(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name!="ParkBugs")return;
+                }
+                new GameObject("Synthetic insect hand observer").AddComponent<HciBugOutcomeProbe>();
+                camera=new GameObject("Insect C D evidence camera").AddComponent<Camera>();camera.enabled=false;camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=new Color(.16f,.18f,.21f);camera.cullingMask=1<<31;Later(1,.6);return;
+            }
+            Require(EditorApplication.timeSinceStartup-started<120,"Outcome playback timeout");Require(errors==0,"Unity errors: "+errors);
+            if(EditorApplication.timeSinceStartup<next)return;
+            if(phase==1){
+                if(pending)return;
+                controller=UnityEngine.Object.FindFirstObjectByType<ParkController>();
+                Require(controller&&controller.scenario==ParkScenario.Bugs,"Wrong saved scene");
+                controller.simulation=false;controller.ResetScene();actor=null;
+                Load();Later(30,.15);return;
+            }
+            if(phase==30){
+                if(Select())Later(2,0);else Supply();
+                Require(EditorApplication.timeSinceStartup-started<85,"Selection timeout "+rx.Status+" "+good);
+                return;
+            }
+            else if(phase==2)
+            {
+                actor=controller.selected;Require(actor&&actor.species==Species,"Wrong insect");rig=actor.GetComponentInChildren<NaturalInsectRig>();rig.Initialize();original=rig.Skin.sharedMesh;
+                anchor=actor.transform.position;Fit();rigScale=rig.transform.localScale;if(actor.label)actor.label.gameObject.SetActive(false);
+                pool=actor.visual.GetComponentsInChildren<MeshFilter>(true).Where(p=>p.name.StartsWith("Pooled feedback ")).ToArray();Require(pool.Length==32,"Feedback pool must remain bounded at 32");
+                foreach(var t in actor.GetComponentsInChildren<Transform>(true))t.gameObject.layer=31;
+                var bounds=rig.Skin.bounds;bounds.Encapsulate(anchor+new Vector3(-.35f,-.10f,-.35f));bounds.Encapsulate(anchor+new Vector3(.35f,.6f,.35f));
+                camera.orthographic=true;camera.orthographicSize=bounds.extents.magnitude*1.1f;camera.transform.position=bounds.center+new Vector3(.15f,.20f,-.25f).normalized*2;camera.transform.LookAt(bounds.center);camera.nearClipPlane=.001f;camera.farClipPlane=6;
+                Capture("warmup");stableFrames=0;Later(3,0);
+            }
+            else if(phase==3){if(stableFrames<12||!actor.tracked||good<5)return;Require(actor==controller.selected,"Lost selection");Fit();if(UsePixel)Cast(EditDimension.Appearance);Later(4,0);}
+            else if(phase==4){if(trace!=null||actor.Busy||UsePixel&&Style()<1.99f)return;Require(UsePixel?rig.Skin.sharedMesh.name=="Pixel"+Species:rig.Skin.sharedMesh==original&&Style()<.01f,"Wrong appearance before C");FrameCamera();Capture("00-before-C");Cast(EditDimension.Agency);Later(20,0);}
+            else if(phase==20){Supply();if(trace!=null)return;Require(actor.Busy,"B motion missing");Later(21,.32);}
+            else if(phase==21){Supply();Require(actor.Busy,"dance interrupted");Capture("dance");Later(22,0);}
+            else if(phase==22){Supply();if(actor.Busy)return;StartC(5);}
+            else if(phase==5)
+            {
+                if(trace!=null)return;
+                if(!capturedC&&travel>180&&actor.Busy){Require(Feedback("Star")>0,"C has no star feedback");CheckSpread(false);Capture("01-C-live");capturedC=true;}
+                if(actor.Busy)return;Require(capturedC&&travel>650&&travel<800,"C spin travel missing/incorrect: "+travel);Require(Vector3.Angle(actor.visual.localRotation*Vector3.forward,Vector3.forward)<.1f&&Quaternion.Angle(actor.visual.localRotation,Quaternion.identity)<=1.81f,"C did not restore orientation");
+                results.Add(Species+": C rotationTravelDegrees="+travel.ToString("F3",CultureInfo.InvariantCulture)+"; stars present; anchor preserved");watchC=false;watchD=true;capturedD=false;rewardVisibleAt=-1;Cast(EditDimension.Deconstruction);Later(6,0);
+            }
+            else if(phase==6)
+            {
+                if(trace!=null)return;
+                if(!capturedD&&rewardVisibleAt>=0&&Time.unscaledTime-rewardVisibleAt>=1.05f&&actor.VirtualScore==100&&!rig.Skin.enabled&&Feedback("Coin")>0){Require(Feedback("Coin")==16&&Feedback()==24,"D must emit 16 coins and 8 fragments from existing pool");Require(actor.gameObject.activeInHierarchy&&actor.tracked,"D deleted/untracked the selected anchor");CheckSpread(true);Capture("02-D-coins");capturedD=true;}
+                if(actor.Busy||Feedback()>0)return;Require(capturedD&&actor.VirtualScore==100&&!rig.Skin.enabled,"D final state missing");watchD=false;duplicateRevision=actor.Revision;Cast(EditDimension.Deconstruction,true,false);Later(7,0);
+            }
+            else if(phase==7)
+            {
+                if(trace!=null)return;Require(actor.Revision==duplicateRevision&&actor.VirtualScore==100&&!actor.Busy&&Feedback()==0,"Duplicate D restarted reward");
+                Require(controller.Dispatch(ParkAction.Undo,anchor,true),"Completed D Undo rejected");Later(8,.1);
+            }
+            else if(phase==8)
+            {
+                Require(actor.VirtualScore==0&&rig.Skin.enabled&&Style()>1.99f,"Undo failed");Capture("03-Undo-restored");
+                results.Add(Species+" ABCD, 16 coins, duplicate denied, Undo, serial="+serial);
+                trace=null;holdValid=watchC=watchD=false;
+                Later(31,.25);return;
+            }
+            else if(phase==31){
+                if(pending)return;
+                actor=null;
+                if(species++==0){Later(1,.1);return;}
+                rx.transport.LineReceived-=Reply;
+                controller.ResetScene();Later(15,.6);
+            }
+            else if(phase==15)
+            {
+                Require(UnityEngine.Object.FindObjectsByType<NaturalInsectRig>(FindObjectsSortMode.None).Length==0,"Scene reset leaked insect rig");Save();
+                File.WriteAllText(Output+"/result.txt","PASS: saved ParkBugs two species; "+(UsePixel?"pixel A/C/D":"natural C/D without A")+" synthetic joint samples via production ProcessHandSample, C spin/stars, D coins/fragments/duplicate gate/Undo, B circle, online YOLO candidate with synthetic depth and repeated frames, cleanup. Not physical YOLO/XR/PICO acceptance.\n");SessionState.SetBool(Key+".Done",true);EditorApplication.ExitPlaymode();
+            }
+        }catch(Exception e){Fail(e);}
+    }
+}
+[DefaultExecutionOrder(20000)] public sealed class HciBugOutcomeProbe:MonoBehaviour{void LateUpdate()=>HciBugOutcomeChecks.Sample();}
+#endif
