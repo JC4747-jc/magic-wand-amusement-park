@@ -197,6 +197,14 @@ namespace MagicMR {
         {
             if(menuRect && cam.transform==menuRect.parent)LayoutRoomPanels(cam);
         }
+        // For manual renders, call after binding the target and before Camera.Render.
+        // The world-space canvas batch may already be frozen by beginCameraRendering.
+        public void PrepareRoomView(Camera cam)
+        {
+            if(!cam || !menuRect || cam.transform!=menuRect.parent)return;
+            LayoutRoomPanels(cam);
+            Canvas.ForceUpdateCanvases();
+        }
         void LayoutRoomPanels(Camera cam)
         {
             if(!controller || controller.scenario!=ParkScenario.Room || !cam || !menuRect || !statusRoot)return;

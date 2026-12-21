@@ -659,6 +659,7 @@ public static partial class CalibratedRoomMagicChainChecks
         try {
             cam.targetTexture=surface;
             cam.aspect=1;
+            UnityEngine.Object.FindFirstObjectByType<ParkSharedInterface>().PrepareRoomView(cam);
             cam.Render();
             RenderTexture.active=surface;
             pixels.ReadPixels(new Rect(0,0,640,640),0,0,false);
@@ -683,6 +684,11 @@ public static partial class CalibratedRoomMagicChainChecks
         heldHand.gesture.time = now;
         Require(SendHand(heldHand, now) == EditDimension.None,
             "A stationary held hand repeated a spell.");
+        if(FromBridge && !Live && !Plant && !Variants && spellIndex==4 && !withholdingReplies &&
+           recoveryReplyCount<0 && target && target.RoomWindowRequested && target.RoomLampRequested){
+            float age=now-(float)RainClock.GetValue(target);
+            if(age>.1f && age<1.05f)CaptureRainView($"square-{Mathf.FloorToInt(age*10):D2}.png",age);
+        }
         if(LiveRoomRain && rainStart>=0 && !withholdingReplies && recoveryReplyCount<0){
             float age=now-rainStart;
             if(age<2.65f)CaptureRainView($"rain-{Mathf.FloorToInt(age*12):D2}.png",age);
@@ -961,9 +967,15 @@ public static partial class CalibratedRoomMagicChainChecks
                     transitions.Add(FormattableString.Invariant($"Sweet {key} {i} {v.x:F5} {v.y:F5} {drop:F5} {width:F5}"));
                 }
             }else CheckRainCleared();
+            UnityEngine.Object.FindFirstObjectByType<ParkSharedInterface>().PrepareRoomView(camera);
             camera.Render();
             RenderTexture.active=rt;
             pixels.ReadPixels(new Rect(0,0,640,640),0,0,false);
+            if(key.StartsWith("square-")){
+                float margin=.5f-PanelExtent(camera);
+                Require(margin>.01f,"Clipped square-view menu");
+                transitions.Add(FormattableString.Invariant($"SquareMargin {key} {margin:F5}"));
+            }
             stagedPhotoCaptures.Add(key,pixels);
             pixels=null;
             transitions.Add(FormattableString.Invariant($"RainView {key} {age:F4} {visible} {recognized}"));
@@ -1738,6 +1750,7 @@ public static partial class CalibratedRoomMagicChainChecks
             var point = camera.WorldToViewportPoint(center);
             Require(point.z>camera.nearClipPlane && point.z<camera.farClipPlane &&
                     point.x>0 && point.x<1 && point.y>0 && point.y<1, "Room center outside replay head view");
+            UnityEngine.Object.FindFirstObjectByType<ParkSharedInterface>().PrepareRoomView(camera);
             camera.Render();
             var margin = .5f - PanelExtent(camera);
             transitions.Add($"Room main FOV {camera.fieldOfView:F2}, square panel margin {margin:F4}");
