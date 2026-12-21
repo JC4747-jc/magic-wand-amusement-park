@@ -27,6 +27,69 @@ public sealed class PicoStereoCapture : MonoBehaviour
         public byte[] rgba;
     }
 
+    // One window per capture session. A delayed eye can match the previous
+    // exposure even when a newer exposure arrives in the same poll.
+    sealed class PairWindow
+    {
+        const long MaxSkewNs = 5_000_000;
+        readonly FrameCopy[] left = new FrameCopy[2], right = new FrameCopy[2];
+
+        static void Push(FrameCopy[] eyes, FrameCopy frame)
+        {
+            if (frame.captureTime <= 0) return;
+            eyes[1] = eyes[0];
+            eyes[0] = frame;
+        }
+
+        static void DiscardThrough(FrameCopy[] eyes, long time)
+        {
+            for (int i = 0; i < eyes.Length; i++)
+                if (eyes[i].captureTime <= time) eyes[i] = default;
+        }
+
+        public bool Match(FrameCopy l, FrameCopy r, out FrameCopy a, out FrameCopy b)
+        {
+            Push(left, l);
+            Push(right, r);
+            a = b = default;
+            foreach (var x in left)
+            {
+                if (x.captureTime == 0) continue;
+                long best = MaxSkewNs + 1;
+                foreach (var y in right)
+                {
+                    if (y.captureTime == 0) continue;
+                    long skew = Math.Abs(x.captureTime - y.captureTime);
+                    if (skew >= best) continue;
+                    best = skew;
+                    a = x;
+                    b = y;
+                }
+                if (best > MaxSkewNs) continue;
+                DiscardThrough(left, a.captureTime);
+                DiscardThrough(right, b.captureTime);
+                return true;
+            }
+            return false;
+        }
+    }
+
+    // Failed acquisitions leave a default FrameCopy. Advance the SDK cursors
+    // independently, never roll them back when selecting an older exposure.
+    static bool SelectPair(PairWindow window, ref long lastL, ref long lastR, ref FrameCopy l, ref FrameCopy r)
+    {
+        bool freshL = l.captureTime > lastL, freshR = r.captureTime > lastR;
+        if (!freshL && !freshR) return false;
+        if (freshL) lastL = l.captureTime;
+        if (freshR) lastR = r.captureTime;
+        if (window == null)
+            return freshL && freshR && Math.Abs(l.captureTime - r.captureTime) <= 5_000_000;
+        if (!window.Match(freshL ? l : default, freshR ? r : default, out var a, out var b)) return false;
+        l = a;
+        r = b;
+        return true;
+    }
+
     public Perception.StereoYoloLocator locator;
     public Perception.F2GPoseClient poseClient;
     public Perception.ParkStereoReceiver parkReceiver;
@@ -173,28 +236,29 @@ public sealed class PicoStereoCapture : MonoBehaviour
             Trace("CAPTURE_BEGIN center=" + Math.Round(leftK.principalPoint.X) + "," +
                   Math.Round(leftK.principalPoint.Y));
 
+            PairWindow pairs = null;
             while (!stopping)
             {
                 await Task.Delay(PollDelayMs);
                 if (stopping) break;
                 PxrResult leftResult = TryAcquire(Left, lastLeftTime, out FrameCopy leftFrame);
                 PxrResult rightResult = TryAcquire(Right, lastRightTime, out FrameCopy rightFrame);
-                if (leftResult == PxrResult.SUCCESS) lastLeftTime = leftFrame.captureTime;
-                if (rightResult == PxrResult.SUCCESS) lastRightTime = rightFrame.captureTime;
-                if (leftResult != PxrResult.SUCCESS || rightResult != PxrResult.SUCCESS) continue;
-                
-                lastLeftTime = leftFrame.captureTime;
-                lastRightTime = rightFrame.captureTime;
-                lastTimestampDeltaMs = Math.Abs((double)leftFrame.captureTime - rightFrame.captureTime) / 1_000_000.0;
-                if (lastTimestampDeltaMs > 5.0)
+                bool park = parkReceiver != null && parkReceiver.isActiveAndEnabled;
+                if (!park) pairs = null;
+                else if (pairs == null) pairs = new PairWindow();
+                if (!SelectPair(pairs, ref lastLeftTime, ref lastRightTime, ref leftFrame, ref rightFrame))
                 {
-                    rejectedPairCount++;
-                    phase = "PAIR_NOT_SYNCHRONIZED";
-                    detail = "Waiting for a synchronized left/right pair.";
-                    locator?.Invalidate("PAIR_OUT_OF_SYNC");
+                    if (leftResult == PxrResult.SUCCESS && rightResult == PxrResult.SUCCESS &&
+                        Math.Abs((double)leftFrame.captureTime - rightFrame.captureTime) > 5_000_000)
+                    {
+                        rejectedPairCount++;
+                        phase = "PAIR_NOT_SYNCHRONIZED";
+                        detail = "Waiting for a synchronized left/right pair.";
+                        locator?.Invalidate("PAIR_OUT_OF_SYNC");
+                    }
                     continue;
                 }
-
+                lastTimestampDeltaMs = Math.Abs((double)leftFrame.captureTime - rightFrame.captureTime) / 1_000_000.0;
                 pairCount++;
                 byte[] leftGray=ToGray(leftFrame.rgba),rightGray=ToGray(rightFrame.rgba);
                 // Recording cadence is evaluated only after a successful PICF send.
