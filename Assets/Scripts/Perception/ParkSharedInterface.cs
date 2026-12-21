@@ -79,11 +79,13 @@ namespace MagicMR {
             if(detectionPanel)detectionPanel.gameObject.SetActive(false);
         }
         void OnEnable() {
+            UnityEngine.Rendering.RenderPipelineManager.beginCameraRendering+=BeforeRoomRender;
             if(receiver) {receiver.RecognitionAccepted+=Receive;receiver.DiscoverySceneRequested+=DiscoveryRoute;}else if(transport)transport.LineReceived+=Receive;
             if(interfaceStarted)EnsureInterface();
         }
         void DiscoveryRoute(string profile,string id) { if(profile=="lighter")Route(profile,id); }
         void OnDisable() {
+            UnityEngine.Rendering.RenderPipelineManager.beginCameraRendering-=BeforeRoomRender;
             DesktopPointerCaptured=false;
             if(previewSender)previewSender.EncodedFrameSent-=CacheSentImage;
             previewSender=null;
@@ -189,6 +191,36 @@ namespace MagicMR {
             var panel=Panel(name,new Vector3(-.445f,y,1.2f),new Vector2(470,height));
             panel.transform.localScale=Vector3.one*.00092f;
             return panel;
+        }
+        // Offscreen previews can have a different frustum from the Game view.
+        void BeforeRoomRender(UnityEngine.Rendering.ScriptableRenderContext context,Camera cam)
+        {
+            if(menuRect && cam.transform==menuRect.parent)LayoutRoomPanels(cam);
+        }
+        void LayoutRoomPanels(Camera cam)
+        {
+            if(!controller || controller.scenario!=ParkScenario.Room || !cam || !menuRect || !statusRoot)return;
+            if(rightUiCapture || leftUiCapture || DesktopPointerCaptured || hoveredButton)return;
+            // Reserve three percent at the edge. Use the intersection of both
+            // eyes for asymmetric projections and cap the reach of the menu.
+            float x=LeftInset(Camera.MonoOrStereoscopicEye.Mono);
+            if(cam.stereoEnabled)
+                x=Mathf.Max(LeftInset(Camera.MonoOrStereoscopicEye.Left),LeftInset(Camera.MonoOrStereoscopicEye.Right));
+            if(!float.IsFinite(x))return;
+            x=Mathf.Clamp(x,-.70f,-.445f);
+            Move(menuRect);Move(statusRoot.transform);
+
+            float LeftInset(Camera.MonoOrStereoscopicEye eye)
+            {
+                var edge=cam.ViewportToWorldPoint(new Vector3(.03f,.5f,menuRect.localPosition.z),eye);
+                return cam.transform.InverseTransformPoint(edge).x+.5f*menuRect.rect.width*menuRect.localScale.x;
+            }
+            void Move(Transform panel)
+            {
+                var p=panel.localPosition;
+                if(Mathf.Abs(p.x-x)<.0001f)return;
+                p.x=x;panel.localPosition=p;
+            }
         }
         void PositionTreeStatus(bool treeChoice,bool showingDetection) {
             // Only the read-only text may switch sides. Never move a button under a pointing hand.
@@ -508,7 +540,8 @@ namespace MagicMR {
                 (controller?"\n"+controller.MotionGestureStatus+" | "+CompactStatus(controller.InteractionStatus):"")+
                 "\n"+(Time.unscaledTime<actionFeedbackUntil?actionFeedback:controller?controller.GestureHint:"Main lighter gestures + wrist Reset");
             if(detectionPanel)detectionPanel.gameObject.SetActive(fresh && !focused);
-            if(statusRoot)PositionTreeStatus(treeChoice,fresh && !focused);
+            if(controller && controller.scenario==ParkScenario.Room)LayoutRoomPanels(Camera.main);
+            else if(statusRoot)PositionTreeStatus(treeChoice,fresh && !focused);
 
             hands=ParkHandTracking.Current;
             Button rightTarget=null,leftTarget=null;
