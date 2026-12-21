@@ -40,6 +40,22 @@ Shader "MagicMR/NaturalJellyfish"
                     bool arm=role>1.5;
                     float angle=arm?floor(input.uv.x*4)*1.5707963+.35:input.uv.x*6.2831853;
                     float2 radial=float2(cos(angle),sin(angle));
+                    if(!arm)
+                    {
+                        // Match the 48 marginal tube axes in NaturalJellyfishAssetBuilder.
+                        // Widen the cross-section, not the bell radius. Analytic centres
+                        // keep duplicate seam vertices coincident, even at grazing angles.
+                        // Estimate the projected bell diameter as a fraction of view height.
+                        // Use one value across the bell so its two sides stay balanced.
+                        float radiusWS=.118*length(mul((float3x3)UNITY_MATRIX_M,float3(1,0,0)));
+                        float clipW=abs(TransformObjectToHClip(float3(0,0,0)).w);
+                        float diameter=radiusWS*abs(UNITY_MATRIX_P._m11)/max(.001,clipW);
+                        float farView=1-smoothstep(.12,.32,diameter);
+                        float strand=round(input.uv.x*48);
+                        float2 axis=radial*(.118+.003*along*sin(along*2.5+strand));
+                        float flare=smoothstep(0,.18,along)*(1-smoothstep(.72,1,along)*.45);
+                        p.xz+=(input.positionOS.xz-axis)*(1-pulse*.07)*flare*farView*(2.8+3.2*along);
+                    }
                     float wave=_Phase-along*(arm?4.6:2.0);
                     float envelope=along*along*_Motion;
                     float spread=sin(wave+.35* sin(angle))*(arm?.018:.004);
@@ -96,6 +112,13 @@ Shader "MagicMR/NaturalJellyfish"
                     half margin=smoothstep(.82,1,input.uv.y);
                     colour+=glow*(.38+band*.95+margin*.65);
                     alpha=saturate(alpha*(1.35+band*.8+margin*.7))*IS_FRONT_VFACE(front,1,.35);
+                }
+                if(input.role>.5 && input.role<1.5)
+                {
+                    // A soft travelling highlight around the skirt. Match the
+                    // azimuth seam and keep premultiplied opacity on dismissal.
+                    half sweep=.5+.5*cos(input.uv.x*12.56637-_Phase-input.uv.y*1.6);
+                    colour+=glow*(.12+.47*sweep*sweep);
                 }
                 if(input.role>1.5&&input.role<2.5)
                 {
