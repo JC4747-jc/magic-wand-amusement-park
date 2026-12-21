@@ -2,7 +2,7 @@
 
 源提交 558a199665788465ac228b09432d3dc96a7a16ba。对照 [上次 Android 包](../android-summer-20261221/README.md)，1860 项构建输入中更新湖景图、湖景着色器、ParkActor、RoomMagicVisual、RoomPhotoTransfer 和 ParkSharedInterface。见[桌面渲染与预热](../aurora-reveal-20261221/README.md)。
 
-Unity 6000.0.26f1 隔离工程 r2 执行原始预检，r5 单工编译 ARM64，r8 生成类型库。首次启动类型库因内存不足被拦截，回升后重试成功。r14 在两份 Editor 临时副本中用带预检日志哈希前缀的记录替换已执行的检查，运行时代码保持原样。已恢复核对 1840 项。原始日志和 APK 留本地。
+Unity 6000.0.33f1 隔离工程（按 r2、r14 的引擎日志更正，6000.0.26f1 目录提供 Android 构建和校验工具） r2 执行原始预检，r5 单工编译 ARM64，r8 生成类型库。首次启动类型库因内存不足被拦截，回升后重试成功。r14 在两份 Editor 临时副本中用带预检日志哈希前缀的记录替换已执行的检查，运行时代码保持原样。已恢复核对 1840 项。原始日志和 APK 留本地。
 
 本地 android-aurora-20261221-r14/AllScenesValidation.apk 共 80277900 字节，SHA256 2641e45966ce904533d559b8cfb5e45ea51d7a148c187537a0d95ae3741e5f95。签名、对齐、CRC、15 场景列表、ARM64 Build ID、元数据与 474 项导出数据核对通过。抽样最低可用内存 3.281 GiB 仅对应 r14。
 
