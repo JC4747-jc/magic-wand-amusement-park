@@ -308,13 +308,17 @@ namespace MagicMR
             float winter=Mathf.SmoothStep(0,1,Mathf.InverseLerp(2,3,season));
             float springReturn=Mathf.SmoothStep(0,1,Mathf.InverseLerp(3.5f,4,season));
             coverage=Mathf.Lerp(Mathf.Lerp(Mathf.Lerp(1,.45f,earlySpring),.025f,winter),.45f,springReturn);
-            float newLeaves=Mathf.Max(earlySpring,springReturn)*.75f;
+            // Fade petals into young leaves before revealing the summer photograph.
+            float flush=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.42f,.94f,season));
+            float newLeaves=Mathf.Max(flush,springReturn)*.94f;
             float autumnLeaves=autumn*(1-springReturn)*.92f;
             mix=newLeaves+autumnLeaves;
             // Cool the last retained leaves only after the main autumn shedding.
             float frost=Mathf.SmoothStep(0,1,Mathf.InverseLerp(2.55f,3f,season));
             var lateTint=Color.Lerp(new Color(.95f,.48f,.08f),new Color(.61f,.78f,.88f),frost);
-            var fresh=new Color(.70f,.83f,.30f);
+            var petal=new Color(1f,.47f,.64f);
+            float bud=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.09f,.49f,season))*(1-autumn);
+            var fresh=Color.Lerp(petal,new Color(.51f,.96f,.39f),bud);
             tint=mix>.00001f?(fresh*newLeaves+lateTint*autumnLeaves)/mix:fresh;
         }
         void ResetNaturalTreePose()
