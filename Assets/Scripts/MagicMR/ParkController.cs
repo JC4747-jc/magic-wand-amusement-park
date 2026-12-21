@@ -550,8 +550,22 @@ namespace MagicMR
             if(!float.IsFinite(origin.x)||!float.IsFinite(origin.y)||!float.IsFinite(origin.z)||!float.IsFinite(direction.x)||!float.IsFinite(direction.y)||!float.IsFinite(direction.z)||direction.sqrMagnitude<.001f)return null; direction.Normalize(); float best=.06f; int button=-1;
             for(int i=0;i<buttons.Count;i++) { Vector3 delta=buttons[i].position-origin; float along=Vector3.Dot(delta,direction); float distance=(delta-direction*along).magnitude; if(along>0 && along<2 && distance<best) { best=distance;button=i; } }
             if(button>=0 && select) { Menu(buttonActions[button],origin); return null; }
-            ParkActor candidate=null; best=3;
-            foreach(var actor in actors.Values) { if(!actor || !actor.tracked)continue; var delta=actor.transform.position-origin; float along=Vector3.Dot(delta,direction); float distance=(delta-direction*along).magnitude; if(along>0 && along<best && distance<.17f) { best=along;candidate=actor; } }
+            // Nearby bugs can share a depth estimate. Aim at their centres first,
+            // then use depth for aligned targets. Other scenes keep frontmost selection.
+            ParkActor candidate=null;
+            float bestDepth=3f, bestOffset=.17f;
+            foreach(var actor in actors.Values) {
+                if(!actor || !actor.tracked)continue;
+                var delta=actor.transform.position-origin;
+                float along=Vector3.Dot(delta,direction);
+                float offset=(delta-direction*along).magnitude;
+                if(!(along>0 && along<3f && offset<.17f))continue;
+                bool better=scenario==ParkScenario.Bugs
+                    ? offset<bestOffset || (offset==bestOffset && along<bestDepth)
+                    : along<bestDepth;
+                if(!better)continue;
+                bestDepth=along;bestOffset=offset;candidate=actor;
+            }
             if(candidate && select) {
                 if(selected!=candidate) {
                     if(selected)selected.EndHandInteraction();
