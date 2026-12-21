@@ -1,0 +1,242 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using MagicMR;
+using Perception;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+[InitializeOnLoad]
+public static class ParkBridgeRouteChecks
+{
+    const string Running = "MagicMR.ParkBridgeRouteChecks";
+    const string Bridge = "BridgeStereoFusion";
+    static readonly string[] Destinations = { "Tree", "Bugs", "Statue", "Room", "Plant", "Pet" };
+    static readonly string Output = Path.GetFullPath(".codex-tmp/park-bridge-route-checks");
+    static readonly List<string> Evidence = new List<string>();
+    enum Stage { BridgeReady, RoomBarrier, ParkReady, ReturnReady }
+    static Stage stage;
+    static int index;
+    static double deadline;
+    static float previewStart;
+
+    static ParkController previousController;
+    static ParkActor previousActor;
+
+    static ParkBridgeRouteChecks()
+    {
+        EditorApplication.update += Tick;
+    }
+
+    public static void Run()
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode || Directory.Exists(Output))
+            throw new InvalidOperationException("Route test requires an idle editor and a fresh output directory.");
+        Directory.CreateDirectory(Output);
+        SessionState.SetBool(Running,true);
+        EditorSceneManager.OpenScene($"Assets/Scenes/{Bridge}.unity");
+        EditorApplication.EnterPlaymode();
+    }
+
+    static void Require(bool condition,string message)
+    {
+        if (!condition) throw new InvalidOperationException(message);
+    }
+
+    static Button FindButton(string name)
+    {
+        return UnityEngine.Object.FindObjectsByType<Button>(FindObjectsInactive.Exclude,FindObjectsSortMode.None)
+            .SingleOrDefault(button => button.name == name && button.isActiveAndEnabled && button.interactable);
+    }
+
+    static int pass,hits,frames,revision;
+    static float lastSample,maxGap,castAt;
+    static TabletopHandSample Hand(int spell,float t,float elapsed,string test){
+        float duration=test=="slow"?(spell==1?.7f:3f):(spell==1?.2f:1f);
+        float u=(elapsed-.22f)/duration;
+        bool active=u>=0&&u<1;
+        float pinch=active&&spell==1?.045f:.08f;
+        var p=previousActor.InteractionCenter+Vector3.up*.05f;
+        if(test=="far")p+=Vector3.forward*.7f;
+        var fingers=Vector4.one*.95f;
+        if(spell==2){
+            float a=2*Mathf.PI*Mathf.Clamp01(u);
+            p+=new Vector3(Mathf.Cos(a),Mathf.Sin(a),0)*.04f;
+            if(active)fingers=new Vector4(.95f,.55f,.55f,.55f);
+        }
+        return TabletopHandSample.Create(t,p-Vector3.up*.03f,p,p+Vector3.right*pinch,p-Vector3.forward*.04f,fingers,Vector3.right,pinch);
+    }
+    static void Safety(int spell){
+        var c=previousController;
+        foreach(string test in new[]{"UI","loss","gap","far","slow"}){
+            c.ProcessHandSample(default,false);
+            int mid=spell==1?19:43;
+            int before=previousActor.Revision;
+            for(int n=0;n<=216;n++){
+                if(test=="UI"&&(n==mid||n==mid+1))c.SetRightHandUiCapture(n==mid);
+                float t=Time.unscaledTime+1+n/60f+(test=="gap"&&n>=mid?.25f:0);
+                var dim=c.ProcessHandSample(Hand(spell,t,n/60f,test),test!="loss"||n!=mid);
+                Require(dim==EditDimension.None&&!c.LastMagicAccepted,previousActor.scenario+" "+spell+" "+test+" "+n+" "+dim+" "+c.InteractionStatus);
+            }
+            Require(c.selected==previousActor&&previousActor.Revision==before,"Target changed");
+            File.AppendAllText(Path.Combine(Output,"casts.tsv"),previousActor.scenario+"\t"+spell+"\t"+test+"\t0\n");
+        }
+        c.ProcessHandSample(default,false);
+    }
+    static int tick;
+    static float start=-1;
+    static void Advance(){
+        float now=Time.unscaledTime;
+        if(now<=lastSample)return;
+        if(lastSample>=0)maxGap=Mathf.Max(maxGap,now-lastSample);
+        lastSample=now;frames++;
+        var dim=previousController.ProcessHandSample(Hand(pass,now,now-castAt,"cast"),true);
+        if(dim!=EditDimension.None){
+            hits++;
+            if(pass==2&&previousActor.scenario==ParkScenario.Statue)start=now;
+            Require(dim==(pass==1?EditDimension.Appearance:EditDimension.Agency)&&previousController.LastMagicAccepted&&hits==1,"Unexpected "+dim+" "+previousController.InteractionStatus);
+        }
+    }
+    static void Save(string scene){
+                var camera=Camera.main;
+                Require(camera && camera.isActiveAndEnabled,"No active main camera");
+                var old=camera.targetTexture;
+                var active=RenderTexture.active;
+                var rt=RenderTexture.GetTemporary(768,432,24);
+                var pixels=new Texture2D(768,432,TextureFormat.RGBA32,false);
+                try{
+                    camera.targetTexture=rt;
+                    camera.Render();
+                    RenderTexture.active=rt;
+                    pixels.ReadPixels(new Rect(0,0,768,432),0,0);
+                    pixels.Apply();
+                    File.WriteAllBytes(Path.Combine(Output,scene+".png"),pixels.EncodeToPNG());
+                }finally{
+                    camera.targetTexture=old;
+                    RenderTexture.active=active;
+                    RenderTexture.ReleaseTemporary(rt);
+                    UnityEngine.Object.DestroyImmediate(pixels);
+                }
+    }
+    static void Tick()
+    {
+        if (!SessionState.GetBool(Running,false) || !EditorApplication.isPlaying) return;
+        if (deadline == 0) deadline = EditorApplication.timeSinceStartup+80;
+        try
+        {
+            string scene = SceneManager.GetActiveScene().name;
+            Require(EditorApplication.timeSinceStartup<deadline,$"Timed out in {scene} at {stage}.");
+            var ui = UnityEngine.Object.FindFirstObjectByType<ParkSharedInterface>();
+            if (!ui) return;
+
+            if (stage==Stage.BridgeReady && scene==Bridge)
+            {
+                Require(!ui.controller && UnityEngine.Object.FindFirstObjectByType<StereoYoloLocator>(),
+                    "The saved Bridge is missing its original capture and recognition entry.");
+                Require(!previousController&&!previousActor,"Returning to Bridge retained a previous Park actor or controller.");
+                if (index==Destinations.Length)
+                {
+                    Finish(0,"PASS: original Bridge menu opened and returned from all six Park scenes.");
+                    return;
+                }
+                var route=FindButton(Destinations[index]);
+                if (!route) return;
+                route.onClick.Invoke();
+                stage=Destinations[index]=="Room" ? Stage.RoomBarrier : Stage.ParkReady;
+                return;
+            }
+
+            if (stage==Stage.RoomBarrier)
+            {
+                Require(scene==Bridge && ui.Feedback.Contains("Confirm room"),"Room opened before acknowledgement.");
+                var confirm=FindButton("Confirm room");
+                var room=FindButton("Room");
+                if (!confirm || !room) return;
+                confirm.onClick.Invoke();
+                room.onClick.Invoke();
+                Evidence.Add("Room route stayed on Bridge until its manual confirmation button was used.");
+                stage=Stage.ParkReady;
+                return;
+            }
+
+            if (stage==Stage.ParkReady && scene=="Park"+Destinations[index])
+            {
+                var park=ui.controller;
+                if (!park) return;
+                var preview=FindButton("Virtual test");
+                if (!preview) return;
+                Require(park.scenario.ToString()==Destinations[index] && park.actorPrefab &&
+                        park.actorPrefab.scenario==park.scenario && !park.simulation && !park.selected,
+                    $"{scene} did not open cleanly with its own production actor template.");
+                preview.onClick.Invoke();
+                Require(park.simulation && park.selected && park.selected.virtualTarget && park.selected.scenario==park.scenario,
+                    $"{scene} did not start the original local preview.");
+                previousController=park;
+                previousActor=park.selected;
+                pass=0;castAt=-1;previewStart=Time.unscaledTime;
+                stage=Stage.ReturnReady;
+                return;
+            }
+
+            if (stage==Stage.ReturnReady && ui.controller==previousController &&
+                previousController)
+            {
+                if(Time.unscaledTime-previewStart<.85f)return;
+                if(pass==0){Safety(1);Safety(2);}
+                if(castAt>=0){
+                    Advance();
+                    if(scene=="ParkStatue" && start>=0 && Time.unscaledTime-start>=.11f*tick){
+                        var rig=previousActor.GetComponentInChildren<NaturalStatueStretch>();
+                        var bones=rig.GetComponentsInChildren<Transform>();
+                        var left=Camera.main.WorldToViewportPoint(bones.Single(t=>t.name=="hand_l").position);
+                        var right=Camera.main.WorldToViewportPoint(bones.Single(t=>t.name=="hand_r").position);
+                        var ribbons=rig.GetComponentsInChildren<LineRenderer>().Count(t=>t.enabled&&t.name.StartsWith("Wrist light"));
+                        Save("pose-"+tick);
+                        File.AppendAllText(Path.Combine(Output,"motion.tsv"),FormattableString.Invariant($"{tick}\t{Time.unscaledTime-start:R}\t{rig.Progress:R}\t{left.x:R}\t{left.y:R}\t{right.x:R}\t{right.y:R}\t{ribbons}\n"));
+                        tick++;
+                    }
+                    if(scene=="ParkStatue" && start>=0 && Time.unscaledTime-start<5.6f)return;
+                    if(Time.unscaledTime-castAt<(pass==1?1.65f:3.6f)||previousController.AnimationBusy)return;
+                    var a=previousActor;
+                    File.AppendAllText(Path.Combine(Output,"effects.txt"),scene+" "+pass+" "+a.Feedback.Split('\n')[0]+"\n");
+                    File.AppendAllText(Path.Combine(Output,"casts.tsv"),a.scenario+"\t"+pass+"\tcast\t"+hits+"\t"+frames+"\t"+maxGap.ToString("R",System.Globalization.CultureInfo.InvariantCulture)+"\n");
+                    Require(hits==1&&previousController.selected==a&&a.Revision>revision,scene+" missing effect "+pass+" "+previousController.InteractionStatus);
+                    var state=typeof(ParkActor).GetField("state",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).GetValue(a);
+                    string field=pass==2?"awake":scene=="ParkPet"?"petComic":"style";
+                    if(pass==2||scene!="ParkPlant")Require(Convert.ToInt32(state.GetType().GetField(field).GetValue(state))>0,scene+" "+field);
+                    if(scene=="ParkPlant"&&pass==1)
+                        Require(a.Feedback=="Plant selected"&&a.visual.parent.Find("Selected virtual target highlight").gameObject.activeInHierarchy,"Plant A highlight missing");
+                    Save(scene+"-"+pass);
+                    castAt=-1;previewStart=Time.unscaledTime;return;
+                }
+                if(pass<2){
+                    pass++;hits=frames=0;lastSample=-1;maxGap=0;revision=previousActor.Revision;
+                    castAt=Time.unscaledTime;Advance();return;
+                }
+                var back=FindButton("Lighter");
+                if (!back) return;
+                Require(previousActor && previousActor.gameObject.activeInHierarchy && previousActor.virtualTarget,"Virtual actor vanished");
+                Evidence.Add($"{scene}: saved Bridge route, correct actor, and actual virtual preview; Lighter requested return.");
+                index++;
+                stage=Stage.BridgeReady;
+                back.onClick.Invoke();
+            }
+        }
+        catch (Exception error)
+        {
+            Finish(1,"FAIL: "+error);
+        }
+    }
+
+    static void Finish(int code,string result)
+    {
+        File.WriteAllLines(Path.Combine(Output,"routes.txt"),Evidence);
+        File.WriteAllText(Path.Combine(Output,"result.txt"),result+"\n");
+        SessionState.SetBool(Running,false);
+        EditorApplication.Exit(code);
+    }
+}

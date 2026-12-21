@@ -31,6 +31,84 @@ namespace MagicMR
             if(!graph.IsValid())Initialize();
             Progress=float.IsFinite(progress)?Mathf.Clamp01(progress):0;
             playable.SetTime(Progress*clip.length);graph.Evaluate(0);
+            SampleWristLights();
+        }
+        // Store the trail in rig space so tracking corrections move the entire stroke.
+        sealed class WristLight
+        {
+            const int Capacity=48;
+            readonly Vector3[] points=new Vector3[Capacity];
+            readonly float[] ages=new float[Capacity];
+            readonly Transform wrist;
+            readonly LineRenderer line;
+            int count;
+            public WristLight(Transform root,Transform joint,Material material)
+            {
+                wrist=joint;
+                line=new GameObject("Wrist light "+joint.name).AddComponent<LineRenderer>();
+                line.transform.SetParent(root,false);
+                line.useWorldSpace=false;
+                line.sharedMaterial=material;
+                line.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+                line.receiveShadows=false;
+                line.numCapVertices=3;
+                line.numCornerVertices=2;
+                var block=new MaterialPropertyBlock();
+                block.SetColor("_BaseColor",new Color(1.55f,.57f,.075f));
+                line.SetPropertyBlock(block);
+                Clear();
+            }
+            public void Clear(){count=0;line.positionCount=0;line.enabled=false;}
+            public void Push(float seconds,float height)
+            {
+                if(count>0 && seconds<ages[count-1])Clear();
+                int skip=0;
+                while(skip<count && (seconds-ages[skip]>.40f || count-skip>=Capacity))skip++;
+                if(skip>0){
+                    count-=skip;
+                    System.Array.Copy(points,skip,points,0,count);
+                    System.Array.Copy(ages,skip,ages,0,count);
+                }
+                var root=line.transform;
+                var point=root.InverseTransformPoint(wrist.position);
+                if(count==0 || (point-points[count-1]).sqrMagnitude>.000001f){
+                    points[count]=point;ages[count++]=seconds;
+                }
+                float span=count<2?0:root.TransformVector(point-points[0]).magnitude;
+                line.enabled=span>height*.024f;
+                if(!line.enabled)return;
+                line.positionCount=count;
+                for(int i=0;i<count;i++)line.SetPosition(i,points[i]);
+                line.startWidth=0;
+                line.endWidth=height*.039f*Mathf.SmoothStep(0,1,span/(height*.14f));
+            }
+        }
+        WristLight leftLight,rightLight;
+        Transform pelvis,foot;
+        void SampleWristLights()
+        {
+            if(Progress<=0 || Progress>=1){
+                leftLight?.Clear();rightLight?.Clear();return;
+            }
+            if(leftLight==null){
+                var owner=GetComponentInParent<ParkActor>();
+                if(!owner || !owner.sharedMaterial)return;
+                Transform left=null,right=null;
+                foreach(var bone in GetComponentsInChildren<Transform>(true)){
+                    switch(bone.name){
+                        case "hand_l":left=bone;break;
+                        case "hand_r":right=bone;break;
+                        case "pelvis":pelvis=bone;break;
+                        case "foot_l":foot=bone;break;
+                    }
+                }
+                if(!left||!right||!pelvis||!foot)return;
+                leftLight=new WristLight(transform,left,owner.sharedMaterial);
+                rightLight=new WristLight(transform,right,owner.sharedMaterial);
+            }
+            float height=2f*Vector3.Distance(pelvis.position,foot.position);
+            leftLight.Push(Progress*Duration,height);
+            rightLight.Push(Progress*Duration,height);
         }
         public void ResetPose(){if(graph.IsValid())Sample(0);}
         void OnDisable(){ResetPose();Release();}
