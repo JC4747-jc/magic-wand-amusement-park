@@ -57,14 +57,21 @@ def main():
     parser.add_argument('--nonce', required=True)
     args = parser.parse_args()
     assert re.fullmatch(r'tree-baseline-[a-z0-9-]{4,48}', args.run_id)
+    global PLAN
+    mining = args.run_id.startswith('tree-baseline-negatives-')
+    if mining:
+        PLAN = ROOT / 'Reports/tree-negatives-20261221/plan.json'
     admitted = admission(args.admission, args.run_id, args.nonce)
     plan = json.loads(PLAN.read_text(encoding='utf-8'))
     assert plan['mode'] == 'INFERENCE_ONLY' and not plan['deployment_approved']
     rows = plan['diagnostic_images']
-    assert len(rows) == 88 and len(plan['models']) == 5
+    assert (len(rows),len(plan['models'])) == ((245,2) if mining else (88,5))
+    if mining:
+        from runpy import run_path
+        assert plan == run_path(str(PLAN.with_name('prepare.py')))['build']()
     for row in rows:
         assert digest(ROOT/row['source_path']) == row['sha256']
-        assert row['role'] == 'previously_observed_diagnostic'
+        assert row['role'] == ('training_context' if mining else 'previously_observed_diagnostic')
     for model in plan['models']:
         assert digest(ROOT/model['path']) == model['sha256']
     for path, expected in plan['protected_inputs'].items():
