@@ -96,6 +96,7 @@ namespace MagicMR
         public void ResetScene() { Clear();status="RESET: targets and effects cleared"; }
         readonly Dictionary<string,ParkActor> actors=new Dictionary<string,ParkActor>();
         readonly Dictionary<string,float> seen=new Dictionary<string,float>();
+        readonly Dictionary<string,Vector3> pendingTreePoints=new Dictionary<string,Vector3>();
         readonly Dictionary<string,int> confirmations=new Dictionary<string,int>();
         readonly List<string> expired=new List<string>();
         readonly List<Transform> buttons=new List<Transform>();
@@ -327,7 +328,8 @@ namespace MagicMR
             // observation before overwriting its time, even during depth confirmation.
             if(Time.unscaledTime-seen[id]>lostAfter) LoseObservation(actor);
             // Large jumps require re-selection rather than animating a false tracked path.
-            if(Vector3.Distance(actor.transform.position,point)>.45f) {
+            float displacement=Vector3.Distance(actor.transform.position,point);
+            if(displacement>.45f) {
                 LoseObservation(actor);
                 // An IoU track can reuse the selected tree ID across a discontinuity.
                 // Ordinary missed frames still recover without losing the selection.
@@ -339,9 +341,18 @@ namespace MagicMR
                 status="Depth jump rejected; select a newly verified target"; return;
             }
             if(!actor.tracked) {
-                if(Vector3.Distance(actor.transform.position,point)>.12f)confirmations[id]=0;
+                if(displacement>.12f)confirmations[id]=0;
                 actor.transform.position=point; seen[id]=Time.unscaledTime;
                 if(++confirmations[id]<3) { status="CONFIRMING_DEPTH: keep target visible"; return; }
+            }
+            if(scenario==ParkScenario.Tree && actor.tracked) {
+                // A single bad depth must neither move the tree nor extend its lifetime.
+                if(displacement>.12f && (!pendingTreePoints.TryGetValue(id,out var prior) ||
+                    Vector3.Distance(prior,point)>.12f)) {
+                    pendingTreePoints[id]=point;
+                    return;
+                }
+                pendingTreePoints.Remove(id);
             }
             float dt=Mathf.Max(0,Time.unscaledTime-seen[id]);
             float blend=1-Mathf.Exp(-dt/.08f);
@@ -361,6 +372,7 @@ namespace MagicMR
             if(actor.tracked && actor==selected) ResetHandState(false);
             actor.SetTracked(false);
             ReleaseSurface(actor);
+            pendingTreePoints.Remove(actor.instanceId);
             confirmations[actor.instanceId]=0;
         }
         public void ExpirePhysicalTargets() { foreach(var actor in actors.Values)if(!actor.virtualTarget)LoseObservation(actor); }
@@ -498,7 +510,7 @@ namespace MagicMR
                 if(pair.Value)Destroy(pair.Value.gameObject);
             }surfaceAnchors.Clear();
             foreach(var actor in actors.Values) { if(actor) { if(animateExit && Application.isPlaying && actor.isActiveAndEnabled)actor.ExitAndDestroy();else {actor.ResetEffects();Destroy(actor.gameObject);} } }
-            actors.Clear(); seen.Clear(); confirmations.Clear(); selected=null; rules.Interrupt(); hasPalm=false; pullArmed=false; clapArmed=false;
+            actors.Clear(); seen.Clear(); confirmations.Clear(); pendingTreePoints.Clear(); selected=null; rules.Interrupt(); hasPalm=false; pullArmed=false; clapArmed=false;
         }
         void Menu(string command,Vector3 hand)
         {
