@@ -33,7 +33,7 @@ public static class StatueCalibratedHciChecks
         public string firstId, secondId;
     }
 
-    enum Phase { Select, A, B, Return, C, D, ReopenStory, Loss, Retained, RetainedCast, LongLoss, Recovery, Recast, RecastStory, Finish }
+    enum Phase { Select, A, B, Return, C, D, ReopenStory, Loss, Retained, RetainedCast, LongLoss, Recovery, Recast, RecastStory, RepeatB, Finish }
     static Phase phase;
     static Config config;
     static ParkController controller;
@@ -43,7 +43,7 @@ public static class StatueCalibratedHciChecks
     static ParkActor actor;
     static NaturalStatueStretch stretch;
     static StatueWishGarden garden;
-    static TabletopGestureRules lighter;
+    static TabletopGestureRules parkReference;
     static EditDimension expected;
     static string[] replies;
     static float began, nextPacket, sentAt, nextHand, readyAt;
@@ -154,9 +154,20 @@ public static class StatueCalibratedHciChecks
         new GameObject("Calibrated statue synthetic joint trace").AddComponent<HciSeasonTreeHandPump>().sample = DriveHand;
     }
 
+    static int oldId;
+    static float lostTime;
+    static bool repeatCaptured;
     static void Send(float now)
     {
         int frameId = sent + 1;
+        if(frameId==LongLossStart){
+            float rise=restBones[0].position.y-restHandY;
+            int stars=actor.visual.GetComponentsInChildren<Transform>().Count(t=>t.name.StartsWith("Pooled feedback ",StringComparison.Ordinal));
+            Trace.Add(FormattableString.Invariant($"Cut frame={frameId} progress={stretch.Progress:F4} rise={rise:F4} stars={stars}"));
+            Require(actor.Busy && stretch.Progress>.08f && rise>.025f && stars==6,"Did not cut during raised pose");
+            oldId=actor.GetInstanceID();
+            Capture("cut",actor.transform.position+Vector3.up*.27f);
+        }
         var frame = JsonUtility.FromJson<DetectionFrameMessage>(replies[sent]);
         Require(frame.frame_id == frameId && frame.scene == "statue" && frame.status == "OK", "Malformed original PICF");
         if (showingMissing != Missing(frameId)) SetImage(Missing(frameId));
@@ -169,7 +180,7 @@ public static class StatueCalibratedHciChecks
         peer.GetStream().Write(bytes, 0, bytes.Length);
         sent++;
         sentAt = now;
-        nextPacket = now + PicfStep;
+        nextPacket = now + (sent>=118 && sent<132 ? .295f : sent>=132 && sent<=146 ? .39f : sent>=149 ? .29f : PicfStep);
     }
 
     static int LongLossStart => config.present + config.missingShort + config.retained + 1;
@@ -198,6 +209,11 @@ public static class StatueCalibratedHciChecks
         if (Missing(sent))
         {
             holdValid = false;
+            if(sent>LongLossStart && !actor){
+                Require(receiver.Status=="NO_TARGET" && !controller.selected && !stretch && !garden,"Orphaned selection or components");
+                Trace.Add($"Disposed while missing at {sent}");
+                return;
+            }
             Require(receiver.Status == "NO_TARGET" && actor && !actor.tracked, "Loss did not invalidate the selected statue");
             Require(!actor.StatueNarrativeVisible && !actor.confirmedPlane && !garden.gameObject.activeInHierarchy,
                     "A lost target retained its narrative, garden, or confirmed surface");
@@ -212,6 +228,12 @@ public static class StatueCalibratedHciChecks
                 Require(phase == Phase.LongLoss, "Replay entered long loss before the retained-ID cast");
                 Trace.Add($"long loss frame={sent}: target and A material cleared");
                 Require(!actor.StatueCartoon, "A remained active during the second loss");
+                Require(!actor.Busy && stretch.Progress==0 && restBones.Select((bone,i)=>Quaternion.Angle(bone.localRotation,restRotations[i])).All(x=>x<.15f),"Stale pose");
+                Require(!actor.visual.GetComponentsInChildren<Transform>(true).Any(t=>t.name.StartsWith("Pooled feedback ",StringComparison.Ordinal)&&t.gameObject.activeSelf),"Stale particle");
+                lostTime=now;
+                var lights=stretch.GetComponentsInChildren<LineRenderer>(true).Where(x=>x.name.StartsWith("Wrist light")).ToArray();
+                Require(lights.Length==2 && lights.All(x=>!x.enabled && x.positionCount==0),"Stale wrist path");
+                Trace.Add("Rest pose, no active stars");
                 phase = Phase.Recovery;
             }
             return;
@@ -247,7 +269,7 @@ public static class StatueCalibratedHciChecks
         string[] names = { "hand_l", "foot_l", "foot_r", "pelvis" };
         restBones = names.Select(name => stretch.GetComponentsInChildren<Transform>(true).Single(bone => bone.name == name)).ToArray();
         restRotations = restBones.Select(bone => bone.localRotation).ToArray();
-        restHandY = restBones[0].position.y;
+        restHandY = float.NaN;
     }
 
     static void StepEffects(float now)
@@ -336,9 +358,10 @@ public static class StatueCalibratedHciChecks
             case Phase.RetainedCast:
                 if (actor.Busy) return;
                 Require(actor.StatueCartoon, "Retained ID did not accept a fresh A");
-                phase = Phase.LongLoss;
+                BeginCast(EditDimension.Agency,Phase.LongLoss,now);
                 break;
             case Phase.Recovery:
+                if(checkedReplies==146)Require(!actor && !controller.selected,"Old actor still present at end of loss");
                 var target = Track(config.secondId);
                 if (!target) return;
                 if (controller.selected)
@@ -347,6 +370,9 @@ public static class StatueCalibratedHciChecks
                         "The new tracker ID silently inherited the selection");
                     return;
                 }
+                if(actor)return;
+                Require(!stretch && !garden && target.GetInstanceID()!=oldId && !target.confirmedPlane,"Old statue survived");
+                Trace.Add(FormattableString.Invariant($"Rebuilt {oldId} {target.GetInstanceID()} elapsed={now-lostTime:F3}"));
                 var oldActor = actor;
                 Select(target, now);
                 Require(oldActor != actor && !garden.gameObject.activeInHierarchy && !actor.StatueNarrativeVisible,
@@ -364,11 +390,24 @@ public static class StatueCalibratedHciChecks
                 Require(actor.StatueCartoon && !actor.confirmedPlane && !garden.gameObject.activeInHierarchy,
                     "Repeated story lost style or inherited D");
                 Capture("C-recast-detail", actor.transform.position);
+                maximumHandRise=0;
+                BeginCast(EditDimension.Agency,Phase.RepeatB,now);
+                break;
+            case Phase.RepeatB:
+                maximumHandRise=Mathf.Max(maximumHandRise,restBones[0].position.y-restHandY);
+                if(!repeatCaptured && stretch.Progress>.28f && stretch.Progress<.44f){
+                    Require(actor.Busy && actor.visual.GetComponentsInChildren<Transform>().Count(t=>t.name.StartsWith("Pooled feedback ",StringComparison.Ordinal))==6,"Missing repeat stars");
+                    Capture("repeat",actor.transform.position+Vector3.up*.27f);
+                    repeatCaptured=true;
+                }
+                if(actor.Busy)return;
+                Require(repeatCaptured && maximumHandRise>.025f && restBones.Select((bone,i)=>Quaternion.Angle(bone.localRotation,restRotations[i])).All(x=>x<.15f),"Repeat failed");
+                Trace.Add(FormattableString.Invariant($"Repeat returned rise={maximumHandRise:F4}"));
                 phase = Phase.Finish;
                 break;
             case Phase.Finish:
                 if (checkedReplies != replies.Length) return;
-                Require(stretchFrame==5 && renders == 11 && actor.tracked && controller.selected == actor, "Incomplete visuals or lost recovered selection");
+                Require(stretchFrame==5 && renders == 13 && actor.tracked && controller.selected == actor, "Incomplete visuals or lost recovered selection");
                 End(0, "PASS: original Bridge Statue PICF A/B/C/D, loss and fresh re-selection.");
                 break;
         }
@@ -414,6 +453,7 @@ public static class StatueCalibratedHciChecks
     static TabletopHandSample Frame(Vector4 extension, float pinch, Vector3 movement)
     {
         Vector3 palm = initialAnchor + Vector3.up * .05f + movement;
+        if (expected == EditDimension.Rule) palm = actor.InteractionCenter - Vector3.right * .125f + movement;
         return TabletopHandSample.Create(0, palm, palm + Vector3.up * .04f,
             palm + Vector3.up * .04f + Vector3.right * pinch, palm - Vector3.up * .02f,
             extension, Vector3.right, pinch);
@@ -424,7 +464,12 @@ public static class StatueCalibratedHciChecks
         var open = Vector4.one * .95f;
         controller.ProcessHandSample(default, false);
         holdValid = false;
-        lighter = new TabletopGestureRules();
+        parkReference = new TabletopGestureRules(continuousPalm:true);
+        if(dimension==EditDimension.Agency){
+            Require(actor.EntryProgress>=1 && !actor.Busy && actor.visual.localScale==Vector3.one,"Moving rest reference");
+            restHandY=restBones[0].position.y;
+            Trace.Add(FormattableString.Invariant($"Neutral {nextPhase} hand={restHandY:F5} scale={actor.visual.localScale.y:F3}"));
+        }
         expected = dimension;
         phase = nextPhase;
         nextHand = now;
@@ -446,7 +491,7 @@ public static class StatueCalibratedHciChecks
                 }
                 break;
             case EditDimension.Rule:
-                for (int i = 1; i <= 6; i++) Hands.Add(Frame(open, .08f, Vector3.right * (i * .03f)));
+                for (int i = 1; i <= 5; i++) Hands.Add(Frame(open, .08f, Vector3.right * (i * .05f)));
                 break;
             case EditDimension.Deconstruction:
                 int fist = Mathf.CeilToInt(TabletopGestureRules.FistMinimumSeconds / HandStep) + 1;
@@ -462,8 +507,9 @@ public static class StatueCalibratedHciChecks
         var sample = Hands[handIndex++];
         sample.gesture.time = now;
         nextHand = now + HandStep;
-        var comparison = handIndex == 1 ? EditDimension.None : lighter.Step(sample.gesture);
+        var comparison = handIndex == 1 ? EditDimension.None : parkReference.Step(sample.gesture);
         var gesture = controller.ProcessHandSample(sample, true);
+        if(expected == EditDimension.Rule) Trace.Add($"Swipe {handIndex} t={now:F4} reach={Vector3.Distance(sample.ClosestTo(actor.InteractionCenter),actor.InteractionCenter):F4} {controller.InteractionStatus}");
         Require(comparison == gesture, $"Shared hand recognition differed at {expected}: {comparison}/{gesture}");
         if (gesture != EditDimension.None)
         {
@@ -477,14 +523,14 @@ public static class StatueCalibratedHciChecks
         holdValid = true;
         Hands.Clear();
         // Allow the .30 s cast to arrive before timing the .50 s reveal and .24 s ink fade.
-        readyAt = now + (phase == Phase.C || phase == Phase.RecastStory ? 1.20f : phase == Phase.A ? .70f : phase == Phase.B ? .45f : .15f);
+        readyAt = now + (phase == Phase.C || phase == Phase.RecastStory ? 1.20f : phase == Phase.A ? .70f : (phase == Phase.B || phase==Phase.RepeatB) ? .45f : .15f);
     }
 
     static void Capture(string name, Vector3 center)
     {
         const int Width = 760, Height = 620;
         var camera = new GameObject("Statue HCI render review camera").AddComponent<Camera>();
-        camera.fieldOfView = 35;
+        camera.fieldOfView = name=="cut" || name=="repeat" || name=="B-stretch" || name.StartsWith("rise-") ? 42 : 35;
         camera.nearClipPlane = .01f;
         camera.clearFlags = CameraClearFlags.SolidColor;
         camera.backgroundColor = new Color(.28f,.32f,.37f);
