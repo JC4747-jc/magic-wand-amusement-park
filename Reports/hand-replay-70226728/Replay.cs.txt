@@ -1,0 +1,29 @@
+using System;
+using System.IO;
+using System.Globalization;
+using MagicMR;
+using UnityEngine;
+
+class Replay {
+    static void Main(string[] args) {
+        CultureInfo.CurrentCulture=CultureInfo.InvariantCulture;
+        var rules=new TabletopGestureRules(continuousPalm:true);
+        var reach=new GestureReachWindow();
+        foreach(string line in File.ReadLines(args[0])) {
+            var a=line.Split('\t');
+            float F(int i)=>float.Parse(a[i]);
+            Vector3 V(int i)=>new Vector3(F(i),F(i+1),F(i+2));
+            if(a[0]=="1") rules=new TabletopGestureRules(continuousPalm:true);
+            bool gate=a[1]=="1";
+            if(!gate || a[2]=="1") {reach.Reset();rules.Interrupt();}
+            bool allowed=gate && reach.Observe(true,F(3),F(4));
+            EditDimension result=EditDimension.None;
+            if(!allowed) {reach.Reset();rules.Interrupt();}
+            else result=rules.Step(new TabletopGestureRules.Sample {
+                time=F(4),pinch=F(5),index=V(6),palm=V(9),swipeAxis=V(12),
+                fist=a[15]=="1",open=a[16]=="1",pointing=a[17]=="1"
+            });
+            Console.WriteLine($"{a[0]}\t{(allowed?1:0)}\t{(int)result}");
+        }
+    }
+}
