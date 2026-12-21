@@ -26,6 +26,7 @@ namespace MagicMR
         public bool sizeConfirmed { get; private set; }
         public void SetVirtualPreviewSize(float height) {
             if(!virtualTarget || !built || !float.IsFinite(height) || height<.05f || height>1 || neutralBounds.size.y<.001f)return;
+            if(scenario==ParkScenario.Pet)petPreviewExtent=height;
             float scale=height/Mathf.Max(neutralBounds.size.x,neutralBounds.size.y,neutralBounds.size.z);
             representationFit.localScale=Vector3.one*scale;
             representationFit.localPosition=-new Vector3(neutralBounds.center.x,neutralBounds.min.y,neutralBounds.center.z)*scale;
@@ -170,6 +171,7 @@ namespace MagicMR
         readonly List<Transform> plantPetals=new List<Transform>();
         public bool PlantBloomVisible=>plantFlower && plantFlower.gameObject.activeInHierarchy;
         const float PetDreamHeadLift=.12f;
+        float petPreviewExtent;
         const float PetTouchRadius=.10f;
         float dreamVisibility;
         float windBlend;
@@ -877,7 +879,15 @@ namespace MagicMR
             if(bubble && scenario==ParkScenario.Pet) {
                 StepDreamTransition(dt);
                 if(reliableHeadPose && headAnchor)bubble.position=headAnchor.position+Vector3.up*PetDreamHeadLift;
-                else if(virtualTarget && naturalPetRig)bubble.position=naturalPetRig.Head.position+Vector3.up*PetDreamHeadLift;
+                else if(virtualTarget && naturalPetRig) {
+                    // The visual starts at zero scale. Measure after entry and growth, independent of the bubble fade.
+                    float lift=PetDreamHeadLift;
+                    if(petPreviewExtent>0) {
+                        float diameter=visual.TransformVector(Vector3.up*dreamRestScale.y).magnitude;
+                        lift=Mathf.Max(lift,Mathf.Max(petPreviewExtent*.37f,diameter*.85f+petPreviewExtent*.04f));
+                    }
+                    bubble.position=naturalPetRig.Head.position+Vector3.up*lift;
+                }
                 else bubble.localPosition=Vector3.up*headOffset;
                 // Face only the flat dream content toward the viewer; never rotate the tracking anchor.
                 var viewer=Camera.main;
