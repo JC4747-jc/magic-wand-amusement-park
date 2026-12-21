@@ -204,6 +204,14 @@ namespace MagicMR
         public string Profile => new[]{"tree","bugs","statue","room","plant","pet"}[(int)scenario];
         public string TargetClasses=>new[]{"Tree","Cockroach / Spider","Statue / BronzeBeast","Room: manual space confirmation","PottedPlant","Cat / Dog"}[(int)scenario];
         public int InstanceCount=>actors.Count;
+        public int TrackedTargetCount {
+            get {
+                int count=0;
+                foreach(var actor in actors.Values)
+                    if(actor && actor.tracked && !actor.virtualTarget)count++;
+                return count;
+            }
+        }
         void Start()
         {
             var study=FindFirstObjectByType<ExperimentConditionSwitcher>();

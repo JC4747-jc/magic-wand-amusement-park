@@ -540,7 +540,9 @@ namespace MagicMR {
                 "\nRecognition: "+(fresh?Feedback:"stale / waiting")+
                 "\nImage: "+(focused?(treeChoice?"tree view active":plantChoice?"plant view active":petChoice?"pet view active":"room view active"):simulated?(matchedPreview && matchedPreview.enabled?"source JPEG replay":"simulation, no image"):fresh && matchedPreview && matchedPreview.enabled?"exact sent frame":"matching frame unavailable")+
                 "\nLocation: "+(simulated?"NOT MEASURED":receiver?receiver.Status:LighterLocation())+
-                "\nTargets: "+Selection.Candidates.Count+" | Selected: "+(Selection.LockedId??(controller && controller.selected?controller.selected.instanceId:"none"))+
+                (controller && receiver && !receiver.discoveryMode && !simulated
+                    ? "\nTracked: "+controller.TrackedTargetCount
+                    : "\nTargets: "+Selection.Candidates.Count)+" | Selected: "+(Selection.LockedId??(controller && controller.selected?controller.selected.instanceId:"none"))+
                 (controller && controller.scenario==ParkScenario.Bugs && controller.selected?" | Virtual score: "+controller.selected.VirtualScore:"")+
                 (controller && controller.scenario==ParkScenario.Tree && controller.selected?"\nExperience: "+(controller.selected.magicTree?"Whomping willow":"Four seasons"):"")+
                 "\nAuto: "+Selection.automatic+" | "+ShortModelStatus(CurrentFrame?.model_validation)+
