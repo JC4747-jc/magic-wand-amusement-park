@@ -10,7 +10,31 @@ import unittest
 from unittest.mock import patch
 
 from scene_protocol import read_packet
-from scene_router import SceneRouter, reject_ambiguous_bugs
+from scene_router import SceneRouter, reject_ambiguous_bugs, suppress_merged_plant
+
+
+class PlantPairTests(unittest.TestCase):
+    def setUp(self):
+        def pot(x1, x2, score):
+            return {'class': 'PottedPlant', 'confidence': score,
+                    'x1': x1, 'x2': x2, 'y1': 0, 'y2': 100}
+        self.a, self.b, self.union = pot(0, 54, .72), pot(46, 100, .61), pot(0, 100, .45)
+
+    def test_union_order_and_other_labels(self):
+        from itertools import permutations
+        other = {'class': 'chair'}
+        for order in permutations([self.a, self.b, self.union, other]):
+            self.assertEqual(suppress_merged_plant(list(order)),
+                             [x for x in order if x is not self.union])
+
+    def test_keep_uncertain_and_separate_plants(self):
+        for delta in [dict(confidence=.60), dict(x1=25, x2=75), dict(x1=100, x2=140),
+                      dict(y2=135), {'class': 'chair'}]:
+            boxes = [self.a, self.b, dict(self.union, **delta)]
+            self.assertEqual(suppress_merged_plant(boxes), boxes)
+        for boxes in [[self.a, self.b], [self.a, self.b, self.union, dict(self.b)],
+                      [self.a, dict(self.b, x1=22), self.union]]:
+            self.assertEqual(suppress_merged_plant(boxes), boxes)
 
 
 class InsectConflictTests(unittest.TestCase):

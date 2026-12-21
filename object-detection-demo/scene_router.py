@@ -8,7 +8,7 @@ import time
 
 from discovery import DiscoveryPool, detection_limit, inference_limit, filter_candidates
 from model_artifact import verify_artifact
-from scene_protocol import InstanceTracker, load_profile, native_class_filter, suppress_overlaps
+from scene_protocol import InstanceTracker, iou, load_profile, native_class_filter, suppress_overlaps
 
 
 # Park actors stop tracking after 0.65 s. Keep an overlapping detector ID
@@ -33,6 +33,24 @@ def reject_ambiguous_bugs(detections):
                     and u <= (x+r)/2 <= w and v <= (y+s)/2 <= h):
                 rejected.update((i, j))
     return [d for i, d in enumerate(detections) if i not in rejected]
+
+
+def suppress_merged_plant(detections):
+    """Discard a weaker union box before it can compete with both tracks."""
+    plants = [d for d in detections if d['class'] == 'PottedPlant']
+    if len(plants) != 3:
+        return detections
+    a, b, merged = sorted(plants, key=lambda d: -d['confidence'])
+    if b['confidence'] - merged['confidence'] < .05 or iou(a, b) > .15:
+        return detections
+    # Each individual box must explain roughly half of the same envelope.
+    if not all(.4 <= iou(d, merged) <= .65 for d in (a, b)):
+        return detections
+    envelope = dict(x1=min(a['x1'], b['x1']), y1=min(a['y1'], b['y1']),
+                    x2=max(a['x2'], b['x2']), y2=max(a['y2'], b['y2']))
+    if iou(envelope, merged) < .9:
+        return detections
+    return [d for d in detections if d is not merged]
 
 
 def suppress_partial_dogs(detections):
@@ -184,6 +202,8 @@ class SceneRouter:
             detections = suppress_overlaps(detections, dedup)
             if scene == 'discovery':
                 detections = filter_candidates(detections, thresholds, limit)
+            if scene == 'plant' or (scene == 'discovery' and profile['routes'].get('PottedPlant') == 'plant'):
+                detections = suppress_merged_plant(detections)
             detections = tracker.assign(detections, frame.frame_id, time.monotonic())
             for detection in detections:
                 detection['target_scene'] = profile['routes'][detection['class']] if scene == 'discovery' else scene
