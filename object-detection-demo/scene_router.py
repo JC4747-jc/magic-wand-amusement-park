@@ -81,6 +81,8 @@ class SceneRouter:
                             torch.cuda.empty_cache()
             checked, digest = verify_artifact(path, profile)
             model = self.main_model if path == self.main_path else self.loader(path)
+            if path != self.main_path:
+                print(f"[SceneRouter] Loaded auxiliary {path.name} sha256={digest}")
             entry = dict(model=model, digest=digest, signature=signature, policies={key: checked})
             self.models[path] = entry
         if key not in entry['policies']:
