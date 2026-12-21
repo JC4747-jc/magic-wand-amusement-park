@@ -1,0 +1,3087 @@
+{
+  "sources": {
+    "Assets/Scripts/Perception/Stereo/StereoPatchMatcher.cs": "fdefb87b0a1317f847ba8ea7b62803ea686e67b5d706565baac55fd6872f459a",
+    "Assets/Scripts/Perception/ParkStereoReceiver.cs": "1ab8f1b6355930740153a7a27a7f4bc6048276d8c019fa836d54cc852c17afc2"
+  },
+  "probe": "6b8cd697f203372b9c62bde8671783e2326eb0c22b8cade03404114adaffd689",
+  "runs": {
+    "candidate": {
+      "hit": {
+        "total": 35,
+        "box": 33,
+        "standard": 16,
+        "reciprocal": 11,
+        "edgePassed": 0
+      },
+      "wrong": {
+        "total": 8,
+        "box": 8,
+        "standard": 5,
+        "reciprocal": 4,
+        "edgePassed": 0
+      },
+      "outside": {
+        "total": 2,
+        "box": 2,
+        "standard": 2,
+        "reciprocal": 1,
+        "edgePassed": 0
+      }
+    },
+    "occlusion": {
+      "hit": {
+        "total": 39,
+        "box": 34,
+        "standard": 18,
+        "reciprocal": 14,
+        "edgePassed": 0
+      },
+      "wrong": {
+        "total": 12,
+        "box": 12,
+        "standard": 7,
+        "reciprocal": 5,
+        "edgePassed": 0
+      },
+      "outside": {
+        "total": 1,
+        "box": 1,
+        "standard": 1,
+        "reciprocal": 0,
+        "edgePassed": 0
+      }
+    }
+  },
+  "inputs": {
+    "candidate": {
+      "weight": "0b143f0f6ffab571b05187dec1bb7361fb957d7772f4eff88418280d1ed303d1",
+      "hashes": {
+        "inputs.json": "7ea79a93fdc09f73580ec4a13c870b2ed8e39eb12febbb6fc674cc6449e9c21c",
+        "resources.json": "a1eb77d8f3f818fc314b864bd4c632da48a9eada5c00928e192579db6c618e60",
+        "rows.json": "e6e077eca6afdd4fdb093fc0802a6dbd585d1ff7a5a025c3f4ee7486c78029d0",
+        "service.log": "52445832a86c683a576412989e4c3bdb092aa058a70170604edea9534abb5c2c"
+      },
+      "minFreeGiB": 5.241,
+      "maxRssMiB": 817.96
+    },
+    "occlusion": {
+      "weight": "1d46bd0234f6e8394934c111da0d683296fceade8a66b38ac39bfd4264267fa0",
+      "hashes": {
+        "inputs.json": "6b6a50e62f50ccc5757ae5b7d11b8795493954fd3a86cd0e6604ef46f64b24c6",
+        "resources.json": "5b1d7bd212e1fbc31d75ff7f6cc58390441cdb8fc60d60f8de10830541c7c583",
+        "rows.json": "ed15ca5044c2377d2c471bb0fcdb502dcf95b06518218419143f15df3c650086",
+        "service.log": "fa073340241e1e27dc45a53b0607652c2c93523e5c68665eac2362550b3851e8"
+      },
+      "minFreeGiB": 5.228,
+      "maxRssMiB": 815.7
+    }
+  },
+  "partialOnCrop": [
+    "dog031_20",
+    "dog031_24",
+    "dog030_4",
+    "dog030_16",
+    "cat014_4",
+    "dog034_4",
+    "dog034_8",
+    "dog034_12",
+    "dog034_16",
+    "dog034_20"
+  ],
+  "boxes": [
+    {
+      "box": [
+        241.8142852783203,
+        134.99029541015625,
+        623.3336791992188,
+        357.8333740234375
+      ],
+      "id": "candidate_dog030_4_0",
+      "model": "candidate",
+      "frame": "dog030_4",
+      "label": "Dog",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.636612594127655,
+      "standard": {
+        "disparityPixels": 6.707071,
+        "acceptedSamples": 4,
+        "confidence": 0.20751521,
+        "reason": "OK",
+        "sampleGate": false,
+        "ok": false
+      },
+      "reciprocal": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 2/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        219.53195190429688,
+        136.21278381347656,
+        635.740478515625,
+        428.62225341796875
+      ],
+      "id": "candidate_dog030_4_1",
+      "model": "candidate",
+      "frame": "dog030_4",
+      "label": "Dog",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.5313630104064941,
+      "standard": {
+        "disparityPixels": 0,
+        "acceptedSamples": 2,
+        "confidence": 0,
+        "reason": "Stereo matches disagree on disparity",
+        "sampleGate": false,
+        "ok": false
+      },
+      "reciprocal": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 0/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        182.0476531982422,
+        178.56454467773438,
+        476.53338623046875,
+        450.5032653808594
+      ],
+      "id": "candidate_dog030_8_0",
+      "model": "candidate",
+      "frame": "dog030_8",
+      "label": "Dog",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.9090351462364197,
+      "standard": {
+        "disparityPixels": 5.3045316,
+        "acceptedSamples": 4,
+        "confidence": 0.31871447,
+        "reason": "OK",
+        "sampleGate": false,
+        "ok": false
+      },
+      "reciprocal": {
+        "disparityPixels": 5.2244477,
+        "acceptedSamples": 3,
+        "confidence": 0.2562814,
+        "reason": "OK",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        201.2461395263672,
+        159.88677978515625,
+        572.8553466796875,
+        417.20050048828125
+      ],
+      "id": "candidate_dog030_8_1",
+      "model": "candidate",
+      "frame": "dog030_8",
+      "label": "Dog",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.8119314908981323,
+      "standard": {
+        "disparityPixels": 4.9856567,
+        "acceptedSamples": 4,
+        "confidence": 0.23774761,
+        "reason": "OK",
+        "sampleGate": false,
+        "ok": false
+      },
+      "reciprocal": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 2/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        179.98631286621094,
+        153.91343688964844,
+        518.8768310546875,
+        434.041748046875
+      ],
+      "id": "candidate_dog030_12_0",
+      "model": "candidate",
+      "frame": "dog030_12",
+      "label": "Dog",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.8668051362037659,
+      "standard": {
+        "disparityPixels": 6.1571426,
+        "acceptedSamples": 7,
+        "confidence": 0.2897196,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 6.259534,
+        "acceptedSamples": 4,
+        "confidence": 0.40477112,
+        "reason": "OK",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        230.26998901367188,
+        147.82875061035156,
+        599.3511962890625,
+        390.2655334472656
+      ],
+      "id": "candidate_dog030_12_1",
+      "model": "candidate",
+      "frame": "dog030_12",
+      "label": "Dog",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.6599565148353577,
+      "standard": {
+        "disparityPixels": 4.960327,
+        "acceptedSamples": 4,
+        "confidence": 0.2192567,
+        "reason": "OK",
+        "sampleGate": false,
+        "ok": false
+      },
+      "reciprocal": {
+        "disparityPixels": 5.1969695,
+        "acceptedSamples": 3,
+        "confidence": 0.2591241,
+        "reason": "OK",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        199.98126220703125,
+        112.76773071289062,
+        573.5181884765625,
+        386.69940185546875
+      ],
+      "id": "candidate_dog030_16_0",
+      "model": "candidate",
+      "frame": "dog030_16",
+      "label": "Dog",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.9086252450942993,
+      "standard": {
+        "disparityPixels": 6.1981134,
+        "acceptedSamples": 7,
+        "confidence": 0.20754717,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 6.71519,
+        "acceptedSamples": 5,
+        "confidence": 0.20754717,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      }
+    },
+    {
+      "box": [
+        147.48074340820312,
+        109.14808654785156,
+        630.0704345703125,
+        352.08074951171875
+      ],
+      "id": "candidate_dog030_16_1",
+      "model": "candidate",
+      "frame": "dog030_16",
+      "label": "Dog",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.7865398526191711,
+      "standard": {
+        "disparityPixels": 6.3720646,
+        "acceptedSamples": 6,
+        "confidence": 0.32036865,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 5.9016256,
+        "acceptedSamples": 4,
+        "confidence": 0.2909823,
+        "reason": "OK",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        216.3228759765625,
+        112.13983917236328,
+        603.53857421875,
+        357.9166259765625
+      ],
+      "id": "candidate_dog030_20_0",
+      "model": "candidate",
+      "frame": "dog030_20",
+      "label": "Dog",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.8546931147575378,
+      "standard": {
+        "disparityPixels": 6.0789475,
+        "acceptedSamples": 5,
+        "confidence": 0.4117647,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 5.642415,
+        "acceptedSamples": 4,
+        "confidence": 0.41403687,
+        "reason": "OK",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        216.7324981689453,
+        118.84505462646484,
+        602.9373168945312,
+        372.5793151855469
+      ],
+      "id": "candidate_dog030_24_0",
+      "model": "candidate",
+      "frame": "dog030_24",
+      "label": "Dog",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.8873699307441711,
+      "standard": {
+        "disparityPixels": 5.710084,
+        "acceptedSamples": 7,
+        "confidence": 0.36960134,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 5.9,
+        "acceptedSamples": 3,
+        "confidence": 0.4084507,
+        "reason": "OK",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        308.1171569824219,
+        92.34786224365234,
+        442.31829833984375,
+        225.92593383789062
+      ],
+      "id": "candidate_cat026_4_0",
+      "model": "candidate",
+      "frame": "cat026_4",
+      "label": "Cat",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.8623628616333008,
+      "standard": {
+        "disparityPixels": 0,
+        "acceptedSamples": 1,
+        "confidence": 0,
+        "reason": "Stereo matches disagree on disparity",
+        "sampleGate": false,
+        "ok": false
+      },
+      "reciprocal": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 1/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        325.23065185546875,
+        91.141357421875,
+        432.726318359375,
+        219.8522491455078
+      ],
+      "id": "candidate_cat026_8_0",
+      "model": "candidate",
+      "frame": "cat026_8",
+      "label": "Cat",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.8480910062789917,
+      "standard": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 2/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      },
+      "reciprocal": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 0/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        350.2085266113281,
+        89.20428466796875,
+        437.9637756347656,
+        170.94187927246094
+      ],
+      "id": "candidate_cat026_12_0",
+      "model": "candidate",
+      "frame": "cat026_12",
+      "label": "Cat",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.6765468716621399,
+      "standard": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 1/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      },
+      "reciprocal": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 0/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        363.6504821777344,
+        107.37753295898438,
+        455.6435241699219,
+        215.25584411621094
+      ],
+      "id": "candidate_cat026_16_0",
+      "model": "candidate",
+      "frame": "cat026_16",
+      "label": "Cat",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.7853811979293823,
+      "standard": {
+        "disparityPixels": 14.727273,
+        "acceptedSamples": 3,
+        "confidence": 0.10915493,
+        "reason": "OK",
+        "sampleGate": false,
+        "ok": false
+      },
+      "reciprocal": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 0/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        373.502685546875,
+        110.16310119628906,
+        447.45806884765625,
+        212.60476684570312
+      ],
+      "id": "candidate_cat026_20_0",
+      "model": "candidate",
+      "frame": "cat026_20",
+      "label": "Dog",
+      "kind": "wrong",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.8345090746879578,
+      "standard": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 2/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      },
+      "reciprocal": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 1/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        376.818603515625,
+        112.6272201538086,
+        445.0951843261719,
+        215.25450134277344
+      ],
+      "id": "candidate_cat026_24_0",
+      "model": "candidate",
+      "frame": "cat026_24",
+      "label": "Dog",
+      "kind": "wrong",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.9155088663101196,
+      "standard": {
+        "disparityPixels": 0,
+        "acceptedSamples": 1,
+        "confidence": 0,
+        "reason": "Stereo matches disagree on disparity",
+        "sampleGate": false,
+        "ok": false
+      },
+      "reciprocal": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 1/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        301.2216796875,
+        171.28981018066406,
+        376.6059265136719,
+        250.81219482421875
+      ],
+      "id": "candidate_cat053_8_0",
+      "model": "candidate",
+      "frame": "cat053_8",
+      "label": "Dog",
+      "kind": "outside",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.5678912401199341,
+      "standard": {
+        "disparityPixels": 3.750909,
+        "acceptedSamples": 7,
+        "confidence": 0.30382514,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 3.8897436,
+        "acceptedSamples": 3,
+        "confidence": 0.22551547,
+        "reason": "OK",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        191.57444763183594,
+        189.33682250976562,
+        371.33880615234375,
+        282.97479248046875
+      ],
+      "id": "candidate_cat053_16_0",
+      "model": "candidate",
+      "frame": "cat053_16",
+      "label": "Cat",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.506646990776062,
+      "standard": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Stereo matches disagree on disparity",
+        "sampleGate": false,
+        "ok": false
+      },
+      "reciprocal": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 2/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        176.21307373046875,
+        190.6790313720703,
+        339.0559387207031,
+        279.5937194824219
+      ],
+      "id": "candidate_cat053_24_0",
+      "model": "candidate",
+      "frame": "cat053_24",
+      "label": "Dog",
+      "kind": "wrong",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.6134679317474365,
+      "standard": {
+        "disparityPixels": 3.7477877,
+        "acceptedSamples": 3,
+        "confidence": 0.28977272,
+        "reason": "OK",
+        "sampleGate": false,
+        "ok": false
+      },
+      "reciprocal": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 2/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        217.7075653076172,
+        158.8759002685547,
+        631.0368041992188,
+        368.56207275390625
+      ],
+      "id": "candidate_cat014_4_0",
+      "model": "candidate",
+      "frame": "cat014_4",
+      "label": "Cat",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.5940791964530945,
+      "standard": {
+        "disparityPixels": 10.824497,
+        "acceptedSamples": 8,
+        "confidence": 0.4221645,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 10.824497,
+        "acceptedSamples": 8,
+        "confidence": 0.4221645,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      }
+    },
+    {
+      "box": [
+        277.9062194824219,
+        161.4027099609375,
+        623.4902954101562,
+        370.7149658203125
+      ],
+      "id": "candidate_cat014_8_0",
+      "model": "candidate",
+      "frame": "cat014_8",
+      "label": "Cat",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.6482000350952148,
+      "standard": {
+        "disparityPixels": 11.380814,
+        "acceptedSamples": 9,
+        "confidence": 0.45616263,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 11.380814,
+        "acceptedSamples": 9,
+        "confidence": 0.45616263,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      }
+    },
+    {
+      "box": [
+        173.7325439453125,
+        151.84400939941406,
+        614.9656372070312,
+        374.4375305175781
+      ],
+      "id": "candidate_cat014_12_0",
+      "model": "candidate",
+      "frame": "cat014_12",
+      "label": "Cat",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.6427242159843445,
+      "standard": {
+        "disparityPixels": 10.665088,
+        "acceptedSamples": 7,
+        "confidence": 0.44094488,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 10.665088,
+        "acceptedSamples": 7,
+        "confidence": 0.44094488,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      }
+    },
+    {
+      "box": [
+        209.62899780273438,
+        148.9647216796875,
+        615.2431030273438,
+        359.9539794921875
+      ],
+      "id": "candidate_cat014_16_0",
+      "model": "candidate",
+      "frame": "cat014_16",
+      "label": "Cat",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.6172512769699097,
+      "standard": {
+        "disparityPixels": 10.590909,
+        "acceptedSamples": 9,
+        "confidence": 0.33870968,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 10.590909,
+        "acceptedSamples": 9,
+        "confidence": 0.33870968,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      }
+    },
+    {
+      "box": [
+        276.50927734375,
+        151.66380310058594,
+        597.4180908203125,
+        362.0872497558594
+      ],
+      "id": "candidate_cat014_20_0",
+      "model": "candidate",
+      "frame": "cat014_20",
+      "label": "Cat",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.7207785844802856,
+      "standard": {
+        "disparityPixels": 11.532468,
+        "acceptedSamples": 9,
+        "confidence": 0.38526314,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 11.532468,
+        "acceptedSamples": 9,
+        "confidence": 0.38526314,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      }
+    },
+    {
+      "box": [
+        262.6861877441406,
+        142.13009643554688,
+        581.1629638671875,
+        374.4150390625
+      ],
+      "id": "candidate_cat014_24_0",
+      "model": "candidate",
+      "frame": "cat014_24",
+      "label": "Cat",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.7378530502319336,
+      "standard": {
+        "disparityPixels": 11.102128,
+        "acceptedSamples": 9,
+        "confidence": 0.40267175,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 11.102128,
+        "acceptedSamples": 9,
+        "confidence": 0.40267175,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      }
+    },
+    {
+      "box": [
+        156.8476104736328,
+        81.19244384765625,
+        353.7889099121094,
+        310.65887451171875
+      ],
+      "id": "candidate_cat040_4_0",
+      "model": "candidate",
+      "frame": "cat040_4",
+      "label": "Cat",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.7619397044181824,
+      "standard": {
+        "disparityPixels": 9.231092,
+        "acceptedSamples": 9,
+        "confidence": 0.3151751,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 9.222408,
+        "acceptedSamples": 8,
+        "confidence": 0.3230968,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      }
+    },
+    {
+      "box": [
+        154.17807006835938,
+        69.66950988769531,
+        353.1843566894531,
+        313.76947021484375
+      ],
+      "id": "candidate_cat040_4_1",
+      "model": "candidate",
+      "frame": "cat040_4",
+      "label": "Dog",
+      "kind": "wrong",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.5542195439338684,
+      "standard": {
+        "disparityPixels": 9.411392,
+        "acceptedSamples": 9,
+        "confidence": 0.28341013,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 9.411392,
+        "acceptedSamples": 7,
+        "confidence": 0.28341013,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      }
+    },
+    {
+      "box": [
+        107.34928894042969,
+        68.92204284667969,
+        359.3497314453125,
+        300.06494140625
+      ],
+      "id": "candidate_cat040_8_0",
+      "model": "candidate",
+      "frame": "cat040_8",
+      "label": "Dog",
+      "kind": "wrong",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.9062638282775879,
+      "standard": {
+        "disparityPixels": 10.52,
+        "acceptedSamples": 7,
+        "confidence": 0.16666667,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 10.52,
+        "acceptedSamples": 5,
+        "confidence": 0.16666667,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      }
+    },
+    {
+      "box": [
+        59.17481994628906,
+        421.1696472167969,
+        87.13518524169922,
+        465.514404296875
+      ],
+      "id": "candidate_cat040_8_1",
+      "model": "candidate",
+      "frame": "cat040_8",
+      "label": "Dog",
+      "kind": "outside",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.706444263458252,
+      "standard": {
+        "disparityPixels": 9.659046,
+        "acceptedSamples": 6,
+        "confidence": 0.54017496,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 9.659046,
+        "acceptedSamples": 6,
+        "confidence": 0.54017496,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      }
+    },
+    {
+      "box": [
+        151.21762084960938,
+        65.21614837646484,
+        380.074951171875,
+        301.7926025390625
+      ],
+      "id": "candidate_cat040_12_0",
+      "model": "candidate",
+      "frame": "cat040_12",
+      "label": "Dog",
+      "kind": "wrong",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.7691068053245544,
+      "standard": {
+        "disparityPixels": 10.048077,
+        "acceptedSamples": 9,
+        "confidence": 0.26726726,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 10.030676,
+        "acceptedSamples": 6,
+        "confidence": 0.3358249,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      }
+    },
+    {
+      "box": [
+        151.60057067871094,
+        75.76150512695312,
+        424.2225341796875,
+        304.66522216796875
+      ],
+      "id": "candidate_cat040_16_0",
+      "model": "candidate",
+      "frame": "cat040_16",
+      "label": "Dog",
+      "kind": "wrong",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.7892795205116272,
+      "standard": {
+        "disparityPixels": 10.227273,
+        "acceptedSamples": 7,
+        "confidence": 0.23360656,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 10.387445,
+        "acceptedSamples": 4,
+        "confidence": 0.26472417,
+        "reason": "OK",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        148.3480682373047,
+        82.00662231445312,
+        421.151123046875,
+        323.56689453125
+      ],
+      "id": "candidate_cat040_20_0",
+      "model": "candidate",
+      "frame": "cat040_20",
+      "label": "Dog",
+      "kind": "wrong",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.7721255421638489,
+      "standard": {
+        "disparityPixels": 9.96,
+        "acceptedSamples": 9,
+        "confidence": 0.20714286,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 9.96,
+        "acceptedSamples": 7,
+        "confidence": 0.20714286,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      }
+    },
+    {
+      "box": [
+        396.5447692871094,
+        75.39823913574219,
+        489.9560546875,
+        268.43316650390625
+      ],
+      "id": "candidate_cat024_16_0",
+      "model": "candidate",
+      "frame": "cat024_16",
+      "label": "Cat",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.7576821446418762,
+      "standard": {
+        "disparityPixels": 5.9445505,
+        "acceptedSamples": 8,
+        "confidence": 0.2838691,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 6.206815,
+        "acceptedSamples": 6,
+        "confidence": 0.31029806,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      }
+    },
+    {
+      "box": [
+        383.3212890625,
+        95.05936431884766,
+        485.54730224609375,
+        295.7210693359375
+      ],
+      "id": "candidate_cat024_20_0",
+      "model": "candidate",
+      "frame": "cat024_20",
+      "label": "Cat",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.7537586688995361,
+      "standard": {
+        "disparityPixels": 6.5,
+        "acceptedSamples": 9,
+        "confidence": 0.3437816,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 6.3533835,
+        "acceptedSamples": 7,
+        "confidence": 0.31476998,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      }
+    },
+    {
+      "box": [
+        378.48150634765625,
+        94.1341552734375,
+        485.51641845703125,
+        292.5693664550781
+      ],
+      "id": "candidate_cat024_24_0",
+      "model": "candidate",
+      "frame": "cat024_24",
+      "label": "Cat",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.7721714973449707,
+      "standard": {
+        "disparityPixels": 7.1190476,
+        "acceptedSamples": 9,
+        "confidence": 0.20716113,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 7.1557865,
+        "acceptedSamples": 7,
+        "confidence": 0.22222222,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      }
+    },
+    {
+      "box": [
+        228.44439697265625,
+        104.55992889404297,
+        619.8375854492188,
+        476.8476257324219
+      ],
+      "id": "candidate_dog034_4_0",
+      "model": "candidate",
+      "frame": "dog034_4",
+      "label": "Dog",
+      "kind": "hit",
+      "edge": true,
+      "eligible": false,
+      "confidence": 0.8873845934867859
+    },
+    {
+      "box": [
+        235.02760314941406,
+        116.9175796508789,
+        615.95703125,
+        476.8565368652344
+      ],
+      "id": "candidate_dog034_8_0",
+      "model": "candidate",
+      "frame": "dog034_8",
+      "label": "Dog",
+      "kind": "hit",
+      "edge": true,
+      "eligible": false,
+      "confidence": 0.9316174983978271
+    },
+    {
+      "box": [
+        234.52456665039062,
+        118.68738555908203,
+        613.0232543945312,
+        474.9805908203125
+      ],
+      "id": "candidate_dog034_12_0",
+      "model": "candidate",
+      "frame": "dog034_12",
+      "label": "Dog",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.960337221622467,
+      "standard": {
+        "disparityPixels": 5.7727275,
+        "acceptedSamples": 5,
+        "confidence": 0.19017094,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 1/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        237.36758422851562,
+        89.1072998046875,
+        619.56494140625,
+        466.816162109375
+      ],
+      "id": "candidate_dog034_16_0",
+      "model": "candidate",
+      "frame": "dog034_16",
+      "label": "Dog",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.949029266834259,
+      "standard": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 2/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      },
+      "reciprocal": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 2/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        229.12158203125,
+        113.2595443725586,
+        620.3204345703125,
+        475.8063659667969
+      ],
+      "id": "candidate_dog034_20_0",
+      "model": "candidate",
+      "frame": "dog034_20",
+      "label": "Dog",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.9468786120414734,
+      "standard": {
+        "disparityPixels": 5.294872,
+        "acceptedSamples": 3,
+        "confidence": 0.1474359,
+        "reason": "OK",
+        "sampleGate": false,
+        "ok": false
+      },
+      "reciprocal": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 1/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        223.51956176757812,
+        115.58047485351562,
+        610.7550659179688,
+        474.7129821777344
+      ],
+      "id": "candidate_dog034_24_0",
+      "model": "candidate",
+      "frame": "dog034_24",
+      "label": "Dog",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.9524547457695007,
+      "standard": {
+        "disparityPixels": 5.4619565,
+        "acceptedSamples": 4,
+        "confidence": 0.11991627,
+        "reason": "OK",
+        "sampleGate": false,
+        "ok": false
+      },
+      "reciprocal": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 1/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        180.99095153808594,
+        106.3058090209961,
+        491.5901184082031,
+        260.7761535644531
+      ],
+      "id": "candidate_dog021_8_0",
+      "model": "candidate",
+      "frame": "dog021_8",
+      "label": "Dog",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.5845449566841125,
+      "standard": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 0/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      },
+      "reciprocal": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 0/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        94.98727416992188,
+        120.14892578125,
+        475.77001953125,
+        296.5543212890625
+      ],
+      "id": "candidate_dog021_12_0",
+      "model": "candidate",
+      "frame": "dog021_12",
+      "label": "Dog",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.5951313972473145,
+      "standard": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 0/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      },
+      "reciprocal": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 0/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        80.82514190673828,
+        123.67020416259766,
+        470.35809326171875,
+        299.3081359863281
+      ],
+      "id": "candidate_dog021_16_0",
+      "model": "candidate",
+      "frame": "dog021_16",
+      "label": "Dog",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.6898580193519592,
+      "standard": {
+        "disparityPixels": 0,
+        "acceptedSamples": 1,
+        "confidence": 0,
+        "reason": "Stereo matches disagree on disparity",
+        "sampleGate": false,
+        "ok": false
+      },
+      "reciprocal": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 0/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        74.79338073730469,
+        117.7102279663086,
+        458.1839294433594,
+        302.3792419433594
+      ],
+      "id": "candidate_dog021_20_0",
+      "model": "candidate",
+      "frame": "dog021_20",
+      "label": "Dog",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.6068803071975708,
+      "standard": {
+        "disparityPixels": 0,
+        "acceptedSamples": 2,
+        "confidence": 0,
+        "reason": "Stereo matches disagree on disparity",
+        "sampleGate": false,
+        "ok": false
+      },
+      "reciprocal": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 2/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        211.77505493164062,
+        121.18296813964844,
+        550.4280395507812,
+        465.3428649902344
+      ],
+      "id": "occlusion_dog023_12_0",
+      "model": "occlusion",
+      "frame": "dog023_12",
+      "label": "Dog",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.5228853225708008,
+      "standard": {
+        "disparityPixels": 7.2377048,
+        "acceptedSamples": 3,
+        "confidence": 0.3372093,
+        "reason": "OK",
+        "sampleGate": false,
+        "ok": false
+      },
+      "reciprocal": {
+        "disparityPixels": 7.2377048,
+        "acceptedSamples": 3,
+        "confidence": 0.3372093,
+        "reason": "OK",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        114.87013244628906,
+        103.6407241821289,
+        487.1927185058594,
+        472.8282775878906
+      ],
+      "id": "occlusion_dog023_16_0",
+      "model": "occlusion",
+      "frame": "dog023_16",
+      "label": "Dog",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.8012256026268005,
+      "standard": {
+        "disparityPixels": 0,
+        "acceptedSamples": 2,
+        "confidence": 0,
+        "reason": "Stereo matches disagree on disparity",
+        "sampleGate": false,
+        "ok": false
+      },
+      "reciprocal": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 2/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        112.99125671386719,
+        105.08029174804688,
+        463.69219970703125,
+        473.6292724609375
+      ],
+      "id": "occlusion_dog023_20_0",
+      "model": "occlusion",
+      "frame": "dog023_20",
+      "label": "Dog",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.5570345520973206,
+      "standard": {
+        "disparityPixels": 7.282051,
+        "acceptedSamples": 3,
+        "confidence": 0.2720588,
+        "reason": "OK",
+        "sampleGate": false,
+        "ok": false
+      },
+      "reciprocal": {
+        "disparityPixels": 7.282051,
+        "acceptedSamples": 3,
+        "confidence": 0.2720588,
+        "reason": "OK",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        146.60409545898438,
+        102.36408233642578,
+        456.7098388671875,
+        475.8387451171875
+      ],
+      "id": "occlusion_dog023_24_0",
+      "model": "occlusion",
+      "frame": "dog023_24",
+      "label": "Dog",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.6894688010215759,
+      "standard": {
+        "disparityPixels": 6.6318316,
+        "acceptedSamples": 6,
+        "confidence": 0.35933518,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 7.086498,
+        "acceptedSamples": 5,
+        "confidence": 0.44556114,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      }
+    },
+    {
+      "box": [
+        153.5763397216797,
+        155.8763427734375,
+        571.2462158203125,
+        432.3400573730469
+      ],
+      "id": "occlusion_dog030_8_0",
+      "model": "occlusion",
+      "frame": "dog030_8",
+      "label": "Dog",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.6984967589378357,
+      "standard": {
+        "disparityPixels": 4.6136365,
+        "acceptedSamples": 5,
+        "confidence": 0.22972973,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 5.2135167,
+        "acceptedSamples": 4,
+        "confidence": 0.2555575,
+        "reason": "OK",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        211.99501037597656,
+        138.69248962402344,
+        602.7346801757812,
+        411.30517578125
+      ],
+      "id": "occlusion_dog030_12_0",
+      "model": "occlusion",
+      "frame": "dog030_12",
+      "label": "Dog",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.7837617993354797,
+      "standard": {
+        "disparityPixels": 4.8659935,
+        "acceptedSamples": 4,
+        "confidence": 0.28601784,
+        "reason": "OK",
+        "sampleGate": false,
+        "ok": false
+      },
+      "reciprocal": {
+        "disparityPixels": 4.8659935,
+        "acceptedSamples": 4,
+        "confidence": 0.28601784,
+        "reason": "OK",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        171.52842712402344,
+        101.121826171875,
+        614.6097412109375,
+        353.2774353027344
+      ],
+      "id": "occlusion_dog030_16_0",
+      "model": "occlusion",
+      "frame": "dog030_16",
+      "label": "Dog",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.8711660504341125,
+      "standard": {
+        "disparityPixels": 0,
+        "acceptedSamples": 2,
+        "confidence": 0,
+        "reason": "Stereo matches disagree on disparity",
+        "sampleGate": false,
+        "ok": false
+      },
+      "reciprocal": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 2/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        199.6063690185547,
+        100.8395004272461,
+        596.9563598632812,
+        351.84808349609375
+      ],
+      "id": "occlusion_dog030_20_0",
+      "model": "occlusion",
+      "frame": "dog030_20",
+      "label": "Dog",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.8279420733451843,
+      "standard": {
+        "disparityPixels": 5.7688174,
+        "acceptedSamples": 5,
+        "confidence": 0.36278194,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 5.819594,
+        "acceptedSamples": 4,
+        "confidence": 0.27166873,
+        "reason": "OK",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        236.4595947265625,
+        109.83419799804688,
+        599.9600219726562,
+        371.55841064453125
+      ],
+      "id": "occlusion_dog030_24_0",
+      "model": "occlusion",
+      "frame": "dog030_24",
+      "label": "Dog",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.7032349109649658,
+      "standard": {
+        "disparityPixels": 5.4014087,
+        "acceptedSamples": 5,
+        "confidence": 0.24260356,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 5.4014087,
+        "acceptedSamples": 3,
+        "confidence": 0.24260356,
+        "reason": "OK",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        310.3192138671875,
+        92.10250091552734,
+        444.7928466796875,
+        218.9281005859375
+      ],
+      "id": "occlusion_cat026_4_0",
+      "model": "occlusion",
+      "frame": "cat026_4",
+      "label": "Dog",
+      "kind": "wrong",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.8411065340042114,
+      "standard": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 2/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      },
+      "reciprocal": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 0/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        309.2376403808594,
+        93.68960571289062,
+        444.7671203613281,
+        214.52503967285156
+      ],
+      "id": "occlusion_cat026_4_1",
+      "model": "occlusion",
+      "frame": "cat026_4",
+      "label": "Cat",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.5839519500732422,
+      "standard": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 2/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      },
+      "reciprocal": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 0/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        321.1875915527344,
+        91.072998046875,
+        437.2748107910156,
+        218.07272338867188
+      ],
+      "id": "occlusion_cat026_8_0",
+      "model": "occlusion",
+      "frame": "cat026_8",
+      "label": "Cat",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.8305249810218811,
+      "standard": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 2/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      },
+      "reciprocal": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 0/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        320.48394775390625,
+        90.54541778564453,
+        436.5384216308594,
+        218.2939910888672
+      ],
+      "id": "occlusion_cat026_8_1",
+      "model": "occlusion",
+      "frame": "cat026_8",
+      "label": "Dog",
+      "kind": "wrong",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.7540972232818604,
+      "standard": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 2/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      },
+      "reciprocal": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 0/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        346.6936950683594,
+        86.37223815917969,
+        446.3191223144531,
+        177.9296417236328
+      ],
+      "id": "occlusion_cat026_12_0",
+      "model": "occlusion",
+      "frame": "cat026_12",
+      "label": "Cat",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.897782564163208,
+      "standard": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 2/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      },
+      "reciprocal": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 0/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        364.1161193847656,
+        96.80658721923828,
+        456.7956237792969,
+        213.953125
+      ],
+      "id": "occlusion_cat026_16_0",
+      "model": "occlusion",
+      "frame": "cat026_16",
+      "label": "Cat",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.7271654009819031,
+      "standard": {
+        "disparityPixels": 0,
+        "acceptedSamples": 1,
+        "confidence": 0,
+        "reason": "Stereo matches disagree on disparity",
+        "sampleGate": false,
+        "ok": false
+      },
+      "reciprocal": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 0/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        379.05810546875,
+        113.69780731201172,
+        442.95330810546875,
+        217.50987243652344
+      ],
+      "id": "occlusion_cat026_24_0",
+      "model": "occlusion",
+      "frame": "cat026_24",
+      "label": "Dog",
+      "kind": "wrong",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.7841675281524658,
+      "standard": {
+        "disparityPixels": 0,
+        "acceptedSamples": 2,
+        "confidence": 0,
+        "reason": "Stereo matches disagree on disparity",
+        "sampleGate": false,
+        "ok": false
+      },
+      "reciprocal": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 0/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        223.25238037109375,
+        167.34046936035156,
+        422.9494323730469,
+        270.8392639160156
+      ],
+      "id": "occlusion_cat053_12_0",
+      "model": "occlusion",
+      "frame": "cat053_12",
+      "label": "Cat",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.562635600566864,
+      "standard": {
+        "disparityPixels": 4.2256317,
+        "acceptedSamples": 5,
+        "confidence": 0.41445783,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 4.2256317,
+        "acceptedSamples": 3,
+        "confidence": 0.41445783,
+        "reason": "OK",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        191.82382202148438,
+        191.5412139892578,
+        364.3516540527344,
+        265.2913818359375
+      ],
+      "id": "occlusion_cat053_16_0",
+      "model": "occlusion",
+      "frame": "cat053_16",
+      "label": "Cat",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.6983247995376587,
+      "standard": {
+        "disparityPixels": 2.804979,
+        "acceptedSamples": 4,
+        "confidence": 0.25748962,
+        "reason": "OK",
+        "sampleGate": false,
+        "ok": false
+      },
+      "reciprocal": {
+        "disparityPixels": 0,
+        "acceptedSamples": 2,
+        "confidence": 0,
+        "reason": "Stereo matches disagree on disparity",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        181.04237365722656,
+        176.86329650878906,
+        364.9391174316406,
+        278.99066162109375
+      ],
+      "id": "occlusion_cat053_20_0",
+      "model": "occlusion",
+      "frame": "cat053_20",
+      "label": "Dog",
+      "kind": "wrong",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.6302534341812134,
+      "standard": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 2/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      },
+      "reciprocal": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 2/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        177.02105712890625,
+        188.51885986328125,
+        340.0352478027344,
+        283.79156494140625
+      ],
+      "id": "occlusion_cat053_24_0",
+      "model": "occlusion",
+      "frame": "cat053_24",
+      "label": "Dog",
+      "kind": "wrong",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.8514375686645508,
+      "standard": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 2/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      },
+      "reciprocal": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 2/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        337.1505126953125,
+        154.78492736816406,
+        640.0,
+        422.404052734375
+      ],
+      "id": "occlusion_cat014_4_0",
+      "model": "occlusion",
+      "frame": "cat014_4",
+      "label": "Cat",
+      "kind": "hit",
+      "edge": true,
+      "eligible": false,
+      "confidence": 0.6260567307472229
+    },
+    {
+      "box": [
+        225.94775390625,
+        157.25575256347656,
+        629.9453125,
+        379.0315246582031
+      ],
+      "id": "occlusion_cat014_4_1",
+      "model": "occlusion",
+      "frame": "cat014_4",
+      "label": "Cat",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.5543265342712402,
+      "standard": {
+        "disparityPixels": 10.895349,
+        "acceptedSamples": 9,
+        "confidence": 0.41346154,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 10.896427,
+        "acceptedSamples": 8,
+        "confidence": 0.41552198,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      }
+    },
+    {
+      "box": [
+        263.64898681640625,
+        158.17930603027344,
+        627.2815551757812,
+        421.224365234375
+      ],
+      "id": "occlusion_cat014_8_0",
+      "model": "occlusion",
+      "frame": "cat014_8",
+      "label": "Cat",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.5891430974006653,
+      "standard": {
+        "disparityPixels": 11.109243,
+        "acceptedSamples": 9,
+        "confidence": 0.39772728,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 11.109243,
+        "acceptedSamples": 9,
+        "confidence": 0.39772728,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      }
+    },
+    {
+      "box": [
+        365.5670471191406,
+        152.5562286376953,
+        620.4628295898438,
+        416.4758605957031
+      ],
+      "id": "occlusion_cat014_12_0",
+      "model": "occlusion",
+      "frame": "cat014_12",
+      "label": "Cat",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.711499035358429,
+      "standard": {
+        "disparityPixels": 12.816667,
+        "acceptedSamples": 9,
+        "confidence": 0.5566667,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 12.816667,
+        "acceptedSamples": 9,
+        "confidence": 0.5566667,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      }
+    },
+    {
+      "box": [
+        223.94297790527344,
+        152.58030700683594,
+        622.4339599609375,
+        394.2353820800781
+      ],
+      "id": "occlusion_cat014_12_1",
+      "model": "occlusion",
+      "frame": "cat014_12",
+      "label": "Cat",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.5491410493850708,
+      "standard": {
+        "disparityPixels": 10.823529,
+        "acceptedSamples": 9,
+        "confidence": 0.46636087,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 10.823529,
+        "acceptedSamples": 9,
+        "confidence": 0.46636087,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      }
+    },
+    {
+      "box": [
+        345.3387451171875,
+        144.73275756835938,
+        617.2347412109375,
+        408.012451171875
+      ],
+      "id": "occlusion_cat014_16_0",
+      "model": "occlusion",
+      "frame": "cat014_16",
+      "label": "Cat",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.840999960899353,
+      "standard": {
+        "disparityPixels": 11.900398,
+        "acceptedSamples": 9,
+        "confidence": 0.49015749,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 11.900398,
+        "acceptedSamples": 9,
+        "confidence": 0.49015749,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      }
+    },
+    {
+      "box": [
+        205.07330322265625,
+        150.1885986328125,
+        595.1494750976562,
+        364.88555908203125
+      ],
+      "id": "occlusion_cat014_20_0",
+      "model": "occlusion",
+      "frame": "cat014_20",
+      "label": "Cat",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.7307457327842712,
+      "standard": {
+        "disparityPixels": 10.773381,
+        "acceptedSamples": 9,
+        "confidence": 0.3759513,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 10.773381,
+        "acceptedSamples": 9,
+        "confidence": 0.3759513,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      }
+    },
+    {
+      "box": [
+        329.7584228515625,
+        148.6858367919922,
+        588.123291015625,
+        414.979736328125
+      ],
+      "id": "occlusion_cat014_24_0",
+      "model": "occlusion",
+      "frame": "cat014_24",
+      "label": "Cat",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.8269166350364685,
+      "standard": {
+        "disparityPixels": 12.019299,
+        "acceptedSamples": 9,
+        "confidence": 0.5085066,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 12.019299,
+        "acceptedSamples": 9,
+        "confidence": 0.5085066,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      }
+    },
+    {
+      "box": [
+        205.41944885253906,
+        155.51144409179688,
+        572.3624267578125,
+        365.983154296875
+      ],
+      "id": "occlusion_cat014_24_1",
+      "model": "occlusion",
+      "frame": "cat014_24",
+      "label": "Cat",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.6008854508399963,
+      "standard": {
+        "disparityPixels": 10.853282,
+        "acceptedSamples": 9,
+        "confidence": 0.43975157,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 10.853282,
+        "acceptedSamples": 9,
+        "confidence": 0.43975157,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      }
+    },
+    {
+      "box": [
+        145.849853515625,
+        74.25611877441406,
+        367.5326843261719,
+        312.2314758300781
+      ],
+      "id": "occlusion_cat040_4_0",
+      "model": "occlusion",
+      "frame": "cat040_4",
+      "label": "Cat",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.7679045796394348,
+      "standard": {
+        "disparityPixels": 9.542501,
+        "acceptedSamples": 8,
+        "confidence": 0.23807341,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 9.542501,
+        "acceptedSamples": 8,
+        "confidence": 0.23807341,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      }
+    },
+    {
+      "box": [
+        132.96176147460938,
+        40.74043655395508,
+        387.4324035644531,
+        302.1803283691406
+      ],
+      "id": "occlusion_cat040_8_0",
+      "model": "occlusion",
+      "frame": "cat040_8",
+      "label": "Dog",
+      "kind": "wrong",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.7934948801994324,
+      "standard": {
+        "disparityPixels": 10.1653385,
+        "acceptedSamples": 7,
+        "confidence": 0.33854166,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 10.477596,
+        "acceptedSamples": 4,
+        "confidence": 0.37694922,
+        "reason": "OK",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        151.86285400390625,
+        73.99040222167969,
+        406.5244140625,
+        303.84283447265625
+      ],
+      "id": "occlusion_cat040_12_0",
+      "model": "occlusion",
+      "frame": "cat040_12",
+      "label": "Dog",
+      "kind": "wrong",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.5751581788063049,
+      "standard": {
+        "disparityPixels": 10.002075,
+        "acceptedSamples": 8,
+        "confidence": 0.263513,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 9.909556,
+        "acceptedSamples": 7,
+        "confidence": 0.2829582,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      }
+    },
+    {
+      "box": [
+        145.7772674560547,
+        73.9428482055664,
+        445.0812683105469,
+        304.2510070800781
+      ],
+      "id": "occlusion_cat040_16_0",
+      "model": "occlusion",
+      "frame": "cat040_16",
+      "label": "Cat",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.6491791009902954,
+      "standard": {
+        "disparityPixels": 10.25625,
+        "acceptedSamples": 8,
+        "confidence": 0.2769723,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 10.45,
+        "acceptedSamples": 7,
+        "confidence": 0.28879312,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      }
+    },
+    {
+      "box": [
+        143.98272705078125,
+        56.11805725097656,
+        453.4777526855469,
+        301.79595947265625
+      ],
+      "id": "occlusion_cat040_16_1",
+      "model": "occlusion",
+      "frame": "cat040_16",
+      "label": "Dog",
+      "kind": "wrong",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.6289889216423035,
+      "standard": {
+        "disparityPixels": 10.21875,
+        "acceptedSamples": 7,
+        "confidence": 0.34545454,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 10.21875,
+        "acceptedSamples": 5,
+        "confidence": 0.34545454,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      }
+    },
+    {
+      "box": [
+        406.01202392578125,
+        79.03994750976562,
+        470.2347106933594,
+        222.4608917236328
+      ],
+      "id": "occlusion_cat024_4_0",
+      "model": "occlusion",
+      "frame": "cat024_4",
+      "label": "Dog",
+      "kind": "wrong",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.5713784694671631,
+      "standard": {
+        "disparityPixels": 3.565633,
+        "acceptedSamples": 8,
+        "confidence": 0.25693524,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 3.565633,
+        "acceptedSamples": 8,
+        "confidence": 0.25693524,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      }
+    },
+    {
+      "box": [
+        399.8358459472656,
+        118.09925842285156,
+        473.7348937988281,
+        247.923583984375
+      ],
+      "id": "occlusion_cat024_8_0",
+      "model": "occlusion",
+      "frame": "cat024_8",
+      "label": "Dog",
+      "kind": "wrong",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.8455751538276672,
+      "standard": {
+        "disparityPixels": 4.8239193,
+        "acceptedSamples": 8,
+        "confidence": 0.3613899,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 4.505747,
+        "acceptedSamples": 6,
+        "confidence": 0.3613899,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      }
+    },
+    {
+      "box": [
+        404.208740234375,
+        96.6876220703125,
+        485.5115966796875,
+        268.3583068847656
+      ],
+      "id": "occlusion_cat024_12_0",
+      "model": "occlusion",
+      "frame": "cat024_12",
+      "label": "Dog",
+      "kind": "wrong",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.6928707361221313,
+      "standard": {
+        "disparityPixels": 5.8985505,
+        "acceptedSamples": 9,
+        "confidence": 0.33514494,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 6.1193547,
+        "acceptedSamples": 3,
+        "confidence": 0.362449,
+        "reason": "OK",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        398.73345947265625,
+        74.33180236816406,
+        493.1326599121094,
+        265.4145812988281
+      ],
+      "id": "occlusion_cat024_16_0",
+      "model": "occlusion",
+      "frame": "cat024_16",
+      "label": "Cat",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.784006655216217,
+      "standard": {
+        "disparityPixels": 6.304296,
+        "acceptedSamples": 9,
+        "confidence": 0.34971428,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 6.304296,
+        "acceptedSamples": 7,
+        "confidence": 0.34971428,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      }
+    },
+    {
+      "box": [
+        382.5574951171875,
+        96.28073120117188,
+        485.01239013671875,
+        298.20465087890625
+      ],
+      "id": "occlusion_cat024_20_0",
+      "model": "occlusion",
+      "frame": "cat024_20",
+      "label": "Cat",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.573074221611023,
+      "standard": {
+        "disparityPixels": 6.459746,
+        "acceptedSamples": 9,
+        "confidence": 0.32476318,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 6.2821784,
+        "acceptedSamples": 7,
+        "confidence": 0.3422983,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      }
+    },
+    {
+      "box": [
+        377.1105041503906,
+        97.12548828125,
+        490.9775695800781,
+        290.65655517578125
+      ],
+      "id": "occlusion_cat024_24_0",
+      "model": "occlusion",
+      "frame": "cat024_24",
+      "label": "Cat",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.7476881146430969,
+      "standard": {
+        "disparityPixels": 7.0418997,
+        "acceptedSamples": 9,
+        "confidence": 0.24,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 7.0935755,
+        "acceptedSamples": 6,
+        "confidence": 0.3020746,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      }
+    },
+    {
+      "box": [
+        376.3839111328125,
+        93.33413696289062,
+        491.69085693359375,
+        289.17108154296875
+      ],
+      "id": "occlusion_cat024_24_1",
+      "model": "occlusion",
+      "frame": "cat024_24",
+      "label": "Dog",
+      "kind": "wrong",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.616992175579071,
+      "standard": {
+        "disparityPixels": 7.1,
+        "acceptedSamples": 7,
+        "confidence": 0.26022306,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 7.131481,
+        "acceptedSamples": 6,
+        "confidence": 0.30792734,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      }
+    },
+    {
+      "box": [
+        256.32720947265625,
+        69.8919448852539,
+        635.5824584960938,
+        472.4502258300781
+      ],
+      "id": "occlusion_dog034_4_0",
+      "model": "occlusion",
+      "frame": "dog034_4",
+      "label": "Dog",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.8233694434165955,
+      "standard": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 2/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      },
+      "reciprocal": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 1/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        256.769287109375,
+        118.32061767578125,
+        640.0,
+        471.9659729003906
+      ],
+      "id": "occlusion_dog034_8_0",
+      "model": "occlusion",
+      "frame": "dog034_8",
+      "label": "Dog",
+      "kind": "hit",
+      "edge": true,
+      "eligible": false,
+      "confidence": 0.8963525891304016
+    },
+    {
+      "box": [
+        249.68698120117188,
+        112.786376953125,
+        640.0,
+        472.3228454589844
+      ],
+      "id": "occlusion_dog034_12_0",
+      "model": "occlusion",
+      "frame": "dog034_12",
+      "label": "Dog",
+      "kind": "hit",
+      "edge": true,
+      "eligible": false,
+      "confidence": 0.9234955906867981
+    },
+    {
+      "box": [
+        252.95896911621094,
+        90.13545989990234,
+        637.7509765625,
+        457.1799621582031
+      ],
+      "id": "occlusion_dog034_16_0",
+      "model": "occlusion",
+      "frame": "dog034_16",
+      "label": "Dog",
+      "kind": "hit",
+      "edge": true,
+      "eligible": false,
+      "confidence": 0.8809422850608826
+    },
+    {
+      "box": [
+        251.10289001464844,
+        115.85405731201172,
+        637.0435180664062,
+        473.06842041015625
+      ],
+      "id": "occlusion_dog034_20_0",
+      "model": "occlusion",
+      "frame": "dog034_20",
+      "label": "Dog",
+      "kind": "hit",
+      "edge": true,
+      "eligible": false,
+      "confidence": 0.9312936663627625
+    },
+    {
+      "box": [
+        227.94720458984375,
+        118.18067932128906,
+        626.41943359375,
+        470.3689880371094
+      ],
+      "id": "occlusion_dog034_24_0",
+      "model": "occlusion",
+      "frame": "dog034_24",
+      "label": "Dog",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.9266520738601685,
+      "standard": {
+        "disparityPixels": 5.458721,
+        "acceptedSamples": 4,
+        "confidence": 0.18010949,
+        "reason": "OK",
+        "sampleGate": false,
+        "ok": false
+      },
+      "reciprocal": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 2/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        361.3215637207031,
+        161.5722198486328,
+        624.26611328125,
+        459.3291931152344
+      ],
+      "id": "occlusion_dog034_24_1",
+      "model": "occlusion",
+      "frame": "dog034_24",
+      "label": "Dog",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.5605136752128601,
+      "standard": {
+        "disparityPixels": 6.995,
+        "acceptedSamples": 4,
+        "confidence": 0.072708204,
+        "reason": "OK",
+        "sampleGate": false,
+        "ok": false
+      },
+      "reciprocal": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 0/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        393.617431640625,
+        111.81197357177734,
+        497.838623046875,
+        215.18881225585938
+      ],
+      "id": "occlusion_dog021_4_0",
+      "model": "occlusion",
+      "frame": "dog021_4",
+      "label": "Cat",
+      "kind": "outside",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.6310655474662781,
+      "standard": {
+        "disparityPixels": 8.581633,
+        "acceptedSamples": 5,
+        "confidence": 0.37,
+        "reason": "OK",
+        "sampleGate": true,
+        "ok": true
+      },
+      "reciprocal": {
+        "disparityPixels": 8.661352,
+        "acceptedSamples": 4,
+        "confidence": 0.4319697,
+        "reason": "OK",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        171.414794921875,
+        113.35481262207031,
+        496.0813293457031,
+        275.86431884765625
+      ],
+      "id": "occlusion_dog021_8_0",
+      "model": "occlusion",
+      "frame": "dog021_8",
+      "label": "Dog",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.7554429173469543,
+      "standard": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 1/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      },
+      "reciprocal": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 0/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        56.875160217285156,
+        109.11918640136719,
+        491.00360107421875,
+        288.6440734863281
+      ],
+      "id": "occlusion_dog021_12_0",
+      "model": "occlusion",
+      "frame": "dog021_12",
+      "label": "Dog",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.5838390588760376,
+      "standard": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 0/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      },
+      "reciprocal": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 0/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      }
+    },
+    {
+      "box": [
+        183.51515197753906,
+        128.88836669921875,
+        510.1679382324219,
+        289.2252197265625
+      ],
+      "id": "occlusion_dog021_16_0",
+      "model": "occlusion",
+      "frame": "dog021_16",
+      "label": "Dog",
+      "kind": "hit",
+      "edge": false,
+      "eligible": true,
+      "confidence": 0.7431918382644653,
+      "standard": {
+        "disparityPixels": 9.057693,
+        "acceptedSamples": 3,
+        "confidence": 0.10964912,
+        "reason": "OK",
+        "sampleGate": false,
+        "ok": false
+      },
+      "reciprocal": {
+        "disparityPixels": 0,
+        "acceptedSamples": 0,
+        "confidence": 0,
+        "reason": "Only 0/9 textured matches",
+        "sampleGate": false,
+        "ok": false
+      }
+    }
+  ],
+  "framework": "8ef20d909780f86d361a06e6cf8871bf20f3bc8028f04fb98032341f1597c5b2",
+  "mapping": "crop"
+}
