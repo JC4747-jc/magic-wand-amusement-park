@@ -16,6 +16,7 @@ namespace MagicMR
         float plantCaptionGap, plantPanelHeight;
         Transform plantVoiceLine;
         float plantLineWidth;
+        Vector3 plantCaptionAnchor;
         void BuildPlantDialogue(Bounds bounds)
         {
             // Small virtual face at pot height; reuse pooled lifetime and shared material.
@@ -32,7 +33,7 @@ namespace MagicMR
             plantMouth=Part(eyes,"Plant speaking mouth",PrimitiveType.Sphere,new Vector3(0,-unit,front),plantMouthScale,new Color(.115f,.025f,.04f),false);
             plantSpeech=new GameObject("Virtual plant dialogue").AddComponent<TextMesh>();
             plantSpeech.transform.SetParent(representationFit,false);
-            plantSpeech.transform.localPosition=new Vector3(bounds.center.x,bounds.max.y+unit*5,bounds.center.z);
+            plantCaptionAnchor=plantSpeech.transform.localPosition=new Vector3(bounds.center.x,bounds.max.y+unit*5,bounds.center.z);
             plantSpeech.richText=true;
             plantSpeech.text="A little light\nhelps me grow.\n<size=32><color=#9FE9C7>Virtual plant dialogue</color></size>";
             plantSpeech.fontSize=52;plantSpeech.characterSize=unit*.58f;plantSpeech.anchor=TextAnchor.MiddleCenter;
@@ -57,24 +58,43 @@ namespace MagicMR
             plantSpeech.gameObject.SetActive(state.awake);
             var viewer=Camera.main;
             if(viewer) {
-                // Keep type level in both eyes. Bound magnification for distant plants.
-                var caption=plantSpeech.transform;
-                caption.rotation=viewer.transform.rotation;
-                float depth=Vector3.Dot(eyes.position-viewer.transform.position,viewer.transform.forward);
-                float worldHeight=2*(viewer.orthographic?1:Mathf.Max(.01f,depth))/Mathf.Max(.01f,viewer.projectionMatrix.m11);
-                float magnification=Mathf.Clamp(worldHeight*.16f/Mathf.Max(.001f,plantPanelHeight*representationFit.lossyScale.y),.65f,2.2f);
-                float reveal=plantVoiceStarted<0?1:Mathf.SmoothStep(.78f,1,(Time.unscaledTime-plantVoiceStarted)/.22f);
-                caption.localScale=Vector3.one*(magnification*reveal);
                 Vector3 facing=Vector3.ProjectOnPlane(viewer.transform.position-eyes.position,Vector3.up);
                 if(facing.sqrMagnitude>.0001f)eyes.rotation=Quaternion.LookRotation(facing,Vector3.up);
             }
-            // Keep the full panel above the animated crown, rather than inside grown leaves.
-            if(plantCrownCorners!=null&&plantSpeechRenderer){
-                float top=float.NegativeInfinity;
-                foreach(var corner in plantCrownCorners)top=Mathf.Max(top,branchRoot.TransformPoint(corner).y);
-                Vector3 position=plantSpeech.transform.position;
-                position.y=top+plantCaptionGap*representationFit.lossyScale.y+Mathf.Max(plantSpeechRenderer.bounds.extents.y,plantPanelHeight*.5f*plantSpeech.transform.lossyScale.y);
-                plantSpeech.transform.position=position;
+            if(state.awake&&plantCrownCorners!=null&&plantSpeechRenderer){
+                // Rebuild from the fit anchor so a previous view's lift cannot accumulate.
+                var caption=plantSpeech.transform;
+                Vector3 position=representationFit.TransformPoint(plantCaptionAnchor);
+                float top=float.NegativeInfinity,screenTop=float.NegativeInfinity;
+                foreach(var corner in plantCrownCorners){
+                    var point=branchRoot.TransformPoint(corner);
+                    top=Mathf.Max(top,point.y);
+                    if(!viewer)continue;
+                    var projected=viewer.WorldToViewportPoint(point);
+                    if(projected.z>viewer.nearClipPlane)screenTop=Mathf.Max(screenTop,projected.y);
+                }
+                float gap=plantCaptionGap*representationFit.lossyScale.y;
+                position.y=top+gap;
+                if(viewer){
+                    caption.rotation=viewer.transform.rotation;
+                    float depth=Vector3.Dot(position-viewer.transform.position,viewer.transform.forward);
+                    float worldHeight=2*(viewer.orthographic?1:Mathf.Max(.01f,depth))/Mathf.Max(.01f,viewer.projectionMatrix.m11);
+                    float magnification=Mathf.Clamp(worldHeight*.16f/Mathf.Max(.001f,plantPanelHeight*representationFit.lossyScale.y),.35f,2.2f);
+                    float reveal=plantVoiceStarted<0?1:Mathf.SmoothStep(.78f,1,(Time.unscaledTime-plantVoiceStarted)/.22f);
+                    caption.localScale=Vector3.one*(magnification*reveal);
+                }
+                float half=plantPanelHeight*.5f*caption.lossyScale.y;
+                position.y+=Mathf.Max(plantSpeechRenderer.bounds.extents.y,half);
+                // At steep angles world-up alone leaves the panel over the foliage.
+                if(viewer&&screenTop>0&&screenTop<1){
+                    var center=viewer.WorldToViewportPoint(position);
+                    if(center.z>viewer.nearClipPlane){
+                        var edge=viewer.ViewportToWorldPoint(new Vector3(center.x,screenTop,center.z));
+                        var up=viewer.transform.up;
+                        position+=up*Mathf.Max(0,Vector3.Dot(edge-position,up)+half+gap*.5f);
+                    }
+                }
+                caption.position=position;
             }
             StepPlantVoice();
             float syllable=PlantVoiceMouth;
