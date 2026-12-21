@@ -30,9 +30,24 @@ namespace MagicMR
         {
             if(!graph.IsValid())Initialize();
             Progress=float.IsFinite(progress)?Mathf.Clamp01(progress):0;
-            playable.SetTime(Progress*clip.length);graph.Evaluate(0);
+            playable.SetTime(StretchPoseTime(Progress)*clip.length);graph.Evaluate(0);
             SampleWristLights();
         }
+        // Spend less time in the almost stationary opening keys. Ease into
+        // the long overhead hold, then keep the authored descent unchanged.
+        // Progress remains wall-clock normalized for trails and particle timing.
+        static float StretchPoseTime(float t)
+        {
+            const float lead = .07f;
+            const float reach = .115f;
+            const float settle = .46f;
+            if (t >= settle) return t;
+            if (t >= reach)
+                return t + Mathf.SmoothStep(lead, 0f, (t - reach) / (settle - reach));
+            float remaining = 1f - t / reach;
+            return t + lead * (1f - remaining * remaining * remaining);
+        }
+
         // Store the trail in rig space so tracking corrections move the entire stroke.
         sealed class WristLight
         {
