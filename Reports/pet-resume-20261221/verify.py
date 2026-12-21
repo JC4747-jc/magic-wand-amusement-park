@@ -1,0 +1,54 @@
+import json,hashlib
+from pathlib import Path
+d=Path(__file__).resolve().parent
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+read=lambda p:json.loads(p.read_bytes())
+base={r['path']:r['sha256'] for r in read(d.parent/'android-tips-20261221/candidate-input.json')['payloadFiles']}
+actor='Assets/Scripts/MagicMR/ParkActor.cs'
+base[actor]=sha(Path(actor))
+assert base[actor]=='9aa6ee90568177be0b1692ae00339d642a090ba40acbca17c0f2d5830b85d710'
+out={}
+for key in ['cat-occ736','dog-occ736']:
+    species,variant=key.split('-')
+    run=d/(d.name+'-'+key+'-r3')
+    svc=read(run/'service-resources.json')
+    src=read(run/'source-input.json')
+    assert not svc['guardStops'] and svc['serviceLogSha256']==sha(run/'service.log')
+    assert svc['inputs']['tap.py']==sha(d/'tap.py')
+    assert base.items()<={r['path']:r['sha256'] for r in src['payloadFiles']}.items()
+    cap=next(Path(src['candidateRoot'],'.codex-tmp').glob('*checks-'+run.name))
+    result=(cap/'result.txt').read_text().splitlines()[0]
+    trace=(cap/'trace.txt').read_text()
+    wire=[s.split()[2] for s in (run/'service.log').read_text().splitlines() if s.startswith('wire ')]
+    raw=cap/'live-picf-replies.jsonl'
+    rows=list(map(json.loads,raw.read_text().splitlines()))
+    assert len(wire)==len(rows) and wire[0]==wire[1]
+    assert all(h==wire[1+(i-1)%3] for i,h in enumerate(wire) if i)
+    assert all(r['frame_id']==i and r['status']=='OK' and r['weights_sha256']==svc['inputs'][variant+'.pt'] for i,r in enumerate(rows,1))
+    hits=[x for r in rows for x in r['detections']]
+    if variant=='occ736':
+        assert result.startswith('PASS:') and svc['nativeExit']==0 and 'Same ID recovered' in trace
+        assert all(len(r['detections'])==1 for r in rows)
+        assert all(x['class'].lower()==species and x['confidence']>=.5 for x in hits)
+        assert len({x['instance_id'] for x in hits})==1
+        (d/(key+'.png')).write_bytes((cap/'main-Recovered.png').read_bytes())
+    else:assert result.startswith('FAIL:')
+    (d/(key+'.txt')).write_text(result+'\n'+trace,encoding='utf8')
+    scales=[float(line.split()[-1][:-1]) for line in trace.splitlines() if line.startswith("Recovered scale ")]
+    assert "Confirmed recovery size 0.08505 from 0.20000" in trace and len(scales)>=2 and scales==sorted(scales) and scales[-1]==.2
+    assert "Held fist and release ignored" in trace
+    out[key]=dict(scales=scales,actor=base[actor],result=result,replies=len(rows),firstFrames=wire[1:4],minConfidence=min(x['confidence'] for x in hits),minFreeGiB=min(x['freeRAMGiB'] for x in svc['samples']),weight=svc['inputs'][variant+'.pt'],raw=str(cap),hashes={p.name:sha(p) for p in [raw,cap/'trace.txt',cap/'result.txt',run/'source-input.json',run/'service-resources.json',run/'service.log']})
+    print(key,len(rows),out[key]['minConfidence'],result[:65])
+
+import sys
+sys.path.insert(0,'Tools')
+from score_six_boxes import iou
+lab=d/(d.name+'-occlusion')
+assert not read(lab/'resources.json')['guards']
+rows=read(lab/'rows.json')
+truth={c['subject']+'_'+str(f['frameIndex']):f['truth'] for n in ['pet-stereo-source-20261121/truth.json','pet-tile-20261121/holdout-truth.json'] for c in read(d.parent/n)['clips'] for f in c['frames']}
+assert len(rows)==6 and all(r['reply']['weights_sha256']==out['dog-occ736']['weight'] for r in rows)
+scores={r['source']:max((x['confidence'] for x in r['reply']['detections'] if x['class']=='Dog' and iou(x['bbox'],truth[r['source']])>=.5),default=None) for r in rows}
+print(scores)
+out['probe']=dict(scores=scores,rows=sha(lab/'rows.json'),inputs=sha(lab/'inputs.json'))
+(d/'checks.json').write_text(json.dumps(out,indent=2)+chr(10))

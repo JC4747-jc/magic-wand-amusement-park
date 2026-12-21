@@ -605,7 +605,15 @@ namespace MagicMR
                 // Full Reset/scene exit still clears everything through ResetEffects.
                 if(scenario==ParkScenario.Pet){Cancel();reliableHeadPose=false;headAnchor=null;}else ResetEffects();
                 Feedback="TARGET_LOST - interaction paused";
-            } else {if(!hasPresented)entryProgress=0;Feedback="Target recovered; waiting for a new gesture";}
+            } else {
+                if(!hasPresented)entryProgress=0;
+                // Ease the saved dream back in without moving the calibrated pet or replaying B.
+                if(scenario==ParkScenario.Pet && bubble){
+                    dreamVisibility=state.bubble ? Mathf.Min(.45f,dreamVisibility) : 0f;
+                    StepDreamTransition(0f);
+                }
+                Feedback="Target recovered; waiting for a new gesture";
+            }
             if(visual)visual.gameObject.SetActive(value);
             if(!value)SetHighlighted(false);
         }
