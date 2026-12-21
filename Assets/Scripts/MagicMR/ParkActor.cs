@@ -184,6 +184,8 @@ namespace MagicMR
         Color targetColor = new Color(.2f,.65f,.35f), currentColor;
         int particleCount;
         Quaternion rewardPlane=Quaternion.identity;
+        float rewardSpreadScale=1f;
+        Vector3 rewardDrift;
         Vector3 dreamPopOrigin;
         bool dreamPop;
         float particleStart;
@@ -549,6 +551,29 @@ namespace MagicMR
             dreamPop=false;
             if(scenario==ParkScenario.Pet && kind==ParkAction.Reward){
                 // Freeze the spread direction at the cast so a head turn won't drag the hearts.
+                // Snapshot angular compensation once. Preserve the calibrated pet's
+                // scale and avoid pulsing the whole fan as the viewer moves.
+                var eye=Camera.main;
+                float width=Mathf.Abs(visual.lossyScale.x);
+                float range=eye?Vector3.Distance(eye.transform.position,visual.position):0f;
+                rewardSpreadScale=width>.001f && float.IsFinite(range)
+                    ? Mathf.Clamp(.62f*range/width,1f,1.85f):1f;
+                // Drift away from the camera-mounted menu as the fan opens.
+                // Snapshot once so subsequent head motion does not drag the effect.
+                rewardDrift=Vector3.zero;
+                var menu=eye ? eye.transform.Find("Shared scene menu") as RectTransform : null;
+                if(menu && menu.gameObject.activeInHierarchy && width>.001f) {
+                    var edge=eye.transform.InverseTransformPoint(menu.TransformPoint(menu.rect.xMax,0f,0f));
+                    var origin=eye.transform.InverseTransformPoint(visual.position);
+                    if(edge.z>.001f && origin.z>eye.nearClipPlane) {
+                        float left=edge.x*origin.z/edge.z;
+                        float right=origin.z*Mathf.Tan(.5f*eye.fieldOfView*Mathf.Deg2Rad)*Mathf.Min(1f,eye.aspect);
+                        float reach=.54f*rewardSpreadScale*width;
+                        float target=left+reach<=right-reach ? Mathf.Clamp(origin.x,left+reach,right-reach) : (left+right)*.5f;
+                        float offset=Mathf.Clamp(target-origin.x,-reach,reach);
+                        rewardDrift=visual.InverseTransformVector(eye.transform.right*offset);
+                    }
+                }
                 var forward=Vector3.ProjectOnPlane(bubble.forward,Vector3.up);
                 rewardPlane=Quaternion.Inverse(visual.rotation)*(forward.sqrMagnitude>.0001f ?
                     Quaternion.LookRotation(forward,Vector3.up) : visual.rotation);
@@ -983,14 +1008,19 @@ namespace MagicMR
         {
             int lane=i/3, echo=i%3, rank=lane/2;
             float side=(lane&1)==0 ? -1f : 1f;
-            float delay=.055f*((lane*5)%8)+.075f*echo;
+            float delay=.041f*((lane*5)%8)+.078f*echo;
             float t=Mathf.Clamp01((age-delay)/(1.6f-delay));
             float spread=1f-(1f-t)*(1f-t)*(1f-t);
             // Clear the ears early and leave room for each heart silhouette.
-            float x=side*(.022f+(.039f+.105f*rank)*spread+.004f*Mathf.Sin(t*7+lane));
-            float y=.326f+(.391f-.066f*rank)*t+.015f*Mathf.Sin(lane*2f)*spread-.031f*echo;
+            float fan=rewardSpreadScale;
+            // Stagger the rise but open neighboring lanes together to avoid crossing.
+            float fanAge=Mathf.Clamp01((age-.078f*echo)/1.6f);
+            float launch=1f-Mathf.Pow(1f-fanAge,8f);
+            float x=side*(.022f+(.052f+.128f*rank)*launch+.004f*Mathf.Sin(t*7+lane))*fan;
+            float y=.326f+(.064f*launch+(.391f-.066f*rank)*t+.015f*Mathf.Sin(lane*2f)*spread-.044f*echo)
+                *Mathf.Lerp(1f,fan,.72f);
             float z=.014f*Mathf.Sin(lane*2.4f)*spread;
-            p.localPosition=rewardPlane*new Vector3(x,y,z);
+            p.localPosition=rewardPlane*new Vector3(x,y,z)+rewardDrift*launch;
             var facing=bubble.rotation;
             if(viewer){
                 Vector3 ray=p.position-viewer.transform.position;
@@ -998,7 +1028,7 @@ namespace MagicMR
                     facing=Quaternion.LookRotation(ray,viewer.transform.up);
             }
             p.rotation=facing*Quaternion.AngleAxis(side*(12f+9f*Mathf.Sin(t*5+lane)),Vector3.forward);
-            float size=echo==0 ? .070f-.0045f*rank : echo==1 ? .023f : .013f;
+            float size=fan*(echo==0 ? .075f-.003f*rank : echo==1 ? .024f : .014f);
             float pulse=Mathf.SmoothStep(0,1,t/.17f)*Mathf.SmoothStep(0,1,(1-t)/.24f);
             p.localScale=Vector3.one*(size*pulse);
         }
