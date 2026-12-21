@@ -66,7 +66,7 @@ namespace MagicMR
 
         void BuildWillowTrails()
         {
-            // One local mesh keeps both tapered strokes coplanar with the mark in either eye.
+            // Both tapered strokes share one plane and one head-centred orientation.
             const int steps = 25;
             var vertices = new Vector3[4 * (steps + 1)];
             var triangles = new int[12 * steps];
@@ -109,17 +109,28 @@ namespace MagicMR
 
             if (!willowTrailRenderer) BuildWillowTrails();
             var trails = willowTrailRenderer.transform;
-            trails.localRotation = Quaternion.AngleAxis(now * 95f, Vector3.forward);
+            var spin = Quaternion.AngleAxis(now * 95f, Vector3.forward);
+            var tilt = Quaternion.identity;
             // Keep the paired arcs readable at a distance without moving the mark off the bark.
             // Use the head centre for both eyes and cap the size relative to the tree.
             var viewer = Camera.main;
             float magnification = 1f;
             if (viewer && !viewer.orthographic)
             {
-                float distance = Vector3.Distance(viewer.transform.position, scar.position);
+                var toViewer = viewer.transform.position - scar.position;
+                float distance = toViewer.magnitude;
+                // Tip only the light arcs towards a grazing view. Leave the bark decal fixed.
+                var localView = scar.InverseTransformDirection(toViewer.normalized);
+                if (localView.z > 0f)
+                {
+                    var facing = Quaternion.FromToRotation(Vector3.forward, localView);
+                    float weight = Mathf.SmoothStep(0f, .85f, 1f - localView.z);
+                    tilt = Quaternion.Slerp(Quaternion.identity, facing, weight);
+                }
                 float radius = scar.TransformVector(Vector3.right * .021f).magnitude;
                 magnification = Mathf.Clamp(distance * .027f / Mathf.Max(radius, .0001f), 1f, 4.5f);
             }
+            trails.localRotation = tilt * spin;
             trails.localScale = Vector3.one * (magnification * Mathf.Lerp(.82f, 1f, breath));
             block.Clear();
             block.SetColor("_BaseColor", Color.Lerp(new Color(1.9f,.76f,.17f), new Color(2.4f,1.52f,.49f), breath));
