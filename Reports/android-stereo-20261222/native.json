@@ -1,0 +1,649 @@
+{
+  "source": "ff384e3fc1b1d8c09e0071d0871a2e932890d4c9",
+  "arm64BuildId": "392b10ab8816e7798cee01441a0a988ba4ca0d48",
+  "sha256": "870ad7fd04dbe0201fba572f6c73aee3dd0218d1b24313d3935be236ead96ff2",
+  "textSHA256": "089bbed6d32e870bc32e9e5be1379a70dbbb253ed139a99378904e7bb3972880",
+  "unstripped": "f688211bd66ce2eef22e36eecf7d2f5e7ae22c94ca549a8378809dc17c24d17e",
+  "methods": {
+    "U3CFadeFantasyEffectsU3Ed__177_MoveNext": {
+      "file": "4e3e8a5cf289251ffe556f60c8621f91f82ce11b8c5859c43227e65787eeac1f",
+      "body": "9f28cd8a9904c7bb2ee6a4c2b72e5ecb843a8ef6d0ec8eec68509826c849f254",
+      "markers": [
+        "Transform_set_localScale",
+        "NaturalJellyfish_SetVisibility",
+        "ParkActor_StepRoomJellyfish",
+        "(0.0f)",
+        "ParkActor_FinishFantasyExit"
+      ]
+    },
+    "ParkActor_SetTracked": {
+      "file": "b406f126b5bbf690a4deb14a1161dc949dc892d3dc35ef669f863c74d9ae4fd4",
+      "body": "777338e73472ed254a7ee1c81100626c5933d0d37a1a17d2235404b6818b4c03",
+      "markers": [
+        "___dreamVisibility",
+        "Mathf_Min",
+        "0.449999988f",
+        "___dreamVisibility",
+        "ParkActor_StepDreamTransition"
+      ]
+    },
+    "ParkActor_Update": {
+      "file": "b406f126b5bbf690a4deb14a1161dc949dc892d3dc35ef669f863c74d9ae4fd4",
+      "body": "a713d82042da34096841389c7ccc91416d984b1a63dbde319b5fb9f7d31165f6",
+      "markers": [
+        "Camera_get_main",
+        "ParkActor_PosePetHeart"
+      ]
+    },
+    "ParkActor_PosePetHeart": {
+      "file": "b406f126b5bbf690a4deb14a1161dc949dc892d3dc35ef669f863c74d9ae4fd4",
+      "body": "eb5c1db25716887349595fa82ca31b3eeb4fcb4357c771bc7044fc1eb530d57f",
+      "markers": [
+        "___3_viewer",
+        "Transform_get_position",
+        "Transform_get_up",
+        "Vector3_Cross",
+        "Quaternion_LookRotation",
+        "Quaternion_AngleAxis",
+        "Transform_set_rotation"
+      ]
+    },
+    "ParkController_Point": {
+      "file": "0886b86abc217fe4ff8a4a50ff43e40b3fc492abeccf8073d24df2296d425be7",
+      "body": "d48fba7dbdc73e610b6b788b3a3680568d0007d5965213065a7f82e1599bcd40",
+      "markers": [
+        "___tracked",
+        "Vector3_Dot",
+        "0.170000002f",
+        "___scenario",
+        "Mathf_Min",
+        "0.029999",
+        "___tracked",
+        "Vector3_Dot",
+        "___selected",
+        "ParkActor_EndHandInteraction"
+      ]
+    },
+    "ParkController_get_TrackedTargetCount": {
+      "file": "0886b86abc217fe4ff8a4a50ff43e40b3fc492abeccf8073d24df2296d425be7",
+      "body": "3aa6e0328ce9802f7f3583c307f78ac255295bb985fb1c282519cbcb4d540ecf",
+      "markers": [
+        "___actors",
+        "___tracked",
+        "___virtualTarget"
+      ]
+    },
+    "ParkSharedInterface_Update": {
+      "file": "ed5b27986d49c9fc8b1c45119ace414c83b828449a1315a7f1af07c7e8a41009",
+      "body": "91bef7f328a8c1bf51cf4267594208a482162e201a74ca5d53b4c30bfdc221a9",
+      "markers": [
+        "___receiver",
+        "___discoveryMode",
+        "___Candidates",
+        "ParkController_get_TrackedTargetCount"
+      ]
+    },
+    "PetStereoHeadClient_InRange": {
+      "file": "c8f167c8cc95156a593f689eecc3990dd82d437c4ad54c7f14c8b53b20382378",
+      "body": "110aee1ff8e2e986d2dfe1c8e53528fa04aef58f5ca58047aa244237f05aa0f7",
+      "markers": [
+        "___x1",
+        " >= ",
+        "goto IL_0038",
+        "___x2",
+        " < ",
+        "goto IL_0038",
+        "___y1",
+        " >= ",
+        "goto IL_0038",
+        "___y2",
+        " < ",
+        "goto IL_003a",
+        "IL_0038:",
+        "return (bool)0;",
+        "___disparity"
+      ]
+    },
+    "PetStereoHeadClient_Poll": {
+      "file": "c8f167c8cc95156a593f689eecc3990dd82d437c4ad54c7f14c8b53b20382378",
+      "body": "1b77f46baace730dc478483ae41efd2c75935b0f6fec1a740f0da32e46466023",
+      "markers": [
+        "ParkController_PhysicalPetForHead",
+        "PetStereoHeadClient_ClearAnchor",
+        "___generation",
+        "PetStereoHeadClient_Matches",
+        "___verified",
+        "PetStereoHeadClient_InRange",
+        "PetStereoHeadClient_Reset",
+        "___confirmations",
+        "___tracked",
+        "___headAnchor",
+        "___reliableHeadPose"
+      ]
+    },
+    "ParkController_ProcessHandSample": {
+      "file": "0886b86abc217fe4ff8a4a50ff43e40b3fc492abeccf8073d24df2296d425be7",
+      "body": "9951eef3531bd481ec237af29acbef5c4aad5660e7857a1452b0b995ed29d0a2",
+      "markers": [
+        "___rightHandUiCapture",
+        "___waitForPinchRelease",
+        "TabletopHandSample_get_Valid",
+        "ParkController_ResetHandInteraction",
+        "return (int32_t)(0);",
+        "___rightHandUiCapture",
+        "___scenario",
+        "___tracked",
+        "ParkActor_get_RoomPortalMode",
+        "ParkActor_get_RoomSnowMode",
+        "0.150000006f",
+        "ParkController_ResetHandState",
+        "ParkController_ResetHandInteraction",
+        "___fist",
+        "___waitForPinchRelease",
+        "___selected",
+        "___tracked",
+        "ParkController_ResetHandInteraction",
+        "if (!L_52)",
+        "goto IL_01dd",
+        "ParkController_get_FitConfirmationPending",
+        "goto IL_01dd",
+        "ParkController_get_PlaneConfirmationPending",
+        "goto IL_01dd",
+        "___indexBase",
+        "ParkController_Point",
+        "IL_01dd:",
+        "return (int32_t)(0);"
+      ]
+    },
+    "ParkActor_OnDestroy": {
+      "file": "b406f126b5bbf690a4deb14a1161dc949dc892d3dc35ef669f863c74d9ae4fd4",
+      "body": "b0efb152695fe671b7047a304c6d45203f668c52a4707271c11737a1638c3066",
+      "markers": [
+        "___willowTrails",
+        "Object_Destroy",
+        "Object_DestroyImmediate"
+      ]
+    },
+    "ParkActor_BuildWillowTrails": {
+      "file": "b406f126b5bbf690a4deb14a1161dc949dc892d3dc35ef669f863c74d9ae4fd4",
+      "body": "d10929145652035354419c9b1e006544418e573f92bc2c4a4102f7f2963e3d11",
+      "markers": [
+        "0.0179999992f",
+        "0.023f",
+        "2.20000005f",
+        "0.00329999998f",
+        "Mesh_set_vertices",
+        "Mesh_set_triangles",
+        "___willowTrails",
+        "Mesh_RecalculateNormals",
+        "Transform_SetParent",
+        "Transform_set_localPosition",
+        "MeshFilter_set_sharedMesh",
+        "___willowTrailRenderer",
+        "Renderer_set_sharedMaterial"
+      ]
+    },
+    "ParkActor_StepBarkMark": {
+      "file": "b406f126b5bbf690a4deb14a1161dc949dc892d3dc35ef669f863c74d9ae4fd4",
+      "body": "e65609da3c8c970a32d7ada4d914fc5980f1e3be3a0fb5d0e3e93a62241e4470",
+      "markers": [
+        "MaterialPropertyBlock_SetFloat",
+        "Renderer_SetPropertyBlock",
+        "___willowTrailRenderer",
+        "ParkActor_BuildWillowTrails",
+        "95.0f",
+        "Camera_get_main",
+        "Camera_get_orthographic",
+        "Transform_InverseTransformDirection",
+        "Quaternion_FromToRotation",
+        "0.850000024f",
+        "Quaternion_Slerp",
+        "Transform_TransformVector",
+        "Mathf_Clamp",
+        "0.0270000007f",
+        "4.5f",
+        "Quaternion_op_Multiply",
+        "Transform_set_localRotation",
+        "0.819999993f",
+        "Transform_set_localScale",
+        "Color_Lerp",
+        "MaterialPropertyBlock_SetColor"
+      ]
+    },
+    "ParkController_EndTreeFrame": {
+      "file": "0886b86abc217fe4ff8a4a50ff43e40b3fc492abeccf8073d24df2296d425be7",
+      "body": "8152f697abb9c27c9583d8cdda8b62e2e102f1882ce6b298794ca7f36e1dcd47",
+      "markers": [
+        "___pendingTreePoints",
+        "Dictionary_2_get_Count",
+        "Dictionary_2_get_Keys",
+        "HashSet_1_Contains",
+        "___pendingTreePoints",
+        "Dictionary_2_Remove"
+      ]
+    },
+    "ParkController_Observe": {
+      "file": "0886b86abc217fe4ff8a4a50ff43e40b3fc492abeccf8073d24df2296d425be7",
+      "body": "1aad1285d373df234acbecc0dfe4e5770e19087d6657217807f27629d84e7815",
+      "markers": [
+        "ParkController_LoseObservation",
+        "Vector3_Distance",
+        "0.449999988f",
+        "ParkController_LoseObservation",
+        "return;",
+        "___tracked",
+        "0.119999997f",
+        "return;",
+        "___scenario",
+        "___tracked",
+        "0.119999997f",
+        "___pendingTreePoints",
+        "Dictionary_2_TryGetValue",
+        "Vector3_Distance",
+        "0.119999997f",
+        "___pendingTreePoints",
+        "Dictionary_2_set_Item",
+        "return;",
+        "___pendingTreePoints",
+        "Dictionary_2_Remove",
+        "0.0799999982f",
+        "Vector3_Lerp",
+        "Dictionary_2_set_Item"
+      ]
+    },
+    "ParkController_LoseObservation": {
+      "file": "0886b86abc217fe4ff8a4a50ff43e40b3fc492abeccf8073d24df2296d425be7",
+      "body": "165ca7f665f4c95681c3232c93ff1abaf61f00ddab515648d0837f73ac38ffba",
+      "markers": [
+        "___tracked",
+        "___pendingTreePoints",
+        "Dictionary_2_Remove",
+        "Dictionary_2_set_Item"
+      ]
+    },
+    "ParkController_Clear": {
+      "file": "0886b86abc217fe4ff8a4a50ff43e40b3fc492abeccf8073d24df2296d425be7",
+      "body": "c29f69dc4cbba123341eccc7878568fde98ec74fd8e0768dd7794143a90cf14c",
+      "markers": [
+        "___pendingTreePoints",
+        "Dictionary_2_Clear"
+      ]
+    },
+    "RoomPhotoTransfer_Draw": {
+      "file": "dbc68b781c5b20751e69d3b1f619293016c874c0860204a435daa9ce37b429f6",
+      "body": "f7fe35011bc25c55bc48ee68912a7063cbf92283ed1e5ee8b9d48b2c0c29efc1",
+      "markers": [
+        "2.09439516f",
+        "8.0f",
+        "5.0f",
+        "0.319999993f",
+        "Vector3_Lerp",
+        "0.860000014f",
+        "0.0209999997f",
+        "0.0329999998f",
+        "0.0460000001f",
+        "0.142000005f",
+        "0.00159999996f",
+        "0.00209999993f",
+        "0.00170000002f",
+        "0.119999997f",
+        "1.14999998f",
+        "ParticleSystem_SetParticles"
+      ]
+    },
+    "ParkStereoReceiver_AcceptPair": {
+      "file": "c8f167c8cc95156a593f689eecc3990dd82d437c4ad54c7f14c8b53b20382378",
+      "body": "33e3c915697fc414c5b0c19771a7bfb680b591f627423a8cc4d1497a86767828",
+      "markers": [
+        "___waiting",
+        "Time_get_realtimeSinceStartup",
+        "ParkStereoReceiver_Now",
+        "PicoYoloFrameSender_TrySendTexture",
+        "PicoYoloFrameSender_get_LastSentFrameId",
+        "___expected =",
+        "PicoYoloFrameSender_get_LastSentTimestampMs",
+        "___expectedTimestampMs =",
+        "___capturedAt = ((float)il2cpp_codegen_subtract",
+        "___waiting = (bool)1"
+      ]
+    },
+    "ParkStereoReceiver_Receive": {
+      "file": "c8f167c8cc95156a593f689eecc3990dd82d437c4ad54c7f14c8b53b20382378",
+      "body": "282c74cf34c3d90a3f4531fcbc56dbfef4df60566310ee203b2645bf952b22ff",
+      "markers": [
+        "___capturedAt",
+        "___waiting",
+        "___expectedTimestampMs",
+        "Nullable_1_get_HasValue",
+        "___timestamp",
+        "___expectedTimestampMs",
+        "Nullable_1_get_Value",
+        "if ((((int64_t)L_13) == ((int64_t)L_15)))",
+        "goto IL_005f;",
+        "IL_005e:",
+        "return;",
+        "IL_005f:",
+        "___frame_id",
+        "RecognitionReplyPolicy_AcceptRecognition",
+        "___waiting = (bool)0",
+        "RecognitionReplyPolicy_AcceptSpatial",
+        "___frameTreeIds",
+        "HashSet_1_Clear",
+        "___ambiguousTreeIds",
+        "HashSet_1_Clear",
+        "___frameTreeIds",
+        "HashSet_1_Add",
+        "___ambiguousTreeIds",
+        "HashSet_1_Add",
+        "___frameTreeIds",
+        "HashSet_1_Clear",
+        "___ambiguousTreeIds",
+        "HashSet_1_Contains",
+        "StereoPatchMatcher_EstimateDepth",
+        "___scenario",
+        "___acceptedSamples",
+        "___confidence",
+        "StereoPatchMatcher_EstimateDepth",
+        "(bool)1",
+        "ParkStereoReceiver_DepthFailure",
+        "___disparityPixels",
+        "___disparityPixels",
+        "Mathf_Min",
+        "0.050000",
+        "ParkStereoReceiver_DepthFailure",
+        "___frameTreeIds",
+        "HashSet_1_Add",
+        "ParkController_Observe",
+        "___frameTreeIds",
+        "ParkController_EndTreeFrame"
+      ]
+    },
+    "ParkActor_RestingTreeCoin": {
+      "file": "b406f126b5bbf690a4deb14a1161dc949dc892d3dc35ef669f863c74d9ae4fd4",
+      "body": "d47f3678e4b5f629603cc7fd16ecb504d6b7ba49cf998ec1c1b2b7a64233c474",
+      "markers": [
+        "0.0280000009f",
+        "0.0160000008f",
+        "0.0260000005f",
+        "-0.0140000004f"
+      ]
+    },
+    "ParkActor_StepWillowEffects": {
+      "file": "b406f126b5bbf690a4deb14a1161dc949dc892d3dc35ef669f863c74d9ae4fd4",
+      "body": "2d11f05e4a8ebfd2065a451332da942a77f8de454f96a371beb1731c2917c9d6",
+      "markers": [
+        "0.569999993f",
+        "0.939999998f",
+        "ParkActor_RestingTreeCoin",
+        "0.101000004f",
+        "0.0710000023f",
+        "0.839999974f",
+        "0.600000024f",
+        "-68.0f",
+        "Transform_SetLocalPositionAndRotation"
+      ]
+    },
+    "ParkActor_BuildNaturalTree": {
+      "file": "b406f126b5bbf690a4deb14a1161dc949dc892d3dc35ef669f863c74d9ae4fd4",
+      "body": "37bd7d46ced87e906bffb080db06a6b0e04cb3203276b1313efb3910f4bfb1b0",
+      "markers": [
+        "___willowTreeBranches",
+        "2.20000005f",
+        "2.3499999f",
+        "2.5f"
+      ]
+    },
+    "ParkActor_ProtectLakeView": {
+      "file": "b406f126b5bbf690a4deb14a1161dc949dc892d3dc35ef669f863c74d9ae4fd4",
+      "body": "04bcff98d6d248f0c0df14eff06c484b3fc920498d8d7d9e9c8b19af131b49bf",
+      "markers": [
+        "RoomWindowLandscape_LakePoint",
+        "Mathf_SmoothStep",
+        "RoomMagicVisual_get_WindowProgress",
+        "Mathf_Lerp"
+      ]
+    },
+    "RoomMagicVisual_PrepareLake": {
+      "file": "92017d5664ea63ce124173415763538e17987667479f37da3cb699367492c580",
+      "body": "e1ed0c59c91853c65575b337e89069a55d121bf97665b41500266af0b45e0602",
+      "markers": [
+        "Shader_get_isSupported",
+        "ShaderVariantCollection_Add",
+        "ShaderVariantCollection_WarmUp",
+        "ShaderVariantCollection_get_isWarmedUp"
+      ]
+    },
+    "ParkSharedInterface_PrepareRoomView": {
+      "file": "ed5b27986d49c9fc8b1c45119ace414c83b828449a1315a7f1af07c7e8a41009",
+      "body": "d72d7cdac5177b1f5f1b9b229d2a2144661b3d0023d1e420d5afff45e5173fa7",
+      "markers": [
+        "ParkSharedInterface_LayoutRoomPanels",
+        "Canvas_ForceUpdateCanvases"
+      ]
+    },
+    "ParkSharedInterface_LayoutRoomPanels": {
+      "file": "ed5b27986d49c9fc8b1c45119ace414c83b828449a1315a7f1af07c7e8a41009",
+      "body": "757216834d43f141c48ab7cef2c8b37c2500bbf262502386ee7cbddd9f6b05d2",
+      "markers": [
+        "LeftInset",
+        "Camera_get_stereoEnabled",
+        "Mathf_Clamp",
+        "MoveU7C"
+      ]
+    },
+    "ParkActor_EmitForSeason": {
+      "file": "b406f126b5bbf690a4deb14a1161dc949dc892d3dc35ef669f863c74d9ae4fd4",
+      "body": "561b46655d26dc5c0941dd9a98013107a9be07a9fc28f3376d7c043f86461437",
+      "markers": [
+        "___summerGust =",
+        "___summerGust",
+        "0.389999986f",
+        "0.939999998f"
+      ]
+    },
+    "ParkActor_PoseSeasonLeaf": {
+      "file": "b406f126b5bbf690a4deb14a1161dc949dc892d3dc35ef669f863c74d9ae4fd4",
+      "body": "f5dccecf10112efabbba2e5519d349ddfefe7c55764deb2efec69395e2321359",
+      "markers": [
+        "___summerGust",
+        "0.280",
+        "0.170",
+        "0.115",
+        "ParkActor_get_ConfirmedBottomWorld",
+        "Transform_set_position",
+        "___summerGust",
+        "1.17999995f",
+        "Transform_set_localScale"
+      ]
+    },
+    "RoomPhotoTransfer_Begin": {
+      "file": "dbc68b781c5b20751e69d3b1f619293016c874c0860204a435daa9ce37b429f6",
+      "body": "70fdcaa69d1a45a14dc590bd51766497548facef65f832d1431895e8a271f56f",
+      "markers": [
+        "Camera_get_main",
+        "RoomPhotoTransfer_BeginFrom"
+      ]
+    },
+    "RoomPhotoTransfer_BeginFrom": {
+      "file": "dbc68b781c5b20751e69d3b1f619293016c874c0860204a435daa9ce37b429f6",
+      "body": "ee1147ab8639a188125ee83f8dc3df1d5049dbcdd257ac92c5ff7a71dd477c46",
+      "markers": [
+        "RoomPhotoTransfer_Prepare",
+        "RoomPhotoTransfer_Cancel",
+        "Quaternion_LookRotation",
+        "RoomPhotoTransfer_Draw"
+      ]
+    },
+    "ParkController_CaptureCurrentRoomUi": {
+      "file": "0886b86abc217fe4ff8a4a50ff43e40b3fc492abeccf8073d24df2296d425be7",
+      "body": "69196dc88098da55878abf7bf0119960f359b8058277d08bf048f61836887a6a",
+      "markers": [
+        "___0_fresh",
+        "___scenario",
+        "___rightHandUiCapture",
+        "ParkController_get_RightHandOverUi",
+        "Func_1_Invoke",
+        "___rightHandUiCapture"
+      ]
+    },
+    "ParkController_ProcessMagicSample": {
+      "file": "0886b86abc217fe4ff8a4a50ff43e40b3fc492abeccf8073d24df2296d425be7",
+      "body": "2d8cba4407f36990d122831debcf7988b117cd1e6375b05387cfbeea4d1fdbbf",
+      "markers": [
+        "___rightHandUiCapture",
+        "___tracked",
+        "ParkController_ResetHandState",
+        "ParkActor_get_InteractionCenter",
+        "ParkActor_get_UsesPreviewCastPoint",
+        "ParkController_VirtualRangeHint",
+        "ParkController_DispatchDimension"
+      ]
+    },
+    "ParkController_VirtualRangeHint": {
+      "file": "0886b86abc217fe4ff8a4a50ff43e40b3fc492abeccf8073d24df2296d425be7",
+      "body": "64ec67eb093500799889c692fb05ad327e477fa20ad767dc11631fa81ebcb7e7",
+      "markers": [
+        "Single_IsFinite",
+        "Mathf_CeilToInt",
+        "Transform_InverseTransformDirection",
+        "ParkController_Correction",
+        "___lastRangeCm",
+        "___lastDirection",
+        "___lastRangeMessage"
+      ]
+    },
+    "ParkActor_PlaceRoomPreviewCastPoint": {
+      "file": "b406f126b5bbf690a4deb14a1161dc949dc892d3dc35ef669f863c74d9ae4fd4",
+      "body": "31420b111059910543bada1173e6a34dd0787a591d004c1192ceba80fb4efc48",
+      "markers": [
+        "___virtualTarget",
+        "___scenario",
+        "0.400000006f",
+        "0.150000006f",
+        "Vector3_op_Addition",
+        "0.150000006f",
+        "Vector3_op_Subtraction",
+        "ParkActor_FinitePoint",
+        "___previewCastPoint"
+      ]
+    },
+    "ParkActor_get_InteractionCenter": {
+      "file": "b406f126b5bbf690a4deb14a1161dc949dc892d3dc35ef669f863c74d9ae4fd4",
+      "body": "47ec0a056651c554fc2d0932e53f7ca354256f34ed77450db634073d98f8a531",
+      "markers": [
+        "RoomPortalPuzzle_get_UsesConfirmedSurface",
+        "ParkActor_get_UsesPreviewCastPoint",
+        "___previewCastPoint",
+        "RoomPortalPuzzle_get_SurfaceInteractionCenter"
+      ]
+    },
+    "ParkSharedInterface_PreviewPanel": {
+      "file": "ed5b27986d49c9fc8b1c45119ace414c83b828449a1315a7f1af07c7e8a41009",
+      "body": "999a7275e8484fd3c186aab66225a5426764f2f0e225fb88cd74e01fd398d826",
+      "markers": [
+        "___1_rightUi",
+        "String_Contains",
+        "ParkSharedInterface_CompactStatus",
+        "___2_leftUi",
+        "___5_feedback",
+        "___4_hint"
+      ]
+    },
+    "ParkSharedInterface_RightHandOverUi": {
+      "file": "ed5b27986d49c9fc8b1c45119ace414c83b828449a1315a7f1af07c7e8a41009",
+      "body": "eca57c84505470fad54f716f4e5f038a949c72e380ae43c4b18860b270cfa115",
+      "markers": [
+        "ParkHandTracking_get_Current",
+        "XRHandSubsystem_get_rightHand",
+        "ParkSharedInterface_HitUiHand"
+      ]
+    },
+    "StereoPatchMatcher_EstimateDepth": {
+      "file": "ed5b27986d49c9fc8b1c45119ace414c83b828449a1315a7f1af07c7e8a41009",
+      "body": "47bb7ff5c8e72edf29615f546bd19eaaf5696574bc4dcc34deb5bbe8629d3ccf",
+      "markers": [
+        "Array_Clear",
+        "il2cpp_codegen_get_thread_static_data",
+        "___threadScratch",
+        "Scratch__ctor",
+        "___disparity",
+        "___confidence",
+        "___vertical",
+        "StereoPatchMatcher_MatchPoint",
+        "StereoPatchMatcher_ReturnsToSource",
+        "___InsufficientMatches",
+        "StereoPatchMatcher_Median"
+      ]
+    },
+    "StereoPatchMatcher_MatchPoint": {
+      "file": "ed5b27986d49c9fc8b1c45119ace414c83b828449a1315a7f1af07c7e8a41009",
+      "body": "9ab18a42627268b1766a1ce69b2d6cc70e10177508429f88ed9339e890a91d17",
+      "markers": [
+        "___6_direction",
+        "il2cpp_codegen_get_thread_static_data",
+        "___threadScratch",
+        "Scratch__ctor",
+        "___costs",
+        "___offsets",
+        "___rightSums",
+        "___rightSums",
+        "StereoPatchMatcher_Magnitude"
+      ]
+    },
+    "StereoPatchMatcher_ReturnsToSource": {
+      "file": "ed5b27986d49c9fc8b1c45119ace414c83b828449a1315a7f1af07c7e8a41009",
+      "body": "4af68b87086613749c9327eaae2ea338d74d5c7d045eee9842a17a7b0160551e",
+      "markers": [
+        "StereoPatchMatcher_MatchPoint",
+        "___valid",
+        "___integerDisparity",
+        "___verticalOffset"
+      ]
+    },
+    "StereoPatchMatcher_HasTreeStereoSupport": {
+      "file": "ed5b27986d49c9fc8b1c45119ace414c83b828449a1315a7f1af07c7e8a41009",
+      "body": "428ee24eebb36ca8ec7ca81075ecfcdc1b563e1cf1d0fdddc1e9440cb5f7f115",
+      "markers": [
+        "___inlier",
+        "StereoPatchMatcher_ReturnsToSource"
+      ]
+    },
+    "StereoPatchMatcher_Median": {
+      "file": "ed5b27986d49c9fc8b1c45119ace414c83b828449a1315a7f1af07c7e8a41009",
+      "body": "8a74344cdd1abfb32e7c266865dc15fc3e3980f543889baf52d78df4a95b3c9f",
+      "markers": [
+        "il2cpp_codegen_get_thread_static_data",
+        "___threadScratch",
+        "___sorted",
+        "___0_values"
+      ]
+    },
+    "StereoPatchMatcher_Magnitude": {
+      "file": "ed5b27986d49c9fc8b1c45119ace414c83b828449a1315a7f1af07c7e8a41009",
+      "body": "041bdf7b853a5dd1e3c40b94e703c539f2af9889216851e27da1f8a45320a898",
+      "markers": [
+        "___0_delta",
+        ">>",
+        "___0_delta",
+        "^"
+      ]
+    },
+    "Scratch__ctor": {
+      "file": "ed5b27986d49c9fc8b1c45119ace414c83b828449a1315a7f1af07c7e8a41009",
+      "body": "edad1443ce05bb65726fda178a7fa4c064196f74c96860cae5b5c3324ea6a661",
+      "markers": [
+        "___disparity",
+        "___confidence",
+        "___vertical",
+        "___sorted",
+        "___costs",
+        "___offsets",
+        "___rightSums"
+      ]
+    }
+  },
+  "changedMethods": [],
+  "priorMethods": "5aea4181c261796f773f0c810203fd2cfcadbd14c370d12105ae393eb26c7332",
+  "prewarm": "6f09fc18f3b6c3d5105bfd5f62aef85d63c0cada605d1c7fd2b7b84fe7fc554c",
+  "database": "3930efb69096891f8519a00bdb07f681004840eac70c475470588d24e972a6dc"
+}
