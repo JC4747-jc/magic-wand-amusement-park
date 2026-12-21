@@ -12,9 +12,15 @@ namespace Perception
         {
             public Rect box;
             public int u, v, spreadX, spreadY;
-            public bool tooSmall, narrow;
+            public bool tooSmall, narrow, depthConflict;
+            public StereoPatchMatcher.Sampling sampling;
             public StereoPatchMatcher.Estimate depth;
             public StereoPatchMatcher.Sample[] samples;
+
+            internal void CheckDepth(StereoFollowDepth follow)
+            {
+                depthConflict = depth.valid && follow.Conflicts(depth.depthMeters, u, v, box.width, box.height);
+            }
         }
 
 #if ENABLE_PROFILER
@@ -28,11 +34,11 @@ namespace Perception
 
         public bool TryMeasure(long frameId, ObjectDetectionEvent detection, bool flipBeforeJpeg,
             byte[] left, byte[] right, float fx, float baseline, bool diagnostics, out Measurement result,
-            bool allowNarrow = false)
+            bool allowNarrow = false, StereoFollowDepth follow = default)
         {
             result = default;
             if (!TryBox(detection, flipBeforeJpeg, out Rect box, out Vector2 center)) return false;
-            return Measure(frameId, box, center, left, right, fx, baseline, diagnostics, allowNarrow, out result);
+            return Measure(frameId, box, center, left, right, fx, baseline, diagnostics, allowNarrow, follow, out result);
         }
 
         static bool TryBox(ObjectDetectionEvent detection, bool flipBeforeJpeg, out Rect box, out Vector2 center)
@@ -72,16 +78,17 @@ namespace Perception
 
         // Local tracking already works in normalized, top-down camera coordinates.
         internal bool TryMeasureBox(long frameId, Rect box, byte[] left, byte[] right,
-            float fx, float baseline, bool diagnostics, out Measurement result, bool allowNarrow = false)
+            float fx, float baseline, bool diagnostics, out Measurement result, bool allowNarrow = false,
+            StereoFollowDepth follow = default)
         {
             result = default;
             if (!(box.width > 0 && box.height > 0 && box.xMin >= 0 && box.xMax <= 640 &&
                 box.yMin >= 0 && box.yMax <= 480)) return false;
-            return Measure(frameId, box, box.center, left, right, fx, baseline, diagnostics, allowNarrow, out result);
+            return Measure(frameId, box, box.center, left, right, fx, baseline, diagnostics, allowNarrow, follow, out result);
         }
 
         bool Measure(long frameId, Rect box, Vector2 center, byte[] left, byte[] right,
-            float fx, float baseline, bool diagnostics, bool allowNarrow, out Measurement result)
+            float fx, float baseline, bool diagnostics, bool allowNarrow, StereoFollowDepth follow, out Measurement result)
         {
             result = default;
             if (frameId != frame)
@@ -95,9 +102,18 @@ namespace Perception
             // margin inside a 20 px box, including centre rounding.
             bool narrow = allowNarrow && sx < 2 && box.width >= 20 && sy >= 2;
             if (narrow) sx = 2;
+            var sampling = follow.Sampling(box.height, sy, fx * baseline);
             for (int i = 0; i < count; i++)
             {
                 if (!results[i].box.Equals(box) || results[i].narrow != narrow) continue;
+                var saved = results[i].sampling;
+                if (saved.requiredSearchLimit != sampling.requiredSearchLimit ||
+                    saved.requireConsensus != sampling.requireConsensus || saved.checkCrossDepth != sampling.checkCrossDepth ||
+                    saved.outerSpreadY != sampling.outerSpreadY || saved.earlyExit != sampling.earlyExit ||
+                    (diagnostics && results[i].samples == null && !results[i].tooSmall)) continue;
+                // Equal search limits do not imply the same projected target
+                // or box scale. Reuse the pixels, recheck the current identity.
+                results[i].CheckDepth(follow);
                 result = results[i];
                 Hits++;
                 return true;
@@ -106,19 +122,24 @@ namespace Perception
             result.u = Mathf.RoundToInt(center.x);
             result.v = Mathf.RoundToInt(center.y);
             result.narrow = narrow;
+            result.sampling = sampling;
             result.spreadX = sx;
             result.spreadY = sy;
             result.tooSmall = sx < 2 || sy < 2;
             if (!result.tooSmall)
             {
                 if (diagnostics)
-                    result.samples = (count < results.Length ? results[count].samples : null)
-                        ?? new StereoPatchMatcher.Sample[9];
+                {
+                    var previous = count < results.Length ? results[count].samples : null;
+                    result.samples = previous != null && previous.Length == sampling.SampleCapacity
+                        ? previous : new StereoPatchMatcher.Sample[sampling.SampleCapacity];
+                }
 #if ENABLE_PROFILER
                 using var marker = DepthMarker.Auto();
 #endif
                 result.depth = StereoPatchMatcher.EstimateDepth(left, right, 640, 480,
-                    result.u, result.v, fx, baseline, sx, sy, result.samples);
+                    result.u, result.v, fx, baseline, sx, sy, result.samples, sampling);
+                result.CheckDepth(follow);
                 Computations++;
             }
             if (count < results.Length) results[count++] = result;

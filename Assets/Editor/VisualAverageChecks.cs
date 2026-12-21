@@ -53,10 +53,26 @@ public static class VisualAverageChecks
         Require(follow.Observe(Vector3.right * .023f, .1f) &&
             Mathf.Abs(follow.RenderTimeConstant - .023f) < .00001f,
             "Fast display response did not engage at 0.23 m/s");
+        Require(follow.MotionDisplayTimeConstant(.11f) == follow.RenderTimeConstant,
+            "A single step was treated as steady movement");
+        Require(follow.Observe(Vector3.right * .046f, .2f), "Second steady step was rejected");
+        float reduced = follow.MotionDisplayTimeConstant(.21f);
+        Require(Mathf.Abs(reduced - .95f * follow.RenderTimeConstant) < .0000001f,
+            $"Steady display time was {reduced:R} from {follow.RenderTimeConstant:R}");
+        Require(follow.MotionDisplayTimeConstant(.41f) == follow.RenderTimeConstant,
+            "Steady-motion display smoothing survived stale input");
+        Require(follow.Observe(Vector3.right * .023f, .3f) &&
+            follow.MotionDisplayTimeConstant(.31f) == follow.RenderTimeConstant,
+            "Display boost survived a reversal");
+        Debug.Log("ADAPTIVE_MOTION_DISPLAY_PASS");
         CheckSlowFollow();
         CheckMotionMetrics();
         CheckRenderedVision();
         CheckLocalStereo();
+        CheckLocalStereo(turnDisparity: 24);
+        CheckLocalStereo(turnDisparity: 22);
+        CheckLocalStereo(turnDisparity: 28);
+        Debug.Log("LOCAL_STEREO_TURN_RECOVERY_PASS");
         Debug.Log("VISUAL_AVERAGE_CHECKS_PASS");
     }
 
@@ -156,7 +172,7 @@ public static class VisualAverageChecks
         Debug.Log("FOLLOW_MOTION_METRICS_PASS");
     }
 
-    static void CheckLocalStereo()
+    static void CheckLocalStereo(int turnDisparity = 0)
     {
         var host = new GameObject("Local stereo source"); host.SetActive(false);
         var output = new GameObject("Local stereo anchor"); output.SetActive(false);
@@ -164,6 +180,8 @@ public static class VisualAverageChecks
         {
             var locator = host.AddComponent<StereoYoloLocator>();
             var manager = host.AddComponent<SingleTargetManager>();
+            locator.guardLocalJumps = locator.fastStereoCross = locator.fasterMotionDisplay = true;
+            locator.adaptiveLocalMotion = true;
             var anchor = output.AddComponent<AnchorManager>();
             locator.detections = host.AddComponent<DetectionManager>();
             locator.sender = host.AddComponent<PicoYoloFrameSender>();
@@ -223,6 +241,33 @@ public static class VisualAverageChecks
             Pair(1, 0, 0, 24);
             Require(locator.TryLocate(box, out var seed, out string reason), "Local seed rejected " + reason);
             Set(anchor, "m_TargetPosition", seed);
+            if (turnDisparity != 0)
+            {
+                // Reverse direction on a confirmed step, then lose the texture.
+                Pair(2, .033f, 13, 24); Reply(2);
+                Pair(3, .068f, 19, 24); Reply(3);
+                Pair(4, .098f, 18, 24); Reply(4);
+                Pair(5, .134f, 0, 0);
+                Array.Clear(left, 0, left.Length);
+                Reply(5);
+                Require(Counter("localApplied") == 3, "Invalid setup for stereo turn recovery");
+                Vector3 beforeTurn = Target();
+                Pair(6, .168f, 10, turnDisparity); Reply(6);
+                bool strong = turnDisparity == 24;
+                Require(Counter("localApplied") == (strong ? 4 : 3), "Single-frame turn depth gate failed");
+                if (!strong) Near(Target(), beforeTurn, "An unconfirmed turn moved the anchor");
+                Pair(7, .196f, 8, turnDisparity); Reply(7);
+                var turn = motion.TakeWindow(Time.realtimeSinceStartup);
+                int expected = strong ? 5 : turnDisparity == 22 ? 4 : 3;
+                Require(Counter("localApplied") == expected && turn.localRecoveryCandidates == (strong ? 1 : 2) &&
+                    turn.localRecoveryApplied == (turnDisparity == 28 ? 0 : 1) &&
+                    turn.localRecoveryHeld == (strong ? 0 : turnDisparity == 22 ? 1 : 2),
+                    $"Unexpected turn confirmation disparity={turnDisparity} applied={Counter("localApplied")} " +
+                    $"candidates={turn.localRecoveryCandidates} held={turn.localRecoveryHeld} accepted={turn.localRecoveryApplied}");
+                if (turnDisparity == 28) Near(Target(), beforeTurn, "Repeated depth outliers moved the anchor");
+                else Require(Target().x < beforeTurn.x, "Confirmed reversal did not move the anchor back");
+                return;
+            }
             // A more recent capture may provide a display-only point while
             // waiting. The pending YOLO reply must still own its measurement.
             bool Preview(long stamp, float dt)
@@ -347,8 +392,11 @@ public static class VisualAverageChecks
             void PrimeSecond(long id, float dt, int disparity)
             {
                 Pair(id, dt, 0, disparity);
-                Require(cache.TryMeasure(id, b, true, left, right, 400, .036f, false, out var result)
-                    && result.depth.valid == (disparity != 0), "Unexpected rival depth");
+                // Prime through the locator so the visibility and sampling
+                // settings match the subsequent candidate query.
+                object[] args = { b, null };
+                Require((bool)typeof(StereoYoloLocator).GetMethod("Measure", Fields).Invoke(locator, args)
+                    && ((StereoMeasurementCache.Measurement)args[1]).depth.valid == (disparity != 0), "Unexpected rival depth");
                 Pair(id, dt, 0, 24);
                 Match(id, b, a);
             }
@@ -507,6 +555,41 @@ public static class VisualAverageChecks
             Require(manager.State == TargetLockState.TARGET_LOCKED && locator.IsCurrentVisualDetectionVerified(box),
                 "Three valid returning points failed to restore the lock");
             Debug.Log("STAGED_RELOCATION_AND_NARROW_FOLLOW_PASS");
+
+            // The entire ROI now sees a perfectly textured but unrelated plane.
+            // A repeated stale detection must never promote that plane to the lock.
+            start = Time.realtimeSinceStartup - .88f;
+            Set(locator, "verifiedCaptureAt", start);
+            Set(locator, "resumeCaptureAfter", start - 1);
+            follow.Reset(origin);
+            Pair(61, .02f, 0, 24);
+            Require(locator.TryLocate(box, out _, out reason), "Missing guard seed " + reason);
+            motion.TakeWindow(Time.realtimeSinceStartup);
+            for (int i = 0; i < 8; i++)
+            {
+                Pair(62+i, .06f+i*.08f, 0, 12);
+                Require(!locator.TryLocate(box, out _, out reason) && reason == "VISUAL_DEPTH_CONFLICT" &&
+                    !locator.IsCurrentVisualDetectionVerified(box) && follow.SampleCount == 1,
+                    "Repeated background became the target " + reason);
+            }
+            Require(motion.TakeWindow(Time.realtimeSinceStartup).depthConflict == 8,
+                "A rejected depth was counted twice or went unreported");
+            var close = new ObjectDetectionEvent("Lighter", .95f, 320, 240, 70, 288, 160, 352, 320);
+            for (int i = 0; i < 3; i++)
+            {
+                Pair(70+i, .68f+i*.05f, 0, 48);
+                bool accepted = locator.TryLocate(close, out _, out reason);
+                Require(accepted == (i == 2) && (accepted || reason == "CONFIRMING_MOVE"),
+                    "Scale-consistent approach bypassed confirmation or froze " + reason);
+            }
+            Require(locator.IsCurrentVisualDetectionVerified(close) && follow.Position.z < .31f,
+                "Real approach did not replace the previous reference");
+            Pair(74, .835f, 0, 24);
+            Set(locator, "capturePose", new Pose(Vector3.back * .3f, Quaternion.identity));
+            Require(locator.TryLocate(close, out var still, out reason) && Mathf.Abs(still.z - .3f) < .005f,
+                "Head translation became a false depth jump " + reason);
+            Set(locator, "capturePose", new Pose(Vector3.zero, Quaternion.identity));
+            Debug.Log("FOLLOW_BACKGROUND_AND_APPROACH_PASS");
 
             var requests = (StereoRequestBuffer)typeof(StereoYoloLocator).GetField("requests", Fields).GetValue(locator);
             var accept = typeof(StereoYoloLocator).GetMethod("AcceptReply", Fields);

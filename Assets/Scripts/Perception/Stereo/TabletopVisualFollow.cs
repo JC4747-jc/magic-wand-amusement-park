@@ -178,6 +178,16 @@ namespace Perception
             confirmations = 0; reacquiring=false; return true;
         }
 
+        // Reuse the direction agreement of the last two velocities. Keep the
+        // normal smoothing on stops, reversals, relocations and stale input.
+        public float MotionDisplayTimeConstant(float now)
+        {
+            float age = now - lastAccepted;
+            return AverageMeasurements && predictionVelocity.sqrMagnitude > 0 &&
+                age >= 0 && age < Mathf.Min(.18f, 2 * SamplePeriod)
+                ? .95f * RenderTimeConstant : RenderTimeConstant;
+        }
+
         // Optional lead is bounded in time AND distance. No velocity integration on lost frames.
         public Vector3 Prediction(float now, float leadSeconds)
         {

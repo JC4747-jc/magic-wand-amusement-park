@@ -77,15 +77,6 @@ namespace MagicMR.Editor
                 so.ApplyModifiedPropertiesWithoutUndo();
             }
 
-            var swipe = root.GetComponent<SwipeGestureDetector>();
-            if (swipe != null)
-            {
-                var so = new SerializedObject(swipe);
-                so.FindProperty("m_SwipeSpeedThreshold").floatValue = StudySpec.SwipeSpeedThreshold;
-                so.FindProperty("m_CooldownSeconds").floatValue = StudySpec.SwipeCooldownSeconds;
-                so.ApplyModifiedPropertiesWithoutUndo();
-            }
-
             var circle = root.GetComponent<CircleGestureDetector>();
             if (circle != null)
             {

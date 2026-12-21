@@ -133,6 +133,82 @@ public static class FollowPerformanceChecks
             tracker.TryFind(source, 1.35f, 1, Vector2.zero, out _) &&
             !tracker.CanSearch(1.38f, 1), "Extended local search failed or exceeded five attempts");
         tracker.Capture(source, box, 1);
+        Array.Clear(next, 0, next.Length);
+        Draw(next, 2, 0);
+        var steady = Vector2.right * 60;
+        Require(tracker.TryFind(next, 1.033f, 1, steady, out _, true), "Small step lost");
+        tracker.ConfirmLocalUpdate();
+        for (int i = 2; i <= 4; i++)
+        {
+            Array.Clear(next, 0, next.Length);
+            Draw(next, 2*i-18, 0);
+            Require(!tracker.TryFind(next, 1+.033f*i, 1, steady, out _, true),
+                "A lookalike replaced the tracked lighter");
+        }
+        Array.Clear(next, 0, next.Length);
+        Draw(next, 10, 0);
+        Require(tracker.TryFind(next, 1.165f, 1, steady, out _, true),
+            "A rejected offset polluted recovery of the original target");
+        bool Step(int ms, int x, int y, Vector2 guide, bool adaptive = true)
+        {
+            Array.Clear(next, 0, next.Length);
+            Draw(next, x, y);
+            return tracker.TryFind(next, 1 + ms * .001f, 1, guide, out var match, true, adaptive)
+                && match.center == box.center + new Vector2(x, y);
+        }
+        var turnGuide = new Vector2(-100, -390);
+        foreach (bool adaptive in new[] { false, true })
+        {
+            tracker.Capture(source, box, 1);
+            foreach (var p in new[] { (33,-4,-12), (68,-8,-17), (98,-11,-16) })
+            {
+                Require(Step(p.Item1, p.Item2, p.Item3, turnGuide, adaptive), "Turn setup failed");
+                tracker.ConfirmLocalUpdate();
+            }
+            Array.Clear(next, 0, next.Length);
+            Require(!tracker.TryFind(next, 1.134f, 1, turnGuide, out _, true, adaptive), "Occluder matched");
+            Require(Step(168, -8, -11, turnGuide, adaptive) == adaptive && tracker.RecoveryCandidate == adaptive,
+                "Turn recovery failed or changed the legacy guard");
+            if (!adaptive) continue;
+            Require(tracker.CheckRecovery(Vector3.forward, .01f, 5, .1f), "Strong stereo recovery failed");
+            tracker.ConfirmLocalUpdate();
+            foreach (var p in new[] { (196,-8,-9), (232,-5,-5), (268,-4,0) })
+            {
+                Require(Step(p.Item1, p.Item2, p.Item3, turnGuide) && !tracker.RecoveryCandidate,
+                    "Recovery did not rejoin the normal trajectory");
+                tracker.ConfirmLocalUpdate();
+            }
+        }
+        tracker.Capture(source, box, 1);
+        var fastGuide = new Vector2(-703, 758);
+        Require(Step(34, -20, 18, fastGuide), "Fast seed failed");
+        tracker.ConfirmLocalUpdate();
+        // The synthetic template is wider than the recording, so use a
+        // 28 px step to cross its 14.4 px residual threshold.
+        Require(Step(67, -40, 38, fastGuide) && tracker.RecoveryCandidate, "Aligned fast motion lost");
+        Require(tracker.CheckRecovery(Vector3.forward, .01f, 5, .1f), "Fast stereo recovery failed");
+        tracker.ConfirmLocalUpdate();
+        Require(Step(103, -57, 50, fastGuide), "Fast motion did not continue");
+        tracker.Capture(source, box, 1);
+        Require(!Step(34, 30, 0, Vector2.zero), "Recovery bypassed an unsupported first jump");
+        Require(Step(66, 4, 0, steady), "Straight track setup failed");
+        tracker.ConfirmLocalUpdate();
+        Array.Clear(next, 0, next.Length);
+        Require(!tracker.TryFind(next, 1.099f, 1, steady, out _, true, true) &&
+            !Step(132, -10, 0, steady) && !Step(165, -8, 0, steady), "Lookalike entered after a miss");
+        Debug.Log("LOCAL_ADAPTIVE_MOTION_PASS");
+        // Cache bounds at a clipped search and the direct-read fallback.
+        foreach (var bounds in new[] { new Rect(5,5,32,80), new Rect(603,395,32,80),
+                                      new Rect(88,70,440,340) })
+        {
+            var image = new byte[640*480];
+            new System.Random(8).NextBytes(image);
+            tracker.Capture(image, bounds, 1);
+            Require(tracker.TryFind(image, 1.035f, 1, Vector2.zero, out var same, true) &&
+                same.Equals(bounds), "Cached ROI or oversize fallback changed a stationary target");
+        }
+        Debug.Log("LOCAL_SEARCH_CONTINUITY_AND_BOUNDS_PASS");
+        tracker.Capture(source, box, 1);
         Require(tracker.TryFind(source, 1.4f, 1, Vector2.zero, out _) &&
             !tracker.CanSearch(1.41f, 1), "Local measurement refreshed its own expiry");
         foreach (int limit in new[] { 8, 10, 12 })

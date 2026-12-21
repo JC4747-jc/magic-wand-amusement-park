@@ -1,0 +1,88 @@
+<!doctype html><html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RIOT REMIX · 动态拼贴试片</title>
+<style>
+:root{--paper:#fff4da;--hot:#ff397d;--acid:#f7eb46;--soft:#bbb6c8}
+*{box-sizing:border-box}
+body{background:#15141c;color:var(--paper);font:15px/1.5 system-ui,"Microsoft YaHei",sans-serif;margin:0}
+main{width:min(1080px,94vw);margin:auto;min-height:100svh;display:grid;align-content:center;grid-template-columns:1fr 1.1fr;gap:26px 6%;padding:35px 0}
+section{align-self:center}
+h1{font:italic 950 clamp(51px,6.4vw,80px)/.88 Arial,sans-serif;letter-spacing:-.065em;transform:rotate(-3deg);margin:14px 0 27px;color:var(--acid);text-shadow:-4px 3px var(--hot)}
+small,output,b{font:bold 13px/1.25 Consolas,monospace;letter-spacing:.06em;color:#6aeddc}
+p{color:var(--soft);margin:10px 0}
+figure{position:relative;margin:0;align-self:center;justify-self:center;width:min(100%,56vh);box-shadow:8px 8px 0 #0007;outline:4px solid var(--paper);background:var(--paper)}
+figure:before{content:"";background:#ffffe9b8;width:26%;height:30px;position:absolute;top:-14px;left:38%;transform:rotate(-4deg);pointer-events:none}
+img{display:block;width:100%;aspect-ratio:5/6;cursor:pointer}
+button{cursor:pointer;border:1px solid #5b5768;font:inherit;font-weight:650;color:var(--paper);background:transparent;padding:9px 14px}
+button:hover,button:focus-visible{border-color:var(--acid)}
+#play{background:var(--acid);color:#100f15;border-color:var(--acid);min-width:90px}
+#bar{display:block;width:100%;margin:20px 0;accent-color:var(--hot);cursor:pointer}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+output{margin-left:auto}
+#mix{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;margin:22px 0;border-top:1px dashed #777381;padding-top:18px}
+.track{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.track span{display:flex;gap:3px}
+i{width:9px;height:13px;background:#413c4c;transform:skew(-12deg)}
+i.on{background:var(--hot)}.track:nth-child(2n) i.on{background:#6aeddc}.track:nth-child(5) i.on{background:var(--acid)}
+nav{grid-column:1/-1;display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+nav button{padding:0;font-size:13px;font-weight:500}
+nav img{aspect-ratio:1;object-fit:cover}
+nav span{display:block;padding:5px}
+nav .now{border-color:var(--acid);color:var(--acid)}
+@media(max-width:770px){main{max-width:500px;grid-template-columns:1fr;gap:20px;padding:25px 0}figure{width:min(80vw,37vh)}h1{font-size:44px;margin:8px 0 15px}nav{grid-template-columns:repeat(4,1fr)}p{font-size:13px}#mix{margin:10px 0;gap:5px 12px}button{padding:7px}.track{font-size:13px}i{width:6px}small,output{font-size:11px}}
+</style>
+<main>
+<figure><img id="view" alt="第 548 帧打火机的逐层拼贴效果"></figure>
+<section>
+<small>MAGIC MR &nbsp; / &nbsp; PICO 109 &nbsp; + &nbsp; 0548</small>
+<h1>RIOT REMIX</h1>
+<p>同一帧实拍，八层独立变换。每排亮格对应当前选中的素材。点击下方主图可跳到对应组合。</p>
+<div id="mix"></div>
+<div class="row"><button id="play">暂停</button><button id="restart">重播</button><button id="compare">看原图</button><output id="stamp"></output></div>
+<input id="bar" type="range" min="0" value="0" aria-label="动画帧">
+<p>空格播放或暂停，方向键逐帧。头显内右手捏合后松开，持续变换，再做一次揭下。</p>
+</section>
+<nav aria-label="八种主图"></nav>
+</main>
+<script>
+const frames=[__FRAMES__],cues=[__CUES__];
+const $=id=>document.getElementById(id), pic=$('view'), bar=$('bar'),play=$('play'),compare=$('compare'),nav=document.querySelector('nav');
+const names=['闪电','眼睛','磁带','黑猫','喊声','雏菊','吉他','爱心'];
+const track=['底纸','上层剪报','下层色块','胶带','主图','剪贴字','顶部涂鸦','外围线条'];
+const src=k=>'data:image/jpeg;base64,'+frames[k];
+const dots=track.map(t=>{
+ const el=document.createElement('div');el.className='track';el.innerHTML=t+'<span>'+'<i></i>'.repeat(8)+'</span>';$('mix').append(el);return el.querySelectorAll('i')
+});
+const choices=[];
+for(let k=11;k<cues.length-11;k++){
+ const idx=+cues[k][4];
+ if(choices[idx])continue;
+ const el=document.createElement('button');
+ const sample=k+6;
+ el.innerHTML='<img alt=""><span>'+names[idx]+'</span>';el.firstChild.src=src(sample);el.onclick=()=>set(false,sample);nav.append(el);choices[idx]=el;
+}
+let frame=0,running=true,original=false,start=performance.now(),origin=0;
+bar.max=frames.length-1;
+function show(n){
+ frame=n;bar.value=n;pic.src=src(original?0:n);$('stamp').textContent=(n/18).toFixed(2)+' s';
+ let cue=cues[n],visible=!original&&n>0&&n<frames.length-1;
+ dots.forEach((row,i)=>row.forEach((cell,j)=>cell.classList.toggle('on',visible&&j===+cue[i])));
+ choices.forEach((button,j)=>button.classList.toggle('now',visible&&j===+cue[4]))
+}
+function set(run,k){
+ running=run;original=false;origin=k;start=performance.now();compare.textContent='看原图';play.textContent=run?'暂停':'播放';show(k)
+}
+function loop(now){
+ if(running){let n=(origin+Math.floor(Math.max(0,now-start)*.018))%(frames.length+6);
+ n=Math.min(n,frames.length-1);if(n!==frame)show(n)}
+ requestAnimationFrame(loop)
+}
+play.onclick=pic.onclick=()=>set(!running,frame);$('restart').onclick=()=>set(true,0);
+compare.onclick=()=>{let old=original;set(false,frame);original=!old;compare.textContent=original?'看拼贴':'看原图';show(frame)};
+bar.oninput=()=>set(false,+bar.value);
+onkeydown=e=>{
+ if(e.code==='Space'){e.preventDefault();if(!e.repeat)play.click()}
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();set(false,Math.max(0,Math.min(frames.length-1,frame+(e.key==='ArrowRight'?1:-1))))}
+};
+set(!matchMedia('(prefers-reduced-motion: reduce)').matches,14);requestAnimationFrame(loop);
+</script></html>

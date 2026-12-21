@@ -44,9 +44,6 @@ namespace MagicMR
         CircleGestureDetector m_CircleDetector;
 
         [SerializeField]
-        SwipeGestureDetector m_SwipeDetector;
-
-        [SerializeField]
         SnapGestureDetector m_SnapDetector;
 
         [SerializeField]
@@ -63,6 +60,60 @@ namespace MagicMR
         Vector3 m_LastHandPosition;
         bool m_HasHandPosition;
         public string LastGestureFeedback { get; private set; } = "No action yet";
+        // Optional scene-local presentation override, after all recognition and reach checks.
+        public System.Action<EditDimension, Vector3, bool> PresentEdit { get; set; }
+        public bool IceActive { get; set; }
+        public bool VoxelActive { get; set; }
+        public bool CollageActive { get; set; }
+        public bool CanStartTabletopSpell => !CollageActive && CanCastCollage;
+        public bool CanCastCollage => !InFlight && !IceActive && !VoxelActive && Time.time>=m_BlockGesturesUntil &&
+            Time.time-m_LastGestureTime>=TabletopGestureRules.RepeatCooldownSeconds;
+
+        System.Func<bool> impact;
+        TabletopInteractionBase destination;
+        float arriveAt;
+        SpellKind flying;
+        public bool InFlight => impact != null;
+        public SpellKind CurrentSpell => IceActive ? SpellKind.Freeze : VoxelActive ? SpellKind.Pixels :
+            CollageActive ? SpellKind.Collage :
+            m_RealityEditor ? RightHandSpellVfx.Kind(m_RealityEditor.ActiveDimension) : SpellKind.None;
+
+        // Recognition reserves the action. The clock belongs to gameplay, so a missing
+        // shader or disabled renderer cannot block an accepted transformation.
+        public void Launch(SpellKind kind, TabletopInteractionBase table, Vector3 source,
+            System.Func<bool> onArrival, Vector3 direction = default)
+        {
+            if (InFlight || !table || !isActiveAndEnabled || onArrival == null) return;
+            flying = kind;
+            destination = table;
+            impact = onArrival;
+            arriveAt = Time.unscaledTime + RightHandSpellVfx.Travel(kind);
+            RightHandSpellVfx.GetOrCreate(gameObject).Release(kind, source, table.VisualPosition,
+                Time.unscaledTime, direction, table);
+        }
+
+        public void CancelFlight()
+        {
+            if (InFlight) GetComponent<RightHandSpellVfx>()?.Clear();
+            impact = null;
+            destination = null;
+        }
+
+        void AdvanceFlight(float now)
+        {
+            if (!InFlight) return;
+            if (!destination || !destination.isActiveAndEnabled || destination.IsDismissing ||
+                !(flying == SpellKind.Summon ? destination.CanSummon : destination.InteractionReady))
+            {
+                CancelFlight();
+                return;
+            }
+            if (now < arriveAt) return;
+            var apply = impact;
+            impact = null;
+            destination = null;
+            if (!apply()) GetComponent<RightHandSpellVfx>()?.Clear();
+        }
 
 #if XR_HANDS_1_1_OR_NEWER
         XRHandSubsystem m_HandSubsystem;
@@ -103,12 +154,14 @@ namespace MagicMR
             Debug.Log(
                 $"[MagicMR] GestureManager ready editor={(m_RealityEditor != null)} " +
                 $"pinch={(m_PinchDetector != null)} circle={(m_CircleDetector != null)} " +
-                $"swipe={(m_SwipeDetector != null)} fist={(m_FistBurstDetector != null)} dims={m_EnabledDimensions}",
+                $"fist={(m_FistBurstDetector != null)} dims={m_EnabledDimensions}",
                 this);
         }
 
         void OnDisable()
         {
+            CancelFlight();
+            GetComponent<RightHandSpellVfx>()?.Clear();
             UnbindDetectors();
             if (Instance == this)
                 Instance = null;
@@ -122,8 +175,11 @@ namespace MagicMR
                 Instance = null;
         }
 
+        void OnApplicationPause(bool paused) { if (paused) CancelFlight(); }
+
         void Update()
         {
+            AdvanceFlight(Time.unscaledTime);
 #if XR_HANDS_1_1_OR_NEWER
             if (m_HandSubsystem == null)
             {
@@ -167,7 +223,6 @@ namespace MagicMR
             {
                 m_PinchDetector ??= root.GetComponent<PinchGestureDetector>();
                 m_CircleDetector ??= root.GetComponent<CircleGestureDetector>();
-                m_SwipeDetector ??= root.GetComponent<SwipeGestureDetector>();
                 m_SnapDetector ??= root.GetComponent<SnapGestureDetector>();
                 m_FistBurstDetector ??= root.GetComponent<FistBurstGestureDetector>();
                 if (m_FistBurstDetector == null)
@@ -201,7 +256,6 @@ namespace MagicMR
                 UnbindDetectors();
                 if (m_PinchDetector != null) m_PinchDetector.enabled = false;
                 if (m_CircleDetector != null) m_CircleDetector.enabled = false;
-                if (m_SwipeDetector != null) m_SwipeDetector.enabled = false;
                 if (m_SnapDetector != null) m_SnapDetector.enabled = false;
                 if (m_FistBurstDetector != null) m_FistBurstDetector.enabled = false;
                 // Scale is bimanual and intentionally remains separate from the
@@ -220,8 +274,6 @@ namespace MagicMR
             if (m_CircleDetector != null)
                 SafeClear(m_CircleDetector.DetectedEvent);
 
-            if (m_SwipeDetector != null)
-                SafeClear(m_SwipeDetector.DetectedEvent);
 
             if (m_SnapDetector != null)
             {
@@ -246,7 +298,6 @@ namespace MagicMR
             SafeClear(m_PinchDetector != null ? m_PinchDetector.DetectedEvent : null);
             SafeClear(m_PinchDetector != null ? m_PinchDetector.HeldEvent : null);
             SafeClear(m_CircleDetector != null ? m_CircleDetector.DetectedEvent : null);
-            SafeClear(m_SwipeDetector != null ? m_SwipeDetector.DetectedEvent : null);
             SafeClear(m_SnapDetector != null ? m_SnapDetector.DetectedEvent : null);
             SafeClear(m_FistBurstDetector != null ? m_FistBurstDetector.DetectedEvent : null);
         }
@@ -258,6 +309,7 @@ namespace MagicMR
 
         void HandleGesture(EditDimension dimension, string gestureName)
         {
+            if (IceActive || VoxelActive || CollageActive || InFlight) return;
             if (Time.time < m_BlockGesturesUntil)
             {
                 LastGestureFeedback = "Blocked: reset / action guard";
@@ -291,17 +343,6 @@ namespace MagicMR
                     }
                 }
 
-                if (dimension == EditDimension.Rule)
-                {
-                    var anchor = m_RealityEditor != null
-                        ? m_RealityEditor.GetComponent<LighterAnchorManager>()
-                        : null;
-                    if (anchor != null && anchor.IsFollowingHand)
-                    {
-                        Debug.Log($"[MagicMR] Gesture {gestureName} blocked (following hand).");
-                        return;
-                    }
-                }
             }
 
             Debug.Log($"[MagicMR] Gesture detected: {gestureName} -> {dimension}");
@@ -313,7 +354,8 @@ namespace MagicMR
                 return;
             }
 
-            bool tabletopMode = FindFirstObjectByType<TabletopInteractionBase>() != null;
+            var table = FindFirstObjectByType<TabletopInteractionBase>();
+            bool tabletopMode = table != null;
             float cooldown = tabletopMode ? TabletopGestureRules.RepeatCooldownSeconds : m_GlobalCooldownSeconds;
             if (Time.time - m_LastGestureTime < cooldown)
             {
@@ -358,7 +400,7 @@ namespace MagicMR
 
             var gate = FindFirstObjectByType<GestureTargetGateBase>();
 #if XR_HANDS_1_1_OR_NEWER
-            if (FindFirstObjectByType<TabletopInteractionBase>() != null)
+            if (tabletopMode)
             {
                 // A cached pinch sample can survive lost tracking. Tabletop casts
                 // require a currently tracked right index in world coordinates.
@@ -386,6 +428,8 @@ namespace MagicMR
                 return;
             }
 
+            if (tabletopMode && PresentEdit == null && dimension == EditDimension.Scale &&
+                m_RealityEditor.InteriorVisible) return;
             m_LastGestureTime = Time.time;
 
             if (dimension == EditDimension.Deconstruction)
@@ -397,9 +441,29 @@ namespace MagicMR
             fsm?.NotifyEditAccepted(dimension);
 
             var distance = m_RealityEditor.GetHandDistance(queryPos, hasQuery);
-            m_RealityEditor.ApplyDimension(dimension, queryPos, hasQuery);
+            if (tabletopMode && tabletopRecognizer && PresentEdit == null && table.InteractionReady)
+            {
+                var kind = RightHandSpellVfx.Kind(dimension);
+                if (dimension == EditDimension.Scale && m_RealityEditor.AtScaleLimit) kind = SpellKind.Interior;
+                var fx = RightHandSpellVfx.GetOrCreate(gameObject);
+                LastGestureFeedback = "Casting: " + dimension;
+                Launch(kind, table, fx.Source(kind, queryPos), () =>
+                {
+                    if (!m_RealityEditor || IceActive || VoxelActive) return false;
+                    ApplyAcceptedEdit(dimension, gestureName, queryPos, hasQuery, distance);
+                    return true;
+                });
+                return;
+            }
+            ApplyAcceptedEdit(dimension, gestureName, queryPos, hasQuery, distance);
             RightHandSpellVfx.GetOrCreate(gameObject).Cast(dimension,
                 m_RealityEditor.transform.position, queryPos, hasQuery);
+        }
+
+        void ApplyAcceptedEdit(EditDimension dimension, string gestureName, Vector3 queryPos, bool hasQuery, float distance)
+        {
+            if (PresentEdit != null) PresentEdit(dimension, queryPos, hasQuery);
+            else m_RealityEditor.ApplyDimension(dimension, queryPos, hasQuery);
             LastGestureFeedback = "Applied: " + dimension;
             if (dimension == EditDimension.Scale && m_RealityEditor.InteriorVisible)
                 LastGestureFeedback = "Internal view: schematic";
@@ -426,7 +490,7 @@ namespace MagicMR
         bool IsDimensionEnabled(EditDimension dimension)
         {
             var flag = (EnabledDimensions)(int)dimension;
-            return (m_EnabledDimensions & flag) == flag;
+            return flag != EnabledDimensions.None && (m_EnabledDimensions & EnabledDimensions.All & flag) == flag;
         }
 
         void SampleHandForLogging()
@@ -475,6 +539,7 @@ namespace MagicMR
 
         public void NotifyStudyReset()
         {
+            CancelFlight();
             GetComponent<RightHandSpellVfx>()?.Clear();
             FindFirstObjectByType<TabletopGestureRecognizer>()?.ResetRecognition();
             LastGestureFeedback = "Reset - wait for READY";

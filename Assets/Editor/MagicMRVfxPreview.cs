@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using System.IO;
 using System.Reflection;
 using MagicMR;
@@ -35,7 +34,7 @@ public static class MagicMRVfxPreview
             camera.clearFlags = CameraClearFlags.SolidColor; camera.backgroundColor = new Color(.085f,.11f,.15f);
             camera.orthographic = true; camera.orthographicSize = .105f; camera.nearClipPlane = .001f; camera.farClipPlane = 3;
             camera.transform.position = new Vector3(.07f,.115f,.32f); camera.transform.LookAt(new Vector3(-.015f,.065f,0));
-            foreach (EditDimension dimension in new[] { EditDimension.Appearance, EditDimension.Agency, EditDimension.Rule, EditDimension.Deconstruction, EditDimension.Scale })
+            foreach (EditDimension dimension in new[] { EditDimension.Appearance, EditDimension.Agency, EditDimension.Deconstruction, EditDimension.Scale })
             {
                 UnityEngine.Random.InitState(271 + (int)dimension);
                 var root = Lighter();
@@ -44,14 +43,10 @@ public static class MagicMRVfxPreview
                 GameObject flower = null;
                 if (dimension == EditDimension.Appearance)
                 {
-                    foreach (var r in root.GetComponentsInChildren<MeshRenderer>())
-                    {
-                        bool metal = r.sharedMaterial.HasProperty("_Metallic") && r.sharedMaterial.GetFloat("_Metallic") > .5f;
-                        r.sharedMaterial = AssetDatabase.LoadAssetAtPath<Material>(metal ? "Assets/Resources/MagicMR/BurntMetal.mat" : "Assets/Models/Materials/burnt.mat");
-                        var block = new MaterialPropertyBlock(); block.SetFloat("_Heat",.8f); r.SetPropertyBlock(block);
-                    }
-                    var smoke = MagicMRVfxFactory.CreateSmoke(root.transform);
-                    smoke.Simulate(.32f,true,true,false);
+                    var editor=StartBurn(root);
+                    typeof(RealityEditor).GetMethod("SampleBurn",Private).Invoke(editor,new object[]{1.26f});
+                    var smoke = root.GetComponentInChildren<ParticleSystem>();
+                    smoke.Simulate(1.26f,true,true,false);
                     if (smoke.particleCount == 0 || smoke.main.maxParticles > 40) throw new Exception("Smoke missing or unbounded");
                     if (Vector3.Distance(smoke.transform.lossyScale,Vector3.one) > .001f) throw new Exception("Smoke inherited lighter scale");
                 }
@@ -70,27 +65,39 @@ public static class MagicMRVfxPreview
                     if (Vector3.Distance(blossom.localScale,full) > .00001f) throw new Exception("Bloom did not restore full size");
                 }
                 if (dimension == EditDimension.Scale) root.transform.localScale *= 1.5f;
-                if (dimension == EditDimension.Rule)
-                {
-                    var ghost = MagicMRVfxFactory.CreateGhostTrailClone(root.transform,.5f);
-                    ghost.transform.position -= Vector3.right * .025f;
-                    if (ghost.GetComponentsInChildren<RealityEditor>().Length != 0) throw new Exception("Ghost cloned gameplay");
-                    CaptureCast(fx,dimension,source,target,camera);
-                    UnityEngine.Object.DestroyImmediate(ghost);
-                }
-                else CaptureCast(fx,dimension,source,target,camera);
+                CaptureCast(fx,dimension,source,target,camera);
                 if (flower != null) UnityEngine.Object.DestroyImmediate(flower);
                 UnityEngine.Object.DestroyImmediate(owner); UnityEngine.Object.DestroyImmediate(root);
             }
             // Continuous finger trace uses the actual Preview API; no tracked hand is claimed.
             var fingerOwner = new GameObject("Finger tracing sample"); var fingerFx = fingerOwner.AddComponent<RightHandSpellVfx>(); Invoke(fingerFx,"Awake");
-            for (int i=0;i<64;i++) { float a=i/63f*Mathf.PI*1.8f; Vector3 tip=new Vector3(Mathf.Cos(a)*.035f,.065f+Mathf.Sin(a)*.035f,0); fingerFx.Preview(tip-Vector3.up*.03f,tip,tip-Vector3.right*.02f,true,false,false,false); }
+            var rules = new TabletopGestureRules();
+            for (int i=0;i<32;i++)
+            {
+                float a=i/31f*Mathf.PI*1.5f;
+                Vector3 tip=new Vector3(Mathf.Cos(a)*.035f,.065f+Mathf.Sin(a)*.035f,0);
+                var sample=new TabletopGestureRules.Sample {time=Time.unscaledTime-(31-i)*.006f, index=tip,
+                    palm=tip-Vector3.up*.03f, pinch=.08f, pointing=true};
+                rules.Step(sample);
+                fingerFx.Track(sample,tip-Vector3.right*.08f);
+                fingerFx.Preview(sample,rules,Vector3.zero);
+            }
             Age(fingerFx,.06f); Capture(camera,"finger-trace"); fingerFx.Clear();
             fingerFx.Summon(new Vector3(-.08f,.05f,0),new Vector3(.025f,.075f,0)); Age(fingerFx,.16f); Capture(camera,"summon");
             UnityEngine.Object.DestroyImmediate(fingerOwner);
-            Debug.Log("POLISHED_VFX_PASS: shader, particle emission/scale/budget, geometry-only ghost, existing gesture/reset/pool regression, seven renders");
+            Debug.Log("POLISHED_VFX_PASS: shader, particle emission/scale/budget, existing gesture/reset/pool regression, six renders");
         }
         finally { UnityEngine.Random.state=random; if (previous.IsValid() && previous.isLoaded) { EditorSceneManager.CloseScene(scene,true); UnityEngine.SceneManagement.SceneManager.SetActiveScene(previous); } }
+    }
+    internal static RealityEditor StartBurn(GameObject root)
+    {
+        new GameObject("AgencyEyes").transform.SetParent(root.transform,false);
+        var editor = root.AddComponent<RealityEditor>(); Invoke(editor,"Awake");
+        var settings = new SerializedObject(editor);
+        settings.FindProperty("m_BurntMaterial").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Material>("Assets/Models/Materials/burnt.mat");
+        settings.ApplyModifiedPropertiesWithoutUndo();
+        editor.TriggerAppearance();
+        return editor;
     }
     static void CheckAppearanceReset()
     {
@@ -98,11 +105,7 @@ public static class MagicMRVfxPreview
         try
         {
             var original = root.GetComponentInChildren<MeshRenderer>().sharedMaterial;
-            var editor = root.AddComponent<RealityEditor>(); Invoke(editor,"Awake");
-            var settings = new SerializedObject(editor);
-            settings.FindProperty("m_BurntMaterial").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Material>("Assets/Models/Materials/burnt.mat");
-            settings.ApplyModifiedPropertiesWithoutUndo();
-            editor.TriggerAppearance();
+            var editor = StartBurn(root);
             var renderer = root.GetComponentInChildren<MeshRenderer>(); var block = new MaterialPropertyBlock(); renderer.GetPropertyBlock(block);
             if (block.GetFloat("_Heat") < .9f) throw new Exception("Missing initial ember heat");
             editor.ResetTarget(); renderer.GetPropertyBlock(block);
@@ -117,12 +120,10 @@ public static class MagicMRVfxPreview
     }
     static void Age(RightHandSpellVfx fx,float age)
     {
-        foreach (var stroke in (IEnumerable)typeof(RightHandSpellVfx).GetField("pool",Private).GetValue(fx))
-            stroke.GetType().GetField("start").SetValue(stroke,Time.unscaledTime-age);
-        Invoke(fx,"Update");
+        fx.Draw(Time.unscaledTime+age, Camera.main);
     }
     static void Invoke(object obj,string method) { obj.GetType().GetMethod(method,Private).Invoke(obj,null); }
-    static GameObject Lighter()
+    internal static GameObject Lighter()
     {
         var root = new GameObject("Lighter preview"); root.transform.localScale=new Vector3(.025f,.08f,.012f); root.transform.position=Vector3.up*.04f;
         foreach (string name in new[] { "RoundedBody","Collar","WindShield","SerratedWheel","ThumbLever","Vent0","Vent1","Vent2","Vent3","Vent4","BaseSeam" })

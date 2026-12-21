@@ -367,7 +367,47 @@ public static class StereoIntegrationChecks
         if (diagnosticResult.depthMeters != result.depthMeters || diagnosticResult.confidence != result.confidence ||
             diagnosticResult.acceptedSamples != result.acceptedSamples || diagnosticResult.matchedSamples != 9)
             throw new Exception("Stereo diagnostics changed the depth measurement");
+        var hint = new Perception.StereoFollowDepth { enabled = true, age = .035f, expectedZ = .6f,
+            earlyExit = true };
+        var followSamples = new StereoPatchMatcher.Sample[15];
+        StereoPatchMatcher.Estimate FollowDepth(int u) =>
+            StereoPatchMatcher.EstimateDepth(left, right, 640, 480, u, 240, 400, .036f, 4, 16,
+                followSamples, hint.Sampling(80, 16, 400 * .036f));
+        var cross = FollowDepth(320);
+        if (!cross.valid || cross.attemptedSamples != 5 || cross.acceptedSamples != 5)
+            throw new Exception("Consistent cross did not finish early");
+        hint.expectedZ = .3f;
+        var hidden = FollowDepth(36);
+        if (hidden.valid || hidden.reason != "RIGHT_EYE_OUT_OF_VIEW" || followSamples[0].maxDisparity != 31)
+            throw new Exception("An unreachable near target used a visible background");
+        hint.expectedZ = .6f;
+        if (!FollowDepth(36).valid) throw new Exception("Fixed edge cutoff blocked a visible target");
+        hint.expectedZ = .3f; hint.age = .6f;
+        if (!FollowDepth(36).valid) throw new Exception("Old position blocked a fresh stereo search");
+        hint.expectedZ = .6f; hint.age = .035f;
+        Array.Clear(left, (240-3)*640, 7*640);
+        var corners = FollowDepth(320);
+        if (!corners.valid || corners.attemptedSamples != 9 || corners.acceptedSamples != 6)
+            throw new Exception("Inconsistent cross skipped the corners");
+        // Three points at disparity 36 and three at 24 give an unsupported
+        // median of 30. The two outside rows still see the original surface.
+        for (int y=220; y<=228; y++)
+            Array.Copy(left, y*640+36, right, y*640, 604);
+        var split = FollowDepth(320);
+        if (!split.valid || split.attemptedSamples != 15 || Math.Abs(split.disparityPixels-24)>.5f)
+            throw new Exception("Mixed foreground and background were averaged into an empty plane");
+        for (int y=220; y<=228; y++)
+            Array.Copy(left, y*640+24, right, y*640, 616);
+        Array.Clear(left, (240-20)*640, 41*640);
+        var rescue = FollowDepth(320);
+        if (!rescue.valid || rescue.attemptedSamples != 15 || rescue.acceptedSamples != 6 ||
+            Math.Abs(rescue.disparityPixels-24)>.5f || followSamples[4].inlier || !followSamples[9].inlier)
+            throw new Exception("Independent outer rows did not recover weak texture");
         Array.Clear(left,0,left.Length); Array.Clear(right,0,right.Length);
+        var missing = FollowDepth(320);
+        if (missing.valid || missing.attemptedSamples != 9 || followSamples[9].valid || followSamples[9].inlier)
+            throw new Exception("Blank right frame triggered rescue or retained old diagnostics");
+        Debug.Log("FOLLOW_STEREO_SAMPLING_PASS");
         var flat = StereoPatchMatcher.EstimateDepth(left,right,640,480,320,240,407,.06392f,3,7,samples);
         if (flat.valid || flat.matchedSamples != 0)
             throw new Exception("Flat target must be rejected");

@@ -38,7 +38,7 @@ namespace Perception
         {
             public int attempt;
             public float seedAt;
-            public bool matched, distant;
+            public bool matched, distant, guardJumps, adaptiveMotion, recovery;
             public Vector2 velocity;
             public Rect box;
         }
@@ -128,7 +128,7 @@ namespace Perception
 
         public void Measured(string source, long id, long stamp, StereoMeasurementCache.Measurement m, float at, int attempt = 0)
         {
-            // The cache reuses the nine-point array as soon as another frame arrives.
+            // The cache reuses the sampling array as soon as another frame arrives.
             if (m.samples != null) m.samples = (StereoPatchMatcher.Sample[])m.samples.Clone();
             Record(new Depth { kind = "depth", id = id, stamp = stamp, source = source,
                 at = at, attempt = attempt, measurement = m });

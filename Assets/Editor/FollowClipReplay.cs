@@ -103,8 +103,10 @@ public static class FollowClipReplay
                     }
                     LoadPair(pair.index);
                     bool eligible = tracker.CanSearch(pair.capturedAt, seedAt);
-                    bool hit = tracker.TryFind(left, pair.capturedAt, seedAt, search.velocity, out var box);
-                    bool mismatch = !eligible || hit != search.matched || (hit && !box.Equals(search.box));
+                    bool hit = tracker.TryFind(left, pair.capturedAt, seedAt, search.velocity, out var box,
+                        search.guardJumps, search.adaptiveMotion);
+                    bool mismatch = !eligible || hit != search.matched || (hit && !box.Equals(search.box)) ||
+                        tracker.RecoveryCandidate != search.recovery;
                     attempt++;
                     stats.searches++;
                     if (mismatch) stats.differences++;
@@ -122,13 +124,16 @@ public static class FollowClipReplay
                         break; // capture started mid-request or storage pool was full
                     }
                     LoadPair(pair.index);
+                    if (samples.Length != m.sampling.SampleCapacity)
+                        samples = new StereoPatchMatcher.Sample[m.sampling.SampleCapacity];
                     var z = StereoPatchMatcher.EstimateDepth(left, right, 640, 480, m.u, m.v,
-                        pair.intrinsics.x, pair.baseline, m.spreadX, m.spreadY, samples);
+                        pair.intrinsics.x, pair.baseline, m.spreadX, m.spreadY, samples, m.sampling);
                     float diff = 1000 * Mathf.Abs(z.depthMeters - m.depth.depthMeters);
                     stats.depths++;
                     if (z.valid) stats.valid++;
                     stats.worstDepthMm = Mathf.Max(stats.worstDepthMm, diff);
                     bool mismatch = z.valid != m.depth.valid || z.acceptedSamples != m.depth.acceptedSamples ||
+                        z.attemptedSamples != m.depth.attemptedSamples || z.matchedSamples != m.depth.matchedSamples ||
                         diff > .1f || Mathf.Abs(z.disparityPixels - m.depth.disparityPixels) > .001f ||
                         m.samples == null || m.samples.Length != samples.Length;
                     for (int j = 0; !mismatch && j < samples.Length; j++)
@@ -140,7 +145,7 @@ public static class FollowClipReplay
                     if (mismatch) stats.differences++;
                     // Depth rows use the Z columns only. Coordinates are metres.
                     csv.WriteLine(prefix + $"{d.source},{z.valid},,,,,,{F(m.depth.depthMeters)},,,{F(z.depthMeters)},{F(diff)},{mismatch}");
-                    if ((d.source == "yolo" || d.source == "local") && z.valid)
+                    if ((d.source == "yolo" || d.source == "local") && z.valid && !m.depthConflict)
                     {
                         if (d.source == "yolo") { yoloStamp = e.stamp; yoloBox = m.box; }
                         m.depth = z;

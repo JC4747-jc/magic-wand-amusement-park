@@ -54,7 +54,17 @@ namespace MagicMR
                 return;
             }
 
-            if (distance - m_StartDistance < StudySpec.ScaleGesturePullMeters || now - m_LastFireAt < .8f)
+            float pull = (distance - m_StartDistance) / StudySpec.ScaleGesturePullMeters;
+            var manager = GestureManager.Instance;
+            if (manager && manager.CanStartTabletopSpell && manager.PresentEdit == null &&
+                pull > .08f && now - m_LastFireAt >= .8f)
+            {
+                var camera = Camera.main;
+                var root = camera ? camera.transform.parent : null;
+                RightHandSpellVfx.GetOrCreate(manager.gameObject).Spread(
+                    root ? root.TransformPoint(lp) : lp, root ? root.TransformPoint(rp) : rp, pull, Time.unscaledTime);
+            }
+            if (pull < 1 || now - m_LastFireAt < .8f)
                 return;
 
             m_LastFireAt = now;

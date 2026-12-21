@@ -9,6 +9,8 @@ namespace MagicMR
         public abstract bool TargetLocated { get; }
         public abstract bool CanSummon { get; }
         public abstract bool TrySummon();
+        public virtual bool TryDismiss() => false;
+        public virtual bool IsDismissing => false;
         public abstract Vector3 InteractionPosition { get; }
         public virtual Vector3 VisualPosition => InteractionPosition;
         public virtual bool IsHeld => false;

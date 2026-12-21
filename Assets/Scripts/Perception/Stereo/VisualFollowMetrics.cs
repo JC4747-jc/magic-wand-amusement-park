@@ -12,8 +12,10 @@ namespace Perception
             public int positionChanged, deadbandHeld, unchanged, localAccepted;
             public int smallBoxRejected, depthRejected, invalidBoxRejected, frameRejected;
             public int narrowTried, narrowApplied;
+            public int rightOutOfView, depthConflict, fastCross, outerTried, outerApplied;
             public int confidenceRejected, duplicateRejected, travelRejected, edgeRejected, confirming;
-            public int localDepthRejected, localTravelRejected, localFollowRejected;
+            public int localDepthRejected, localTravelRejected, localFollowRejected, localJumpRejected;
+            public int localRecoveryCandidates, localRecoveryHeld, localRecoveryApplied;
             public int previewEnds, previewRollback;
             public float previewRollbackMm, maxPreviewRollbackMm;
             public int Accepted => positionChanged + deadbandHeld + unchanged;

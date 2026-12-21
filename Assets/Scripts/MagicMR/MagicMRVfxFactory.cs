@@ -51,12 +51,36 @@ namespace MagicMR
         public static ParticleSystem CreateSmoke(Transform parent)
         {
             var ps = Layer(parent, "Appearance smoke + embers", new Color(.19f, .17f, .16f, .32f), 26, 1.7f, .025f, .012f);
-            Position(ps, parent.position);
+            Position(ps, parent.TransformPoint(Vector3.up*.24f));
+            var smokeEmission = ps.emission;
+            smokeEmission.SetBursts(new[] { new ParticleSystem.Burst(.09f, (short)8),
+                new ParticleSystem.Burst(.43f, (short)10), new ParticleSystem.Burst(.82f, (short)8) });
             var velocity = ps.velocityOverLifetime; velocity.enabled = true; velocity.space = ParticleSystemSimulationSpace.World; velocity.y = .028f;
             var size = ps.sizeOverLifetime; size.enabled = true; size.size = new ParticleSystem.MinMaxCurve(1, AnimationCurve.Linear(0, .3f, 1, 1.6f));
             var noise = ps.noise; noise.enabled = true; noise.strength = .008f; noise.frequency = 4; noise.scrollSpeed = .2f; noise.quality = ParticleSystemNoiseQuality.Low;
             var embers = Layer(ps.transform, "Cooling embers", new Color(1, .37f, .055f, 1), 22, .85f, .0028f, .055f);
             var gravity = embers.main; gravity.gravityModifier = .012f;
+            var sparks = embers.emission;
+            sparks.SetBursts(new[] { new ParticleSystem.Burst(.24f, (short)9), new ParticleSystem.Burst(.74f, (short)13) });
+            var flakes = Layer(ps.transform, "Falling char", new Color(.095f,.066f,.05f,1), 12, .72f, .0026f, .027f);
+            flakes.transform.localPosition = Vector3.down * .019f;
+            var flakeMain = flakes.main;
+            flakeMain.gravityModifier = .034f;
+            flakeMain.startRotation = new ParticleSystem.MinMaxCurve(0f,Mathf.PI);
+            var flakeEmission = flakes.emission;
+            flakeEmission.SetBursts(new[] { new ParticleSystem.Burst(.72f,(short)7), new ParticleSystem.Burst(.94f,(short)5) });
+            var flakeShape = flakes.shape;
+            flakeShape.shapeType = ParticleSystemShapeType.Box;
+            flakeShape.scale = new Vector3(.028f,.032f,.016f);
+            var tumble = flakes.rotationOverLifetime;
+            tumble.enabled = true;
+            tumble.z = new ParticleSystem.MinMaxCurve(-8,8);
+            var flakeRenderer = flakes.GetComponent<ParticleSystemRenderer>();
+            flakeRenderer.renderMode = ParticleSystemRenderMode.Mesh;
+            flakeRenderer.mesh = Resources.GetBuiltinResource<Mesh>("Cube.fbx");
+            var flakeBlock = new MaterialPropertyBlock();
+            flakeBlock.SetFloat("_Softness",0);
+            flakeRenderer.SetPropertyBlock(flakeBlock);
             return ps;
         }
         public static ParticleSystem CreateRingBurst(Transform parent)
@@ -76,27 +100,6 @@ namespace MagicMR
             var petals = Layer(ps.transform, "Rose dew", new Color(1, .39f, .5f, .8f), 16, 1.2f, .005f, .045f);
             ps.Play(true);
             return ps;
-        }
-        public static GameObject CreateGhostTrailClone(Transform source, float lifetime)
-        {
-            // Copy only geometry; cloning the gameplay root invokes Awake on tracking and audio.
-            var ghost = new GameObject("Evade silhouette");
-            ghost.transform.SetPositionAndRotation(source.position, source.rotation);
-            ghost.transform.localScale = source.lossyScale;
-            foreach (var mesh in source.GetComponentsInChildren<MeshFilter>())
-            {
-                var renderer = mesh.GetComponent<MeshRenderer>();
-                if (renderer == null || !renderer.enabled || mesh.sharedMesh == null) continue;
-                var part = new GameObject(mesh.name);
-                part.transform.SetPositionAndRotation(mesh.transform.position, mesh.transform.rotation);
-                part.transform.localScale = mesh.transform.lossyScale;
-                part.transform.SetParent(ghost.transform, true);
-                part.AddComponent<MeshFilter>().sharedMesh = mesh.sharedMesh;
-                var copy = part.AddComponent<MeshRenderer>(); copy.sharedMaterial = SoftMaterial;
-                copy.shadowCastingMode = ShadowCastingMode.Off;
-            }
-            ghost.AddComponent<MagicMRGhostFade>().Initialize(lifetime);
-            return ghost;
         }
     }
 }

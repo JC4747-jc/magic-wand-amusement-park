@@ -41,10 +41,14 @@ public static class FollowClipChecks
                         label = box.className, confidence = box.confidence, x1 = box.x1, x2 = box.x2, y1 = box.y1, y2 = box.y2 } },
                     at = now });
                 Check(cache.TryMeasure(pair.id, box, true, pair.left, pair.right, 400, .036f, true,
-                    out var measurement) && measurement.depth.valid == (i < 2), "synthetic depth");
+                    out var measurement, follow: new StereoFollowDepth { enabled = i > 0, earlyExit = i == 1,
+                        expectedZ = .6f, age = .05f }) && measurement.depth.valid == (i < 2), "synthetic depth");
+                Check(measurement.samples.Length == (i == 0 ? 9 : 15) &&
+                    (i != 1 || measurement.depth.attemptedSamples == 5), "capture sampling");
                 if (i == 1)
                     clip.Record(new FollowClip.Search { kind = "search", at = now, stamp = pair.timestampNs,
-                        id = pair.id, attempt = 1, seedAt = 1.1f, matched = true, box = measurement.box });
+                        id = pair.id, attempt = 1, seedAt = 1.1f, matched = true, guardJumps = true,
+                        adaptiveMotion = true, box = measurement.box });
                 clip.Measured(i == 1 ? "local" : "yolo", pair.id, pair.timestampNs, measurement, now, i == 1 ? 1 : 0);
                 if (i == 2) break;
                 var raw = StereoYoloLocator.ProjectMeasurement(measurement, pair.intrinsics, pair.camera, pair.head);

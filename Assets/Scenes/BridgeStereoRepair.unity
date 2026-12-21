@@ -787,10 +787,6 @@ MonoBehaviour:
   m_EyesObject: {fileID: 0}
   m_IdlePulseSpeed: 2
   m_IdlePulseScale: 0.05
-  m_EvadeDistance: 0.3
-  m_EvadeImpulse: 5
-  m_ConstrainEvadeToXZ: 1
-  m_GhostTrailLifetime: 0.5
   m_DeconstructionVfx: {fileID: 0}
   m_FlowerPrefab: {fileID: 810000001, guid: e1f2a3b4c5d6e7f8091011121314151a, type: 3}
   m_DeconstructionDelay: 0.5
@@ -1854,7 +1850,6 @@ GameObject:
   - component: {fileID: 830000002}
   - component: {fileID: 830000003}
   - component: {fileID: 830000004}
-  - component: {fileID: 830000005}
   - component: {fileID: 830000006}
   - component: {fileID: 830000007}
   - component: {fileID: 830000008}
@@ -1932,25 +1927,6 @@ MonoBehaviour:
   m_CircleDetected:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &830000005
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 830000001}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c61d22baee5dd4719a7cf80da628b839, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Handedness: 2
-  m_SwipeSpeedThreshold: 0.85
-  m_CooldownSeconds: 0.5
-  m_MinHorizontalRatio: 0.65
-  m_SwipeDetected:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!114 &830000006
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2006,12 +1982,11 @@ MonoBehaviour:
   m_Condition: Bridge
   m_TrialId: 1
   m_AutoStartSession: 0
-  m_EnabledDimensions: 31
+  m_EnabledDimensions: 27
   m_GlobalCooldownSeconds: 0.5
   m_TrackedHand: 2
   m_PinchDetector: {fileID: 830000003}
   m_CircleDetector: {fileID: 830000004}
-  m_SwipeDetector: {fileID: 830000005}
   m_SnapDetector: {fileID: 830000006}
   m_FistBurstDetector: {fileID: 830000007}
   m_ScaleDetector: {fileID: 0}

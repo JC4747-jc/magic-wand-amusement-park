@@ -8,7 +8,7 @@ namespace MagicMR
         None = 0,
         Appearance = 1,
         Agency = 2,
-        Rule = 4,
+        // Bit 4 is retired. Preserve serialized values for the remaining effects.
         Deconstruction = 8,
         Scale = 16
     }
@@ -19,15 +19,14 @@ namespace MagicMR
         None = 0,
         Appearance = EditDimension.Appearance,
         Agency = EditDimension.Agency,
-        Rule = EditDimension.Rule,
         Deconstruction = EditDimension.Deconstruction,
         Scale = EditDimension.Scale,
-        All = Appearance | Agency | Rule | Deconstruction | Scale
+        All = Appearance | Agency | Deconstruction | Scale
     }
 
     /// <summary>
     /// Four-dimensional reality editing controller for MR study targets.
-    /// Appearance (Pinch), Agency (Circle), Rule (Swipe), Deconstruction (Fist→Open).
+    /// Appearance (Pinch), Agency (Double tap), Deconstruction (Fist→Open).
     /// </summary>
     public class RealityEditor : MonoBehaviour
     {
@@ -60,19 +59,6 @@ namespace MagicMR
         [SerializeField]
         float m_IdlePulseScale = StudySpec.IdlePulseScale;
 
-        [Header("Rule")]
-        [SerializeField]
-        float m_EvadeDistance = StudySpec.EvadeDistance;
-
-        [SerializeField]
-        float m_EvadeImpulse = StudySpec.EvadeImpulse;
-
-        [SerializeField]
-        bool m_ConstrainEvadeToXZ = StudySpec.ConstrainEvadeToXZ;
-
-        [SerializeField]
-        float m_GhostTrailLifetime = 0.5f;
-
         [Header("Deconstruction")]
         [SerializeField]
         ParticleSystem m_DeconstructionVfx;
@@ -91,13 +77,11 @@ namespace MagicMR
         LighterInteriorView m_InteriorView;
         public bool InteriorVisible => m_InteriorView != null && m_InteriorView.Visible;
         Vector3 m_InitialPosition;
-        Coroutine m_DodgeReturn;
         Rigidbody m_Rigidbody;
         EditDimension m_ActiveDimension = EditDimension.None;
         float m_StateEnterTime;
-        int m_EvadeCount;
-        int m_EvasionFailureCount;
         Coroutine m_DeconstructionCoroutine;
+        ParticleSystem m_FlowerBurst;
         GameObject m_SpawnedFlower;
         Vector3 m_FlowerSupportPoint;
         float m_FlowerHeight = .11f;
@@ -106,8 +90,18 @@ namespace MagicMR
         ParticleSystem m_SmokeParticles;
         float m_LastGrowlTime;
         float m_HeatUntil;
+        const float BurnDuration = 2.5f;
+        MeshFilter m_CharBody;
+        Mesh m_CleanBody;
+        bool m_Reheating;
         MaterialPropertyBlock m_HeatProperties;
-        void SetHeat(float heat)
+        void SampleBurn(float elapsed)
+        {
+            float heat = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(1.05f, BurnDuration, elapsed));
+            SetHeat(heat, m_Reheating ? 1f : Mathf.Clamp01(elapsed / 1.26f));
+        }
+
+        void SetHeat(float heat, float progress = 1f)
         {
             if (m_AllRenderers == null) return;
             m_HeatProperties ??= new MaterialPropertyBlock();
@@ -116,27 +110,19 @@ namespace MagicMR
                 if (renderer == null) continue;
                 renderer.GetPropertyBlock(m_HeatProperties);
                 m_HeatProperties.SetFloat("_Heat", heat);
+                m_HeatProperties.SetFloat("_BurnProgress", progress);
                 renderer.SetPropertyBlock(m_HeatProperties);
             }
         }
-        float m_LastEvasionFailureLogTime;
-        float m_LastGhostTrailTime;
-
-        const float k_EvadeLinearDamping = 10f;
-        const float k_EvadeLeashMultiplier = 2f;
-        const float k_EvadeCooldown = 0.35f;
-        const float k_EvasionFailureDistance = 0.10f;
-        const float k_EvasionFailureMinFlee = 0.12f;
-        float m_LastEvadeTime;
-
         public EditDimension ActiveDimension => m_ActiveDimension;
+        public bool AtScaleLimit => m_CurrentScaleMultiplier >= StudySpec.ScaleMaxMultiplier - .0001f;
+        // The stereo scene supplies a separate rig around the passthrough image.
+        public bool PhysicalLife { get; set; }
         public bool IsDeconstructed => m_IsDeconstructed;
         public float CurrentStateDuration => m_ActiveDimension == EditDimension.None ? 0f : Time.time - m_StateEnterTime;
         public float CurrentVelocity =>
             m_Rigidbody != null ? m_Rigidbody.linearVelocity.magnitude : 0f;
 
-        public int EvadeCount => m_EvadeCount;
-        public int EvasionFailureCount => m_EvasionFailureCount;
 
         void Awake()
         {
@@ -156,7 +142,7 @@ namespace MagicMR
                 m_Rigidbody.constraints = RigidbodyConstraints.FreezeRotation;
             }
 
-            m_Rigidbody.linearDamping = k_EvadeLinearDamping;
+            m_Rigidbody.linearDamping = 10f;
 
             EnsureAudioSource();
             EnsureAgencyEyes();
@@ -236,19 +222,13 @@ namespace MagicMR
         {
             if (m_HeatUntil > 0)
             {
-                SetHeat(Mathf.Clamp01((m_HeatUntil-Time.time)/1.8f));
+                SampleBurn(BurnDuration - (m_HeatUntil - Time.time));
                 if (Time.time >= m_HeatUntil) m_HeatUntil = 0;
             }
-            if (m_ActiveDimension == EditDimension.Agency)
+            if (m_ActiveDimension == EditDimension.Agency && !PhysicalLife)
             {
                 ApplyIdlePulse();
                 MaybePlayGrowl();
-            }
-
-            if (m_ActiveDimension == EditDimension.Rule)
-            {
-                UpdateRuleEvade();
-                UpdateEvasionFailures();
             }
 
             if (m_SpawnedFlower != null)
@@ -272,7 +252,8 @@ namespace MagicMR
         void UpdateFlowerPose()
         {
             // Rotate about the grounded stem, without lifting it off the former lighter base.
-            m_SpawnedFlower.transform.RotateAround(m_FlowerSupportPoint, Vector3.up, 18f * Time.deltaTime);
+            var flower = m_SpawnedFlower.transform;
+            flower.RotateAround(m_FlowerSupportPoint, flower.up, 18f * Time.deltaTime);
         }
 
         void FixedUpdate()
@@ -290,7 +271,7 @@ namespace MagicMR
                 return;
 
             var offset = transform.position - m_InitialPosition;
-            var maxDistance = Mathf.Max(m_EvadeDistance, 0.05f) * k_EvadeLeashMultiplier;
+            const float maxDistance = .6f;
             if (offset.magnitude <= maxDistance)
                 return;
 
@@ -301,6 +282,7 @@ namespace MagicMR
 
         public void ApplyDimension(EditDimension dimension, Vector3 handPosition, bool hasHandPosition)
         {
+            if (dimension==EditDimension.None || ((EnabledDimensions)dimension & EnabledDimensions.All)==0) return;
             // Phase 2 gesture-pipeline validation: confirms gate did not block this call.
             Debug.Log($"[Phase2] RealityEditor.ApplyDimension: dimension={dimension}", this);
 
@@ -316,9 +298,6 @@ namespace MagicMR
                     break;
                 case EditDimension.Agency:
                     TriggerAgency();
-                    break;
-                case EditDimension.Rule:
-                    TriggerRule();
                     break;
                 case EditDimension.Deconstruction:
                     TriggerDeconstruction();
@@ -373,6 +352,7 @@ namespace MagicMR
         /// </summary>
         public void EnsureVisible()
         {
+            if (PhysicalLife && m_ActiveDimension == EditDimension.Agency) return;
             if (InteriorVisible) return;
             if (m_IsDeconstructed)
             {
@@ -392,13 +372,33 @@ namespace MagicMR
             if (m_BurntMaterial != null)
             {
                 var burntMetal = Resources.Load<Material>("MagicMR/BurntMetal");
+                m_Reheating = m_CharBody != null;
+                m_HeatProperties ??= new MaterialPropertyBlock();
                 for (int i = 0; i < m_AllRenderers.Length; i++)
                 {
                     var renderer = m_AllRenderers[i];
+                    if (renderer == null) continue;
                     var original = m_OriginalChildMaterials[i];
                     bool isMetal = original != null && original.HasProperty("_Metallic") && original.GetFloat("_Metallic") > .5f;
-                    if (renderer != null)
-                        renderer.sharedMaterial = isMetal && burntMetal != null ? burntMetal : m_BurntMaterial;
+                    var filter = renderer.GetComponent<MeshFilter>();
+                    var part = filter != null && filter.sharedMesh != null ? filter.sharedMesh.name : "";
+                    if (part == "RoundedBody" && m_CharBody == null)
+                    {
+                        var relief = Resources.Load<Mesh>("MagicMR/CharredBody");
+                        if (relief != null)
+                        {
+                            m_CharBody = filter;
+                            m_CleanBody = filter.sharedMesh;
+                            filter.sharedMesh = relief;
+                        }
+                    }
+                    renderer.sharedMaterial = isMetal && burntMetal != null ? burntMetal : m_BurntMaterial;
+                    renderer.GetPropertyBlock(m_HeatProperties);
+                    m_HeatProperties.SetFloat("_Part", part == "WindShield" ? 1 : part == "SerratedWheel" ? 2 :
+                        part == "ThumbLever" ? 3 : part.StartsWith("Vent") ? 4 : part == "Collar" || part == "BaseSeam" ? 5 : 0);
+                    m_HeatProperties.SetColor("_OriginalTint", original != null && original.HasProperty("_BaseColor")
+                        ? original.GetColor("_BaseColor") : new Color(1f,.24f,.015f));
+                    renderer.SetPropertyBlock(m_HeatProperties);
                 }
 
                 Debug.Log("[MagicMR] Appearance: burnt material applied.", this);
@@ -408,8 +408,8 @@ namespace MagicMR
                 Debug.LogWarning("[MagicMR] Appearance: burnt material missing.", this);
             }
 
-            m_HeatUntil = Time.time + 1.8f;
-            SetHeat(1);
+            m_HeatUntil = Time.time + BurnDuration;
+            SampleBurn(0);
             PlayAppearanceVfx();
 
             if (m_AudioSource != null)
@@ -433,6 +433,11 @@ namespace MagicMR
         public void TriggerAgency()
         {
             EnterState(EditDimension.Agency);
+            if (PhysicalLife)
+            {
+                SetAllRenderersEnabled(false);
+                return;
+            }
             SetAllRenderersEnabled(true);
             EnsureAgencyEyes();
 
@@ -448,53 +453,30 @@ namespace MagicMR
             Debug.Log("[MagicMR] Agency: alive / pulse + eyes.", this);
         }
 
-        public void TriggerRule()
-        {
-            EnterState(EditDimension.Rule);
-            SetAllRenderersEnabled(true);
-
-            // Explicit swipe gives a brief dodge, then returns to the moving real-object anchor.
-            ApplyRuleDodge();
-            Debug.Log("[MagicMR] Rule: brief lateral dodge and return to real-object anchor.", this);
-            Debug.Log("[Phase2] Rule effect executed (lateral dodge).", this);
-        }
-
-        void ApplyRuleDodge()
-        {
-            var cam = Camera.main;
-            var right = cam != null ? cam.transform.right : Vector3.right;
-            right.y = 0f;
-            if (right.sqrMagnitude < 0.0001f)
-                right = Vector3.right;
-            right.Normalize();
-
-            // Alternate side each Rule trigger for clearer mismatch.
-            var side = (m_EvadeCount % 2 == 0) ? 1f : -1f;
-            SpawnEvadeGhostTrail();
-            if(m_DodgeReturn!=null)StopCoroutine(m_DodgeReturn);
-            m_DodgeReturn=StartCoroutine(DodgeAndReturn(right*(StudySpec.RuleDodgeMeters*side)));
-
-            m_EvadeCount++;
-            m_LastEvadeTime = Time.time;
-
-            if (m_AudioSource != null)
-                m_AudioSource.PlayOneShot(MagicMRAudioFactory.Whoosh, 0.55f);
-        }
-
         public void TriggerDeconstruction()
         {
             EnterState(EditDimension.Deconstruction);
-            // Cached body renderers exclude subsequently created eyes, smoke and dust.
-            m_FlowerSupportPoint = MeshBottomCenter(m_AllRenderers, transform.position);
-            if (TryMeshBounds(m_AllRenderers, out var lighterBounds))
-            {
-                m_FlowerLighterSize = lighterBounds.size;
-                m_FlowerHeight = Mathf.Clamp(lighterBounds.size.y * 1.4f, .10f, .12f);
-            }
-
+            MeasureFlowerSupport();
             if (m_DeconstructionCoroutine != null)
                 StopCoroutine(m_DeconstructionCoroutine);
             m_DeconstructionCoroutine = StartCoroutine(DeconstructionRoutine());
+        }
+
+        void MeasureFlowerSupport()
+        {
+            // Measure in the lighter's axes. A world AABB grows with yaw and puts
+            // the foot off centre when tilted. Undo virtual enlargement about the root.
+            var toAxes = Matrix4x4.TRS(transform.position, transform.rotation, Vector3.one).inverse;
+            if (TryMeshBounds(m_AllRenderers, out var lighterBounds, toAxes, m_CharBody, m_CleanBody))
+            {
+                var foot = lighterBounds.center;
+                foot.y = lighterBounds.min.y;
+                m_FlowerSupportPoint = transform.position + transform.rotation * (foot / m_CurrentScaleMultiplier);
+                m_FlowerLighterSize = lighterBounds.size / m_CurrentScaleMultiplier;
+                m_FlowerHeight = Mathf.Clamp(m_FlowerLighterSize.y * 1.4f, .10f, .12f);
+            }
+            else m_FlowerSupportPoint = transform.position;
+
         }
 
         IEnumerator DeconstructionRoutine()
@@ -504,12 +486,11 @@ namespace MagicMR
 
             if (m_DeconstructionVfx != null)
             {
-                var vfx = Instantiate(m_DeconstructionVfx, transform.position, transform.rotation);
-                Destroy(vfx.gameObject, m_DeconstructionDelay + 1f);
+                if (m_FlowerBurst) Destroy(m_FlowerBurst.gameObject);
+                m_FlowerBurst = Instantiate(m_DeconstructionVfx, transform.position, transform.rotation);
+                Destroy(m_FlowerBurst.gameObject, m_DeconstructionDelay + 1f);
             }
 
-            // Hide body + cap + wheel so only the flower remains.
-            SetAllRenderersEnabled(false);
             if (m_EyesObject != null)
                 m_EyesObject.SetActive(false);
 
@@ -517,7 +498,9 @@ namespace MagicMR
 
             yield return new WaitForSeconds(m_DeconstructionDelay);
 
+            // Exchange the two opaque silhouettes in one frame, including during the delay.
             SpawnFlower();
+            if (m_SpawnedFlower != null) SetAllRenderersEnabled(false);
             Debug.Log("[MagicMR] Deconstruction: flower spawned, lighter hidden.", this);
         }
 
@@ -532,8 +515,7 @@ namespace MagicMR
             if (m_SpawnedFlower != null)
                 Destroy(m_SpawnedFlower);
 
-            m_SpawnedFlower = Instantiate(m_FlowerPrefab, m_FlowerSupportPoint,
-                Quaternion.Euler(0f, transform.eulerAngles.y, 0f));
+            m_SpawnedFlower = Instantiate(m_FlowerPrefab, m_FlowerSupportPoint, transform.rotation);
             FitFlowerHeight(m_SpawnedFlower.transform, m_FlowerHeight);
             CoverLighterWithStem(m_SpawnedFlower.transform, m_FlowerLighterSize);
             AlignFlowerBase(m_SpawnedFlower.transform, m_FlowerSupportPoint);
@@ -547,10 +529,10 @@ namespace MagicMR
         {
             EnterState(EditDimension.Scale);
             // Reaching the cap and opening the interior are separate actions.
-            if (m_CurrentScaleMultiplier >= StudySpec.ScaleMaxMultiplier - .0001f)
+            if (AtScaleLimit)
             {
                 if (InteriorVisible) return;
-                m_InteriorView ??= new LighterInteriorView(transform, m_AllRenderers);
+                m_InteriorView ??= new LighterInteriorView(transform, m_AllRenderers, m_CharBody, m_CleanBody);
                 m_InteriorView.Show();
                 SetAllRenderersEnabled(false);
                 DataLogger.Instance?.LogEvent("interior_revealed", EditDimension.Scale,
@@ -578,32 +560,16 @@ namespace MagicMR
 
             Debug.Log($"[MagicMR] Scale: grew from {previous:F2}x to {m_CurrentScaleMultiplier:F2}x.", this);
         }
-        IEnumerator DodgeAndReturn(Vector3 displacement)
-        {
-            float began=Time.time;
-            while(Time.time-began<.5f)
-            {
-                transform.position=m_InitialPosition+displacement*Mathf.Sin((Time.time-began)/.5f*Mathf.PI);
-                yield return null;
-            }
-            transform.position=m_InitialPosition;m_DodgeReturn=null;
-        }
-        void StopDodge()
-        {
-            if(m_DodgeReturn==null)return;
-            StopCoroutine(m_DodgeReturn);m_DodgeReturn=null;transform.position=m_InitialPosition;
-        }
-
         public void RegisterVisualBounds(Vector3 bottom, float height)
         {
             if (m_AllRenderers == null || m_AllRenderers.Length == 0) CacheRenderers();
-            if (!TryMeshBounds(m_AllRenderers, out var bounds) || bounds.size.y < .0001f) return;
+            if (!TryMeshBounds(m_AllRenderers, out var bounds, null, m_CharBody, m_CleanBody) || bounds.size.y < .0001f) return;
             transform.localScale *= height / bounds.size.y;
-            transform.position += bottom - MeshBottomCenter(m_AllRenderers, transform.position);
+            transform.position += bottom - MeshBottomCenter(m_AllRenderers, transform.position, m_CharBody, m_CleanBody);
             // Reset/Agency must restore the registered size and root offset, not the authored placeholder.
             m_BaseScale = transform.localScale;
             m_InitialPosition = transform.position;
-            Debug.Log($"[Registration] virtual bottom={MeshBottomCenter(m_AllRenderers, transform.position):F4} root={transform.position:F4} scale={m_BaseScale:F4}");
+            Debug.Log($"[Registration] virtual bottom={MeshBottomCenter(m_AllRenderers, transform.position, m_CharBody, m_CleanBody):F4} root={transform.position:F4} scale={m_BaseScale:F4}");
         }
 
         public static void AlignFlowerBase(Transform flower, Vector3 supportPoint)
@@ -646,29 +612,32 @@ namespace MagicMR
             if (blossom != null)
             {
                 blossom.localPosition = Vector3.up*newHeight/Mathf.Max(.0001f,Mathf.Abs(parentScale.y));
-                float currentDiameter=0;
-                foreach(var part in blossom.GetComponentsInChildren<MeshFilter>(true))
+                float radiusSquared=0;
+                var petals=blossom.Find("LayeredPetals");
+                var mesh=petals != null ? petals.GetComponent<MeshFilter>()?.sharedMesh : null;
+                if (mesh != null)
                 {
-                    if(part.sharedMesh==null)continue;
-                    foreach(var vertex in part.sharedMesh.vertices)
+                    var toAxes=Matrix4x4.TRS(blossom.position,flower.rotation,Vector3.one).inverse * petals.localToWorldMatrix;
+                    foreach(var vertex in mesh.vertices)
                     {
-                        Vector3 p=part.transform.TransformPoint(vertex)-blossom.position;
-                        currentDiameter=Mathf.Max(currentDiameter,2*new Vector2(p.x,p.z).magnitude);
+                        Vector3 p=toAxes.MultiplyPoint3x4(vertex);
+                        radiusSquared=Mathf.Max(radiusSquared,p.x*p.x+p.z*p.z);
                     }
                 }
                 // Vertex radius is independent of the summon yaw; a rotated bounding
                 // box would make identical flowers shrink at diagonal viewing angles.
-                if(currentDiameter>.0001f)blossom.localScale*=Mathf.Max(.085f,diameter*4.5f)/currentDiameter;
+                if(radiusSquared>0)blossom.localScale*=Mathf.Max(.085f,diameter*4.5f)/(2*Mathf.Sqrt(radiusSquared));
             }
         }
 
-        static Vector3 MeshBottomCenter(Renderer[] renderers, Vector3 fallback)
+        static Vector3 MeshBottomCenter(Renderer[] renderers, Vector3 fallback, MeshFilter relief = null, Mesh clean = null)
         {
-            return TryMeshBounds(renderers, out var bounds)
+            return TryMeshBounds(renderers, out var bounds, null, relief, clean)
                 ? new Vector3(bounds.center.x, bounds.min.y, bounds.center.z) : fallback;
         }
 
-        static bool TryMeshBounds(Renderer[] renderers, out Bounds bounds)
+        static bool TryMeshBounds(Renderer[] renderers, out Bounds bounds, Matrix4x4? toSpace = null,
+            MeshFilter relief = null, Mesh clean = null)
         {
             bounds = default;
             bool found = false;
@@ -683,12 +652,13 @@ namespace MagicMR
                 {
                     var filter = renderer.GetComponent<MeshFilter>();
                     if (filter == null || filter.sharedMesh == null) continue;
-                    local = filter.sharedMesh.bounds;
+                    local = (filter == relief && clean != null ? clean : filter.sharedMesh).bounds;
                 }
                 for (int corner = 0; corner < 8; corner++)
                 {
                     Vector3 sign = new Vector3((corner & 1) == 0 ? -1 : 1, (corner & 2) == 0 ? -1 : 1, (corner & 4) == 0 ? -1 : 1);
                     Vector3 point = renderer.transform.TransformPoint(local.center + Vector3.Scale(local.extents, sign));
+                    if (toSpace.HasValue) point = toSpace.Value.MultiplyPoint3x4(point);
                     if (!found) { bounds = new Bounds(point, Vector3.zero); found = true; }
                     else bounds.Encapsulate(point);
                 }
@@ -735,6 +705,7 @@ namespace MagicMR
 
         void RestoreOriginalMaterials()
         {
+            RestoreCleanMesh();
             if (m_AllRenderers == null)
                 return;
 
@@ -756,6 +727,14 @@ namespace MagicMR
             }
         }
 
+        void RestoreCleanMesh()
+        {
+            if (m_CharBody != null) m_CharBody.sharedMesh = m_CleanBody;
+            m_CharBody = null;
+            m_CleanBody = null;
+            m_Reheating = false;
+        }
+
         void EnterState(EditDimension dimension)
         {
             if (dimension != EditDimension.Appearance)
@@ -768,7 +747,6 @@ namespace MagicMR
                 m_InteriorView.Hide();
                 SetAllRenderersEnabled(true);
             }
-            if(dimension!=EditDimension.Rule)StopDodge();
             if (m_ActiveDimension == dimension)
                 return;
 
@@ -785,6 +763,7 @@ namespace MagicMR
             // Leaving Agency: stop eyes.
             if (m_ActiveDimension == EditDimension.Agency && dimension != EditDimension.Agency)
             {
+                if (PhysicalLife) SetAllRenderersEnabled(true);
                 if (m_EyesObject != null)
                     m_EyesObject.SetActive(false);
                 if (m_AgencyAnimator != null && !string.IsNullOrEmpty(m_AliveBoolParameter))
@@ -812,162 +791,34 @@ namespace MagicMR
             transform.localScale = m_BaseScale * (m_CurrentScaleMultiplier * pulse);
         }
 
-        void UpdateRuleEvade()
+        public void ResetTarget() => RestoreTarget(true);
+
+        // Ice and voxels replace the current effect at impact. Keep the incoming spell's trail.
+        public void ResetForSpell() => RestoreTarget(true, false);
+
+        // Only the wrist Reset may return the rigidbody to its registration pose.
+        public bool ClearTransformation(bool clearSpell = true)
         {
-            if (m_IsDeconstructed || m_Rigidbody == null || m_Rigidbody.isKinematic)
-                return;
-
-            // While pseudo-dynamic hand attachment is active, do not fight the
-            // hand pose with evade impulses (hybrid tracking Mode B).
-            var anchor = GetComponent<LighterAnchorManager>();
-            if (anchor != null && anchor.IsFollowingHand)
-                return;
-
-            if (Time.time - m_LastEvadeTime < k_EvadeCooldown)
-                return;
-
-            if (!TryGetNearestHand(out var handPos, out var distance))
-                return;
-
-            if (distance >= m_EvadeDistance)
-                return;
-
-            var evadeDir = (transform.position - handPos).normalized;
-            if (m_ConstrainEvadeToXZ)
-                evadeDir.y = 0f;
-
-            if (evadeDir.sqrMagnitude < 0.0001f)
-                evadeDir = Vector3.forward;
-
-            m_Rigidbody.AddForce(evadeDir.normalized * m_EvadeImpulse, ForceMode.Impulse);
-            m_EvadeCount++;
-            m_LastEvadeTime = Time.time;
-
-            SpawnEvadeGhostTrail();
-            if (m_AudioSource != null)
-                m_AudioSource.PlayOneShot(MagicMRAudioFactory.Whoosh, 0.55f);
-
-            if (DataLogger.Instance != null)
-            {
-                DataLogger.Instance.LogEvent(
-                    "evade_triggered",
-                    EditDimension.Rule,
-                    distance,
-                    CurrentVelocity,
-                    CurrentStateDuration,
-                    handPos,
-                    $"count={m_EvadeCount}");
-            }
-        }
-
-        void SpawnEvadeGhostTrail()
-        {
-            if (Time.time - m_LastGhostTrailTime < 0.2f)
-                return;
-
-            m_LastGhostTrailTime = Time.time;
-            MagicMRVfxFactory.CreateGhostTrailClone(transform, m_GhostTrailLifetime);
-        }
-
-        void UpdateEvasionFailures()
-        {
-            if (m_IsDeconstructed)
-                return;
-
-            var anchor = GetComponent<LighterAnchorManager>();
-            var pin = anchor != null && anchor.IsCalibrated ? anchor.PinnedPosition : m_InitialPosition;
-            var fled = Vector3.Distance(transform.position, pin) >= k_EvasionFailureMinFlee;
-            if (!fled)
-                return;
-
-            if (!TryGetNearestHand(out var handPos, out var distanceToVirtual))
-                return;
-
-            var distanceToPin = Vector3.Distance(handPos, pin);
-            // Hand reaches the registration / habit point while the virtual target has fled.
-            if (distanceToPin >= k_EvasionFailureDistance)
-                return;
-
-            if (Time.time - m_LastEvasionFailureLogTime < 0.6f)
-                return;
-
-            m_LastEvasionFailureLogTime = Time.time;
-            m_EvasionFailureCount++;
-
-            DataLogger.Instance?.LogEvent(
-                "evasion_failure",
-                EditDimension.Rule,
-                distanceToPin,
-                CurrentVelocity,
-                CurrentStateDuration,
-                handPos,
-                $"failures={m_EvasionFailureCount};virtual_d={distanceToVirtual:F3}");
-        }
-
-        bool TryGetNearestHand(out Vector3 handPos, out float distance)
-        {
-            handPos = default;
-            distance = float.MaxValue;
-
-#if XR_HANDS_1_1_OR_NEWER
-            var subsystems = new System.Collections.Generic.List<UnityEngine.XR.Hands.XRHandSubsystem>();
-            SubsystemManager.GetSubsystems(subsystems);
-            if (subsystems.Count == 0)
-                return false;
-
-            var subsystem = subsystems[0];
-            var found = false;
-
-            if (TryHandPalm(subsystem.leftHand, out var leftPos))
-            {
-                var d = Vector3.Distance(transform.position, leftPos);
-                if (d < distance)
-                {
-                    distance = d;
-                    handPos = leftPos;
-                    found = true;
-                }
-            }
-
-            if (TryHandPalm(subsystem.rightHand, out var rightPos))
-            {
-                var d = Vector3.Distance(transform.position, rightPos);
-                if (d < distance)
-                {
-                    distance = d;
-                    handPos = rightPos;
-                    found = true;
-                }
-            }
-
-            return found;
-#else
-            return false;
-#endif
-        }
-
-#if XR_HANDS_1_1_OR_NEWER
-        static bool TryHandPalm(UnityEngine.XR.Hands.XRHand hand, out Vector3 position)
-        {
-            position = default;
-            if (!hand.isTracked)
-                return false;
-            if (!hand.GetJoint(UnityEngine.XR.Hands.XRHandJointID.Palm).TryGetPose(out var pose))
-                return false;
-            position = pose.position;
+            if (m_ActiveDimension == EditDimension.None && !InteriorVisible && !m_IsDeconstructed &&
+                Mathf.Approximately(m_CurrentScaleMultiplier, 1f)) return false;
+            RestoreTarget(false, clearSpell);
             return true;
         }
-#endif
 
-        public void ResetTarget()
+        void RestoreTarget(bool restorePose, bool clearSpell = true)
         {
             m_HeatUntil = 0; SetHeat(0);
-            if (GestureManager.Instance != null)
+            if (clearSpell && GestureManager.Instance != null)
+            {
+                GestureManager.Instance.CancelFlight();
                 GestureManager.Instance.GetComponent<RightHandSpellVfx>()?.Clear();
+            }
             m_InteriorView?.Hide();
-            StopDodge();
             StopAllCoroutines();
             m_DeconstructionCoroutine = null;
+            if (m_FlowerBurst) Destroy(m_FlowerBurst.gameObject);
+            m_FlowerBurst = null;
+            if (m_AudioSource) m_AudioSource.Stop();
             ClearFlower();
             m_IsDeconstructed = false;
 
@@ -982,9 +833,9 @@ namespace MagicMR
 
             transform.localScale = m_BaseScale;
             m_CurrentScaleMultiplier = 1f;
-            transform.position = m_InitialPosition;
+            if (restorePose) transform.position = m_InitialPosition;
 
-            if (m_Rigidbody != null && !m_Rigidbody.isKinematic)
+            if (restorePose && m_Rigidbody != null && !m_Rigidbody.isKinematic)
             {
                 m_Rigidbody.linearVelocity = Vector3.zero;
                 m_Rigidbody.angularVelocity = Vector3.zero;
@@ -993,14 +844,11 @@ namespace MagicMR
             if (m_SmokeParticles != null)
                 m_SmokeParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
 
-            m_EvadeCount = 0;
-            m_EvasionFailureCount = 0;
             m_ActiveDimension = EditDimension.None;
             m_StateEnterTime = Time.time;
         }
 
         public void OnGestureA_Pinch() => ApplyDimension(EditDimension.Appearance, Vector3.zero, false);
-        public void OnGestureB_Swipe() => ApplyDimension(EditDimension.Rule, Vector3.zero, false);
         public void OnGestureC_Circle() => ApplyDimension(EditDimension.Agency, Vector3.zero, false);
         public void OnGestureD_Snap() => ApplyDimension(EditDimension.Deconstruction, Vector3.zero, false);
         public void OnGestureD_FistBurst() => ApplyDimension(EditDimension.Deconstruction, Vector3.zero, false);

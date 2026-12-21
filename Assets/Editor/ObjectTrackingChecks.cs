@@ -28,11 +28,17 @@ public static class ObjectTrackingChecks
         for(int y=180+70-10;y<180+120-10;y++)for(int x=280+15;x<320+15;x++)moved[y*640+x]=130;
         Require(tracker.Find(moved,original,out found)&&Vector2.Distance(found.center,original.center+new Vector2(15,-10))<2,"Partial occlusion lost the visible lighter texture");
         var gestures=new TabletopGestureRules();
-        for(int i=0;i<10;i++)Require(gestures.Step(new TabletopGestureRules.Sample{time=i*.02f,pinch=.1f,open=true,palm=Vector3.forward*i*.025f,swipeAxis=Vector3.right})!=EditDimension.Rule,
-            "Reaching toward the lighter triggered a lateral dodge");
-        gestures.Reset();bool fired=false;
-        for(int i=0;i<10;i++)fired|=gestures.Step(new TabletopGestureRules.Sample{time=i*.02f,pinch=.1f,open=true,palm=Vector3.right*i*.025f,swipeAxis=Vector3.right})==EditDimension.Rule;
-        Require(fired,"Intentional lateral swipe no longer triggers");
+        foreach (var direction in new[]{Vector3.forward,Vector3.right,Vector3.left})
+        {
+            gestures.Reset();
+            for(int i=0;i<10;i++)
+            {
+                var sample=new TabletopGestureRules.Sample { time=i*.02f,pinch=.1f,open=true,
+                    palm=direction*i*.025f,swipeAxis=Vector3.right,allowIce=true,palmDown=true };
+                Require(gestures.Step(sample)==EditDimension.None && gestures.Requested==TabletopGestureRules.Special.None,
+                    "Free hand motion triggered a spell before freezing");
+            }
+        }
         Debug.Log("OBJECT_TRACKING_CHECKS_PASS");
     }
     static void CheckFollowingWithoutVision()

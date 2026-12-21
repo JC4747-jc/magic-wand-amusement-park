@@ -13,8 +13,7 @@ namespace MagicMR
     /// <item><see cref="TrackingMode.FollowHandWhileGripping"/> — pseudo-dynamic
     /// tracking by attaching the virtual target to the gripping hand.</item>
     /// </list>
-    /// Rule-dimension evade intentionally decouples virtual from physical; grip
-    /// attach uses distance to the <b>pinned registration</b>, not the fled pose.
+    /// Grip attachment uses distance to the pinned registration.
     /// </summary>
     public class LighterAnchorManager : MonoBehaviour
     {
@@ -482,7 +481,7 @@ namespace MagicMR
 
             // Only step-1 registration uses sustained hold. After pinned, ignore
             // loose holds — otherwise resting fingers ≤14cm re-calibrate forever
-            // and GestureManager blocks Appearance/Agency/Rule/Deconstruction.
+            // and GestureManager blocks Appearance/Agency/Deconstruction.
             if (Mode != TrackingMode.Uncalibrated)
             {
                 Debug.Log("[MagicMR] Pinch-hold ignored (already calibrated).");

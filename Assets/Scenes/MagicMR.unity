@@ -129,7 +129,6 @@ GameObject:
   m_Component:
   - component: {fileID: 49833340}
   - component: {fileID: 49833339}
-  - component: {fileID: 49833338}
   - component: {fileID: 49833337}
   - component: {fileID: 49833336}
   - component: {fileID: 49833341}
@@ -177,24 +176,6 @@ MonoBehaviour:
   m_MaxAspectRatio: 1.8
   m_MinAxisSpan: 0.025
   m_CircleDetected:
-    m_PersistentCalls:
-      m_Calls: []
---- !u!114 &49833338
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 49833335}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c61d22baee5dd4719a7cf80da628b839, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Handedness: 2
-  m_SwipeSpeedThreshold: 1.1
-  m_CooldownSeconds: 0.5
-  m_SwipeDetected:
     m_PersistentCalls:
       m_Calls: []
 --- !u!114 &49833339
@@ -261,7 +242,7 @@ MonoBehaviour:
   m_SubjectId: S01
   m_Condition: All
   m_TrialId: 1
-  m_EnabledDimensions: -1
+  m_EnabledDimensions: 27
 --- !u!1 &193620170
 GameObject:
   m_ObjectHideFlags: 0
@@ -551,10 +532,6 @@ MonoBehaviour:
   m_EyesObject: {fileID: 820000001}
   m_IdlePulseSpeed: 2
   m_IdlePulseScale: 0.05
-  m_EvadeDistance: 0.3
-  m_EvadeImpulse: 5
-  m_ConstrainEvadeToXZ: 1
-  m_GhostTrailLifetime: 0.5
   m_DeconstructionVfx: {fileID: 3064453622967830426, guid: 7942e6544a2b2ae48bcf988d9aed838d, type: 3}
   m_FlowerPrefab: {fileID: 810000001, guid: e1f2a3b4c5d6e7f8091011121314151a, type: 3}
   m_DeconstructionDelay: 0.5

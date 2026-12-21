@@ -18,7 +18,6 @@ namespace MagicMR
         public const float CalibrationProximityMeters = 0.18f;
         public const float PinchOpenDistance = 0.12f;
         public const float PinchClosedDistance = 0.02f;
-        public const float RuleDodgeMeters = 0.20f;
 
         // Gesture recognition
         // Appearance tap (empty-hand quick pinch) — early working threshold.
@@ -30,9 +29,6 @@ namespace MagicMR
         public const float GripMaxThumbIndexForPalm = 0.22f;
         // Legacy alias — FSM uses CoyoteTimeSeconds (0.4s).
         public const float HoldDropoutGraceSeconds = CoyoteTimeSeconds;
-        public const float SwipeSpeedThreshold = 0.85f;
-        public const float SwipeCooldownSeconds = 0.5f;
-        public const float SwipeMinHorizontalRatio = 0.65f;
         public const float CircleWindowSeconds = 2.5f;
         public const float CircleMinPathLength = 0.09f;
         public const float CircleMaxAspectRatio = 2.6f;
@@ -69,9 +65,6 @@ namespace MagicMR
         public const float GripReleasePinDelaySeconds = 0.25f;
 
         // Reality editing (RealityEditor)
-        public const float EvadeDistance = 0.3f;
-        public const float EvadeImpulse = 5f;
-        public const bool ConstrainEvadeToXZ = true;
         public const float DeconstructionDelay = 0.5f;
         public const float IdlePulseSpeed = 2.2f;
         public const float IdlePulseScale = 0.14f;

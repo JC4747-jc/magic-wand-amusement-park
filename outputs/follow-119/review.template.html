@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1.10.19 · 打火机跟随实验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4f1;color:#172b32;font:16px/1.65 "Microsoft YaHei",sans-serif}
+main{max-width:1080px;margin:auto;padding:34px 24px 60px}h1,h2,p{margin:0 0 13px}h1{font-size:clamp(24px,4vw,40px);letter-spacing:-.04em;line-height:1.3}h2{font-size:22px;margin-top:26px}
+.k{color:#006851;letter-spacing:.12em;font:bold 13px/2.3 monospace}
+nav,#steps,.legend{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}button{color:inherit;background:white;cursor:pointer;border:1px solid #cdd7d4;padding:7px 12px;font:inherit;border-radius:6px}
+button[aria-pressed=true],button:hover{background:#143f42;color:#fff}button:focus-visible{outline:3px solid #e79237}
+article{display:grid;grid-template-columns:1.68fr 1fr;overflow:hidden;border-radius:12px;background:#113137;color:white}
+aside{padding:18px 22px}figure{margin:0;position:relative;background:black;align-self:center}img{width:100%;display:block}
+svg{position:absolute;inset:0;width:100%;height:100%}aside p{color:#d4e3e1;font-size:14px;margin:12px 0}
+#stamp{font:bold 22px/1.6 monospace;color:#a6ead6}aside div.line{display:flex;justify-content:space-between;border-bottom:1px solid #ffffff28;padding:7px 0;gap:8px}
+#info{font-size:15px}#steps button{font-family:monospace;padding:5px 12px}.flag{border-bottom:3px solid #d85b31}
+.legend label{margin-right:10px;font-size:14px;cursor:pointer}input{accent-color:#127567;vertical-align:middle}
+small{display:block;color:#52666a;font-size:14px;margin:9px 0 16px}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff;font-variant-numeric:tabular-nums}th,td{padding:10px;text-align:right;border-bottom:1px solid #d4dfdc}th{background:#e5eeea;color:#24544e}td:first-child,th:first-child{text-align:left}section{overflow:auto}
+strong{color:#006752}aside b{font-weight:500;color:#a6ead6}.bad{color:#ffb493}
+@media(max-width:800px){article{grid-template-columns:1fr}main{padding:18px 12px}aside{padding:12px 18px}table{font-size:14px}th,td{padding:7px}}
+</style>
+<main>
+<div class=k>PICO　/　录像 109　·　640 × 480　/　左目</div>
+<h1>1.10.19 在第 800 帧重新找到了打火机</h1>
+<p>第 799 帧三个版本都没有找到目标。第 800 帧，1.10.19 根据漏检前的转向重新判断了候选，第 801–803 帧随即恢复普通匹配。以下只比较左眼图像中的二维候选。</p>
+<nav id=tabs></nav>
+<article>
+<figure><img id=photo alt="PICO 原始左目画面"><svg id=overlay viewBox="0 0 640 480" aria-hidden="true"></svg></figure>
+<aside aria-live="polite">
+<div id=stamp></div><p id=case></p>
+<div class=line>1.10.17 <b id=old></b></div>
+<div class=line>1.10.18 <b id=curr></b></div>
+<div class=line>1.10.19 <b id=test></b></div>
+<p id=info></p>
+</aside>
+</article>
+<div id=steps></div>
+<div class=legend>
+<label><input type=checkbox id=boxes checked> 黄框 · 局部候选</label>
+<label><input type=checkbox id=pred checked> 红圈 · 1.10.18 预测中心与允许偏差</label>
+<label><input type=checkbox id=refs checked> 青框 · v9 参考检测</label>
+</div>
+<small>点击帧号或用左右方向键逐帧查看。橙色下划线标出 1.10.18 拦截的帧。黄框显示防跳检查前的候选。后两段隐藏起始帧之后的检测框，青框仅供核对。</small>
+<h2>自然漏检时的局部匹配</h2>
+<section><table><thead><tr><th>录像</th><th>搜索次数</th><th>1.10.17 命中</th><th>1.10.18 命中</th><th>1.10.19 命中</th></tr></thead>
+<tbody><tr><td>110</td><td>528</td><td>451</td><td>451</td><td>451</td></tr><tr><td>109</td><td>208</td><td>150</td><td>146</td><td>150</td></tr></tbody></table></section>
+<p>从第 798 帧算起，1.10.18 等了 <strong>201 ms</strong> 才收到第 804 帧的检测框。1.10.17 和 1.10.19 在第 800 帧就有局部候选，间隔 <strong>70 ms</strong>。两段合计 736 次搜索，1.10.19 命中 601 次，1.10.18 命中 597 次。</p>
+<h2>刻意隐藏检测框后，连续漏检有多大影响？</h2>
+<section><table><thead><tr><th>连续隐藏</th><th>有参考框的帧</th><th>1.10.17 达标</th><th>1.10.18 达标</th><th>1.10.19 达标</th></tr></thead>
+<tbody><tr><td>第 1–3 帧</td><td>368</td><td>348</td><td>345</td><td>347</td></tr>
+<tr><td>第 4–6 帧</td><td>336</td><td>261</td><td>261</td><td>261</td></tr>
+<tr><td>第 7–10 帧</td><td>405</td><td>229</td><td>229</td><td>229</td></tr>
+<tr><th>合计</th><th>1,109</th><th>838</th><th>835</th><th>837</th></tr></tbody></table></section>
+<small>按时间戳解码 3,718 帧，其中 2,920 帧处于历史召唤后区间。复用同一批 v9 检测结果。另选 169 段有可评分帧的独立窗口，隐藏起始帧后最多 10 帧的检测，要求局部框与留出的高置信参考框交并比至少 0.5。无命中计为未达标。参考框没有人工逐帧标注，样本受可见性和颜色筛选影响。</small>
+<h2>双目模拟能验证什么</h2>
+<p>固定机位模拟中，1.10.19 在 96 段转向和 48 段高速移动里都恢复了三维更新。其中 120 段在首个候选帧恢复，24 段等到下一帧。1.10.18 在这些特意构造的困难轨迹中均未恢复。</p>
+<p><strong>同纹理、同深度的替换物仍可能骗过跟踪。</strong>直线运动漏一帧、替换物落后 18 像素时，两个版本的 80 段中都没有误跟。落后 10 像素时，两个版本均有 80 段误跟。转向或高速移动时，偏移 18 像素的替换物若刚好落在原预测位置附近，两个版本也都会误跟。</p>
+<small>真实录像没有同步右目、绿框和模型显示轨迹。回放假定二维命中均能通过深度和跟随检查。实际 APK 还会检查双目深度和三维移动距离。以上结果无法测出真实帧率或显示时差。</small>
+</main>
+<script>
+const data=/*frames*/null;
+const el=id=>document.getElementById(id);
+let clip=0, index=5;
+const names=['自然漏检 · 转向','隐藏检测 · 横移','隐藏检测 · 快速斜移'];
+const intro=['第 795 帧建立模板，第 804 帧再次检测到目标。','初始速度不可用。1.10.19 仍然拒绝第 1045 帧缺乏运动依据的大幅横移。','物体向左下方快速移动。两次速度估计方向一致，1.10.19 允许复核高速候选。'];
+const state={hit:'命中',miss:'未找到',jump:'防跳拒绝',seed:'检测参考',inactive:'未搜索'};
+function status(id,key){el(id).textContent=state[key];el(id).className=key==='jump'?'bad':''}
+function controls(id,labels,selected,call){
+ const parent=el(id);parent.replaceChildren();
+ labels.forEach((label,i)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-pressed',String(i===selected));
+ if(id==='steps' && data[clip][i].state==='jump') b.className='flag';
+ b.onclick=()=>{call(i);render();el(id).children[i].focus({preventScroll:true})};parent.appendChild(b)})
+}
+function render(){
+ const f=data[clip][index];
+ el('photo').src='data:image/jpeg;base64,'+f.raw;
+ el('stamp').textContent='#'+f.id+'  /  '+(f.ms/1000).toFixed(3)+' s';
+ el('case').textContent=intro[clip];status('old',f.old);status('curr',f.state);status('test',f.trial);
+ if(f.recovery)el('test').textContent='复核命中，待双目验证';
+ let s='';
+ function rect(a,c){if(!a)return;const [x,y,w,h]=a;s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" stroke="'+c+'" fill="none" stroke-width="2"/>'}
+ if(el('refs').checked)rect(f.ref,'#45f7eb');
+ if(el('boxes').checked)rect(f.box,'#ffe347');
+ if(el('pred').checked && f.pred){
+  const [x,y,r]=f.pred;s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="#ff735f" stroke-width="1.8" stroke-dasharray="4 2" fill="#ff70551f"/><circle cx="'+x+'" cy="'+y+'" r="2.5" fill="#ff5745"/>';
+ }
+ el('overlay').innerHTML=s;
+ el('info').textContent=f.error!=null?'1.10.18 预测偏差 '+f.error.toFixed(1)+' px，允许 '+f.pred[2].toFixed(1)+' px。离上次采用位置 '+f.distance.toFixed(1)+' px。':f.state==='miss'?'三个版本都未通过模板匹配。':'青框来自归档检测结果。';
+ controls('tabs',names,clip,i=>{clip=i;index=[5,1,2][i]});
+ controls('steps',data[clip].map(row=>row.id),index,i=>{index=i});
+}
+for(const id of ['pred','boxes','refs'])el(id).onchange=render;
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();index=Math.max(0,Math.min(data[clip].length-1,index+(e.key==='ArrowLeft'?-1:1)));render();el('steps').children[index].focus({preventScroll:true})}});
+render();
+</script>
+</html>

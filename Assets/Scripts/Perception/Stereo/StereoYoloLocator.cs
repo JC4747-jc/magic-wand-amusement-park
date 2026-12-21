@@ -23,7 +23,11 @@ namespace Perception
         LighterDetectionOverlay detectionOverlay;
         [Tooltip("Display-only lead in milliseconds, limited to 2 mm. Zero disables prediction.")]
         [Range(0, 35)] public float predictionMs;
-        internal float RenderTimeConstant => returningFromPreview ? .065f : follow.RenderTimeConstant;
+        [Tooltip("Shorten display smoothing by 5% during consistent motion only.")]
+        public bool fasterMotionDisplay;
+        internal float RenderTimeConstant => returningFromPreview ? .065f :
+            fasterMotionDisplay && UsesVisualAverage && !previewSelected
+                ? follow.MotionDisplayTimeConstant(Time.realtimeSinceStartup) : follow.RenderTimeConstant;
         const float MaxDisplayLead = .002f;
         internal void ShowPlacement()
         {
@@ -33,6 +37,12 @@ namespace Perception
         public float maxResultAgeSeconds = 1.5f;
         [Tooltip("Bounded local evidence: at most 60 detected pairs and 6 empty pairs per launch. No pose server.")]
         public bool recordStereoDiagnostics;
+        [Tooltip("Allow a consistent five-point cross to skip the four corners during visual following.")]
+        public bool fastStereoCross;
+        [Tooltip("Reject abrupt template jumps inconsistent with the last confirmed track.")]
+        public bool guardLocalJumps;
+        [Tooltip("Recheck short reversals and fast, aligned motion with extra stereo validation.")]
+        public bool adaptiveLocalMotion;
         StereoFrameDiagnostics evidence;
         readonly StereoMeasurementCache measurements = new StereoMeasurementCache();
         static readonly ProfilerMarker OverlayMarker = new ProfilerMarker("Lighter.DebugOverlay");
@@ -243,7 +253,25 @@ namespace Perception
             return VisualBoxMatching.Find(pendingMoveBox, Vector2.zero, dt, candidates, minScore, out score);
         }
         Vector3 verifiedPosition;
+        float verifiedImageHeightMeters;
         float verifiedCaptureAt = float.NegativeInfinity;
+
+        StereoFollowDepth DepthReference(float at, Vector4 k, Pose camera, Pose head)
+        {
+            if (!UsesVisualAverage || !InteractionReady) return default;
+            var hint = new StereoFollowDepth { enabled = true, earlyExit = fastStereoCross };
+            if (!float.IsFinite(verifiedCaptureAt) || at <= verifiedCaptureAt) return hint;
+            Vector3 p = StereoFusionGeometry.HeadToOptical(
+                Quaternion.Inverse(head.rotation) * (verifiedPosition - head.position), camera);
+            if (!(p.z >= .2f && p.z <= 10f)) return hint;
+            hint.age = at - verifiedCaptureAt;
+            hint.expectedZ = p.z;
+            hint.expectedU = k.z + k.x * p.x / p.z;
+            hint.expectedV = k.w + k.y * p.y / p.z;
+            hint.fy = k.y;
+            hint.verifiedHeight = verifiedImageHeightMeters;
+            return hint;
+        }
 
         // Only stereo-verified observations can authorize a low-score continuation.
         // Image coordinates alone cannot establish or revive a lost physical target.
@@ -274,6 +302,7 @@ namespace Perception
                 : Vector2.zero;
             verifiedDetection = detection;
             verifiedPosition = position;
+            verifiedImageHeightMeters = (detection.y2 - detection.y1) * depth / intrinsics.y;
             verifiedCaptureAt = capturedAt;
         }
 
@@ -361,11 +390,48 @@ namespace Perception
         }
         float registeredHeight, registeredBottomOffset, registeredWidth;
         public float RegisteredHeight => registeredHeight;
+        internal float RegisteredWidth => registeredWidth;
+        internal bool RecentLifePosition => ObjectRecent || Time.realtimeSinceStartup - validAt < .9f;
         public Vector3 RegisteredBottom => tabletopLock.Position + Vector3.up * registeredBottomOffset;
         public Vector3 CurrentBottom => InteractionPosition + Vector3.up * registeredBottomOffset;
 
+        DismissWave dismissWave;
+        public Func<bool> DismissPresentation { get; set; }
+        public override bool IsDismissing => dismissWave?.Active == true;
+
+        public override bool TryDismiss()
+        {
+            if (!InteractionReady || IsDismissing || !lighter) return false;
+            // Keep the summon, anchor, registration and visual following intact.
+            bool cleared;
+            if (DismissPresentation != null) cleared = DismissPresentation();
+            else
+            {
+                cleared = ice && ice.Dismiss();
+                if (voxels && voxels.Dismiss()) cleared = true;
+                if (collage && collage.Dismiss()) cleared = true;
+                if (lighter.TryGetComponent<MagicMR.RealityEditor>(out var target) &&
+                    target.ClearTransformation()) cleared = true;
+                if (cleared) SetModelVisible(true);
+            }
+            if (!cleared) return false;
+            dismissWave ??= new DismissWave();
+            dismissWave.Begin(Time.unscaledTime);
+            Debug.Log("[Tabletop] Transformation cleared, summon retained.");
+            return true;
+        }
+
+        void LateUpdate()
+        {
+            if (!IsDismissing) return;
+            if (!InteractionReady) dismissWave.Hide();
+            else dismissWave.Draw(CurrentBottom, registeredHeight, registeredWidth, Time.unscaledTime);
+        }
+
         public override void ResetInteraction()
         {
+            dismissWave?.Hide();
+            if (collage && collage.Active) collage.StopCollage();
             clips.Stop("reset");
             appliedId = appliedStamp = previewId = previewStamp = 0;
             ReportMotion(Time.realtimeSinceStartup, true);
@@ -408,13 +474,20 @@ namespace Perception
         Renderer[] renderers;
         bool? modelVisible;
 
+        internal void RefreshModelVisibility() => SetModelVisible(InteractionReady);
+
         void SetModelVisible(bool visible)
         {
+            if ((ice && ice.Active) || (voxels && voxels.Active) || (collage && collage.Visible)) visible = false;
             if (modelVisible == visible) return;
             foreach (var r in renderers) if (r != null) r.forceRenderingOff = !visible;
             modelVisible = visible;
         }
 
+        IceSpell ice;
+        VoxelSpell voxels;
+        LighterLife life;
+        CollageSpell collage;
         void Awake()
         {
 #if UNITY_ANDROID && !UNITY_EDITOR
@@ -425,6 +498,13 @@ namespace Perception
             if (recordStereoDiagnostics) evidence = new StereoFrameDiagnostics(Application.persistentDataPath);
             anchorManager = FindFirstObjectByType<AnchorManager>();
             gestureRecognizer = FindFirstObjectByType<MagicMR.TabletopGestureRecognizer>();
+            if (pipelineStereo && gestureRecognizer && gameObject.scene.name == "BridgeStereoFusion")
+            {
+                ice = gameObject.AddComponent<IceSpell>();
+                voxels = gameObject.AddComponent<VoxelSpell>();
+                life = gameObject.AddComponent<LighterLife>();
+                collage = GetComponent<CollageSpell>();
+            }
             renderers = lighter.GetComponentsInChildren<Renderer>(true);
             SetModelVisible(false);
         }
@@ -439,6 +519,7 @@ namespace Perception
 
         void OnDisable()
         {
+            dismissWave?.Hide();
             clips.Stop("disabled");
             ReportMotion(Time.realtimeSinceStartup, true);
             if (sender != null) sender.StereoWriteFinished -= OnStereoWrite;
@@ -518,7 +599,8 @@ namespace Perception
             if (showDetectionOverlay && detectionOverlay == null)
                 detectionOverlay = gameObject.AddComponent<LighterDetectionOverlay>();
             if (detectionOverlay != null)
-                detectionOverlay.enabled = showDetectionOverlay && tracking && !paused;
+                detectionOverlay.enabled = showDetectionOverlay && tracking && !paused &&
+                    !(life && life.Active) && !(collage && collage.Active);
             UpdateFollowingHold();
             var head = InputDevices.GetDeviceAtXRNode(XRNode.CenterEye);
             tracking = !paused && head.TryGetFeatureValue(CommonUsages.isTracked, out bool tracked) && tracked;
@@ -557,7 +639,7 @@ namespace Perception
             var gesture = gestureRecognizer;
             debugText.text = clips.Hud + (recordStereoDiagnostics ? "POSITION REPAIR 1.10.1 / POSE OFF\n" :
                 !UsesVisualAverage ? "HYBRID GRIP 1.10.0\n" :
-                pipelineStereo ? $"1.10.16 / TX target {sender?.MaxSendFps:F0} / CAM cfg {CameraConfigHz} Hz\n" : "VISUAL FOLLOW / CONTINUE 1.10.8\n") +
+                pipelineStereo ? $"1.10.19 / TX target {sender?.MaxSendFps:F0} / CAM cfg {CameraConfigHz} Hz\n" : "VISUAL FOLLOW / CONTINUE 1.10.8\n") +
                 (TargetLocated && !summoned ? (CanSummon ? "READY - thumbs-up to summon" : "WAIT TO SUMMON - " + state) :
                 InteractionReady ? (IsHeld ? (grip.UsingPalmFallback ? "FOLLOW - brief palm fallback" : !ObjectRecent ? "FOLLOW LEFT GRIP - vision pending" : "FOLLOW LEFT GRIP + vision") : grip.IsHolding ? "VERIFY PICKUP - keep lighter visible" : holdFollowing ? "HOLD - right hand casting" :
                     Time.realtimeSinceStartup - validAt < 1f ? "FOLLOW - right hand to cast" : "HOLD - " + state) : state) +
@@ -569,7 +651,11 @@ namespace Perception
                 "\n" + (IsHeld ? $"Corr: {grip.Corrections} / filter gap: {grip.FilterLagMm:F1} mm" : CanSummon && Time.realtimeSinceStartup - validAt >= 1f ? "Using saved pose; moved? Left Reset" :
                     "Lighter height: " + (fresh ? (registeredHeight * 100).ToString("F1") + " cm" : "--")) +
                 "\n" + (gesture != null ? gesture.ReachFeedback : "Hand: --") +
-                "\n" + (gesture != null ? gesture.Feedback : "") +
+                "\n" + (IsDismissing ? "Clearing effect / lighter remains summoned" :
+                    collage && collage.Active ? collage.Status :
+                    voxels && voxels.Status != null ? voxels.Status :
+                    ice && ice.Status != null ? ice.Status : life && life.Active ? life.Status :
+                    gesture != null ? gesture.Feedback : "") +
                 "\n" + (MagicMR.GestureManager.Instance != null ? MagicMR.GestureManager.Instance.LastGestureFeedback : "") +
                 "\n" + (UsesVisualAverage ? "YOLO + stereo / lost vision: hold pose" : IsHeld ? "Separate left fingers to release" : "Left thumb/index to pick up / Reset") +
                 (poseClient is F2GPoseClient pose ? "\nPose: " + pose.Status + "\nLeft Y: pose on/off" : "");
@@ -673,12 +759,13 @@ namespace Perception
             if (!sender.FlipVerticallyBeforeEncode) velocity.y = -velocity.y;
             Rect box;
             using (LocalMarker.Auto())
-                if (!localTrack.TryPreview(r.left, r.capturedAt, verifiedCaptureAt, velocity, out box))
+                if (!localTrack.TryPreview(r.left, r.capturedAt, verifiedCaptureAt, velocity, out box, guardLocalJumps))
                     return false;
             if (!previewDepth.TryMeasureBox(r.timestampNs, box, r.left, r.right, r.intrinsics.x,
-                r.baseline, clips.Active != null, out var measured, allowNarrow: true)) return false;
+                r.baseline, clips.Active != null, out var measured, allowNarrow: true,
+                follow: DepthReference(r.capturedAt, r.intrinsics, r.camera, r.head))) return false;
             clips.Active?.Measured("preview", r.id, r.timestampNs, measured, Time.realtimeSinceStartup);
-            if (!measured.depth.valid ||
+            if (!measured.depth.valid || measured.depthConflict ||
                 measured.depth.acceptedSamples < 5 || measured.depth.confidence < .04f) return false;
             var point = ProjectMeasurement(measured, r.intrinsics, r.camera, r.head);
             float travel = Vector3.Distance(point, verifiedPosition);
@@ -760,18 +847,24 @@ namespace Perception
             bool matched;
             Rect box;
             using (LocalMarker.Auto())
-                matched = localTrack.TryFind(left, capturedAt, verifiedCaptureAt, velocity, out box);
+                matched = localTrack.TryFind(left, capturedAt, verifiedCaptureAt, velocity, out box,
+                    guardLocalJumps, adaptiveLocalMotion);
+            if (motion.Active && localTrack.JumpRejected) motion.counts.localJumpRejected++;
+            if (motion.Active && localTrack.RecoveryCandidate) motion.counts.localRecoveryCandidates++;
             if (localTrack.LastSearchExtended) recovery.extendedSearch++;
             if (localTrack.LastSearchBonus) recovery.bonusSearch++;
             if (localTrack.LastSearchAdaptive) recovery.adaptiveSearch++;
             clips.Active?.Record(new FollowClip.Search { kind = "search", matched = matched, distant = distant,
-                velocity = velocity, box = box,
+                velocity = velocity, box = box, guardJumps = guardLocalJumps,
+                adaptiveMotion = adaptiveLocalMotion, recovery = localTrack.RecoveryCandidate,
                 attempt = localTrack.Attempts, seedAt = verifiedCaptureAt, id = pendingId,
                 stamp = captureTimestampNs, at = Time.realtimeSinceStartup });
             if (!matched) return false;
             localMatched++;
+            var reference = DepthReference(capturedAt, intrinsics, cameraPose, capturePose);
             bool sampled = measurements.TryMeasureBox(pendingId, box, left, right, intrinsics.x, baseline,
-                recordStereoDiagnostics || clips.Active != null, out var measured, allowNarrow: true);
+                recordStereoDiagnostics || clips.Active != null, out var measured, allowNarrow: true,
+                follow: reference);
             if (sampled) clips.Active?.Measured("local", pendingId, captureTimestampNs, measured,
                 Time.realtimeSinceStartup, localTrack.Attempts);
             if (!sampled || !measured.depth.valid)
@@ -783,10 +876,17 @@ namespace Perception
             Vector3 point = ProjectMeasurement(measured);
             // Limit travel relative to the last real detection. Local results never
             // update verifiedCaptureAt, the association history or the template.
-            if (!WithinVerifiedTravel(point))
+            if (measured.depthConflict || !WithinVerifiedTravel(point))
             {
                 if (motion.Active) motion.counts.localTravelRejected++;
                 recovery.travelRejected++; return false;
+            }
+            if (localTrack.RecoveryCandidate && !localTrack.CheckRecovery(point,
+                Mathf.Abs(measured.depth.depthMeters - reference.expectedZ),
+                measured.depth.acceptedSamples, measured.depth.confidence))
+            {
+                if (motion.Active) motion.counts.localRecoveryHeld++;
+                return false;
             }
             Vector3 previous = follow.Position;
             if (!ObserveVisual(point, true))
@@ -798,6 +898,7 @@ namespace Perception
             depth = measured.depth.depthMeters;
             quality = measured.depth.confidence;
             anchorManager.SetLocalVisualTarget(follow.Position);
+            if (motion.Active && localTrack.RecoveryCandidate) motion.counts.localRecoveryApplied++;
             localTrack.ConfirmLocalUpdate();
             localApplied++;
             if (distant) recovery.distantApplied++;
@@ -882,16 +983,17 @@ namespace Perception
                 var d = frame.detections[i];
                 if (!string.Equals(d.className, "Lighter", StringComparison.OrdinalIgnoreCase) || !d.HasBBox) continue;
                 StereoMeasurementCache.Measurement measurement;
-                if (cacheOnly)
+                if (!measurements.TryOverlay(pendingId, d, sender.FlipVerticallyBeforeEncode,
+                    out measurement, out bool cached)) continue;
+                if (!cached)
                 {
-                    if (!measurements.TryOverlay(pendingId, d, sender.FlipVerticallyBeforeEncode,
-                        out measurement, out bool cached)) continue;
-                    if (!cached) overlaySkipped++;
+                    if (cacheOnly) overlaySkipped++;
+                    else if (!Measure(d, out measurement)) continue;
                 }
-                else if (!Measure(d, out measurement)) continue;
                 var estimate = measurement.depth;
-                detectionOverlay.Box(measurement.box, estimate.valid ? estimate.depthMeters : 1f,
-                    estimate.valid, intrinsics, cameraPose, capturePose);
+                bool reliable = estimate.valid && !measurement.depthConflict;
+                detectionOverlay.Box(measurement.box, reliable ? estimate.depthMeters : 1f,
+                    reliable, intrinsics, cameraPose, capturePose);
                 if (++shown >= 5) break;
             }
         }
@@ -899,7 +1001,8 @@ namespace Perception
         bool Measure(ObjectDetectionEvent detection, out StereoMeasurementCache.Measurement measurement)
             => measurements.TryMeasure(pendingId, detection, sender.FlipVerticallyBeforeEncode,
                 left, right, intrinsics.x, baseline, recordStereoDiagnostics || clips.Active != null, out measurement,
-                allowNarrow: UsesVisualAverage && InteractionReady);
+                allowNarrow: UsesVisualAverage && InteractionReady,
+                follow: DepthReference(capturedAt, intrinsics, cameraPose, capturePose));
 
         public bool TryLocate(ObjectDetectionEvent detection, out Vector3 position, out string reason)
         {
@@ -962,17 +1065,26 @@ namespace Perception
             }
             var estimate = measurement.depth;
             if (measurement.narrow && motion.Active) motion.counts.narrowTried++;
+            if (motion.Active)
+            {
+                if (estimate.attemptedSamples == 5) motion.counts.fastCross++;
+                if (estimate.attemptedSamples == 15) motion.counts.outerTried++;
+                if (estimate.reason == "RIGHT_EYE_OUT_OF_VIEW") motion.counts.rightOutOfView++;
+            }
             if (recordStereoDiagnostics)
-                depthStatus = estimate.valid ? $"{estimate.depthMeters:F3}m, {estimate.acceptedSamples}/9, q={estimate.confidence:F2}" : estimate.reason;
+                depthStatus = measurement.depthConflict ? "depth conflict" : estimate.valid ?
+                    $"{estimate.depthMeters:F3}m, {estimate.acceptedSamples}/{estimate.attemptedSamples}, q={estimate.confidence:F2}" : estimate.reason;
             if (Time.realtimeSinceStartup >= measurementLogAt)
             {
                 measurementLogAt = Time.realtimeSinceStartup + 1f;
                 Debug.Log($"[StereoMeasure] frame={pendingId} conf={detection.confidence:F3} bbox=({x1:F1},{y1:F1},{x2:F1},{y2:F1}) " +
                     $"ageMs={(Time.realtimeSinceStartup-capturedAt)*1000:F0} pairGapMs={pairGapMs:F2} " +
-                    $"matches={estimate.matchedSamples}/9 inliers={estimate.acceptedSamples} disparity={estimate.disparityPixels:F2} " +
-                    $"dy={estimate.verticalOffsetPixels:F1} z={estimate.depthMeters:F3} q={estimate.confidence:F3} reason={estimate.reason}");
+                    $"matches={estimate.matchedSamples}/{estimate.attemptedSamples} inliers={estimate.acceptedSamples} disparity={estimate.disparityPixels:F2} " +
+                    $"dy={estimate.verticalOffsetPixels:F1} z={estimate.depthMeters:F3} q={estimate.confidence:F3} " +
+                    $"depthConflict={measurement.depthConflict} reason={estimate.reason}");
             }
-            RecordStereoEvidence(estimate.valid ? "STEREO_OK" : "NoReliableLighterDepth", box, detection.confidence, estimate, measurement.samples);
+            RecordStereoEvidence(measurement.depthConflict ? "VISUAL_DEPTH_CONFLICT" :
+                estimate.valid ? "STEREO_OK" : "NoReliableLighterDepth", box, detection.confidence, estimate, measurement.samples);
             quality = estimate.confidence;
             if (!estimate.valid)
             {
@@ -1026,7 +1138,6 @@ namespace Perception
                     if (motion.Active) motion.counts.frameRejected++;
                     reason = "WAITING_FOR_FRESH_POSITION"; Invalidate(reason); return false;
                 }
-                // Visual following uses valid stereo directly; size/quality gates remain hybrid-only.
                 if (UsesVisualAverage && !ShortVisualTrack.Inside(box))
                 {
                     if (motion.Active) motion.counts.edgeRejected++;
@@ -1036,6 +1147,15 @@ namespace Perception
                 {
                     if (motion.Active) motion.counts.travelRejected++;
                     reason = "VISUAL_ASSOCIATION_GATE"; Invalidate(reason); return false;
+                }
+                if (measurement.depthConflict)
+                {
+                    // A repeated background must never confirm a pending move.
+                    follow.DiscardPendingMove();
+                    pendingMoveAt = float.NegativeInfinity;
+                    pendingMoveBox = default;
+                    if (motion.Active) motion.counts.depthConflict++;
+                    reason = "VISUAL_DEPTH_CONFLICT"; Invalidate(reason); return false;
                 }
                 Vector3 previous = follow.Position, measured = position;
                 // Track the detected center in all three axes; keep initial model size and rotation.
@@ -1060,6 +1180,7 @@ namespace Perception
                 }
                 position = follow.Position;
                 if (measurement.narrow && motion.Active) motion.counts.narrowApplied++;
+                if (motion.Active && estimate.attemptedSamples == 15) motion.counts.outerApplied++;
                 if (pendingId == extraMatchFrame) associationExtraApplied++;
                 if (pendingId == overlapFrame) overlapApplied++;
                 if (pendingId == resolvedFrame) recovery.resolvedApplied++;
@@ -1139,6 +1260,10 @@ namespace Perception
                 $"maxMotionGapMs={m.maxMotionGapMs:F1} maxPositionGapMs={m.maxPositionGapMs:F1} " +
                 $"smallBoxRejected={m.smallBoxRejected} narrowTried={m.narrowTried} narrowApplied={m.narrowApplied} " +
                 $"depthRejected={m.depthRejected} invalidBoxRejected={m.invalidBoxRejected} " +
+                $"rightOutOfView={m.rightOutOfView} depthConflict={m.depthConflict} fastCross={m.fastCross} " +
+                $"outerTried={m.outerTried} outerApplied={m.outerApplied} " +
+                $"localJumpRejected={m.localJumpRejected} " +
+                $"localRecoveryCandidates={m.localRecoveryCandidates} localRecoveryHeld={m.localRecoveryHeld} localRecoveryApplied={m.localRecoveryApplied} " +
                 $"frameRejected={m.frameRejected} confidenceRejected={m.confidenceRejected} duplicateRejected={m.duplicateRejected} " +
                 $"travelRejected={m.travelRejected} edgeRejected={m.edgeRejected} confirming={m.confirming} " +
                 $"localDepthRejected={m.localDepthRejected} localTravelRejected={m.localTravelRejected} localFollowRejected={m.localFollowRejected} " +
@@ -1329,7 +1454,7 @@ namespace Perception
             lastCacheHits = measurements.Hits;
             Invalidate(value ? "PAUSED" : "WAITING_FOR_STEREO");
         }
-        void OnDestroy() { Destroy(texture); clock?.Dispose(); }
+        void OnDestroy() { dismissWave?.Dispose(); Destroy(texture); clock?.Dispose(); }
     }
 }
 

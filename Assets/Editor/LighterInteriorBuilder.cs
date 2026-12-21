@@ -87,8 +87,11 @@ public static class LighterInteriorBuilder
             Cylinder("02_ValveBody",-6,15,4,8,gold);
             Cylinder("02_ValveSeal",-6,12,4.7f,1,dark);
             Cylinder("02_ValveCollar",-6,19.5f,5.3f,1.5f,steel);
-            Cylinder("02_BurnerNozzle",-6,25,2.4f,9,gold);
-            Cylinder("NozzleOpening",-6,29.55f,1.4f,.15f,dark);
+            var outlet=LighterForm.Outlet;
+            Cylinder("02_BurnerNozzle",-6,24.9f,2.4f,9,gold);
+            Tube("OutletStem",new List<Vector3>{P(-6,29),P(outlet.x,31.5f,outlet.z),P(outlet.x,33.2f,outlet.z)},.00088f,gold);
+            Cylinder("OutletLip",outlet.x,34,2.42f,1.92f,gold,outlet.z);
+            Cylinder("NozzleOpening",outlet.x,34.98f,1.37f,.09f,dark,outlet.z);
             Tube("FuelPickup",new List<Vector3>{P(-6,-30,3.4f),P(-6,10,3.4f),P(-6,14,0)},.00045f,gold);
             // Transparent reservoir skin leaves liquid visible from every side.
             Box("ReservoirSkin",P(-6,-12.5f),P(9.3f,47,7),vapor);
@@ -108,9 +111,9 @@ public static class LighterInteriorBuilder
             var lever=Box("13_ActuatingLever",P(-.7f,23.2f,0),P(16,1.2f,3),steel);lever.localRotation=Quaternion.Euler(0,0,14);
             var pivot=Cylinder("LeverPivot",.5f,23.5f,2,5,gold);pivot.localRotation=Quaternion.Euler(90,0,0);
             // Red electrode lead exits between the two ceramic elements and ends at the nozzle gap.
-            Tube("14_HighVoltageLead",new List<Vector3>{P(5,-19.4f,3),P(.2f,-19.4f,3),P(.2f,30,3),P(-3.7f,30,1)},.00042f,red);
+            Tube("14_HighVoltageLead",new List<Vector3>{P(5,-19.4f,3),P(.2f,-19.4f,3),P(.2f,30,3),P(-3.7f,30,4),P(-6,33.9f,4)},.00042f,red);
             Tube("15_GroundReturn",new List<Vector3>{P(5,-32,0),P(8.8f,-32,0),P(8.8f,-34.5f,0),P(-.9f,-34.5f,0),P(-.9f,15,-1.6f),P(-6,15,-1.6f)},.00035f,green);
-            Cylinder("IgnitionElectrodeTip",-3.7f,30,1,.8f,steel,1);
+            Cylinder("IgnitionElectrodeTip",-6,34.2f,1,.8f,steel,4);
             // Ghost the exact original meshes, including the rounded silhouette.
             var shell=new GameObject("TransparentShell").transform;shell.SetParent(root.transform,false);
             foreach(string name in new[]{"RoundedBody","WindShield","SerratedWheel","Collar","ThumbLever","BaseSeam"}) {

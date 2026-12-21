@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Riot Print · 拼贴试片</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#14121a;color:#fff5dd;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{min-height:100svh;display:flex;align-items:center;justify-content:center;gap:5vw;padding:30px}
+section{max-width:350px}h1{font:italic 900 clamp(54px,7vw,96px)/.87 Arial,sans-serif;letter-spacing:-.075em;margin:24px 0 28px;transform:rotate(-4deg);color:#fff33e;text-shadow:-5px 4px #fd2172}
+small{font:bold 12px monospace;letter-spacing:.15em;color:#12ece7}
+p{color:#c2becb}img{width:min(50vw,65vh);outline:4px solid #fff3d8;cursor:pointer;aspect-ratio:5/6}
+button{cursor:pointer;font:inherit;font-weight:bold;padding:10px 25px;color:#111;border:0;background:#ffed32;box-shadow:-4px 4px #ff1876}
+input{display:block;width:100%;accent-color:#ff2275;margin:23px 0}
+@media(max-width:760px){main{flex-direction:column-reverse;gap:25px;padding:22px}img{width:min(90vw,43vh)}h1{font-size:43px;margin:8px 0}br{display:none}p{font-size:14px;margin:8px 0}input{margin:14px 0}}
+</style>
+<main><section><small>PICO / 109 &nbsp; + &nbsp; FRAME 548</small>
+<h1>RIOT <br>PRINT</h1>
+<h2>双指捏合，松手上色</h2>
+<p>在真实打火机旁，用右手拇指和食指捏合后松开。再做一次，揭下拼贴。</p>
+<input id="bar" aria-label="变换进度" type="range" min="0" max="12" value="0">
+<button id="play">贴上拼贴</button>
+<p>点击图片或按空格模拟动作。此处回放同一帧的 Unity 渲染，实际手势需在头显内体验。</p>
+</section><img alt="打火机局部拼贴预览" id="view"></main>
+<script>
+const frames=[__FRAMES__],bar=document.querySelector('#bar'),button=document.querySelector('#play'),pic=document.querySelector('#view');
+let k=0,timer;
+function set(n){k=n;bar.value=k;pic.src='data:image/jpeg;base64,'+frames[k];button.textContent=k>=6?'揭下拼贴':'贴上拼贴'}
+function toggle(){clearInterval(timer);const inc=k>=6?-1:1;timer=setInterval(()=>{set(k+inc);if(k===0||k===12)clearInterval(timer)},48)}
+bar.oninput=()=>{clearInterval(timer);set(+bar.value)};
+pic.onclick=button.onclick=toggle;
+onkeydown=e=>{if(e.code==='Space'){e.preventDefault();if(!e.repeat)toggle()}};
+set(0);toggle();
+</script></html>

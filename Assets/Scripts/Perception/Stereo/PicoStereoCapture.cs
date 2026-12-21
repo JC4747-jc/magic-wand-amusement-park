@@ -44,6 +44,12 @@ public sealed class PicoStereoCapture : MonoBehaviour
     public Perception.StereoYoloLocator locator;
     public Perception.F2GPoseClient poseClient;
 
+    // Optional synchronous readers. Camera buffers are borrowed for this call only.
+    public delegate void PairReader(StereoPairBuffer.Eye left, StereoPairBuffer.Eye right,
+        XrCameraIntrinsics leftLens, XrCameraExtrinsics leftPose,
+        XrCameraIntrinsics rightLens, XrCameraExtrinsics rightPose);
+    public PairReader ReadPair { get; set; }
+
     static readonly XrCameraIdPICO Left = XrCameraIdPICO.XR_CAMERA_ID_RGB_LEFT_PICO;
     static readonly XrCameraIdPICO Right = XrCameraIdPICO.XR_CAMERA_ID_RGB_RIGHT_PICO;
     readonly CultureInfo invariant = CultureInfo.InvariantCulture;
@@ -156,6 +162,11 @@ public sealed class PicoStereoCapture : MonoBehaviour
                 {
                     a.Convert(gray.left, direct ? null : colour);
                     b.Convert(gray.right);
+                }
+                if (ReadPair != null)
+                {
+                    try { ReadPair(a,b,leftK,leftE,rightK,rightE); }
+                    catch (Exception ex) { Debug.LogException(ex); ReadPair = null; }
                 }
                 pairs.Consume(leftTime, rightTime);
                 pairCount++;

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A1 × A2｜虚拟打火机跟随消融实验</title>
+<style>
+body{font:16px/1.75 "Microsoft YaHei",sans-serif;color:#142d42;margin:3em auto;max-width:1000px;padding:0 4%}
+h1,h2{line-height:1.35}h1{font-size:1.9em}h2{font-size:1.28em;margin-top:2em;border-top:1px solid #cad6df;padding-top:1em}
+header,small{color:#4b6678}strong,a{color:#075e59}img{width:100%;display:block}
+table{font-size:.91em;width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:.55em;text-align:right;white-space:nowrap;border-bottom:1px solid #dae5ed}
+th:first-child,td:first-child{text-align:left}th{background:#e9f2f7}div{overflow-x:auto}
+code{overflow-wrap:anywhere;font-size:.94em}p{margin:.8em 0}
+@media print{body{font-size:11pt;margin:0}div,img{break-inside:avoid}h2{break-after:avoid}}
+</style>
+<header>MAGIC MR　/　2026-12-18　/　1.10.16 跟随代码　/　离线模拟</header>
+<h1>A1 × A2　位置滤波与显示平滑的取舍</h1>
+<p><strong>建议保留两层平滑。</strong>常规运动时，完全关掉显示平滑能减少约 20 ms 等效滞后，但单帧位移 P95 增至原来的 2.61 倍。位置滤波主要影响慢移，快速运动时关闭它几乎没有收益。更值得试的是在稳定移动时适当缩短显示平滑时间，静止和预览回切时保留平滑。</p>
+<p>主工况使用历史头显统计设置输入，定位约 11.98 Hz，显示约 89 Hz，模拟测量从采集到采用平均 81.32 ms。轨迹与噪声由程序生成。以下时间是用已知运动速度和位置差换算的等效滞后，不能直接当成绿框与模型的实测时间差。</p>
+<img src="comparison.png" alt="四组滞后、静止抖动及单帧位移柱状图，并对照同一反向轨迹的模拟真值、A 组和 C 组。">
+<h2>主工况的四组对照</h2>
+<div><table>
+<tr><th>组别</th><th>等效滞后 ms</th><th>静止抖动 mm</th><th>运动误差 mm</th><th>单帧 P95 mm</th><th>急停误差 mm</th><th>反向误差 mm</th></tr>
+<tr><td>A　两层开启</td><td>115.08</td><td>2.70</td><td>21.33</td><td>8.65</td><td>2.72</td><td>21.71</td></tr>
+<tr><td>B　关 A1</td><td>109.28</td><td>2.96</td><td>20.90</td><td>8.61</td><td>2.69</td><td>21.71</td></tr>
+<tr><td>C　关 A2</td><td>94.88</td><td>3.70</td><td>18.25</td><td>22.54</td><td>3.57</td><td>19.60</td></tr>
+<tr><td>D　两层关闭</td><td>88.88</td><td>4.13</td><td>17.86</td><td>22.37</td><td>3.75</td><td>19.58</td></tr>
+</table></div>
+<p><strong>A1 的作用随速度而变。</strong> 在 6、18、36 cm/s 三档，B 相对 A 分别减少 15.33、2.05、0.03 ms，平均减少 5.80 ms（配对 95% 区间 5.64–5.96 ms），静止抖动增加 9.7%。当前算法随速度上调测量权重，快速运动时新位置本来就占主导。</p>
+<p><strong>A2 对常规运动的影响较大。</strong> C 相对 A 平均减少 20.20 ms（20.10–20.30 ms），反向初期误差下降 2.11 mm，但静止抖动增加 37.2%，急停误差增加 0.85 mm。低频测量之间失去逐帧过渡，模型会在保持和大步跳动之间切换。</p>
+<p><strong>两者对滞后的影响接近相加。</strong> D 相对 A 减少 26.20 ms（25.98–26.42 ms），交互项 D−C−B+A 为 −0.19 ms，静止抖动增加 53.0%。主工况四组每 16 秒均平均采用 191.22 次位置，关闭平滑没有增加测量次数。D 剩下的 88.88 ms 包含模拟输入时序、离散采样、预览及预测等影响，不能全部归给检测服务。</p>
+<h2>在不同条件下能减少多少滞后</h2>
+<p>表中后三列为相对 A 的减少量，单位均为毫秒。慢移两行的速度为 1 cm/s，其他行对三档常规速度等权平均。</p>
+<div><table>
+<tr><th>输入条件</th><th>A 原始滞后</th><th>B 关 A1</th><th>C 关 A2</th><th>D 全关</th></tr>
+<tr><td>6.2 Hz 稀疏</td><td>163.92</td><td>4.22</td><td>18.80</td><td>23.28</td></tr>
+<tr><td>11.98 Hz 主工况</td><td>115.08</td><td>5.80</td><td>20.20</td><td>26.20</td></tr>
+<tr><td>20 Hz</td><td>97.40</td><td>3.46</td><td>20.36</td><td>24.22</td></tr>
+<tr><td>28.9 Hz</td><td>87.88</td><td>2.89</td><td>20.25</td><td>23.29</td></tr>
+<tr><td>11.98 Hz，三次断测</td><td>189.95</td><td>6.33</td><td>19.93</td><td>26.45</td></tr>
+<tr><td>11.98 Hz，72 Hz 显示</td><td>113.14</td><td>5.85</td><td>19.14</td><td>25.19</td></tr>
+<tr><td>11.98 Hz，无预览</td><td>146.08</td><td>10.11</td><td>21.56</td><td>31.70</td></tr>
+<tr><td>11.98 Hz，慢移</td><td>160.72</td><td>34.30</td><td>26.44</td><td>61.93</td></tr>
+<tr><td>20 Hz，慢移</td><td>119.56</td><td>19.25</td><td>24.41</td><td>45.53</td></tr>
+</table></div>
+<p>慢移时，34.30 ms 对应约 0.34 mm 的沿运动方向差距。B 的三维平均运动误差只从 3.17 降至 3.07 mm，D 则升至 3.96 mm。速度越低，少量空间误差换算成的时间越大。断测工况下即使全关，仍有 163.50 ms 等效滞后，需另查有效定位的连续性。</p>
+<h2>实验边界与复核</h2>
+<p>9 个工况各用 64 个随机种子和 3 档噪声，组成 1,728 组配对输入，四组共 6,912 次运行，每次 16 秒。主工况与无预览工况复用相同测量和显示时钟。水平、垂直噪声标准差为 0.6、1.5、3 mm，深度方向加倍。三次断测分别为 250、460 和 180 ms。跨工况同时存在时序或噪声差异，因果比较限于工况内的四个分支。</p>
+<p>使用 Unity Mono 与 UnityEngine 数学库。A、C 编译当前 TabletopVisualFollow.cs。B、D 只在临时副本中用最新测量替代指数插值结果，保留位置死区、跳变确认、重新捕获和速度计算。C、D 将显示锚点直接设为当帧目标，包含预览回切阶段。每组的滤波器和显示锚点从相同初值独立推进。预测上限 20 ms、2 mm。局部补测及临时预览沿用既有离线模型，输入已通过上游筛选。</p>
+<p>在每段匀速运动开始 400 ms 后至结束前 20 ms，将真值与显示差投影到运动方向，除以速度后按时间平均。静止抖动取起止两个静止窗口各自去均值后三维方差的平均值再开方。运动误差取三维距离的时间均值。单帧 P95 先在各轨迹运动段求分位数再跨轨迹平均。急停误差取停止后 180–230 ms，反向误差取反向后前 250 ms。区间按种子配对整块重抽 2,000 次，仅覆盖模拟时序和噪声变化。</p>
+<p>基准组在 11.98、20、28.9 Hz 三个工况复现了 1.10.15 留存的对照指标。四组输入和显示帧数已核对，示例逐帧核对了 A/C、B/D 的上游位置与目标一致。实验未运行头显、YOLO 或完整双目链路，未测实际 FPS、真实识别错误或屏幕显示延迟。模型与绿框的真实偏差仍需实机验证。</p>
+<p>在仓库根目录依次运行 <code>python -B outputs/follow-a1-a2-20261218/run.py</code> 和 <code>python -B outputs/follow-a1-a2-20261218/plot.py</code>。后者需要 Matplotlib 和微软雅黑字体。图表读取实验输出，正文记录本次结果。生产滤波器 SHA-256 为 <code>f75c188a2420eaee0893b413ceab6e683cf1a1b71dae0e422b048db42720d4a7</code>。</p>
+<p><a href="summary.csv">工况与噪声分组</a>　<a href="effects.csv">配对差值及区间</a>　<a href="runs.csv">逐次结果</a>　<a href="example.csv">示例逐帧轨迹</a>　<a href="Factorial.cs">回放代码</a>　<a href="run.py">实验脚本</a></p>
+</html>
