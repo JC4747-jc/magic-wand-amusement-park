@@ -116,6 +116,19 @@ Shader "MagicMR/SwanLakeWindow"
                 color+=lerp(half3(.34,.19,.08),half3(.07,.28,.45),lakeRim)*glint;
                 half foam=(1-smoothstep(0,.085,coverage))*(1-smoothstep(.72,1,_Opening));
                 color+=half3(.12,.38,.49)*foam*(.42+.58*grain);
+                // A travelling thread follows the reveal, leaving short flecks in its wake.
+                // Mesh coordinates keep both eyes and the particle edge in register.
+                if (_Opening < .94 && coverage < .13) {
+                    float strength=smoothstep(.015,.19,_Opening)*(1-smoothstep(.57,.94,_Opening));
+                    float phase=dot(delta,float2(14,-9))+_Opening*17;
+                    float current=.5+.5*sin(phase+1.4*sin(uv.y*21-_Opening*9));
+                    float strand=abs(min(rim,front)-.047-.021*current);
+                    float thread=1-smoothstep(.002,.014,strand);
+                    float pulse=1-smoothstep(.012,.13,coverage);
+                    float sparks=smoothstep(.86,.99,grain)*pulse;
+                    color+=strength*(half3(.18,.62,.83)*thread*(.25+.75*current)
+                                    +half3(1,.59,.19)*sparks*(1.35-current));
+                }
                 return half4(color,1);
             }
             ENDHLSL
