@@ -18,7 +18,9 @@ namespace MagicMR
         Renderer treeScarRenderer;
         static Vector3 RestingTreeCoin(int index)
         {
-            return new Vector3((index%3-1)*.027f,.012f+(index/3)*.003f,(index/3-1)*.024f);
+            // Keep both rows in display order so coins cannot cross during the lift.
+            return index<4 ? new Vector3((index-1.5f)*.026f,.012f,-.014f)
+                           : new Vector3((index-5)*.028f,.012f,.016f);
         }
         Transform BuildTreeChest(){
             var chest=new GameObject("Reward chest").transform;chest.SetParent(visual,false);chest.localPosition=new Vector3(.2f,.015f,0);
@@ -97,13 +99,16 @@ namespace MagicMR
             if(!treeChestLid)return;
             treeChestLid.localRotation=Quaternion.Euler(Mathf.SmoothStep(0,1,treeChestOpen)*105,0,0);
             // Wait for the lid to clear before lifting the existing coins above the rim.
-            float reveal=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.5f,1,treeChestOpen));
-            // The lid hinges at +Z. Tilt the stamped faces toward the open front (-Z).
-            var coinRotation=Quaternion.Euler(-68*reveal,0,0);
             for(int i=0;i<treeChestCoins.Length;i++)
             {
-                var display=i<4?new Vector3((i-1.5f)*.028f,.071f,-.014f):new Vector3((i-5)*.028f,.101f,.003f);
-                treeChestCoins[i].SetLocalPositionAndRotation(Vector3.Lerp(RestingTreeCoin(i),display,reveal),coinRotation);
+                // The higher row leads, then the front fans out only above the rim.
+                bool front=i<4;
+                float lift=Mathf.SmoothStep(0,1,Mathf.InverseLerp(front ? .57f:.5f,front?1f:.94f,treeChestOpen));
+                var pose=RestingTreeCoin(i);
+                pose.y=Mathf.Lerp(pose.y,front ? .071f:.101f,lift);
+                if(front) pose.x=Mathf.Lerp(pose.x,(i-1.5f)*.028f,Mathf.SmoothStep(0,1,Mathf.InverseLerp(.84f,1,lift)));
+                else pose.z=Mathf.Lerp(pose.z,.003f,Mathf.SmoothStep(0,1,Mathf.InverseLerp(.6f,1,lift)));
+                treeChestCoins[i].SetLocalPositionAndRotation(pose,Quaternion.Euler(-68*lift,0,0));
             }
         }
         readonly List<Transform> treeEyelids=new List<Transform>();
