@@ -629,8 +629,10 @@ namespace MagicMR
                     particleStart=state.rainStart;
                     // Input may run after this frame's actor update.
                     float age=Mathf.Max(0,Time.unscaledTime-particleStart);
+                    var rainEye=RainEye();
                     for(int i=0;i<particleCount;i++){
                         PoseCandy(pool[i],i,age);
+                        ProtectSwans(pool[i],rainEye);
                         pool[i].gameObject.SetActive(true);
                     }
                 }
@@ -848,6 +850,7 @@ namespace MagicMR
             bool bugDance=scenario==ParkScenario.Bugs && particleKind==ParkAction.Awaken && particleCount>0;
             float danceDuration=Mathf.Max(.3f,transitionSeconds);
             float danceEnd=danceDuration*5f/6f+.68f;
+            var rainEye=scenario==ParkScenario.Room && state.rewarded && particleCount>0 ? RainEye() : null;
             var beatCamera=bugDance && age<danceEnd ? Camera.main : null;
             for(int i=0;i<pool.Count;i++) {
                 // Reuse the existing bounded pool for sustained candy rain. No per-frame spawning.
@@ -884,6 +887,7 @@ namespace MagicMR
                 }
                 if(candyRain) {
                     PoseCandy(p,i,age);
+                    ProtectSwans(p,rainEye);
                     continue;
                 }
                 float angle=i*2.39996f; Vector3 direction=new Vector3(Mathf.Cos(angle),.5f,Mathf.Sin(angle));
@@ -1087,6 +1091,33 @@ namespace MagicMR
             float boost=1f+.6f*(1f-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.4f,1.5f,fittedHeight)));
             if(summerGust)boost*=1.18f;
             p.localScale=Vector3.one*(height*(.039f+.011f*Mathf.Cos(seed))*boost*envelope);
+        }
+
+        Transform RainEye()
+        {
+            if(!roomMagic || !roomMagic.Window || roomMagic.WindowProgress<=0)return null;
+            var cam=Camera.main;
+            return cam ? cam.transform : null;
+        }
+
+        // Keep paths world-anchored. Ease size only where the view ray crosses
+        // either bird on the relief, including after a wall refit.
+        void ProtectSwans(Transform piece,Transform eye)
+        {
+            if(!eye)return;
+            var lake=roomMagic.Window;
+            var origin=lake.InverseTransformPoint(eye.position);
+            var ray=lake.InverseTransformPoint(piece.position)-origin;
+            if(Mathf.Abs(ray.z)<.0001f)return;
+            float t=(RoomWindowLandscape.LakePoint(.65f,.47f).z-origin.z)/ray.z;
+            if(t<=0)return;
+            var hit=origin+t*ray;
+            float u=hit.x/RoomWindowLandscape.LakeWidth+.5f,v=hit.y/.516f;
+            float near=Mathf.Max(Mathf.Abs(u-.666f)-.245f,Mathf.Abs(v-.475f)-.124f);
+            float far=Mathf.Max(Mathf.Abs(u-.23f)-.115f,Mathf.Abs(v-.49f)-.066f);
+            float clearance=Mathf.SmoothStep(0,1,Mathf.Min(near,far)/.105f);
+            float reveal=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.24f,.74f,roomMagic.WindowProgress));
+            piece.localScale*=Mathf.Lerp(1,clearance,reveal);
         }
 
         void PoseCandy(Transform p,int i,float age)
