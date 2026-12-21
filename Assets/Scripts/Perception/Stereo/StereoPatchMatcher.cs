@@ -6,6 +6,7 @@ public static class StereoPatchMatcher
     public struct Sample
     {
         public int x, y;
+        internal int integerDisparity;
         public bool valid, inlier;
         public float disparity, confidence, texture;
         public int verticalOffset;
@@ -48,6 +49,28 @@ public static class StereoPatchMatcher
     static readonly int[] SampleOffsetX = { -24, 0, 24, -24, 0, 24, -24, 0, 24 };
     static readonly int[] SampleOffsetY = { -16, -16, -16, 0, 0, 0, 16, 16, 16 };
 
+    static bool ReturnsToSource(byte[] left, byte[] right, int width, int height,
+        int x, int y, int disparity, int verticalOffset)
+    {
+        // Compare discrete patch centers before using subpixel disparity for depth.
+        Match reverse = MatchPoint(right, left, width, height, x - disparity, y + verticalOffset, 1);
+        return reverse.valid && Math.Abs(disparity - reverse.integerDisparity) <= 1
+            && Math.Abs(verticalOffset + reverse.verticalOffset) <= 1;
+    }
+
+    // Only inspect inliers from an already accepted forward estimate. Keep its depth unchanged.
+    public static bool HasTreeStereoSupport(byte[] left, byte[] right, int width, int height, Sample[] samples)
+    {
+        int returned = 0;
+        foreach (var sample in samples)
+        {
+            if (!sample.inlier) continue;
+            if (ReturnsToSource(left, right, width, height, sample.x, sample.y,
+                sample.integerDisparity, sample.verticalOffset) && ++returned == 2) return true;
+        }
+        return false;
+    }
+
     public static Estimate EstimateDepth(byte[] leftGray, byte[] rightGray, int width, int height,
         int centerX, int centerY, float focalLengthPixels, float baselineMeters, int spreadX = 24, int spreadY = 16,
         Sample[] samples = null, bool checkLeftRight = false)
@@ -79,20 +102,14 @@ public static class StereoPatchMatcher
             int x = centerX + Math.Sign(SampleOffsetX[i]) * spreadX;
             int y = centerY + Math.Sign(SampleOffsetY[i]) * spreadY;
             Match match = MatchPoint(leftGray, rightGray, width, height, x, y, -1);
-            if (checkLeftRight && match.valid)
+            if (checkLeftRight && match.valid &&
+                !ReturnsToSource(leftGray, rightGray, width, height, x, y, match.integerDisparity, match.verticalOffset))
             {
-                Match reverse = MatchPoint(rightGray, leftGray, width, height, x - match.integerDisparity,
-                    y + match.verticalOffset, 1);
-                // Compare discrete patch centers before using subpixel disparity for depth.
-                if (!reverse.valid || Math.Abs(match.integerDisparity - reverse.integerDisparity) > 1
-                    || Math.Abs(match.verticalOffset + reverse.verticalOffset) > 1)
-                {
-                    match.valid = false;
-                    match.reason = "LEFT_RIGHT_INCONSISTENT";
-                }
+                match.valid = false;
+                match.reason = "LEFT_RIGHT_INCONSISTENT";
             }
             if (samples != null && i < samples.Length)
-                samples[i] = new Sample { x = x, y = y, valid = match.valid, disparity = match.disparity,
+                samples[i] = new Sample { x = x, y = y, integerDisparity = match.integerDisparity, valid = match.valid, disparity = match.disparity,
                     confidence = match.confidence, texture = match.texture, verticalOffset = match.verticalOffset,
                     reason = match.reason };
             if (!match.valid) continue;

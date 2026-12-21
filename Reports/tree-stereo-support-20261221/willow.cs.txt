@@ -1,0 +1,102 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using MagicMR;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.SceneManagement;
+using Perception;
+
+[InitializeOnLoad]
+public static class HciSeasonTreeChecks
+{
+    const string Key="MagicMR.HciSeasonTree";
+    static bool Willow=>SessionState.GetBool(Key+".Willow",false);
+    static bool Live=>SessionState.GetBool(Key+".Live",false);
+    static string Output=>Path.GetFullPath(Live?(Willow?".codex-tmp/miti360-hci-willow":".codex-tmp/miti360-hci-season"):(Willow?".codex-tmp/hci-willow":".codex-tmp/hci-season-tree"));
+    static bool requestedTree;
+    static int errors;
+    static double entryStarted=-1;
+    static HciSeasonTreeChecks(){EditorApplication.update+=Tick;Application.logMessageReceived+=(m,s,t)=>{if(SessionState.GetBool(Key,false)&&(t==LogType.Error||t==LogType.Exception||t==LogType.Assert))errors++;};}
+    static void Require(bool ok,string why){if(!ok)throw new Exception(why);}
+    public static void Run(){SessionState.SetBool(Key+".Live",false);SessionState.SetBool(Key+".Willow",false);Begin();}
+    public static void RunWillow(){SessionState.SetBool(Key+".Live",false);SessionState.SetBool(Key+".Willow",true);Begin();}
+    public static void RunLive(){SessionState.SetBool(Key+".Live",true);SessionState.SetBool(Key+".Willow",false);Begin();}
+    public static void RunLiveWillow(){SessionState.SetBool(Key+".Live",true);SessionState.SetBool(Key+".Willow",true);Begin();}
+    static void Begin(){Directory.CreateDirectory(Output);File.WriteAllText(Output+"/result.txt","RUNNING\n");SessionState.SetBool(Key,true);SessionState.SetBool(Key+".Done",false);EditorSceneManager.OpenScene("Assets/Scenes/BridgeStereoFusion.unity");EditorApplication.EnterPlaymode();}
+    static bool EnterTree(){
+        if(entryStarted<0)entryStarted=EditorApplication.timeSinceStartup;
+        Require(EditorApplication.timeSinceStartup-entryStarted<12,"Bridge Tree button did not route");
+        var scene=SceneManager.GetActiveScene();
+        if(!requestedTree){
+            Require(scene.path=="Assets/Scenes/BridgeStereoFusion.unity","Unexpected entry scene");
+            var ui=UnityEngine.Object.FindFirstObjectByType<ParkSharedInterface>();
+            var tree=UnityEngine.Object.FindObjectsByType<Button>(FindObjectsInactive.Exclude,FindObjectsSortMode.None)
+                .SingleOrDefault(b=>b.name=="Tree");
+            if(!tree||!ui)return false;
+            Require(!ui.controller && tree.IsInteractable() && tree.gameObject.scene==scene &&
+                UnityEngine.Object.FindFirstObjectByType<StereoYoloLocator>(),"Bridge locator/menu missing");
+            requestedTree=true;
+            File.WriteAllText(Output+"/route.txt",scene.path+" locator and Tree button active\n");
+            tree.onClick.Invoke();
+            return false;
+        }
+        if(scene.path!="Assets/Scenes/ParkTree.unity")return false;
+        var park=UnityEngine.Object.FindFirstObjectByType<ParkController>();
+        var sharedUI=UnityEngine.Object.FindFirstObjectByType<ParkSharedInterface>();
+        if(!park||!sharedUI||sharedUI.controller!=park)return false;
+        var rx=park.receiver as ParkStereoReceiver;
+        Require(park.gameObject.scene==scene && park.Profile=="tree" && !park.simulation &&
+            !sharedUI.replayMode && rx && rx.enabled && !rx.discoveryMode && rx.controller==park &&
+            rx.sender && rx.transport && rx.sender.FlipVerticallyBeforeEncode,"Tree route wiring changed");
+        File.AppendAllText(Output+"/route.txt",scene.path+" tree profile, sender, transport, receiver and UI bound before live inference\n");
+        return true;
+    }
+    static bool menuWarmed;
+    static double gateStart=-1, trimAt=3;
+    [System.Runtime.InteropServices.DllImport("psapi.dll")]
+    static extern bool EmptyWorkingSet(IntPtr handle);
+    static bool ReadyForBridge(){
+        string folder=Environment.GetEnvironmentVariable("MITI_START_GATE");
+        Require(Application.isBatchMode && Directory.Exists(folder),"Missing isolated gate");
+        if(gateStart<0){
+            gateStart=EditorApplication.timeSinceStartup;
+            GC.Collect();
+            using(var editor=System.Diagnostics.Process.GetCurrentProcess()){
+                bool trimmed=EmptyWorkingSet(editor.Handle);
+                File.WriteAllText(Path.Combine(folder,"play-ready.txt"),editor.Id+" trimmed="+trimmed);
+            }
+        }
+        if(trimAt<=12 && EditorApplication.timeSinceStartup-gateStart>trimAt && !File.Exists(Path.Combine(folder,"service-ready.txt"))){
+            trimAt+=4;System.GC.Collect();System.GC.WaitForPendingFinalizers();
+            using(var editor=System.Diagnostics.Process.GetCurrentProcess()){
+                File.WriteAllText(Path.Combine(folder,"settled.txt"),editor.Id+" trimmed="+EmptyWorkingSet(editor.Handle));
+            }
+        }
+        Require(!File.Exists(Path.Combine(folder,"stop.txt")) && EditorApplication.timeSinceStartup-gateStart<35,"Service RAM or startup guard");
+        if(!File.Exists(Path.Combine(folder,"service-ready.txt"))){ System.Threading.Thread.Sleep(45);return false; }return true;
+    }
+    static void Tick(){
+        if(!SessionState.GetBool(Key,false))return;
+        if(!EditorApplication.isPlaying){if(SessionState.GetBool(Key+".Done",false)&&!EditorApplication.isPlayingOrWillChangePlaymode){SessionState.SetBool(Key,false);EditorApplication.Exit(0);}return;}
+        try{
+            if(!ReadyForBridge())return;
+            if(!Miti360TreeHciReplay.Connecting && !EnterTree())return;
+            if(!Miti360TreeHciReplay.Ready())return;
+            Miti360TreeHciReplay.Begin(UnityEngine.Object.FindFirstObjectByType<ParkController>());
+            Require(errors==0,"Runtime error");
+            File.WriteAllText(Output+"/result.txt","PASS: Tree PICF scale measurement; fixed stereo and synthetic pose/pinch only");
+            SessionState.SetBool(Key+".Done",true);
+            EditorApplication.ExitPlaymode();
+        }catch(Exception e){File.WriteAllText(Output+"/result.txt","FAIL: "+e);SessionState.SetBool(Key,false);EditorApplication.Exit(2);}
+    }
+}
+[DefaultExecutionOrder(-32000)]
+public sealed class HciSeasonTreeHandPump:MonoBehaviour {
+    public Action sample;
+    void Update(){sample?.Invoke();}
+}
+

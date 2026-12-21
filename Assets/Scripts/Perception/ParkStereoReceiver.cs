@@ -22,6 +22,7 @@ namespace Perception
         public float minDepth=.2f, maxDepth=3f;
         [Tooltip("Optional per-frame pet head candidate service on the detector host. Zero disables it.")]
         [SerializeField] int petHeadPort;
+        readonly StereoPatchMatcher.Sample[] treeSamples = new StereoPatchMatcher.Sample[9];
         PetStereoHeadClient petHead;
         byte[] headRgb;
         long headRgbFrame, headRgbTimestamp;
@@ -161,8 +162,12 @@ namespace Perception
                 float y2=sender.FlipVerticallyBeforeEncode?d.y2:479-d.y1;
                 int u=Mathf.RoundToInt((d.x1+d.x2)*.5f),v=Mathf.RoundToInt((y1+y2)*.5f);
                 var estimate=StereoPatchMatcher.EstimateDepth(left,right,640,480,u,v,intrinsics.x,baseline,sx,sy,
+                    samples:controller.scenario==ParkScenario.Tree ? treeSamples : null,
                     checkLeftRight:controller.scenario==ParkScenario.Room);
                 string failure=DepthFailure(estimate);
+                if(failure==null && controller.scenario==ParkScenario.Tree &&
+                    !StereoPatchMatcher.HasTreeStereoSupport(left,right,640,480,treeSamples))
+                    failure="insufficient reciprocal tree matches";
                 if(failure!=null) {
                     if(d.confidence>stereoFailureConfidence) {
                         stereoFailureConfidence=d.confidence;
