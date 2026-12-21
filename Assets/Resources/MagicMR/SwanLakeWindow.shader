@@ -73,7 +73,12 @@ Shader "MagicMR/SwanLakeWindow"
                 float sweep=length(delta*float2(1.22,1.70));
                 float front=1.34*_Opening-sweep+.034*sin(uv.x*25+spread*9);
                 float rim=spread*(.98+scallop)-edge;
-                float coverage=min(rim,front)-.055*grain;
+                // Settle the sky and side banks into a continuous torn edge.
+                // Retain the grain on the moving front and the falling beads below.
+                float settle=smoothstep(.66,.98,_Opening)*smoothstep(.24,.34,uv.y);
+                float bankNoise=.5+.19*sin(uv.x*158+uv.y*129)+.11*sin(uv.x*271-uv.y*243);
+                float erosion=lerp(grain,.86*bankNoise+.14*grain,settle);
+                float coverage=min(rim,front)-.055*erosion;
                 float lakeRim=0;
                 // Let the lower bank spill into the room. All masks use mesh UVs
                 // so the two eyes see the same beads, even on a tilted wall.
