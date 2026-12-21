@@ -1,6 +1,6 @@
 # 2026-12-22 虚拟盆栽近手施法 Android 验证
 
-[Unity 近点回归](../plant-reach-20261222/README.md)与[双盆回放](../plant-reach-live-20261222/README.md)分别覆盖虚拟和识别路径。虚拟盆栽保持远处显示，施法半径仍为 20 厘米。食指动作映射至花冠。真实识别沿用物体位置。回放含模拟手部输入。
+[Unity 近点回归](../plant-reach-20261222/README.md)与[双盆回放](../plant-reach-live-20261222/warm-checks.json)分别覆盖虚拟和识别路径。虚拟盆栽保持远处显示，施法半径仍为 20 厘米。食指动作映射至花冠。真实识别沿用物体位置。回放含模拟手部输入。
 
 构建沿用 79c5f09a4717a1fc395dfe1b5ba7ace69442a1e9 的生产基线，取 a9598aee41559b2459977acb0300919cfe740a47 中的四份已测试源码替换对应脚本。路径与原始字节见 candidate-input.json，SHA-256 为 2ba4cbe68efa31ff3debcaa0be848f4f2c97707248fa4d900fa8cb22a6555390。在本次发布提交上执行 `python Reports/android-plantreach-20261222/verify_inputs.py HEAD` 可直接核对 1860 项，额外 Editor 文件在清单外。构建脚本需要原机隔离工程、历史缓存和工具链。
 
