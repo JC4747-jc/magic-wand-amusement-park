@@ -1,0 +1,83 @@
+{
+  "source": "86452f3a38566e37e8db4716df66ae49789fb574",
+  "sha256": "a548a0c4f2e17544c2cfb423ad3d647aeab348bfb7e88cf1d6c9c4d2ec0ba7f4",
+  "arm64BuildId": "3818bce38d1c9e57665420f65e876a01e328ea44",
+  "dag": "297ad65174f3081010a094bce380759504383be8eb0c29c44445ca8a6abc1d33",
+  "sampleMinGiB": 4.48,
+  "preflight": "ab50f322edec5229e3adacbe1f8d471a4fbff3069b3c947e17a13257204fcbef",
+  "receipt": "80f37ef14a9639573a5541c10fc8202bdce208d87eb70e359a508e6a75692bce",
+  "methods": {
+    "ParkController_Observe": {
+      "file": "8073d1fe6ece49ca99ff34e3091c70fa28c7ed481d9ad4106fb6ab1b41c64ab0",
+      "body": "a54a2470b48b8f96f17c4c55ca15dc927f61e155230f70ef29a24463bc7f5c4b",
+      "markers": [
+        "Vector3_Distance",
+        "0.449999988f",
+        "ParkController_LoseObservation",
+        "___scenario",
+        "___selected",
+        "Object_op_Equality",
+        "___selected = (ParkActor_",
+        ")NULL;",
+        "___waitForPinchRelease = (bool)1",
+        "ParkActor_SetHighlighted",
+        "(bool)0",
+        "Vector3_Distance"
+      ]
+    },
+    "ParkActor_StepPlantAnimation": {
+      "file": "da5305101a10d916d5d4540c29c2701d6059ab6ee5b619f0be969a9954e49084",
+      "body": "171d66dc0d2b6cda9805a12e15b53edad69d7b0d1ab81fbf1104e251e54717a1",
+      "markers": [
+        "___bloomVisibility",
+        "Mathf_SmoothStep",
+        "Transform_set_localScale",
+        "___plantPetals",
+        "Transform_set_localScale",
+        "ParkActor_StepPlantDialogue"
+      ]
+    },
+    "ParkActor_IncludeBloomTop": {
+      "file": "da5305101a10d916d5d4540c29c2701d6059ab6ee5b619f0be969a9954e49084",
+      "body": "158f316a84aff897f98e2f42cc0ca185c708e6b22c161e92758b18e02b19205d",
+      "markers": [
+        "Transform_get_localToWorldMatrix",
+        "Matrix4x4_MultiplyPoint3x4",
+        "Camera_WorldToViewportPoint",
+        "Camera_get_nearClipPlane"
+      ]
+    },
+    "ParkActor_StepPlantDialogue": {
+      "file": "da5305101a10d916d5d4540c29c2701d6059ab6ee5b619f0be969a9954e49084",
+      "body": "7bb1b6caff3cb8a8ccfbf6bebaefff22eaa3ad2f75b99ee35423237ebde9ce8a",
+      "markers": [
+        "___plantCrownCorners",
+        "___plantStem",
+        "ParkActor_IncludeBloomTop",
+        "___plantPetalBounds",
+        "ParkActor_IncludeBloomTop",
+        "0.0350000001f",
+        "Camera_ViewportToWorldPoint",
+        "Transform_set_position"
+      ]
+    },
+    "U3CCaptureAndFlyRoutineU3Ed__24_MoveNext": {
+      "file": "72b030edeead8348b3810ebdbd4c32b7963e274d23a6f20891c164d7cc0b9042",
+      "body": "18899dfe60c392acf988b21be361998261b23ec8b2f1230cee4624cf3edb6c48",
+      "markers": [
+        "Rect_get_center",
+        "Transform_TransformPoint",
+        "Vector3_Lerp",
+        "Transform_set_position",
+        "____cardInitialScale",
+        "L_108 = V_5;",
+        "L_109 = V_5;",
+        "L_110 = V_5;",
+        "il2cpp_codegen_subtract((1.0f), ((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_multiply(L_108, L_109)), L_110)))",
+        "Transform_set_localScale",
+        "Transform_set_localRotation"
+      ]
+    }
+  },
+  "scope": "Native ARM64 only, no APK or device approval"
+}
