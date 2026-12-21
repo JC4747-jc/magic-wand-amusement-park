@@ -6,6 +6,29 @@ namespace MagicMR
 {
     public sealed class RoomMagicVisual : MonoBehaviour
     {
+        static Shader preparedLake;
+        // The lake first appears in the middle of a held gesture. Prepare only
+        // its unlit pass when the room is created, before the gesture starts.
+        static void PrepareLake(Shader shader)
+        {
+            if(!Application.isPlaying || !shader.isSupported || preparedLake==shader)return;
+            var variants=new ShaderVariantCollection();
+            try{
+                var pass=new ShaderVariantCollection.ShaderVariant(shader,
+                    UnityEngine.Rendering.PassType.ScriptableRenderPipelineDefaultUnlit);
+                if(!variants.Add(pass))return;
+#if UNITY_EDITOR
+                double start=Time.realtimeSinceStartupAsDouble;
+#endif
+                variants.WarmUp();
+                if(variants.isWarmedUp)preparedLake=shader;
+#if UNITY_EDITOR
+                Debug.Log(FormattableString.Invariant($"Lake prepared={shader==preparedLake} warmMs={(Time.realtimeSinceStartupAsDouble-start)*1000:F2}"));
+#endif
+            }catch(ArgumentException ex){
+                Debug.LogWarning("Lake pass unavailable for warmup: "+ex.Message);
+            }finally{Destroy(variants);}
+        }
         const float WindowWidth = .352f;
         static readonly Vector3 DefaultWindowPosition = new Vector3(-.2f,.012f,.242f);
         Renderer[] surfaces;Material[][] original,painted;readonly List<Material> owned=new List<Material>();
@@ -57,6 +80,7 @@ namespace MagicMR
             var lake=passthrough?Resources.Load<Texture2D>("MagicMR/SwanLake"):null;
             if(passthrough&&!lake)throw new InvalidOperationException("Room aurora lake artwork missing");
             var landscapeShader=Resources.Load<Shader>(passthrough?"MagicMR/SwanLakeWindow":"MagicMR/RoomWindowLandscape");if(!landscapeShader)throw new InvalidOperationException("Room window landscape shader missing");
+            if(passthrough)PrepareLake(landscapeShader);
             var landscapeMaterial=new Material(landscapeShader){name="Owned room window landscape"};owned.Add(landscapeMaterial);
             var landscape=new GameObject("Window mountain-lake relief");landscape.transform.SetParent(window,false);
             if(lake)landscapeMaterial.SetTexture("_BaseMap",lake);

@@ -660,9 +660,15 @@ public static partial class CalibratedRoomMagicChainChecks
             cam.targetTexture=surface;
             cam.aspect=1;
             UnityEngine.Object.FindFirstObjectByType<ParkSharedInterface>().PrepareRoomView(cam);
+            double layoutEnd=EditorApplication.timeSinceStartup;
             cam.Render();
+            double renderEnd=EditorApplication.timeSinceStartup;
             RenderTexture.active=surface;
             pixels.ReadPixels(new Rect(0,0,640,640),0,0,false);
+            if(spellIndex==2){
+                double readEnd=EditorApplication.timeSinceStartup;
+                transitions.Add(FormattableString.Invariant($"LakeSample {key} {Time.unscaledDeltaTime*1000:F3} {(layoutEnd-renderStart)*1000:F3} {(renderEnd-layoutEnd)*1000:F3} {(readEnd-renderEnd)*1000:F3} {room.WindowProgress:F5}"));
+            }
             stagedPhotoCaptures.Add(key,pixels);
             pixels=null;
             var transfer=room.PhotoTransfer;
