@@ -50,11 +50,16 @@ Shader "MagicMR/NaturalJellyfish"
                         float radiusWS=.118*length(mul((float3x3)UNITY_MATRIX_M,float3(1,0,0)));
                         float clipW=abs(TransformObjectToHClip(float3(0,0,0)).w);
                         float diameter=radiusWS*abs(UNITY_MATRIX_P._m11)/max(.001,clipW);
-                        float farView=1-smoothstep(.12,.32,diameter);
+                        // A fixed model-space multiplier loses the narrow ends between pixels.
+                        // Estimate one pixel in local space. Cap widening on distant lamps
+                        // so adjacent strands retain gaps even when the bell is tiny.
+                        float pixel=.236/max(1.0,diameter*_ScaledScreenParams.y);
                         float strand=round(input.uv.x*48);
                         float2 axis=radial*(.118+.003*along*sin(along*2.5+strand));
-                        float flare=smoothstep(0,.18,along)*(1-smoothstep(.72,1,along)*.45);
-                        p.xz+=(input.positionOS.xz-axis)*(1-pulse*.07)*flare*farView*(2.8+3.2*along);
+                        float radius=lerp(.00065,.00013,along);
+                        float target=min(.0027,pixel*lerp(.97,.68,along));
+                        float expand=max(0.0,target/radius-1.0);
+                        p.xz+=(input.positionOS.xz-axis)*(1-pulse*.07)*expand;
                     }
                     float wave=_Phase-along*(arm?4.6:2.0);
                     float envelope=along*along*_Motion;
@@ -131,6 +136,7 @@ Shader "MagicMR/NaturalJellyfish"
                     // azimuth seam and keep premultiplied opacity on dismissal.
                     half sweep=.5+.5*cos(input.uv.x*12.56637-_Phase-input.uv.y*1.6);
                     colour+=glow*(.12+.47*sweep*sweep);
+                    alpha*=1-.82*smoothstep(.62,1,input.uv.y);
                 }
                 if(input.role>1.5&&input.role<2.5)
                 {
