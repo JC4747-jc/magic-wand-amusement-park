@@ -643,7 +643,14 @@ namespace MagicMR
             if(began)waitForPinchRelease=true;
             pinchHeld=began||(pinchHeld&&waitForPinchRelease);
             fistHeld=frame.gesture.fist;
-            if(selected&&!selected.tracked) {ResetHandInteraction();return EditDimension.None;}
+            if(selected&&!selected.tracked) {
+                ResetHandInteraction();
+                // A missing insect can retain its ID for recovery. A fresh pinch may
+                // still select a visible neighbour, but must never cast on this sample.
+                if(scenario==ParkScenario.Bugs && began && !FitConfirmationPending && !PlaneConfirmationPending)
+                    Point(index,index-frame.indexBase,true);
+                return EditDimension.None;
+            }
             if(selected){selected.Preview(index,true);selected.FollowRoomPhotoPalm(frame.gesture.palm);}
             if(began) {
                 for(int n=0;n<buttons.Count;n++)if(Vector3.Distance(index,buttons[n].position)<.055f) {
