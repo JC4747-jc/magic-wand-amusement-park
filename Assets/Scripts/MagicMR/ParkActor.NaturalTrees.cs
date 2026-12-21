@@ -54,7 +54,49 @@ namespace MagicMR
             }
             return chest;
         }
-        readonly LineRenderer[] willowWisps = new LineRenderer[2];
+        Mesh willowTrails;
+        MeshRenderer willowTrailRenderer;
+
+        void OnDestroy()
+        {
+            if (!willowTrails) return;
+            if (Application.isPlaying) Destroy(willowTrails);
+            else DestroyImmediate(willowTrails);
+        }
+
+        void BuildWillowTrails()
+        {
+            // One local mesh keeps both tapered strokes coplanar with the mark in either eye.
+            const int steps = 25;
+            var vertices = new Vector3[4 * (steps + 1)];
+            var triangles = new int[12 * steps];
+            int index = 0;
+            for (int side = 0; side < 2; side++)
+            for (int j = 0; j <= steps; j++)
+            {
+                float t = j / (float)steps;
+                float angle = side * Mathf.PI + t * 2.35f;
+                var radial = new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0);
+                float radius = Mathf.Lerp(.018f, .023f, t);
+                float halfWidth = .0019f * Mathf.SmoothStep(0, 1, t) * Mathf.SmoothStep(0, 1, (1-t)*6);
+                int v = 2 * (side * (steps + 1) + j);
+                vertices[v] = radial * (radius - halfWidth);
+                vertices[v+1] = radial * (radius + halfWidth);
+                if (j == steps) continue;
+                triangles[index++] = v; triangles[index++] = v+1; triangles[index++] = v+2;
+                triangles[index++] = v+2; triangles[index++] = v+1; triangles[index++] = v+3;
+            }
+            willowTrails = new Mesh { name="Willow trails", vertices=vertices, triangles=triangles };
+            willowTrails.RecalculateNormals();
+            var strokes = new GameObject("Willow trails");
+            strokes.transform.SetParent(scar, false);
+            strokes.transform.localPosition = Vector3.forward * .006f;
+            strokes.AddComponent<MeshFilter>().sharedMesh = willowTrails;
+            willowTrailRenderer = strokes.AddComponent<MeshRenderer>();
+            willowTrailRenderer.sharedMaterial = sharedMaterial;
+            willowTrailRenderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            willowTrailRenderer.receiveShadows = false;
+        }
         void StepBarkMark(float now)
         {
             if (!treeScarRenderer) return;
@@ -65,33 +107,13 @@ namespace MagicMR
             treeScarRenderer.SetPropertyBlock(block);
             if (!visible) return;
 
-            // Keep the fitted mesh and touch target fixed. Two tapered trails curl around it.
-            for (int side = 0; side < willowWisps.Length; side++)
-            {
-                var arc = willowWisps[side];
-                if (!arc)
-                {
-                    arc = willowWisps[side] = new GameObject("Willow wisp").AddComponent<LineRenderer>();
-                    arc.transform.SetParent(scar, false);
-                    arc.useWorldSpace = false;
-                    arc.sharedMaterial = sharedMaterial;
-                    arc.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-                    arc.positionCount = 26;
-                    arc.numCapVertices = 3;
-                    arc.startWidth = .001f;
-                    arc.endWidth = .015f;
-                }
-                block.Clear();
-                block.SetColor("_BaseColor", Color.Lerp(new Color(2f,.42f,.04f), new Color(3f,1.4f,.22f), breath));
-                arc.SetPropertyBlock(block);
-                for (int j = 0; j < arc.positionCount; j++)
-                {
-                    float t = j / (arc.positionCount - 1f);
-                    float angle = side * Mathf.PI + now * 1.65f + t * 2.65f;
-                    float radius = Mathf.Lerp(.034f, .063f, breath) * (.6f + .4f * t);
-                    arc.SetPosition(j, new Vector3(radius * Mathf.Cos(angle), radius * Mathf.Sin(angle), .008f + .012f * t));
-                }
-            }
+            if (!willowTrailRenderer) BuildWillowTrails();
+            var trails = willowTrailRenderer.transform;
+            trails.localRotation = Quaternion.AngleAxis(now * 95f, Vector3.forward);
+            trails.localScale = Vector3.one * Mathf.Lerp(.76f, 1f, breath);
+            block.Clear();
+            block.SetColor("_BaseColor", Color.Lerp(new Color(1.9f,.76f,.17f), new Color(2.4f,1.52f,.49f), breath));
+            willowTrailRenderer.SetPropertyBlock(block);
         }
         void StepWillowEffects(float dt,float now){
             StepBarkMark(now);
