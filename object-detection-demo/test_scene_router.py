@@ -10,7 +10,23 @@ import unittest
 from unittest.mock import patch
 
 from scene_protocol import read_packet
-from scene_router import SceneRouter
+from scene_router import SceneRouter, reject_ambiguous_bugs
+
+
+class InsectConflictTests(unittest.TestCase):
+    def test_nested_conflict_is_order_independent(self):
+        a = dict(bbox=[30, 30, 70, 70], **{'class': 'Spider'})
+        b = dict(bbox=[0, 0, 100, 100], **{'class': 'Cockroach'})
+        c = dict(bbox=[110, 0, 180, 90], **{'class': 'Spider'})
+        for boxes in ([a, b, c], [c, b, a]):
+            self.assertEqual(reject_ambiguous_bugs(boxes), [c])
+
+    def test_keep_neighbors_same_label_and_other_classes(self):
+        a = {'class': 'Spider', 'bbox': [0, 0, 100, 100]}
+        for label, box in [('Spider', a['bbox']), ('Cat', a['bbox']),
+                           ('Cockroach', [35, 0, 135, 100]), ('Cockroach', [0, 0, 25, 25])]:
+            boxes = [a, {'class': label, 'bbox': box}]
+            self.assertEqual(reject_ambiguous_bugs(boxes), boxes)
 
 
 @dataclass

@@ -16,6 +16,25 @@ from scene_protocol import InstanceTracker, load_profile, native_class_filter, s
 PARK_TRACK_REACQUIRE_SECONDS = 1.5
 
 
+def reject_ambiguous_bugs(detections):
+    """Abstain when different insect labels describe the same central region."""
+    rejected = set()
+    for i, a in enumerate(detections):
+        for j in range(i):
+            b = detections[j]
+            if {a['class'], b['class']} != {'Cockroach', 'Spider'}:
+                continue
+            x, y, r, s = a['bbox']
+            u, v, w, h = b['bbox']
+            overlap = max(0, min(r, w) - max(x, u)) * max(0, min(s, h) - max(y, v))
+            smaller = min((r-x)*(s-y), (w-u)*(h-v))
+            if (smaller > 0 and overlap >= .85 * smaller
+                    and x <= (u+w)/2 <= r and y <= (v+h)/2 <= s
+                    and u <= (x+r)/2 <= w and v <= (y+s)/2 <= h):
+                rejected.update((i, j))
+    return [d for i, d in enumerate(detections) if i not in rejected]
+
+
 class SceneRouter:
     def __init__(self, main_model, main_path, config_path, predict, decode, config, device, loader=None):
         self.main_model, self.main_path = main_model, Path(main_path).resolve()
@@ -107,6 +126,8 @@ class SceneRouter:
                     continue
                 detection.update({'class': label, 'class_name': label, 'bbox': [detection[k] for k in ('x1', 'y1', 'x2', 'y2')]})
                 detections.append(detection)
+            if scene == 'bugs':
+                detections = reject_ambiguous_bugs(detections)
             detections = suppress_overlaps(detections, dedup)
             if scene == 'discovery':
                 detections = filter_candidates(detections, thresholds, limit)
