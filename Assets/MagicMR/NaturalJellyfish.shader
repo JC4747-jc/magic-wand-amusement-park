@@ -77,8 +77,14 @@ Shader "MagicMR/NaturalJellyfish"
                         // eyes. Keep the centreline fixed and ease in below the bell.
                         float pleat=smoothstep(.06,.55,along)*_Motion;
                         float cup=side*side*(2-side*side);
-                        p.xz+=tangent*side*fan*(.0032+.0048*tip+.0006*sin(wave))
-                             +radial*(pleat*cup*(.010+.004*tip)+fan*side*.001*sin(wave+angle));
+                        // Gather the folds before the end, keeping the four roots fixed.
+                        float gather=smoothstep(.68,1,along);
+                        p.xz+=(1-gather)*(tangent*side*fan*(.0032+.0048*tip+.0006*sin(wave))
+                             +radial*(pleat*cup*(.010+.004*tip)+fan*side*.001*sin(wave+angle)));
+                        float strandId=floor(input.uv.x*4);
+                        float stagger=.012+.012*sin(strandId*2.4+.8);
+                        p.y+=smoothstep(.35,1,along)*stagger+gather*.007*side*side;
+                        p.xz+=gather*tangent*.010*sin(wave+angle)*_Motion;
                     }
                 }
                 output.positionWS=TransformObjectToWorld(p);output.positionCS=TransformWorldToHClip(output.positionWS);
@@ -157,6 +163,8 @@ Shader "MagicMR/NaturalJellyfish"
                     colour+=energy*(arc*half3(.85,.98,1)+haze*half3(.35,.14,.52));
                     alpha=lerp(alpha,1,energy*(.44*arc+.16*haze)*IS_FRONT_VFACE(front,1,.22));
                 }
+                if(input.role>1.5 && input.role<2.5)
+                    alpha*=1-smoothstep(.78,1,input.uv.y);
                 return half4(colour*alpha,alpha);
             }
             ENDHLSL
