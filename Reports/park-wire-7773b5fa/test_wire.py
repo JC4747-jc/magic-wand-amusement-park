@@ -143,6 +143,30 @@ class Pair(unittest.TestCase):
         with self.assertRaises(ValueError):Witness(self.d/'unexpected','discovery')
 
 
+    def test_preflight(self):
+        from wire import preflight
+        config = self.d / 'alternate.json'
+        self.save(config.name, {'room':dict(weights=None)})
+        args = ['--profiles', str(config), '--headless']
+        with self.assertRaisesRegex(ValueError, 'SCENE_NOT_CONFIGURED'):
+            preflight('room', args)
+        def setup(labels):
+            self.save(config.name, {'room':dict(weights='model.pt',allowed=labels)})
+        setup(['chair'])
+        with self.assertRaises(FileNotFoundError):
+            preflight('room', args)
+        (self.d / 'model.pt').write_bytes(b'test only')
+        result = preflight('room', ['--profiles='+str(config)])
+        self.assertEqual(result['configured'], ['chair'])
+        self.assertIn('Lamp', result['unavailable'])
+        self.assertEqual(result['validation'], 'UNVALIDATED')
+        setup(['Cat'])
+        with self.assertRaisesRegex(ValueError, 'No matching'):
+            preflight('room', args)
+        self.save('model.json', dict(sha256='bad'))
+        with self.assertRaisesRegex(ValueError, 'MODEL_HASH_MISMATCH'):
+            preflight('room', args)
+
     def test_picf_v2(self):
         import struct
         import sys

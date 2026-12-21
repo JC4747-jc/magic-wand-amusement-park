@@ -57,6 +57,30 @@ class Witness:
         self.keys.add(key)
 
 
+def preflight(scene, args):
+    import argparse
+    root = Path(__file__).resolve().parents[2] / 'object-detection-demo'
+    if str(root) not in sys.path:
+        sys.path.insert(0, str(root))
+    from scene_protocol import load_profile
+    from model_artifact import verify_artifact
+
+    parser = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
+    parser.add_argument('--profiles', type=Path, default=root / 'scene_profiles.json')
+    options, rest = parser.parse_known_args(args)
+    if any(x.startswith('--') and '--profiles'.startswith(x.split('=')[0]) for x in rest):
+        raise ValueError('Use the full --profiles option')
+    config = options.profiles.resolve()
+    profile = load_profile(scene, config)
+    checked, digest = verify_artifact((config.parent / profile['weights']).resolve(), profile)
+    allowed = set(checked['allowed'])
+    active = sorted(allowed.intersection(LABELS[scene]))
+    if not active:
+        raise ValueError('No matching Unity labels for ' + scene)
+    return dict(scene=scene, configured=active, unavailable=sorted(set(LABELS[scene])-allowed),
+                validation=checked['validation'], weights_sha256=digest)
+
+
 def attach(service, witness):
     original = service.read_pico_frame
 
@@ -77,7 +101,10 @@ if __name__ == '__main__':
         raise SystemExit('Use --record-scene SCENE NEW_PRIVATE_FOLDER followed by tcp_server.py options.')
     scene, folder = sys.argv[2:4]
     del sys.argv[1:4]
-    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'object-detection-demo'))
+    try:
+        print(json.dumps(preflight(scene, sys.argv[1:])), flush=True)
+    except (KeyError, TypeError, ValueError, OSError) as error:
+        raise SystemExit(f'Cannot record {scene}: {error}') from error
     import tcp_server
     attach(tcp_server, Witness(folder, scene))
     tcp_server.main()
