@@ -1,0 +1,118 @@
+using System;
+using System.IO;
+using System.Net;
+using System.Net.Sockets;
+using System.Collections;
+using System.Reflection;
+using System.Text;
+using System.Threading;
+using Perception;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using Unity.XR.PXR;
+using NetClient=System.Net.Sockets.TcpClient;
+
+public static class RoomBindingProbe {
+    const string Dir=".codex-tmp/room-binding";
+    const BindingFlags Flags=BindingFlags.Instance|BindingFlags.NonPublic|BindingFlags.Public;
+    static FieldInfo Field(object o,string n)=>o.GetType().GetField(n,Flags);
+    static void Set(object o,string n,object v)=>Field(o,n).SetValue(o,v);
+    static object Get(object o,string n)=>Field(o,n).GetValue(o);
+    static void Call(object o,string n)=>o.GetType().GetMethod(n,Flags).Invoke(o,null);
+    static void Check(bool b,string n){if(!b)throw new Exception(n);}
+    static void Log(string s)=>File.AppendAllText(Dir+"/trace.txt",s+"\n");
+    public static void Run(){
+        Directory.CreateDirectory(Dir);
+
+        int exit=1;
+        try{
+            EditorSceneManager.OpenScene("Assets/Scenes/ParkRoom.unity");
+            var r=UnityEngine.Object.FindFirstObjectByType<ParkStereoReceiver>();
+            var t=r.transport;
+            var s=r.sender;
+            Check(r.isActiveAndEnabled && r.controller.Profile=="room" && !r.controller.simulation && !r.discoveryMode,"scene");
+            using var client=new NetClient("127.0.0.1",5005);
+            client.NoDelay=true;client.SendTimeout=1500;
+            Set(t,"m_Client",client);Set(t,"m_Stream",client.GetStream());
+            Call(s,"Awake");Call(r,"Awake");Call(r,"OnEnable");
+            Check(Get(s,"m_TcpClient")==t,"transport");
+            Check(s.FlipVerticallyBeforeEncode,"raw orientation");
+            int lines=0,accepted=0,delay=0;
+            string raw=null;
+            r.RecognitionAccepted+=_=>accepted++;
+            t.LineReceived+=line=>{raw=line;lines++;};
+            s.EncodedFrameSent+=(id,bytes)=>{if(delay>0)Thread.Sleep(delay);};
+            var poses=(IList)Get(r,"poses");
+            void PoseAt(long ns){
+                var sample=Activator.CreateInstance(poses.GetType().GetGenericArguments()[0]);
+                Set(sample,"ns",ns);Set(sample,"pose",Pose.identity);poses.Add(sample);
+            }
+            const string fixture=".codex-tmp/park-room-chain-fixture/";
+            var left=File.ReadAllBytes(fixture+"left.gray");
+            var right=File.ReadAllBytes(fixture+"right.gray");
+            var image=new Texture2D(2,2,TextureFormat.RGBA32,false);
+            Check(image.LoadImage(File.ReadAllBytes(Environment.GetEnvironmentVariable("ROOM_BINDING_SOURCE"))) && image.width==640 && image.height==480,"photo");
+            var pixels=image.GetPixels32();
+            var rgba=new byte[640*480*4];
+            for(int i=0;i<pixels.Length;i++){
+                Color32 pixel=pixels[(479-i/640)*640+i%640];
+                rgba[i*4]=pixel.r;rgba[i*4+1]=pixel.g;rgba[i*4+2]=pixel.b;rgba[i*4+3]=255;
+            }
+            var config=JsonUtility.FromJson<Calibration>(File.ReadAllText(fixture+"input.json"));
+            var k=new XrCameraIntrinsics();
+            k.focalLength.X=config.intrinsics[0];k.focalLength.Y=config.intrinsics[1];
+            k.principalPoint.X=config.intrinsics[2];k.principalPoint.Y=config.intrinsics[3];
+            var e=new XrCameraExtrinsics();e.pose.Orientation.X=1;
+            var draws=new[]{0,0,0,0,0,0,0,0,0,0,360,0,0,0,1900,0,0,0};
+            string identity=null;
+            for(int j=0;j<draws.Length;j++){
+                delay=draws[j];
+                Set(s,"m_NextSendTime",-1f);
+                Set(r,"headTracked",true);
+                poses.Clear();
+                long now=(long)(Time.realtimeSinceStartupAsDouble*1e9);
+                PoseAt(now-20000000);PoseAt(now);
+                int before=accepted;
+                r.AcceptPair(rgba,left,right,k,e,config.baselineMetres,now-10000000);
+                uint id=s.LastSentFrameId;
+                long ts=s.LastSentTimestampMs;
+                Check(id==j+1 && s.LastSentSceneId==4 && (bool)Get(r,"waiting") && (bool)Get(r,"capturePoseValid"),"pending "+r.Status);
+                double limit=Time.realtimeSinceStartupAsDouble+(j==0?12:4);
+                while(lines==j && Time.realtimeSinceStartupAsDouble<limit){Call(t,"Update");Thread.Sleep(1);}
+                Check(lines==j+1,"no response "+j);
+                File.AppendAllText(Dir+"/replies.jsonl",raw+"\n");
+                var f=JsonUtility.FromJson<DetectionFrameMessage>(raw);
+                Check(f.frame_id==id && f.timestamp==ts && f.status=="OK" && f.scene=="room","echo "+f.status);
+                Check(f.detections.Length==1 && f.detections[0].class_name=="chair","chair");
+                var detection=f.detections[0];
+                if(j==0)identity=detection.instance_id;
+                if(j==15){
+                    var previous=GameObject.Find("Anchor_"+identity);
+                    Check(previous && !previous.GetComponent<MagicMR.ParkActor>().tracked && identity!=detection.instance_id,"expired identity");
+                    identity=detection.instance_id;
+                }
+                Check(!string.IsNullOrEmpty(identity) && identity==detection.instance_id,"instance");
+                float age=accepted>before?r.AcceptedResultAge:Time.realtimeSinceStartup-(float)Get(r,"capturedAt");
+                if(accepted==before){
+                    Check(age>r.maxRecognitionAge,"unexpected rejection");
+                    Call(r,"Update");Check(!(bool)Get(r,"waiting") && r.Status=="DETECTION_STALE","timeout");
+                }
+                var anchor=GameObject.Find("Anchor_"+identity);
+                var actor=anchor?anchor.GetComponent<MagicMR.ParkActor>():null;
+                Log($"frame={id} ts={ts} delay={delay} age={age:F4} accepted={accepted-before} tracked={(actor && actor.tracked?1:0)} xyz={(anchor?anchor.transform.position:Vector3.zero):F5} status={r.Status}");
+                if(delay==0 && age<=r.maxAge)Check(r.Status.StartsWith("TRANSLATION_ONLY") && anchor,"location "+r.Status);
+                if(delay==360)Check(accepted==before+1 && r.Status.StartsWith("LOCATION_RESULT_STALE") && !actor.tracked,"stale spatial");
+                if(delay==1900)Check(accepted==before && !actor.tracked,"expired");
+                if(j==9 || j==13 || j==17)Check(actor && actor.tracked,"not recovered");
+                if(j==11 || j==12 || j==15 || j==16)Check(actor && !actor.tracked,"premature recovery");
+                Thread.Sleep(95);
+            }
+            t.DisconnectSocket();
+            File.WriteAllText(Dir+"/result.txt","PASS: ParkRoom calibrated AcceptPair CPU YOLO");
+            exit=0;
+        }catch(Exception ex){Log(ex.ToString());Debug.LogException(ex);}
+        finally{EditorApplication.Exit(exit);}
+    }
+    [Serializable] class Calibration{public float[] intrinsics; public float baselineMetres;}
+}

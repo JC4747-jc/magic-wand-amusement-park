@@ -1,0 +1,427 @@
+{
+  "parent": "4d99d8aef493719c6c7cb3879385d5b6083df805",
+  "scope": "Playroom stereo repeated; real CPU YOLO; simulated fixed pose, editor socket and controlled delays; no headset",
+  "run": "room-binding-20261221-r3",
+  "inputs": {
+    "pet_head_bridge.py": "eb0d0dba612ad4ebfb61f5ca312f7658cf7d45f565b81468de0c16e9964759c6",
+    "pet_head_geometry.py": "7c96cdd5ae0fc94eaa381138ccc9d8ce0030b0de5338097de973f73833573fc9",
+    "pose_bridge.py": "4344a1121e91de64898d861d2d60acae33ccfe09851d4d8d3153cf1f23be43cb",
+    "tcp_server.py": "10607c9a6a03bfb4e8875b3107f85608e382b90415e232dace093b2bf678acdd",
+    "detector_config.py": "b047405f41cd10523d6e51ab25ee8a1673a8219de8ce4ece7a684277b2f5640b",
+    "pose_availability.py": "10eef6f52a4ae9afca8b16e51be2179b83c0a30d1b498ac98cd969d0129367ee",
+    "scene_protocol.py": "34470897e578a1caa9a63541cf2ed6e895416da94e520a4cc2d45dbaafab9ee6",
+    "scene_router.py": "40cd347bdf06a58266be18b7d0a1915554137c3412e4215c4675a16040737743",
+    "scene_profiles.json": "4c3a776c4133c60ff9be810630c1aa7002775230f98a03bb3fdfa020d78f8781",
+    "discovery.py": "5b3eca0f82f5f728286538a1306a0cbc8cd0aa809c931bc9a51dad467a8aa679",
+    "model_artifact.py": "521b330e8b38ee6a93fe6475e168d8dc90aa9a6bcad035db8d17e07ee1060cab",
+    "test_scene_router.py": "f8da16c2d92ca8eefaf64a54f8dd4b2734fc0955bb8d86c516eec23f4574ede1",
+    "yolov8n.pt": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+    "weights/best_yolo26n_assgn2_v6_50e.pt": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a"
+  },
+  "frames": {
+    "left.gray": "bd207a88e43540b38c4f8e0e2f460af50aaec3d54d166444bbdc4e97c42d1abb",
+    "right.gray": "8a40abe7d5dde0c6aa9a26656fe32465fb8668a0b2e20de0c95f3134349febc6",
+    "input.json": "8ada5edd128e1a400e3fa1dfd1cd21afce4cdc14e9b015f1ce7c29fcc8dbc040",
+    "left.png": "53c6fb4bda1c757c90610ff889ec3f0f582bce835b4eb578e24fad08350da694"
+  },
+  "android": "89286a2c61d5dd58862503024ac65e0943fd12c05638b23ba02290c45ef6c284",
+  "restored": 1840,
+  "warmMedianMs": 144.9,
+  "warmRange": [
+    121.3,
+    295.2
+  ],
+  "locations": 15,
+  "minSampleGiB": 4.501838684082031,
+  "hashes": {
+    "trace.txt": "fad62368e3b40daf031cc5402dc226e8bf0d0999cf53b11993fc7dc3983c22e0",
+    "replies.jsonl": "eddb4d6792abb490a43aa95e091a7cc0433001271654375d3536cbd989bf7d49",
+    "tests-room-binding-20261221-r3.txt": "8f42e7202e842b6ba3e026ddc1bb2cc0432c210466826ccbc645a6a0ee5b8241",
+    "unity.log": "0140918e640120467ccf22173995fef409b6e859af21115084f097c39b6261ae",
+    "service.log": "ae9dfaba1746a3d949a537e44f42bcdb73f39cb5c3c2709db95fe0ad499d2d6b",
+    "service-resources.json": "587d83af28ec638bfd2d83322e8e9cb15e8fb361b301edd98dc96d2e5039c235",
+    "resources.json": "a9f513d092da04cb504788aad7d961dc6cebf354e113224b4e85bb2fea5bd709",
+    "source-input.json": "a010fa1c95eaf53326e8b8b05973febebcb653016ad1e788af941a36323ab4a2",
+    "source-inputs.json": "fee08c387777968511e691276712825558960054037f621db5a7f7f4c7b575ec"
+  },
+  "results": [
+    {
+      "frame": 1,
+      "timestamp": 1797837433304,
+      "delayMs": 0,
+      "age": 0.3203,
+      "tracked": 0,
+      "status": "LOCATION_RESULT_STALE",
+      "xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "id": "a5f3de5604d5:left:1",
+      "bbox": [
+        376.476318359375,
+        257.7647705078125,
+        477.2613525390625,
+        351.3028564453125
+      ],
+      "confidence": 0.7064086198806763
+    },
+    {
+      "frame": 2,
+      "timestamp": 1797837433734,
+      "delayMs": 0,
+      "age": 0.2372,
+      "tracked": 0,
+      "status": "TRANSLATION_ONLY",
+      "xyz": [
+        0.59334,
+        -0.36153,
+        2.61555
+      ],
+      "id": "a5f3de5604d5:left:1",
+      "bbox": [
+        376.476318359375,
+        257.7647705078125,
+        477.2613525390625,
+        351.3028564453125
+      ],
+      "confidence": 0.7064086198806763
+    },
+    {
+      "frame": 3,
+      "timestamp": 1797837434168,
+      "delayMs": 0,
+      "age": 0.1988,
+      "tracked": 0,
+      "status": "TRANSLATION_ONLY",
+      "xyz": [
+        0.59334,
+        -0.36153,
+        2.61555
+      ],
+      "id": "a5f3de5604d5:left:1",
+      "bbox": [
+        376.476318359375,
+        257.7647705078125,
+        477.2613525390625,
+        351.3028564453125
+      ],
+      "confidence": 0.7064086198806763
+    },
+    {
+      "frame": 4,
+      "timestamp": 1797837434465,
+      "delayMs": 0,
+      "age": 0.1369,
+      "tracked": 1,
+      "status": "TRANSLATION_ONLY",
+      "xyz": [
+        0.59334,
+        -0.36153,
+        2.61555
+      ],
+      "id": "a5f3de5604d5:left:1",
+      "bbox": [
+        376.476318359375,
+        257.7647705078125,
+        477.2613525390625,
+        351.3028564453125
+      ],
+      "confidence": 0.7064086198806763
+    },
+    {
+      "frame": 5,
+      "timestamp": 1797837434718,
+      "delayMs": 0,
+      "age": 0.1221,
+      "tracked": 1,
+      "status": "TRANSLATION_ONLY",
+      "xyz": [
+        0.59334,
+        -0.36153,
+        2.61555
+      ],
+      "id": "a5f3de5604d5:left:1",
+      "bbox": [
+        376.476318359375,
+        257.7647705078125,
+        477.2613525390625,
+        351.3028564453125
+      ],
+      "confidence": 0.7064086198806763
+    },
+    {
+      "frame": 6,
+      "timestamp": 1797837434945,
+      "delayMs": 0,
+      "age": 0.2346,
+      "tracked": 1,
+      "status": "TRANSLATION_ONLY",
+      "xyz": [
+        0.59334,
+        -0.36153,
+        2.61555
+      ],
+      "id": "a5f3de5604d5:left:1",
+      "bbox": [
+        376.476318359375,
+        257.7647705078125,
+        477.2613525390625,
+        351.3028564453125
+      ],
+      "confidence": 0.7064086198806763
+    },
+    {
+      "frame": 7,
+      "timestamp": 1797837435290,
+      "delayMs": 0,
+      "age": 0.1696,
+      "tracked": 1,
+      "status": "TRANSLATION_ONLY",
+      "xyz": [
+        0.59334,
+        -0.36153,
+        2.61555
+      ],
+      "id": "a5f3de5604d5:left:1",
+      "bbox": [
+        376.476318359375,
+        257.7647705078125,
+        477.2613525390625,
+        351.3028564453125
+      ],
+      "confidence": 0.7064086198806763
+    },
+    {
+      "frame": 8,
+      "timestamp": 1797837435578,
+      "delayMs": 0,
+      "age": 0.1362,
+      "tracked": 1,
+      "status": "TRANSLATION_ONLY",
+      "xyz": [
+        0.59334,
+        -0.36153,
+        2.61555
+      ],
+      "id": "a5f3de5604d5:left:1",
+      "bbox": [
+        376.476318359375,
+        257.7647705078125,
+        477.2613525390625,
+        351.3028564453125
+      ],
+      "confidence": 0.7064086198806763
+    },
+    {
+      "frame": 9,
+      "timestamp": 1797837435829,
+      "delayMs": 0,
+      "age": 0.2952,
+      "tracked": 1,
+      "status": "TRANSLATION_ONLY",
+      "xyz": [
+        0.59334,
+        -0.36153,
+        2.61555
+      ],
+      "id": "a5f3de5604d5:left:1",
+      "bbox": [
+        376.476318359375,
+        257.7647705078125,
+        477.2613525390625,
+        351.3028564453125
+      ],
+      "confidence": 0.7064086198806763
+    },
+    {
+      "frame": 10,
+      "timestamp": 1797837436225,
+      "delayMs": 0,
+      "age": 0.1449,
+      "tracked": 1,
+      "status": "TRANSLATION_ONLY",
+      "xyz": [
+        0.59334,
+        -0.36153,
+        2.61555
+      ],
+      "id": "a5f3de5604d5:left:1",
+      "bbox": [
+        376.476318359375,
+        257.7647705078125,
+        477.2613525390625,
+        351.3028564453125
+      ],
+      "confidence": 0.7064086198806763
+    },
+    {
+      "frame": 11,
+      "timestamp": 1797837436478,
+      "delayMs": 360,
+      "age": 0.378,
+      "tracked": 0,
+      "status": "LOCATION_RESULT_STALE",
+      "xyz": [
+        0.59334,
+        -0.36153,
+        2.61555
+      ],
+      "id": "a5f3de5604d5:left:1",
+      "bbox": [
+        376.476318359375,
+        257.7647705078125,
+        477.2613525390625,
+        351.3028564453125
+      ],
+      "confidence": 0.7064086198806763
+    },
+    {
+      "frame": 12,
+      "timestamp": 1797837436959,
+      "delayMs": 0,
+      "age": 0.1338,
+      "tracked": 0,
+      "status": "TRANSLATION_ONLY",
+      "xyz": [
+        0.59334,
+        -0.36153,
+        2.61555
+      ],
+      "id": "a5f3de5604d5:left:1",
+      "bbox": [
+        376.476318359375,
+        257.7647705078125,
+        477.2613525390625,
+        351.3028564453125
+      ],
+      "confidence": 0.7064086198806763
+    },
+    {
+      "frame": 13,
+      "timestamp": 1797837437205,
+      "delayMs": 0,
+      "age": 0.1514,
+      "tracked": 0,
+      "status": "TRANSLATION_ONLY",
+      "xyz": [
+        0.59334,
+        -0.36153,
+        2.61555
+      ],
+      "id": "a5f3de5604d5:left:1",
+      "bbox": [
+        376.476318359375,
+        257.7647705078125,
+        477.2613525390625,
+        351.3028564453125
+      ],
+      "confidence": 0.7064086198806763
+    },
+    {
+      "frame": 14,
+      "timestamp": 1797837437473,
+      "delayMs": 0,
+      "age": 0.2463,
+      "tracked": 1,
+      "status": "TRANSLATION_ONLY",
+      "xyz": [
+        0.59334,
+        -0.36153,
+        2.61555
+      ],
+      "id": "a5f3de5604d5:left:1",
+      "bbox": [
+        376.476318359375,
+        257.7647705078125,
+        477.2613525390625,
+        351.3028564453125
+      ],
+      "confidence": 0.7064086198806763
+    },
+    {
+      "frame": 15,
+      "timestamp": 1797837437834,
+      "delayMs": 1900,
+      "age": 1.9365,
+      "tracked": 0,
+      "status": "DETECTION_STALE",
+      "xyz": [
+        0.59334,
+        -0.36153,
+        2.61555
+      ],
+      "id": "a5f3de5604d5:left:1",
+      "bbox": [
+        376.476318359375,
+        257.7647705078125,
+        477.2613525390625,
+        351.3028564453125
+      ],
+      "confidence": 0.7064086198806763
+    },
+    {
+      "frame": 16,
+      "timestamp": 1797837439871,
+      "delayMs": 0,
+      "age": 0.1213,
+      "tracked": 0,
+      "status": "TRANSLATION_ONLY",
+      "xyz": [
+        0.59334,
+        -0.36153,
+        2.61555
+      ],
+      "id": "a5f3de5604d5:left:2",
+      "bbox": [
+        376.476318359375,
+        257.7647705078125,
+        477.2613525390625,
+        351.3028564453125
+      ],
+      "confidence": 0.7064086198806763
+    },
+    {
+      "frame": 17,
+      "timestamp": 1797837440093,
+      "delayMs": 0,
+      "age": 0.1369,
+      "tracked": 0,
+      "status": "TRANSLATION_ONLY",
+      "xyz": [
+        0.59334,
+        -0.36153,
+        2.61555
+      ],
+      "id": "a5f3de5604d5:left:2",
+      "bbox": [
+        376.476318359375,
+        257.7647705078125,
+        477.2613525390625,
+        351.3028564453125
+      ],
+      "confidence": 0.7064086198806763
+    },
+    {
+      "frame": 18,
+      "timestamp": 1797837440332,
+      "delayMs": 0,
+      "age": 0.137,
+      "tracked": 1,
+      "status": "TRANSLATION_ONLY",
+      "xyz": [
+        0.59334,
+        -0.36153,
+        2.61555
+      ],
+      "id": "a5f3de5604d5:left:2",
+      "bbox": [
+        376.476318359375,
+        257.7647705078125,
+        477.2613525390625,
+        351.3028564453125
+      ],
+      "confidence": 0.7064086198806763
+    }
+  ]
+}
