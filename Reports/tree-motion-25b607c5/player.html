@@ -1,0 +1,20 @@
+<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>树木动作回放</title>
+<style>body{max-width:800px;margin:5vh auto;padding:0 14px;background:#111718;color:#d8efea;font:16px/1.6 system-ui}main{overflow:hidden;border-radius:14px;margin:14px 0}img{display:block;width:100%}.zoom{transform:scale(3) translate(-18.5%,-1%)}button,select{background:#263b3b;color:white;border:0;border-radius:9px;padding:10px;font:inherit}button{cursor:pointer}input{width:100%;accent-color:#82dbc1}small{color:#9cbbb3}</style>
+<small>魔法乐园　/　Unity 虚拟测试　·　25b607c5 同源</small>
+<h2>四季树与打人柳</h2>
+<select id="clip" aria-label="选择动作"><option>横挥 · 春到夏<option>横挥 · 夏到秋<option>横挥 · 秋到冬<option>横挥 · 冬到春<option>画圈 · 柳枝抽打</select>
+<button id="play">播放</button> <button id="zoom">看全景</button>
+<main><img id="frame" class="zoom" alt="Unity 主相机采样"></main>
+<output id="time"></output><input id="seek" type="range" min="0" step="1" aria-label="逐帧查看">
+<small>按触发后的采样时间播放，拖动可逐帧查看。局部放大仅用于观察。黑色区域需在头显中检查透视。</small>
+<script>
+const clips=/*FRAMES*/, el=id=>document.getElementById(id), bar=el("seek");
+let seq,i,timer;
+function stop(){clearTimeout(timer);timer=null;el("play").textContent="播放"}
+function show(k){i=k;bar.value=k;let [s,v,data]=seq[k];el("frame").src="data:image/png;base64,"+data;el("time").textContent=s.toFixed(2)+" 秒　"+(seq===clips[4]?"最大偏转 "+v.toFixed(1)+"°":"季节进度 "+Math.round(v*100)+"%")+"　"+(k+1)+" / "+seq.length}
+function step(){show(i);if(i+1===seq.length)return stop();timer=setTimeout(()=>{i++;step()},1000*(seq[i+1][0]-seq[i][0]))}
+function choose(){stop();seq=clips[el("clip").selectedIndex];bar.max=seq.length-1;show(0)}
+el("clip").onchange=choose;bar.oninput=()=>{stop();show(+bar.value)};
+el("play").onclick=()=>{if(timer)return stop();if(i===seq.length-1)i=0;el("play").textContent="暂停";step()};
+el("zoom").onclick=()=>el("zoom").textContent=el("frame").classList.toggle("zoom")?"看全景":"放大";choose()
+</script></html>
