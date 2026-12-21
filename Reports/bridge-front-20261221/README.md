@@ -1,0 +1,141 @@
+# 28 项手势效果逐帧对照
+
+2026-12-21 20:15 +08。Android 源 9aa8a508a4bee6b5e0ea19c8caf1dd51b0f1a022，报告父提交 e85ca623bd5f670c106397f968a964c9b068272e。[安装包检查](../android-front-20261221/README.md) 的 1860 项输入逐项匹配 Git，另加两项 Editor 测试输入。恢复 1840 项。Bridge 入口点击虚拟测试，模拟关节按 A 到 D 顺序施法，手动平面为模拟确认。7 个案例 28 项验证单次触发、接受、状态和 Revision。打火机 4 项暂停。没有验证真实 YOLO 选择、PICO 手势或全变体。
+
+本地打开 [index.html](index.html) 切换案例和手势。共 112 张 768×432 截图，每项四个不同帧号和时刻，含触发前、约 0.18 秒、展示时刻、后续。场景状态沿用，展示时刻不一定是视觉峰值。[矩阵](matrix.csv) 和 [帧号时间](timeline.tsv) 保留原始索引。Node 模拟页面控件遍历 28 个标签和 112 个文件路径，未作浏览器兼容验证。另有本地 preview.zip，SHA256 37e3e901fefcd61aaf260baf163d4b51015ad6050ad6be560b3e1a42d7e95b83，解压逐项比对通过。
+
+![七行依次为四季树、虫、石像、出租屋、植物、宠物和打人柳](overview.png)
+
+已看总览和原尺寸 Room-B 展示、Room-C 与 Pet-C 展示和后续帧。极光湖面和水母可见，水母下方触须末端呈齐平切口，需检查几何及着色器。宠物破泡后有小范围金色光点。画面差异含 UI、待机运动，不代表美术验收完成。
+
+v1 Tree A 未施放，v2 改在首图采集后连续五个稳定帧再启动手势，Room B 展示与后续同帧。v3 后续至少等待展示目标时间再加 0.5 秒，全部四帧时序通过。未修改产品阈值。运行 run.ps1 时 MAGICMR_TAG 为 3，verify.py 3，gallery.py，node test-gallery.cjs。原始日志在 Reports/park-bridge-routes-20261122/bridge-front-20261221-BridgeRoutes-v3，采样最低可用 RAM 4.90 GiB。
+
+## SHA256
+
+- Reports/bridge-front-20261221/index.html  e51a37fa03e09dbd580cebaed4d970ebb9e67ccc36725517dc7cf18ca4ae89d0
+- Reports/bridge-front-20261221/gallery.py  00c1eecb9111e5db96e2aec89619d7e7f4e17aa4448619cc14463b9166cc1ed2
+- Reports/bridge-front-20261221/test-gallery.cjs  c0902a0bf07c2396363c2dced868982041b537ae97fcd9658a848a492cd42e8d
+- Reports/bridge-front-20261221/evidence.json  da962f1b27ee7a40760311a6ca6118f1932b7dee16700c195c0b448bda9270e8
+- Reports/bridge-front-20261221/matrix.csv  8d43b917d82d9cc381d00bb3fc3d5009370dc8523f211750854098ed86e1b7f4
+- Reports/bridge-front-20261221/routes.cs.txt  9b552d4b155a028b49ee0514b7e9ced6c851c4c89ddab9ccf568c0b89dc50040
+- Reports/bridge-front-20261221/routes.meta.txt  4528948a77650453f106222c8c871746f315bd594c90cc80ee881314957251b3
+- Reports/bridge-front-20261221/run.ps1  28db7028cd89ab40750e54d3ea181f809e4edc9d4ab4c401aa1862421a70bf74
+- Reports/bridge-front-20261221/verify.py  4e80bf4b98c35a3d9628d9ae325d65d8334c44cbfc424e644908f5cd46e50adc
+- Reports/bridge-front-20261221/timeline.tsv  be39fe86731ed7119fbab30e95efb1cd211b570a0de677c70d7b2181b533c6c1
+- Reports/bridge-front-20261221/casts.tsv  c43d999727338c17b0c43b6994c67c92d25ac6e8192b9f1241dd8c90594e515e
+- Reports/bridge-front-20261221/states.tsv  0ced2bdb50469f22202c487b8b60732bd0485a99f48e329050ea0e9035169cfa
+- Reports/bridge-front-20261221/routes.txt  d624384e5c68a061f4827d203f18f3c72f5b38f895f63eec9a62640468623c78
+- Reports/bridge-front-20261221/result.txt  023dd68919d00ae63db08cd2a0a91bd6a49f6801676e057956a2f5372738b2a4
+- Reports/bridge-front-20261221/overview.png  7a7d2d7a60f776d9e3949f856ce12d0dac5d827e8bad121a829c1aaa01207121
+- Reports/bridge-front-20261221/Tree-A-before.png  e5d2ae9c94491979a3490039b70b507f129d09e950c4bae6d985e4d39f9dcc30
+- Reports/bridge-front-20261221/Tree-A-early.png  a271d98f62afe565ccb8709f0fed93ec8e6317c787da8e84a5bca63a05f41792
+- Reports/bridge-front-20261221/Tree-A-peak.png  fb3d0c65113ab60838da1e607b71399d906ec06bf9ac1ae962fcf727b6c4b5c5
+- Reports/bridge-front-20261221/Tree-A-end.png  199735b40211c668d547b63c8ef67c61ff88487c588bb16bf4c1857cfab0587f
+- Reports/bridge-front-20261221/Tree-B-before.png  7028a1daa2f92b565befe619b7269e083801a9380500a111a6df023e504e0af2
+- Reports/bridge-front-20261221/Tree-B-early.png  30802fa14f2b65ed6e8a9155da09515aa286d1823bd3d7595664c1343146cacb
+- Reports/bridge-front-20261221/Tree-B-peak.png  88b27330e2f139ba0a74765d0beb831c3616175a24580ad28fcf2ef36f2567d1
+- Reports/bridge-front-20261221/Tree-B-end.png  cb15dc5c2507a10356a82498af017fe48b04040287d1352dc0b7338ab7da4c65
+- Reports/bridge-front-20261221/Tree-C-before.png  baf83a92fc007ab228734189881e1d5c89cf1e1c302d0e5670574efcd61a98f9
+- Reports/bridge-front-20261221/Tree-C-early.png  cf64f5e2b1e786e1803c2970760185e9ad271423fdf3578e1df816a86e289025
+- Reports/bridge-front-20261221/Tree-C-peak.png  faab99b36e3f3a8d55d937a179f637a7be1bb1dd6f2e8876341e8de180cd1f9f
+- Reports/bridge-front-20261221/Tree-C-end.png  544f1949f50cb2823f96883218b6aa16c4adb18600ac6b71dd80f1bbbe19e0e1
+- Reports/bridge-front-20261221/Tree-D-before.png  d355530bc8a00a58594a5fecf33085a2e279ea7341e4ddcc4aca227d5f47d159
+- Reports/bridge-front-20261221/Tree-D-early.png  7e41ca8e2d21c903624a14b65ef954393b85b418d38ad701c56fad56d96ed286
+- Reports/bridge-front-20261221/Tree-D-peak.png  063ab32cf69e63ed5945851c5560c4970188bb4c22172b8e7e24a46ceb2f4ff3
+- Reports/bridge-front-20261221/Tree-D-end.png  af6428f74d81ccbd75fe3340de285348b0b0e8a4dfb4202625c811eec335e064
+- Reports/bridge-front-20261221/Bugs-A-before.png  ba88d1066b94c55afef05efa9ee97146956eeca536ac7b45ccf4b96c6db5158e
+- Reports/bridge-front-20261221/Bugs-A-early.png  c32ca8406491efa6d19b8c085e78082e340eba00ffe9593d0e6ce351e7e52667
+- Reports/bridge-front-20261221/Bugs-A-peak.png  a204f2d13a0837f95f8f9a03c1982d4e4a52adcd4131d981ac0f83b345e15133
+- Reports/bridge-front-20261221/Bugs-A-end.png  7b827fc4e54e5c9f2866791c90ad2544fc327ca7a4ef552adad8fa3369be8f6c
+- Reports/bridge-front-20261221/Bugs-B-before.png  38b0abc314fdb4f063b080ffc90589fbc8fee882d02664c3b51f743eb5ff2cfe
+- Reports/bridge-front-20261221/Bugs-B-early.png  911aef221f976f1150739c98da4242fd998ca6201dabf0865d7fb6b5bc9ea08e
+- Reports/bridge-front-20261221/Bugs-B-peak.png  003b543318f3b23044db0dbcf99c15b1577139369f0df071791afcddb78ee1c5
+- Reports/bridge-front-20261221/Bugs-B-end.png  ed025016d396dcc7d4792aabf57b78a60e605538322bd8848067a753b85530f0
+- Reports/bridge-front-20261221/Bugs-C-before.png  7b24c631bb0f59d0172f8ecd37867d08b87bd044885e8193c96e4e7a056e6850
+- Reports/bridge-front-20261221/Bugs-C-early.png  f46c387ae54eef644eb0899c9efe0b90bc3bb15e15ad148c22822f0cad14560a
+- Reports/bridge-front-20261221/Bugs-C-peak.png  845c906d5b9a0d940fe400eb3b1ee156f4d06ecf1a3754b87bf4f12d0a042b66
+- Reports/bridge-front-20261221/Bugs-C-end.png  9097e0d3d37f34b30e474429e36db825ff8d31ee54300d3c7643f27ad89a83d4
+- Reports/bridge-front-20261221/Bugs-D-before.png  03cdda0a686fc7fe85fe24e62d49421b72e1163c6f4ebb6845969b89b63620e1
+- Reports/bridge-front-20261221/Bugs-D-early.png  69687d5a21d0c8bb0611bfa91f536e3c3ae7a44f773603efe0a5f2f52c2b98c9
+- Reports/bridge-front-20261221/Bugs-D-peak.png  64c4668b98f4fa54bcfbf430db583e1d0301f8442c87f44ed0f88e3cec9e67a2
+- Reports/bridge-front-20261221/Bugs-D-end.png  f0dc115a450a3573a3951549fdbba8b5802a185963d7ea8239b91e96a0d0790a
+- Reports/bridge-front-20261221/Statue-A-before.png  4fb5b7e35fe61bc27b8eab37970e814a4099027b9a85f3e183541e03c47889e1
+- Reports/bridge-front-20261221/Statue-A-early.png  3347c1228bb50da9f9c96bad879abe61bbd3c417afe04001491c1eeeccebd7a2
+- Reports/bridge-front-20261221/Statue-A-peak.png  762f8d1f9bd0dfc4a57d13ca69ab2325e9f2d505f2a0e173690f7e5347e601f4
+- Reports/bridge-front-20261221/Statue-A-end.png  cdbb6cf54824d65b995eb1a777067f4647bd13ad2af359b8eeed5ce516ac84e0
+- Reports/bridge-front-20261221/Statue-B-before.png  762f8d1f9bd0dfc4a57d13ca69ab2325e9f2d505f2a0e173690f7e5347e601f4
+- Reports/bridge-front-20261221/Statue-B-early.png  9a3d64906f58a196bfbbabd9922e9f21f8358626cc738aa4b36fef5ca5e291af
+- Reports/bridge-front-20261221/Statue-B-peak.png  b8712b7ee635f8165eef667d3f26592b1c0b39a18ef43e8beaea27bdbbc55799
+- Reports/bridge-front-20261221/Statue-B-end.png  02df4e3040809450f71310976b18af22c6add54920279e6c7572395899834640
+- Reports/bridge-front-20261221/Statue-C-before.png  f399797f2dff0e579ebadfd7694d8c3ea9020c63c55ccfcdb2e671f0d102131d
+- Reports/bridge-front-20261221/Statue-C-early.png  f1728befb39f5e93e2a55761d9ee71fc689b99977704dede90eefe426a9fe74d
+- Reports/bridge-front-20261221/Statue-C-peak.png  b70f142b48e9167e9460798ebf99b16700d3c344a1c17eb88759a328d85f6dfd
+- Reports/bridge-front-20261221/Statue-C-end.png  216f872bc1651148d0518275a24287a734e1668fc11b0f71eedbeb63419f02e5
+- Reports/bridge-front-20261221/Statue-D-before.png  6f76c9e6ad60a6852e363ee2718f4ae2a8ada59ea132fa24906e77ee03f98bd9
+- Reports/bridge-front-20261221/Statue-D-early.png  a96f83b05c9716e05a3ebe95489d2294f8016a8121d5b73f16b83fec221e7b6c
+- Reports/bridge-front-20261221/Statue-D-peak.png  c37b7be389eda98640553eb2c6a1bc885071af01b82a9ac9b5e2689b4fec22e1
+- Reports/bridge-front-20261221/Statue-D-end.png  0a01f8f2da70eb73cfb74cb5628cb3167710edf533d604ece70a00f553e595be
+- Reports/bridge-front-20261221/Room-A-before.png  a94d5bfceac770277b9c62459758c4b0df6afa0ac86e142cd54eb91d11043505
+- Reports/bridge-front-20261221/Room-A-early.png  6dfbdba70bfcd3948b1b0903cb30d69929df860b7fc608d1e0f74bdd7503b0ad
+- Reports/bridge-front-20261221/Room-A-peak.png  8d9cdf42968b036cd0ac5073f58b760694d95df4dcbdc97edeea1b0146e24d01
+- Reports/bridge-front-20261221/Room-A-end.png  5664dc14970ad96fe4ff6d6851d762209d4e4b2d433e9b70cadd0264c9c95108
+- Reports/bridge-front-20261221/Room-B-before.png  0967304ff3c132cfd38a69a350bcc0e4f8333b90e20275b201c65fe57a6f2d70
+- Reports/bridge-front-20261221/Room-B-early.png  526b76bf033ad6c40d6ee945a6cad268cfcbc63419464e964fe7f694ed6ba1d9
+- Reports/bridge-front-20261221/Room-B-peak.png  311f4f5fc1e7e450c5e86b21f697a443dfd0c820e0c2c6775df0f3f7ac796d35
+- Reports/bridge-front-20261221/Room-B-end.png  8540c218b8ec8a355cfe18f3683bd1d00a51295c378090a0bae3ac072c00292c
+- Reports/bridge-front-20261221/Room-C-before.png  c9aca032ea4ec6e22c3b7efaf5ee019f9de8eeb129afd29cefdff5e6c83cf98d
+- Reports/bridge-front-20261221/Room-C-early.png  402e6727dd38a2ac14e58c829d8f56d636d6d36210de32df76e8aa10e43eae83
+- Reports/bridge-front-20261221/Room-C-peak.png  b0e9e04d0aea0506ae474f0edb476cdd15f94aefe1cceb629caac5f27e5557a7
+- Reports/bridge-front-20261221/Room-C-end.png  1cfedef5a7428fbd21a09ef27754bbb6762f89d18b2838ec5de281db9fc98e50
+- Reports/bridge-front-20261221/Room-D-before.png  d37428b69cd13dcd72cfd29f62c44a1a232d0f530c3bdaa17a3276dc3136f085
+- Reports/bridge-front-20261221/Room-D-early.png  668cb78eaa5eb10d84d5cb1e982f131be73067283e7120af494805ed2bff246c
+- Reports/bridge-front-20261221/Room-D-peak.png  ba7b6662352c36102b8f592cea1bdb3c39c8867d87f15ce2e79a29c0bd58568d
+- Reports/bridge-front-20261221/Room-D-end.png  dc318d06d7900b58eb2bb45502ae5e7792a21e7f573f415dc86ef6296ed83901
+- Reports/bridge-front-20261221/Plant-A-before.png  9caa124b5a4503d50414e9b9fecee614a4aa7de33680a1f1dc10f2515d88e36d
+- Reports/bridge-front-20261221/Plant-A-early.png  a3f1ef2f1773a247513ffa756ae009561939bb19e4f6442aa2caea1df6f0f8fb
+- Reports/bridge-front-20261221/Plant-A-peak.png  b69fb855625645f8b7e64317c5b8b449288b41fd79761f700de911638e639598
+- Reports/bridge-front-20261221/Plant-A-end.png  409109c4cbcaa869b4d747f797b457505c347427bdf029d156f5b661c2ec5b0a
+- Reports/bridge-front-20261221/Plant-B-before.png  9b5a32949f860bb7003ac45b1ce4a8fa65bbf192e649f5484001577fbb6f8d61
+- Reports/bridge-front-20261221/Plant-B-early.png  0a582ede452ad48381eedff9eae10f3c27596f732cf804930428557bb7a895af
+- Reports/bridge-front-20261221/Plant-B-peak.png  11fb5cb4751cd84c19c207c0c00f25afb8182ce44f24d743f3451d4113735ed4
+- Reports/bridge-front-20261221/Plant-B-end.png  179337df6616776c3c8652afa0d7a2bc0dbd30782fddd499785b5eb80345016d
+- Reports/bridge-front-20261221/Plant-C-before.png  376ebebf89b78caf76883047ce826fc7758fdb9adfe79bcc263cc1700318b96b
+- Reports/bridge-front-20261221/Plant-C-early.png  5a6f1a341059f80ecf5c78781b8b037b47fd8718eb7f9b4fbb636025892eb8d8
+- Reports/bridge-front-20261221/Plant-C-peak.png  3e7cefe9b0bdf98382ee2b46292cd410f047c778439d1e9ce45593ff6c5ab3d8
+- Reports/bridge-front-20261221/Plant-C-end.png  c7544f6df7ca49f71f49130013230a17221b4500b69af3f800cb062f8e9b501b
+- Reports/bridge-front-20261221/Plant-D-before.png  d54efd152d0d1ac05adf22f77441808b2083fdc7269ab571610d758f6acd2b03
+- Reports/bridge-front-20261221/Plant-D-early.png  2a6202886e4ca1246dcb2207c591dd4c0ca5a7b86b754ddeca9d3b992aa15e4f
+- Reports/bridge-front-20261221/Plant-D-peak.png  a64c7e4551bc47b63d5e52446c36433005217d1918e65d6be09bb79c7ea3109d
+- Reports/bridge-front-20261221/Plant-D-end.png  7ffee966473b34a3d6a9376d90880206d3797e6a3150ef7a00691d310980fe80
+- Reports/bridge-front-20261221/Pet-A-before.png  63c3c096d6541f9cbb5443ff5e6d9d38cdb9e401cab981a7f1e311ea0e4d8287
+- Reports/bridge-front-20261221/Pet-A-early.png  64ff7f60e8b9ac77fd303757a2630b987b64d81a5788ec7bb5b9cbee54dc5c6c
+- Reports/bridge-front-20261221/Pet-A-peak.png  42198fcc8e4a19e38e392851554aad15ce80598c65fe398a79641d2f8f7f661f
+- Reports/bridge-front-20261221/Pet-A-end.png  4462f2d50888a11925c800624883eb3f793b5071eddc4f1b8904150ddbc63d63
+- Reports/bridge-front-20261221/Pet-B-before.png  f364dca14f84cc142b6f97f9690dc1e06668669f234082be93cc87b560e4258a
+- Reports/bridge-front-20261221/Pet-B-early.png  45cfefe566893a224b1a06840457c55b005da43b30e0e33163fc4a0947b0ece1
+- Reports/bridge-front-20261221/Pet-B-peak.png  e6d3757b103f13c9581d50bafd562af2ff8c797ea3e8cd71916b3ed051d79d84
+- Reports/bridge-front-20261221/Pet-B-end.png  af28a262ece65400abca08dca1ba01877a14eeddd48c7ff0efe1e6ce6e6a5aa2
+- Reports/bridge-front-20261221/Pet-C-before.png  6e756744e334a6a6e30426d56e1a872680014c5fa6c8a466efe3a368ed600992
+- Reports/bridge-front-20261221/Pet-C-early.png  8a67460919e5cf90dba7be589e28761ad50c6e5e5d31085309ebe9e4734d7e84
+- Reports/bridge-front-20261221/Pet-C-peak.png  a048adf148f33a093d5fe0b56df16d74ae1d61761543147acff003de7a116be5
+- Reports/bridge-front-20261221/Pet-C-end.png  79ec886def86c8541204403180240363045dc92127e8e06a47883a2b7cc5d1da
+- Reports/bridge-front-20261221/Pet-D-before.png  4bd2b8ef6f57eb942e90a143ba73cab57455b47b56b1d6e450bced5dd2ee9d02
+- Reports/bridge-front-20261221/Pet-D-early.png  85ed987c7feb80ffec3dccd682633dad67f1ab7a184f5c2e6690c3617319bd99
+- Reports/bridge-front-20261221/Pet-D-peak.png  1b0d95d1a5a890d5f27a0fcfd7cbf4f34b92ea5d5ebfcf8272e714aefb6c2f96
+- Reports/bridge-front-20261221/Pet-D-end.png  8852208f99d484312a167eba723fc11328d61867a9dafd2495585e66c4c38058
+- Reports/bridge-front-20261221/Willow-A-before.png  4eaf0c74f5f4751872617c76a55a5dc41e4bd141d1fae266da4c35e1394570af
+- Reports/bridge-front-20261221/Willow-A-early.png  2a535940835dd5f0a96a2a815abc47f97388be2e24b957d08cebe4fb6f032238
+- Reports/bridge-front-20261221/Willow-A-peak.png  40bfb5e2e8f8826ba9c655fbc92a990acab9c78af693d8c681652d2441d8c5e8
+- Reports/bridge-front-20261221/Willow-A-end.png  af84b9a5b765e8a36a84a339463b77ea18bfe426e026fca91f37d18766e14ae0
+- Reports/bridge-front-20261221/Willow-B-before.png  c8ae5e8be89b7c4d90e206bc39582e010658a2efca2d9d8c0dd0fc9e78a5e7bc
+- Reports/bridge-front-20261221/Willow-B-early.png  921eacc64ae3108af0a6823a94873d2622fe735303cf6c761d384f77ae8522da
+- Reports/bridge-front-20261221/Willow-B-peak.png  fe9f41aac5061f6d40555ddd356ca3381baf5eaab21059df5a20f95f9a6df4a4
+- Reports/bridge-front-20261221/Willow-B-end.png  1113503325a9dbae63c98a0d6b9f5e3bf7fba1bfc1f9edb6bb187016392c17d0
+- Reports/bridge-front-20261221/Willow-C-before.png  73e81a33eb926de06c63fb3f03cc6efffe47bf5415cd12a84104593b0363038b
+- Reports/bridge-front-20261221/Willow-C-early.png  8d40d2646600c4fb6ec1a50226da26225dc0cfb53d074af582ab9ff27dbba633
+- Reports/bridge-front-20261221/Willow-C-peak.png  07fbdcf4162009bbc6694f0179b8cf973a2554cdf1cc8b5431da214b838e0889
+- Reports/bridge-front-20261221/Willow-C-end.png  50af0c10dc3246dce2f8a850f62610b0c9a4039fd73433bc80357ed454ae3c1e
+- Reports/bridge-front-20261221/Willow-D-before.png  288c66d1cf8479b7dc78af9c87602600cc5482ba7feb9e8e7aa8dd276a799147
+- Reports/bridge-front-20261221/Willow-D-early.png  81448f84dd5ffe037ceb52bf6aa48607d0bd8084ced6502247c9ec52ddbd83e7
+- Reports/bridge-front-20261221/Willow-D-peak.png  0b7ff9d203cc46edc1a19db467391f311dcdbcd498cd296074e36b2ba56d1562
+- Reports/bridge-front-20261221/Willow-D-end.png  c8bd15847380e74c28a7570f765444b61b4c6eb99ccfbc003181fb9824318dcf
