@@ -13,7 +13,9 @@ namespace MagicMR
         Vector3 plantMouthScale;
         Vector3[] plantCrownCorners;
         Renderer plantSpeechRenderer;
-        float plantCaptionGap;
+        float plantCaptionGap, plantPanelHeight;
+        Transform plantVoiceLine;
+        float plantLineWidth;
         void BuildPlantDialogue(Bounds bounds)
         {
             // Small virtual face at pot height; reuse pooled lifetime and shared material.
@@ -31,10 +33,21 @@ namespace MagicMR
             plantSpeech=new GameObject("Virtual plant dialogue").AddComponent<TextMesh>();
             plantSpeech.transform.SetParent(representationFit,false);
             plantSpeech.transform.localPosition=new Vector3(bounds.center.x,bounds.max.y+unit*5,bounds.center.z);
-            plantSpeech.text="A little light helps me grow.\n(Virtual plant dialogue)";
-            plantSpeech.fontSize=40;plantSpeech.characterSize=unit*.48f;plantSpeech.anchor=TextAnchor.MiddleCenter;
-            plantSpeech.alignment=TextAlignment.Center;plantSpeech.color=new Color(.91f,.90f,.78f);
-            plantSpeechRenderer=plantSpeech.GetComponent<Renderer>();plantCaptionGap=unit*1.2f;
+            plantSpeech.richText=true;
+            plantSpeech.text="A little light\nhelps me grow.\n<size=32><color=#9FE9C7>Virtual plant dialogue</color></size>";
+            plantSpeech.fontSize=52;plantSpeech.characterSize=unit*.58f;plantSpeech.anchor=TextAnchor.MiddleCenter;
+            plantSpeech.alignment=TextAlignment.Center;plantSpeech.color=new Color(1,.98f,.91f);
+            plantSpeechRenderer=plantSpeech.GetComponent<Renderer>();
+            var textBox=plantSpeechRenderer.localBounds;
+            plantCaptionGap=unit*1.4f;
+            plantPanelHeight=textBox.size.y+unit*1.6f;
+            plantLineWidth=textBox.size.x*.78f;
+            Part(plantSpeech.transform,"Plant speech panel",PrimitiveType.Cube,
+                textBox.center+Vector3.forward*unit*.19f,new Vector3(textBox.size.x+unit*2,plantPanelHeight,unit*.12f),
+                new Color(.025f,.105f,.09f),false);
+            plantVoiceLine=Part(plantSpeech.transform,"Voice pulse",PrimitiveType.Cube,
+                textBox.center+new Vector3(0,-plantPanelHeight*.44f,unit*.06f),
+                new Vector3(plantLineWidth*.2f,unit*.32f,unit*.06f),new Color(.36f,1,.68f),false);
             plantSpeech.gameObject.SetActive(false);
             BuildPlantVoice();
         }
@@ -44,21 +57,30 @@ namespace MagicMR
             plantSpeech.gameObject.SetActive(state.awake);
             var viewer=Camera.main;
             if(viewer) {
-                Vector3 forward=plantSpeech.transform.position-viewer.transform.position;
-                if(forward.sqrMagnitude>.0001f)plantSpeech.transform.rotation=Quaternion.LookRotation(forward,viewer.transform.up);
+                // Keep type level in both eyes. Bound magnification for distant plants.
+                var caption=plantSpeech.transform;
+                caption.rotation=viewer.transform.rotation;
+                float depth=Vector3.Dot(eyes.position-viewer.transform.position,viewer.transform.forward);
+                float worldHeight=2*(viewer.orthographic?1:Mathf.Max(.01f,depth))/Mathf.Max(.01f,viewer.projectionMatrix.m11);
+                float magnification=Mathf.Clamp(worldHeight*.16f/Mathf.Max(.001f,plantPanelHeight*representationFit.lossyScale.y),.65f,2.2f);
+                float reveal=plantVoiceStarted<0?1:Mathf.SmoothStep(.78f,1,(Time.unscaledTime-plantVoiceStarted)/.22f);
+                caption.localScale=Vector3.one*(magnification*reveal);
                 Vector3 facing=Vector3.ProjectOnPlane(viewer.transform.position-eyes.position,Vector3.up);
                 if(facing.sqrMagnitude>.0001f)eyes.rotation=Quaternion.LookRotation(facing,Vector3.up);
             }
-            // Keep both caption lines above the animated crown, rather than inside grown leaves.
+            // Keep the full panel above the animated crown, rather than inside grown leaves.
             if(plantCrownCorners!=null&&plantSpeechRenderer){
                 float top=float.NegativeInfinity;
                 foreach(var corner in plantCrownCorners)top=Mathf.Max(top,branchRoot.TransformPoint(corner).y);
                 Vector3 position=plantSpeech.transform.position;
-                position.y=top+plantCaptionGap*representationFit.lossyScale.y+plantSpeechRenderer.bounds.extents.y;
+                position.y=top+plantCaptionGap*representationFit.lossyScale.y+Mathf.Max(plantSpeechRenderer.bounds.extents.y,plantPanelHeight*.5f*plantSpeech.transform.lossyScale.y);
                 plantSpeech.transform.position=position;
             }
             StepPlantVoice();
             float syllable=PlantVoiceMouth;
+            var pulse=plantVoiceLine.localScale;
+            pulse.x=plantLineWidth*(.2f+.8f*syllable);
+            plantVoiceLine.localScale=pulse;
             plantMouth.localScale=new Vector3(plantMouthScale.x*(1-.27f*syllable),plantMouthScale.y*(1+3.4f*syllable),plantMouthScale.z);
             // Each pupil inherits the eyelid compression, including during speech.
             float blink=1-Mathf.SmoothStep(0,1,Mathf.Abs(Mathf.Repeat(now,3.7f)-1.85f)/.105f);
