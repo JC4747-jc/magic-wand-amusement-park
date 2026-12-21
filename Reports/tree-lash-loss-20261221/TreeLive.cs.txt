@@ -1,0 +1,267 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using MagicMR;
+using Perception;
+using UnityEngine;
+
+// Test-only adapter for the existing saved-scene effect harness.
+public static class Miti360TreeHciReplay
+{
+    const string DirectoryName = ".codex-tmp/miti360-tree-hci-fixture";
+    const float ReplyCadenceSeconds = .15f;
+
+    [Serializable] sealed class Setup
+    {
+        public float[] intrinsics;
+        public float baselineMetres;
+        public string instanceId;
+        public float referenceDepthMetres;
+        public int emptyFrame;
+        public int frameCount;
+    }
+
+    static readonly List<string> Trace = new List<string>();
+    static ParkStereoReceiver receiver;
+    static Setup setup;
+    static readonly List<string> replies = new List<string>();
+    static Texture2D tree, blank;
+    static bool waiting;
+    public static bool Fresh { get; private set; }
+    static string pendingRaw;
+    static float sent, connectingAt;
+    static readonly MethodInfo Dispatch = typeof(Perception.TcpClient).GetMethod("Update", BindingFlags.Instance | BindingFlags.NonPublic);
+    public static bool Connecting { get; private set; }
+
+    public static bool Ready()
+    {
+        if (!Connecting)
+        {
+            var controller = UnityEngine.Object.FindFirstObjectByType<ParkController>();
+            receiver = controller.receiver as ParkStereoReceiver;
+            Require(receiver && controller.Profile == "tree", "Missing saved Tree route");
+            receiver.enabled = false;
+            receiver.sender.SceneProfile = (byte)((int)controller.scenario + 1);
+            var transport = receiver.transport;
+            transport.AutoConnect = false;
+            transport.DisconnectSocket();
+            void Assign(string name, object value) => typeof(Perception.TcpClient)
+                .GetField(name, BindingFlags.Instance | BindingFlags.NonPublic).SetValue(transport, value);
+            Assign("m_AutoReconnect", false);
+            Assign("m_Host", "127.0.0.1");
+            Assign("m_Port", 5005);
+            transport.LineReceived += raw => pendingRaw = raw;
+            connectingAt = Time.realtimeSinceStartup;
+            Connecting = true;
+            transport.ConnectIfNeeded();
+        }
+        Require(Time.realtimeSinceStartup - connectingAt < 15, "Loopback connection timeout");
+        if (!receiver.transport.IsConnected) return false;
+        tree = Optical("000002");
+        blank = Optical("000003");
+        StartSend(true);
+        WaitReply();
+        var warm = JsonUtility.FromJson<DetectionFrameMessage>(pendingRaw);
+        Require(warm.frame_id == receiver.sender.LastSentFrameId && warm.status == "OK" && warm.detections.Length == 0, "Warmup failed");
+        waiting = false;
+        return true;
+    }
+
+    static Texture2D Optical(string folder)
+    {
+        var t = new Texture2D(2, 2, TextureFormat.RGB24, false);
+        Require(t.LoadImage(File.ReadAllBytes(Path.Combine(Environment.GetEnvironmentVariable("MITI_ROOT"),folder,"left.jpg")))
+            && t.width == 640 && t.height == 480, "Unexpected optical image");
+        var a = t.GetPixels32();
+        var b = new Color32[a.Length];
+        for (int y = 0; y < 480; y++) Array.Copy(a, y*640, b, (479-y)*640, 640);
+        t.SetPixels32(b);
+        t.Apply();
+        return t;
+    }
+    static byte[] left, right, emptyLeft, emptyRight;
+    static int next, accepted;
+    static float nextReplyTime;
+
+    public static Vector3 Begin(ParkController controller)
+    {
+        receiver = controller.receiver as ParkStereoReceiver;
+        Require(receiver && receiver.controller == controller && receiver.transport && receiver.sender
+            && receiver.sender.FlipVerticallyBeforeEncode && controller.Profile == "tree", "Saved Tree receiver wiring changed");
+        receiver.enabled = false;
+        receiver.discoveryMode = false;
+        controller.simulation = false;
+        setup = JsonUtility.FromJson<Setup>(Read("input.json"));
+        setup.instanceId = null;
+        left = Image("close-left.gray");
+        right = Image("close-right.gray");
+        emptyLeft = Image("empty-left.gray");
+        emptyRight = Image("empty-right.gray");
+
+        float[] k = setup.intrinsics;
+        Set("intrinsics", new Vector4(k[0], k[1], k[2], k[3]));
+        Set("baseline", setup.baselineMetres);
+        var camera = Camera.main.transform;
+        Set("capturePose", new Pose(camera.position, camera.rotation * Quaternion.Euler(0, 180, 0)));
+        Set("cameraPose", Pose.identity);
+        Set("capturePoseValid", true);
+        Set("headTracked", true);
+        ConfigureImages(false);
+        receiver.RecognitionAccepted += _ => accepted++;
+
+        Refresh();
+        Refresh();
+        Require(!FindTarget().tracked && !controller.selected, "Fixture bypassed the initial track confirmation");
+        Refresh();
+        var actor = FindTarget();
+        float axialDepth = Vector3.Dot(actor.transform.position - camera.position, camera.forward);
+        Require(actor && actor.tracked && !actor.virtualTarget && !controller.selected
+            && Mathf.Abs(axialDepth - setup.referenceDepthMetres) < .08f, "Real target did not confirm at the tested depth");
+        Trace.Add(FormattableString.Invariant($"initialTrack={actor.instanceId} axialMetres={axialDepth:F3} beforeSelection=True"));
+        return actor.transform.position;
+    }
+
+    public static void Selected(ParkActor actor)
+    {
+        Require(actor == FindTarget() && actor.tracked && !actor.virtualTarget, "Selection changed the original PICF instance");
+        Trace.Add($"selected={actor.instanceId} from=productionPointPinch syntheticHands=True");
+    }
+
+    public static void Refresh()
+    {
+        Send(false);
+        nextReplyTime = Time.unscaledTime + ReplyCadenceSeconds;
+    }
+
+    static int lashMiss=-1;
+    public static void LoseLash(){
+        Require(lashMiss<0 && next>setup.emptyFrame,"Unexpected second loss");
+        if(waiting){ WaitReply();Accept(false); }
+        lashMiss=next+1;
+        Trace.Add("lashLossReply="+lashMiss);
+        Lose();
+    }
+    public static void Lose()
+    {
+        ConfigureImages(true);
+        Send(true);
+        Require(receiver.Status == "NO_TARGET" && !FindTarget().tracked, "Actual empty PICF reply did not clear tracking");
+        ConfigureImages(false);
+    }
+
+    public static void Pump(ParkActor actor)
+    {
+        Fresh = false;
+        if (waiting)
+        {
+            Require(Time.realtimeSinceStartup - sent < 12, "Frame timeout");
+            if (pendingRaw == null) return;
+            Accept(false);
+            Require(actor == FindTarget() && actor.tracked, "Lost live Tree");
+            Fresh = true;
+            return;
+        }
+        if (Time.unscaledTime >= nextReplyTime)
+        {
+            StartSend(false);
+            nextReplyTime = Time.unscaledTime + ReplyCadenceSeconds;
+        }
+    }
+
+    public static void Finish(string output, ParkActor actor)
+    {
+        if (waiting) { WaitReply(); Accept(false); }
+        Require(actor == FindTarget() && actor.tracked && !actor.virtualTarget && accepted == next && accepted > 30,
+            "Incomplete real-tree PICF replay during shared HCI effects");
+        Trace.Add($"acceptedReplies={accepted} stableSelectedId={setup.instanceId} repeatedStereoPair=True");
+        File.WriteAllLines(Path.Combine(output, "live.jsonl"), replies);
+        File.WriteAllLines(Path.Combine(output, "public-picf-chain.txt"), Trace);
+    }
+
+    public static void SaveFailure(string output)
+    {
+        File.WriteAllLines(Path.Combine(output, "live.jsonl"), replies);
+        File.WriteAllLines(Path.Combine(output, "public-picf-chain.txt"), Trace);
+    }
+
+    static void Send(bool empty)
+    {
+        StartSend(empty);
+        WaitReply();
+        Accept(empty);
+    }
+
+    static void WaitReply()
+    {
+        while (pendingRaw == null)
+        {
+            Require(Time.realtimeSinceStartup - sent < 12, "Live PICF timeout");
+            System.Threading.Thread.Sleep(2);
+            Dispatch.Invoke(receiver.transport, null);
+        }
+    }
+
+    static void StartSend(bool empty)
+    {
+        Require(!waiting, "Overlapping PICF requests");
+        pendingRaw = null;
+        sent = Time.realtimeSinceStartup;
+        Require(receiver.sender.TrySendTexture(empty ? blank : tree, respectSenderRateLimit:false), "Send failed");
+        waiting = true;
+        Set("waiting", true);
+        Set("expected", receiver.sender.LastSentFrameId);
+        Set("capturedAt", sent);
+        Set("capturePoseValid", true);
+        Set("headTracked", true);
+    }
+
+    static void Accept(bool empty)
+    {
+        waiting = false;
+        string raw = pendingRaw;
+        replies.Add(raw);
+        var reply = JsonUtility.FromJson<DetectionFrameMessage>(raw);
+        Require(reply.frame_id == receiver.sender.LastSentFrameId && reply.timestamp == receiver.sender.LastSentTimestampMs
+            && reply.scene == "tree" && reply.status == "OK" && (next+1 == setup.emptyFrame || next+1==lashMiss) == empty, "Live sequence mismatch");
+        if (next == 0) setup.instanceId = reply.detections.Single(t => t.class_name == "Tree" && t.confidence >= .5f).instance_id;
+        Require(empty ? reply.detections.Length == 0 : reply.detections.Count(target => target.instance_id == setup.instanceId
+            && target.class_name == "Tree" && target.confidence >= .5f) == 1, "Original Tree PICF reply content changed");
+        receiver.Receive(raw);
+        next++;
+        Require(accepted == next, "Scene receiver rejected an original PICF response");
+        var actor = FindTarget();
+        Trace.Add(FormattableString.Invariant($"frame={reply.frame_id} status={receiver.Status} tracked={(actor && actor.tracked)}"));
+    }
+
+    static ParkActor FindTarget() => UnityEngine.Object.FindObjectsByType<ParkActor>(FindObjectsInactive.Include,
+        FindObjectsSortMode.None).SingleOrDefault(actor => actor.instanceId == setup.instanceId);
+
+    static void ConfigureImages(bool empty)
+    {
+        Set("left", empty ? emptyLeft : left);
+        Set("right", empty ? emptyRight : right);
+    }
+
+    static byte[] Image(string name)
+    {
+        byte[] bytes = File.ReadAllBytes(Path.Combine(DirectoryName, name));
+        Require(bytes.Length == 640 * 480, "Invalid stereo fixture buffer: " + name);
+        return bytes;
+    }
+
+    static string Read(string name) => File.ReadAllText(Path.Combine(DirectoryName, name));
+
+    static void Set(string name, object value)
+    {
+        var field = typeof(ParkStereoReceiver).GetField(name, BindingFlags.Instance | BindingFlags.NonPublic);
+        Require(field != null, "Missing receiver fixture field: " + name);
+        field.SetValue(receiver, value);
+    }
+
+    static void Require(bool state, string description)
+    {
+        if (!state) throw new InvalidOperationException(description);
+    }
+}
