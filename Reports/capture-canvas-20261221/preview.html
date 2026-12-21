@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>采集卡牌 · 入袋对照</title>
+<style>body{background:#111923;color:#e7edf5;font:16px system-ui;margin:5vw auto;width:94%;max-width:1320px}h1{font-size:24px}main{display:flex;gap:16px}figure{flex:1;margin:0}img{display:block;width:100%;margin:12px 0}select,button{font:inherit;background:#b9f1e6;border:0;padding:8px;border-radius:6px}input{width:45%;vertical-align:middle;accent-color:#b9f1e6}p{color:#adbfcb}@media(max-width:680px){main{display:block}}</style>
+<h1>采集卡牌 · 入袋对照</h1><p>Unity 编辑器临时相机 · 640 × 480 · 按位移取样，播放间隔仅供比较</p>
+<select id="scene"><option>DesktopCaptureDemo</option><option>SampleScene</option></select>
+<button id="play">播放</button> <input type="range" id="step" min="0" max="6" value="5" aria-label="采样位置"> <output id="label"></output>
+<main><figure>原版<img alt="原版采集"></figure><figure>新版<img alt="新版采集"></figure></main>
+<script>
+const slider=document.querySelector('#step'),picker=document.querySelector('#scene'),button=document.querySelector('#play');
+let timer;
+function render(){
+ const i=Number(slider.value);
+ document.querySelector('#label').textContent=['中断复位','亮相','12%','40%','68%','90%','完成'][i];
+ document.querySelectorAll('img').forEach((img,n)=>img.src=picker.value+'-r'+(n+1)+'/canvas-'+[5,0,1,2,3,4,6][i]+'.png');
+}
+function stop(){clearInterval(timer);timer=null;button.textContent='播放'}
+button.onclick=()=>{if(timer)return stop();button.textContent='暂停';timer=setInterval(()=>{slider.value=(+slider.value+1)%7;render()},540)};
+slider.oninput=()=>{stop();render()};picker.onchange=render;render()
+</script></html>

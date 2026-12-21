@@ -175,7 +175,8 @@ public class CaptureTo2D : MonoBehaviour
             float arc = 4f * travel * (1f - travel);
             cardRect.position = Vector3.Lerp(startPos, endPos, travel)
                 + up * (.16f * Vector3.Distance(startPos, endPos) * arc);
-            cardRect.localScale = _cardInitialScale * (1f - travel);
+            // Keep the snapshot legible until the last approach to the bag.
+            cardRect.localScale = _cardInitialScale * (1f - travel * travel * travel);
             cardRect.localRotation = _cardInitialRotation * Quaternion.Euler(0, 0, -14f * arc);
             yield return null;
             if (t >= 1f) break;
