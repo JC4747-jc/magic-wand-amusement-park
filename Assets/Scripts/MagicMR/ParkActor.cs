@@ -374,7 +374,7 @@ namespace MagicMR
         }
         IEnumerator FadeFantasyEffects() {
             Feedback="Stopping virtual effects";
-            var exiting=new List<Transform>{bubble,portal,jellyfish};
+            var exiting=new List<Transform>{bubble,portal};
             if(roomMagic)exiting.Add(roomMagic.Window);
             if(statueGarden)exiting.Add(environment);
             foreach(var p in pool)if(p.gameObject.activeSelf)exiting.Add(p);
@@ -385,7 +385,11 @@ namespace MagicMR
             while(elapsed<.3f) {
                 elapsed+=Time.unscaledDeltaTime;
                 for(int i=0;i<stoppingEffects.Length;i++)if(stoppingEffects[i])stoppingEffects[i].localScale=stoppingScales[i]*(1-Mathf.SmoothStep(0,1,elapsed/.3f));
-                if(naturalJellyfish)naturalJellyfish.SetVisibility(jellyOpacity*(1-Mathf.SmoothStep(0,1,elapsed/.3f)));
+                if(naturalJellyfish && jellyOpacity>0) {
+                    // Keep the bell pulsing along the entry curve instead of collapsing its mesh.
+                    naturalJellyfish.SetVisibility(jellyOpacity*(1-Mathf.SmoothStep(0,1,elapsed/.3f)));
+                    StepRoomJellyfish(0,Time.unscaledTime);
+                }
                 yield return null;
             }
             FinishFantasyExit();
