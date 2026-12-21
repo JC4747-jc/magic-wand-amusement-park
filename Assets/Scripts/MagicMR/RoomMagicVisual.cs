@@ -55,7 +55,7 @@ namespace MagicMR
             var lit=Shader.Find("Universal Render Pipeline/Lit");if(!lit)throw new InvalidOperationException("Room window material missing");
             Material Make(string name,Color color){var m=new Material(lit){name=name};m.SetColor("_BaseColor",color);m.SetFloat("_Smoothness",.25f);owned.Add(m);return m;}
             var lake=passthrough?Resources.Load<Texture2D>("MagicMR/SwanLake"):null;
-            if(passthrough&&!lake)throw new InvalidOperationException("Room swan lake artwork missing");
+            if(passthrough&&!lake)throw new InvalidOperationException("Room aurora lake artwork missing");
             var landscapeShader=Resources.Load<Shader>(passthrough?"MagicMR/SwanLakeWindow":"MagicMR/RoomWindowLandscape");if(!landscapeShader)throw new InvalidOperationException("Room window landscape shader missing");
             var landscapeMaterial=new Material(landscapeShader){name="Owned room window landscape"};owned.Add(landscapeMaterial);
             var landscape=new GameObject("Window mountain-lake relief");landscape.transform.SetParent(window,false);

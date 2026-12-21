@@ -24,24 +24,16 @@ Shader "MagicMR/SwanLakeWindow"
             CBUFFER_END
             struct Attr {float4 vertex:POSITION; float2 uv:TEXCOORD0; UNITY_VERTEX_INPUT_INSTANCE_ID};
             struct Vary {float4 pos:SV_POSITION; float2 uv:TEXCOORD0; half4 wave:TEXCOORD1; UNITY_VERTEX_OUTPUT_STEREO};
-            float Wake(float2 uv,float2 center,float scale){
-                float r=length((uv-center)*float2(1,4.8))*scale;
-                return sin(46*r-13*_LandscapePhase)*saturate(1-r*1.8);
-            }
             Vary Vert(Attr v){
                 Vary o; UNITY_SETUP_INSTANCE_ID(v); UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
                 float2 uv=v.uv;
-                // Keep the two birds and distant shoreline stationary.
-                float nearBird=smoothstep(.38,.42,uv.x)*(1-smoothstep(.94,.99,uv.x));
-                float farBird=smoothstep(.10,.14,uv.x)*(1-smoothstep(.36,.40,uv.x));
-                float water=(1-smoothstep(.49,.535,uv.y))
-                    *(1-nearBird*smoothstep(.363,.397,uv.y))
-                    *(1-farBird*smoothstep(.445,.465,uv.y))*smoothstep(.55,1,_Opening);
+                // The far bank of the twilight lake is at v=.51.
+                float water=(1-smoothstep(.445,.506,uv.y))*smoothstep(.55,1,_Opening);
                 float2 angles=float2(dot(uv,float2(14,94))+9*_LandscapePhase,
                                      dot(uv,float2(-21,147))-12*_LandscapePhase);
                 float2 height,slope;
                 sincos(angles,height,slope);
-                float wake=Wake(uv,float2(.66,.41),1)+Wake(uv,float2(.24,.48),1.65);
+                float wake=sin(uv.x*11+uv.y*53-5*_LandscapePhase)*cos(uv.x*7+uv.y*17+3*_LandscapePhase);
                 v.vertex.z+=water*(dot(height,float2(.00095,.00048))+.00038*wake);
                 // Shift reflected detail with the local slope. Broader ripples
                 // in the foreground, shorter distortions at the far waterline.
@@ -109,6 +101,10 @@ Shader "MagicMR/SwanLakeWindow"
                 }
                 clip(coverage);
                 half3 color=SAMPLE_TEXTURE2D(_BaseMap,sampler_BaseMap,uv+i.wave.zw).rgb;
+                // Modulate the luminous green ribbon without shifting the ridgeline.
+                half sky=smoothstep(.68,.83,uv.y)*smoothstep(.55,1,_Opening);
+                half ribbon=sky*smoothstep(.035,.24,color.g-color.r);
+                color+=half3(.025,.13,.10)*ribbon*(.5+.5*sin(uv.x*12+uv.y*9+4*_LandscapePhase));
                 half crest=smoothstep(.52,1.12,i.wave.x);
                 color*=1+.16*i.wave.x;
                 color+=half3(.09,.17,.23)*crest*crest*i.wave.y;

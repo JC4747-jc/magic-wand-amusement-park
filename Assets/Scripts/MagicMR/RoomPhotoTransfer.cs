@@ -188,7 +188,7 @@ namespace MagicMR
                 releaseAxis=Vector3.Cross(flight,side).normalized;
             }
             float opening=lake && releasing?Reveal:0;
-            // Carry the last sparks to the widening banks while the swans emerge.
+            // Carry the last sparks to the widening banks as the mountain reflection emerges.
             float clearing=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.21f,.60f,opening));
             float soften=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.025f,.31f,opening));
             // Borrow a sparse subset of the photo for two helixes around the palm.

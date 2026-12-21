@@ -632,7 +632,7 @@ namespace MagicMR
                     var rainEye=RainEye();
                     for(int i=0;i<particleCount;i++){
                         PoseCandy(pool[i],i,age);
-                        ProtectSwans(pool[i],rainEye);
+                        ProtectLakeView(pool[i],rainEye);
                         pool[i].gameObject.SetActive(true);
                     }
                 }
@@ -887,7 +887,7 @@ namespace MagicMR
                 }
                 if(candyRain) {
                     PoseCandy(p,i,age);
-                    ProtectSwans(p,rainEye);
+                    ProtectLakeView(p,rainEye);
                     continue;
                 }
                 float angle=i*2.39996f; Vector3 direction=new Vector3(Mathf.Cos(angle),.5f,Mathf.Sin(angle));
@@ -1101,21 +1101,21 @@ namespace MagicMR
         }
 
         // Keep paths world-anchored. Ease size only where the view ray crosses
-        // either bird on the relief, including after a wall refit.
-        void ProtectSwans(Transform piece,Transform eye)
+        // the summit or its reflection, including after a wall refit.
+        void ProtectLakeView(Transform piece,Transform eye)
         {
             if(!eye)return;
             var lake=roomMagic.Window;
             var origin=lake.InverseTransformPoint(eye.position);
             var ray=lake.InverseTransformPoint(piece.position)-origin;
             if(Mathf.Abs(ray.z)<.0001f)return;
-            float t=(RoomWindowLandscape.LakePoint(.65f,.47f).z-origin.z)/ray.z;
+            float t=(RoomWindowLandscape.LakePoint(.36f,.52f).z-origin.z)/ray.z;
             if(t<=0)return;
             var hit=origin+t*ray;
             float u=hit.x/RoomWindowLandscape.LakeWidth+.5f,v=hit.y/.516f;
-            float near=Mathf.Max(Mathf.Abs(u-.666f)-.245f,Mathf.Abs(v-.475f)-.124f);
-            float far=Mathf.Max(Mathf.Abs(u-.23f)-.115f,Mathf.Abs(v-.49f)-.066f);
-            float clearance=Mathf.SmoothStep(0,1,Mathf.Min(near,far)/.105f);
+            float peak=Mathf.Max(Mathf.Abs(u-.31f)-.20f,Mathf.Abs(v-.74f)-.12f);
+            float reflection=Mathf.Max(Mathf.Abs(u-.40f)-.19f,Mathf.Abs(v-.34f)-.11f);
+            float clearance=Mathf.SmoothStep(0,1,Mathf.Min(peak,reflection)/.105f);
             float reveal=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.24f,.74f,roomMagic.WindowProgress));
             piece.localScale*=Mathf.Lerp(1,clearance,reveal);
         }
