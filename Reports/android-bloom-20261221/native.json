@@ -1,0 +1,65 @@
+{
+  "source": "77b1b5ac33c78bb43db2b5c987efd24c45819ab6",
+  "sha256": "c781c4db9f60d23e72e5777e30af5fca4c2d0a792a7d665bd6bc76ec5058ec8b",
+  "arm64BuildId": "c083625b54b50559e96cf67ad73f1f15b18b2790",
+  "dag": "e1f685e7e68c5be4d14bf4bdd5e653ba1747a9d23a882b5f1476e326f5afdfe0",
+  "sampleMinGiB": 4.575,
+  "preflight": "46bc76b2a8eb0f1c78b79427ef407d8ac494ce778fc9ca119b55a1149f0d6b91",
+  "receipt": "1a31e78c206334f1287226b5e0299c7687e4fec906885bed7b1cd2e38a6e683b",
+  "methods": {
+    "ParkActor_StepPlantAnimation": {
+      "file": "da5305101a10d916d5d4540c29c2701d6059ab6ee5b619f0be969a9954e49084",
+      "body": "171d66dc0d2b6cda9805a12e15b53edad69d7b0d1ab81fbf1104e251e54717a1",
+      "markers": [
+        "___bloomVisibility",
+        "Mathf_SmoothStep",
+        "Transform_set_localScale",
+        "___plantPetals",
+        "Transform_set_localScale",
+        "ParkActor_StepPlantDialogue"
+      ]
+    },
+    "ParkActor_IncludeBloomTop": {
+      "file": "da5305101a10d916d5d4540c29c2701d6059ab6ee5b619f0be969a9954e49084",
+      "body": "158f316a84aff897f98e2f42cc0ca185c708e6b22c161e92758b18e02b19205d",
+      "markers": [
+        "Transform_get_localToWorldMatrix",
+        "Matrix4x4_MultiplyPoint3x4",
+        "Camera_WorldToViewportPoint",
+        "Camera_get_nearClipPlane"
+      ]
+    },
+    "ParkActor_StepPlantDialogue": {
+      "file": "da5305101a10d916d5d4540c29c2701d6059ab6ee5b619f0be969a9954e49084",
+      "body": "7bb1b6caff3cb8a8ccfbf6bebaefff22eaa3ad2f75b99ee35423237ebde9ce8a",
+      "markers": [
+        "___plantCrownCorners",
+        "___plantStem",
+        "ParkActor_IncludeBloomTop",
+        "___plantPetalBounds",
+        "ParkActor_IncludeBloomTop",
+        "0.0350000001f",
+        "Camera_ViewportToWorldPoint",
+        "Transform_set_position"
+      ]
+    },
+    "U3CCaptureAndFlyRoutineU3Ed__24_MoveNext": {
+      "file": "72b030edeead8348b3810ebdbd4c32b7963e274d23a6f20891c164d7cc0b9042",
+      "body": "18899dfe60c392acf988b21be361998261b23ec8b2f1230cee4624cf3edb6c48",
+      "markers": [
+        "Rect_get_center",
+        "Transform_TransformPoint",
+        "Vector3_Lerp",
+        "Transform_set_position",
+        "____cardInitialScale",
+        "L_108 = V_5;",
+        "L_109 = V_5;",
+        "L_110 = V_5;",
+        "il2cpp_codegen_subtract((1.0f), ((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_multiply(L_108, L_109)), L_110)))",
+        "Transform_set_localScale",
+        "Transform_set_localRotation"
+      ]
+    }
+  },
+  "scope": "Native ARM64 only, no APK or device approval"
+}
