@@ -12,6 +12,17 @@ namespace MagicMR
         Transform[] plantEyes;
         Vector3 plantMouthScale;
         Vector3[] plantCrownCorners;
+        Transform plantStem;
+        Bounds plantPetalBounds;
+        void IncludeBloomTop(Camera viewer,Transform part,Bounds local,ref float screenTop)
+        {
+            var matrix=part.localToWorldMatrix;
+            for(int i=0;i<8;i++){
+                var corner=local.center+Vector3.Scale(local.extents,new Vector3((i&1)==0?-1:1,(i&2)==0?-1:1,(i&4)==0?-1:1));
+                var q=viewer.WorldToViewportPoint(matrix.MultiplyPoint3x4(corner));
+                if(q.z>viewer.nearClipPlane)screenTop=Mathf.Max(screenTop,q.y);
+            }
+        }
         Renderer plantSpeechRenderer;
         float plantCaptionGap, plantPanelHeight;
         Transform plantVoiceLine;
@@ -76,10 +87,21 @@ namespace MagicMR
                 float gap=plantCaptionGap*representationFit.lossyScale.y;
                 position.y=top+gap;
                 if(viewer){
+                    // Keep the sign at the crown depth. Only lift it in screen space
+                    // so a tall flower does not push the sign toward a high camera.
+                    bool flowering=PlantBloomVisible && plantStem;
+                    if(flowering){
+                        IncludeBloomTop(viewer,plantStem,new Bounds(Vector3.zero,new Vector3(1,2,1)),ref screenTop);
+                        foreach(var petal in plantPetals)IncludeBloomTop(viewer,petal,plantPetalBounds,ref screenTop);
+                    }
                     caption.rotation=viewer.transform.rotation;
                     float depth=Vector3.Dot(position-viewer.transform.position,viewer.transform.forward);
                     float worldHeight=2*(viewer.orthographic?1:Mathf.Max(.01f,depth))/Mathf.Max(.01f,viewer.projectionMatrix.m11);
                     float magnification=Mathf.Clamp(worldHeight*.16f/Mathf.Max(.001f,plantPanelHeight*representationFit.lossyScale.y),.35f,2.2f);
+                    if(flowering){
+                        float room=Mathf.Clamp(1-screenTop-.035f,.11f,.16f);
+                        magnification=Mathf.Min(magnification,worldHeight*room/Mathf.Max(.001f,plantPanelHeight*representationFit.lossyScale.y));
+                    }
                     float reveal=plantVoiceStarted<0?1:Mathf.SmoothStep(.78f,1,(Time.unscaledTime-plantVoiceStarted)/.22f);
                     caption.localScale=Vector3.one*(magnification*reveal);
                 }
@@ -151,7 +173,8 @@ namespace MagicMR
             plantFlower=new GameObject("Virtual Haworthia flower stalk").transform;
             plantFlower.SetParent(branchRoot,false);plantFlower.localPosition=Vector3.up*.06f;
             // Decorative bloom is explicitly virtual; its slender white flowers follow the plant's proportions.
-            Part(plantFlower,"Slender flower stem",PrimitiveType.Cylinder,Vector3.up*.10f,new Vector3(.003f,.10f,.003f),new Color(.27f,.34f,.13f),false);
+            plantStem=Part(plantFlower,"Slender flower stem",PrimitiveType.Cylinder,Vector3.up*.10f,new Vector3(.003f,.10f,.003f),new Color(.27f,.34f,.13f),false);
+            plantPetalBounds=ParkModelMeshes.Flower.bounds;
             for(int i=0;i<6;i++)
             {
                 float angle=i*137.5f*Mathf.Deg2Rad;

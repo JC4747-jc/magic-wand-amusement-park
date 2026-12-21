@@ -776,8 +776,7 @@ namespace MagicMR
             float sway=Mathf.Sin(now*1.6f)*(.65f+growing*1.8f);
             branchRoot.localRotation=Quaternion.Euler(0,0,sway);
             StepNaturalPlant(now);
-            StepPlantDialogue(now);
-            if(!plantFlower)return;
+            if(!plantFlower){StepPlantDialogue(now);return;}
             bloomVisibility=Mathf.MoveTowards(bloomVisibility,state.bloom?1:0,dt/.65f);
             float open=Mathf.SmoothStep(0,1,bloomVisibility);
             plantFlower.localScale=Vector3.one*open;
@@ -786,6 +785,7 @@ namespace MagicMR
                 float petalOpen=Mathf.SmoothStep(0,1,Mathf.InverseLerp(i*.045f,.8f+i*.045f,bloomVisibility));
                 plantPetals[i].localScale=Vector3.one*.026f*Mathf.Lerp(.25f,1,petalOpen);
             }
+            StepPlantDialogue(now);
         }
         void Update()
         {
