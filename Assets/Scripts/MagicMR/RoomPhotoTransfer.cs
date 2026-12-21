@@ -193,7 +193,7 @@ namespace MagicMR
                 {
                     float h = imagePoints[i].y / .325f;
                     float spiral = angle + 6 * h + Elapsed * 7;
-                    float radius = .004f + .012f * (1 - 4 * h * h);
+                    float radius = .005f + .017f * (1 - 4 * h * h);
                     held = particleAnchor + cardRotation * new Vector3(radius * Mathf.Cos(spiral) + .018f * h,
                         .095f * h + .04f, radius * Mathf.Sin(spiral));
                 }
@@ -288,6 +288,15 @@ namespace MagicMR
                     size *= 1 + rimBoost * bank;
                 }
                 else color.a = alpha;
+                // Keep a blue-white core between the two charged orbits.
+                // Fade per mote as it leaves the palm, before the wall unfurls.
+                if(lake && size>0 && i%7!=0){
+                    float core = releasing ? 1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(0,.58f,travel))
+                                           : Mathf.SmoothStep(0,1,Mathf.InverseLerp(.52f,1,gather));
+                    float crest = .5f+.5f*Mathf.Cos(imagePoints[i].y*29f-Elapsed*10f);
+                    size *= 1+core*(1.20f+1.45f*crest);
+                    if(i%13!=0) color=Color32.Lerp(color,new Color32(131,229,255,color.a),core*(.4f+.47f*crest));
+                }
                 if(charge>0 && i%7==0){
                     float h=imagePoints[i].y/.325f;
                     float phase=Elapsed*8f+h*8f+(i%2)*Mathf.PI;
