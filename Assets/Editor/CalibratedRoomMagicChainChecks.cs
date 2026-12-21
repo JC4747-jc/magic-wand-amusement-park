@@ -50,6 +50,7 @@ public static partial class CalibratedRoomMagicChainChecks
     static XrCameraExtrinsics liveE;
     static int sentRecognized;
     static bool liveWaiting, liveWarmed;
+    static int plantFinalReplyCount = -1;
     static float liveSentAt;
     static readonly List<string> liveReplies = new();
     static readonly Dictionary<string, Texture2D> stagedPhotoCaptures = new();
@@ -1986,6 +1987,23 @@ public static partial class CalibratedRoomMagicChainChecks
         if(now<readyAt)return;
         CheckPlantBeforeNextSpell();
         transitions.Add("Fresh B restarted voice on the same recovered plant.");
+        // Do not close the transport between sending a PICF frame and ReceiveLive.
+        // Await one acknowledged frame after the voice check, reusing any in flight.
+        plantFinalReplyCount = liveReplies.Count + 1;
+        transitions.Add($"Awaiting final plant reply {plantFinalReplyCount}, pending={liveWaiting}.");
+    }
+
+    static void DrainPlantReply(float now)
+    {
+        if (liveReplies.Count < plantFinalReplyCount)
+        {
+            PumpLiveRecognition(now);
+            return;
+        }
+        Require(!liveWaiting && liveReplies.Count == plantFinalReplyCount &&
+                target && target.tracked && controller.selected == target,
+            "Final plant reply did not preserve the selected instance.");
+        transitions.Add($"Final plant reply acknowledged {liveReplies.Count}.");
         Finish(0,"PASS: saved BridgeStereoFusion sent live Plant PICF, verified point flower, expiry and same-instance recovery.");
     }
 
@@ -2171,6 +2189,11 @@ public static partial class CalibratedRoomMagicChainChecks
                     CapturePlantMain("voice-closed.png");
             }
             Require(errors == 0 && now-started < (LiveRoomRain?56f:shapeStage>0?40f:30f), "Room chain reported runtime errors or timed out.");
+            if (Live && Plant && plantFinalReplyCount >= 0)
+            {
+                DrainPlantReply(now);
+                return;
+            }
             PumpRecognition(now);
             if (recoveryReplyCount >= 0) {
                 if(Plant)CheckPlantRecovery(now);else CheckRoomRecovery(now);
