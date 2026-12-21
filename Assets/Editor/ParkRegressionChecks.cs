@@ -225,11 +225,18 @@ public static class ParkRegressionChecks
                         typeof(ParkActor).GetMethod("Emit",rainFlags).Invoke(actor,new object[]{ParkAction.Reward,24});
                         update.Invoke(actor,null);
                         var expectedExit=new System.Collections.Generic.HashSet<Transform>();
-                        foreach(var field in new[]{"bubble","portal","jellyfish"})expectedExit.Add((Transform)typeof(ParkActor).GetField(field,rainFlags).GetValue(actor));
+                        var lamp=actor.GetComponentInChildren<NaturalJellyfish>(true);
+                        Require(lamp,"Room lamp missing");
+                        var lampRoot=lamp.transform.parent;
+                        var lampScale=lampRoot.localScale;
+                        lampRoot.gameObject.SetActive(true);
+                        lamp.SetVisibility(1);
+                        foreach(var field in new[]{"bubble","portal"})expectedExit.Add((Transform)typeof(ParkActor).GetField(field,rainFlags).GetValue(actor));
                         var window=actor.GetComponent<RoomMagicVisual>();Require(window&&window.Window,"Room window missing from effect lifecycle");expectedExit.Add(window.Window);
                         foreach(var particle in pool)if(particle.gameObject.activeSelf)expectedExit.Add(particle);
                         Require(actor.TryAction(ParkAction.Stop,anchor,true),"Active candy rain could not stop");
                         var exiting=(Transform[])typeof(ParkActor).GetField("stoppingEffects",rainFlags).GetValue(actor);
+                        Require(!expectedExit.Contains(lampRoot) && lampRoot.localScale==lampScale,"Lamp must fade without shrinking");
                         Require(exiting!=null && exiting.Length==expectedExit.Count && expectedExit.SetEquals(exiting),"Stop did not include the visible candy pool in its transition");
                         Require(actor.TryAction(ParkAction.Stop,anchor,true) && exiting==typeof(ParkActor).GetField("stoppingEffects",rainFlags).GetValue(actor),"Repeated Stop restarted the exit transition");
                         // Complete the exit explicitly, then update within the old particle lifetime.
@@ -237,6 +244,7 @@ public static class ParkRegressionChecks
                         typeof(ParkActor).GetMethod("FinishFantasyExit",rainFlags).Invoke(actor,null);
                         typeof(ParkActor).GetField("particleStart",rainFlags).SetValue(actor,Time.unscaledTime);
                         update.Invoke(actor,null);
+                        Require(lamp.Visibility==0 && !lampRoot.gameObject.activeSelf && lampRoot.localScale==lampScale,"Stopped lamp did not clear at full scale");
                         foreach(var particle in pool)Require(!particle.gameObject.activeSelf,"Completed exit respawned old candy on the next update");
                         actor.ResetEffects();foreach(var particle in pool)Require(!particle.gameObject.activeSelf,"Reset retained candy rain");
                     } finally {UnityEngine.Object.DestroyImmediate(surface);actor.ResetEffects();}
