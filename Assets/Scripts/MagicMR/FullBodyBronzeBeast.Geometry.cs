@@ -151,13 +151,13 @@ namespace MagicMR
             if (ownedMesh.vertexCount > 12000 || ownedMesh.triangles.Length / 3 > 22000) throw new InvalidOperationException("Bronze mesh budget exceeded");
             Shader shader = Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard");
             if (!shader) throw new InvalidOperationException("Bronze PBR shader unavailable");
-            Color[] colors = { new Color(.27f, .16f, .055f), new Color(.08f, .28f, .22f), new Color(.52f, .32f, .10f), new Color(.016f, .023f, .021f) };
+            Color[] colors = { new Color(.60f, .37f, .17f), new Color(.10f, .58f, .48f), new Color(.94f, .70f, .32f), new Color(.016f, .023f, .021f) };
             ownedMaterials = new Material[colors.Length];
             for (int i = 0; i < colors.Length; i++)
             {
                 var material = ownedMaterials[i] = new Material(shader) { name = "Original bronze finish " + i };
                 material.SetColor(material.HasProperty("_BaseColor") ? "_BaseColor" : "_Color", colors[i]);
-                material.SetFloat("_Metallic", i == 1 ? .45f : .85f); material.SetFloat("_Smoothness", i == 3 ? .65f : .38f);
+                material.SetFloat("_Metallic", i == 0 ? .58f : i == 1 ? .45f : .85f); material.SetFloat("_Smoothness", i == 3 ? .65f : .38f);
             }
             skin = gameObject.AddComponent<SkinnedMeshRenderer>(); skin.sharedMesh = ownedMesh;
             skin.bones = bones.ToArray(); skin.rootBone = pelvis; skin.sharedMaterials = ownedMaterials;
