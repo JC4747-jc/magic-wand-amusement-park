@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>打人柳 · 抽打对照</title>
+<style>
+body{margin:6vh auto;padding:0 4vw;max-width:900px;background:#111917;color:#f4ebdc;font:16px/1.6 system-ui}h1{font-size:clamp(21px,4vw,32px)}main{display:grid;grid-template-columns:1fr 1fr;gap:12px}figure{margin:0}div{position:relative;aspect-ratio:164/132;overflow:hidden;border-radius:12px;background:#000}img{position:absolute;top:0;left:0;width:468.293%;margin-left:-268.293%;margin-top:-100%;display:block;image-rendering:pixelated}figcaption,p{color:#adbfba}button{background:#f8c17d;color:#281808;border:0;border-radius:18px;padding:8px 20px;font:inherit;cursor:pointer}input{width:100%;accent-color:#ffc483;margin:24px 0}output{margin-left:1em;font-variant-numeric:tabular-nums}a{color:#efbd7c}
+</style>
+<h1>打人柳 · 画圈后的枝条动作</h1>
+<main><figure><figcaption>旧版 · 循环摆动</figcaption><div><img alt="旧版" src="baseline-lash-3.png"></div></figure>
+<figure><figcaption>新版 · 蓄力、抽打、回弹</figcaption><div><img alt="新版" src="lash-3.png"></div></figure></main>
+<input aria-label="选择采样帧" type="range" min="0" max="8" value="3" step="1">
+<button type="button">播放对照</button><output></output>
+<p>拖动滑块逐帧比较。画面取自 Unity 编辑器的虚拟手势测试，按动作开始后的九个采样时刻放大显示。播放仅用于观察姿态，实际流畅度请在 Unity 中查看。</p>
+<script>
+const times=[.01,.30,.54,.65,.78,1.08,1.51,1.96,2.44], slider=document.querySelector('input'), play=document.querySelector('button')
+let timer
+function show(i){
+ slider.value=i
+ document.querySelectorAll('img').forEach((img,j)=>img.src=(j?'':'baseline-')+'lash-'+i+'.png')
+ document.querySelector('output').textContent=(i+1)+' / 9　约 '+times[i].toFixed(2)+' 秒'
+}
+function stop(){clearTimeout(timer);timer=null;play.textContent='播放对照'}
+function step(i){
+ show(i)
+ if(i===8)return stop()
+ timer=setTimeout(()=>step(i+1),2000*(times[i+1]-times[i]))
+}
+play.onclick=()=>{if(timer)return stop();play.textContent='暂停';step(0)}
+slider.oninput=()=>{stop();show(+slider.value)}
+show(3)
+</script></html>

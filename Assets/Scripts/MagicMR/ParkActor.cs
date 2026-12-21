@@ -430,7 +430,7 @@ namespace MagicMR
                 case ParkAction.Awaken:
                     if(scenario==ParkScenario.Room){state.awake=true;roomMagic.BeginPhotoScene(hand);Feedback="Room photo gathers at casting hand, then releases into the virtual window";break;}
                     state.awake=true;Emit(ParkAction.Awaken,16);
-                    if(scenario==ParkScenario.Tree&&magicTree){state.wind=true;state.sealedTree=false;state.rewarded=false;treeGustUntil=Time.unscaledTime+2.4f;Feedback="Willow: branch lash and recovery";}
+                    if(scenario==ParkScenario.Tree&&magicTree){state.wind=true;state.sealedTree=false;state.rewarded=false;treeGustUntil=Time.unscaledTime+WillowLashDuration;Feedback="Willow: branch lash and recovery";}
                     // HCI MangaPet B (circle): open the dream, including on repeated casts.
                     if(scenario==ParkScenario.Pet) { state.bubble=true; Feedback="Dream opened; swipe to pop"; }
                     if(scenario==ParkScenario.Plant){StartPlantVoice();Feedback="Virtual plant: A little light helps me grow.";}
@@ -701,6 +701,21 @@ namespace MagicMR
             bubble.localScale=dreamRestScale*Mathf.SmoothStep(0,1,dreamVisibility);
             bubble.gameObject.SetActive(state.bubble || dreamVisibility>0);
         }
+        const float WillowLashDuration = 2.4f;
+
+        // Let the five sectors follow one another. Each turn has zero velocity
+        // at its endpoints, including the last return to the bind pose.
+        static float WillowLashDegrees(float elapsed, int sector)
+        {
+            float t = elapsed - sector * .045f;
+            if (t <= 0f || t >= 2.2f) return 0f;
+            if (t < .34f) return Mathf.SmoothStep(0f, -12f, t / .34f);
+            if (t < .56f) return Mathf.SmoothStep(-12f, 28f, (t - .34f) / .22f);
+            if (t < 1f) return Mathf.SmoothStep(28f, -9f, (t - .56f) / .44f);
+            if (t < 1.44f) return Mathf.SmoothStep(-9f, 4f, (t - 1f) / .44f);
+            if (t < 1.84f) return Mathf.SmoothStep(4f, -1.5f, (t - 1.44f) / .4f);
+            return Mathf.SmoothStep(-1.5f, 0f, (t - 1.84f) / .36f);
+        }
         void StepTreeWind(float dt,float now) {
             if(state.wind&&now>=treeGustUntil)state.wind=false;
             bool valid=float.IsFinite(dt) && dt>=0 && float.IsFinite(now) && float.IsFinite(windStrength) && FinitePoint(windDirection);
@@ -709,7 +724,9 @@ namespace MagicMR
             float sway=valid?Mathf.Clamp01(windStrength)*10*windBlend:0;
             for(int i=0;i<branches.Count;i++) {
                 float wave=valid?Mathf.Sin(now+i)*sway:0;
-                if(valid&&magicTree&&state.wind&&!state.sealedTree&&float.IsFinite(treeGustUntil)){float cycle=Mathf.Repeat(now-(treeGustUntil-2.4f)+i*.08f,.8f)/.8f;wave=(cycle<.25f?Mathf.Lerp(-8,28,cycle/.25f):Mathf.Lerp(28,0,Mathf.SmoothStep(0,1,(cycle-.25f)/.75f)))*windBlend;}
+                if (magicTree && float.IsFinite(treeGustUntil))
+                    wave = valid && state.wind && !state.sealedTree
+                        ? WillowLashDegrees(now - (treeGustUntil - WillowLashDuration), i) : 0f;
                 var branch=branches[i];
                 var direction=valid?Vector3.ProjectOnPlane(windDirection,Vector3.up):Vector3.zero;
                 var axis=Vector3.Cross(Vector3.up,direction);
