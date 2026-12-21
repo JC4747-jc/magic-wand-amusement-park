@@ -1,0 +1,156 @@
+{
+  "parent": "68c8a33c52e5159d76e1fae546d87be094e66b5e",
+  "policy": "40ad6718e71ff168a60cb891064b21065c0f72cd7133a0358eecb0c1b9584bb6",
+  "prior": "7225f73a143ff82a36452cbd0e20593b73cba9b2778da79e3b5671e590162030",
+  "updated": "1e339bbdd49bdcb728c07b59f699cff4cbbb2bc53fdfc10c8596cc214ac5ee91",
+  "Assets\\Scripts\\Perception\\Stereo\\PicoStereoCapture.cs": "a09b8fc1132c1aea06e6d0f1e6374ca4319a1262df75a9c790b86aa435cdad61",
+  "Assets\\Scripts\\Perception\\PicoYoloFrameSender.cs": "c70d7b1e5c587e6fcf10fb546f60736093fa5dc04b8da34e7f834312e2a77b01",
+  "object-detection-demo\\tcp_server.py": "10607c9a6a03bfb4e8875b3107f85608e382b90415e232dace093b2bf678acdd",
+  "Assets\\Scenes\\BridgeStereoFusion.unity": "cf2fe114f5c537d14623ec3530c476363471811165dfcf6d4878d2fa06d7824e",
+  "parkScenes": {
+    "Tree": {
+      "sha256": "301f85fb626b2fde4f5c3cb9413d2b29781e6e8b36175db24cb95281b18ed2b3",
+      "capture": "346476228",
+      "sender": "840000005",
+      "receiver": "355359387"
+    },
+    "Bugs": {
+      "sha256": "1ad0469ed39d6b1c9e6b72b3954303181fa44458eab4f52312d0d25b0ed3fa7c",
+      "capture": "346476228",
+      "sender": "840000005",
+      "receiver": "355359387"
+    },
+    "Statue": {
+      "sha256": "d0239d6f5a5fc529a7a2183309f690e56d1739aeafa2eb00b9d55ef5bad72082",
+      "capture": "346476228",
+      "sender": "840000005",
+      "receiver": "355359387"
+    },
+    "Room": {
+      "sha256": "bc81999694f43d44cd6c8acbe454e30bd12241b6ce16092c0c574b74273b6e3e",
+      "capture": "346476228",
+      "sender": "840000005",
+      "receiver": "355359387"
+    },
+    "Plant": {
+      "sha256": "1ea928f0e611068a5be592fa315c5d2828e1853e5713f36bcc23a023b5b845cb",
+      "capture": "346476228",
+      "sender": "840000005",
+      "receiver": "43740167"
+    },
+    "Pet": {
+      "sha256": "fc4d5e9eb1a0973d392faceee5cce02cde41da0a18e3d6161b80cfc051aa1fd7",
+      "capture": "346476228",
+      "sender": "840000005",
+      "receiver": "43740167"
+    }
+  },
+  "Editor": {
+    "exitCode": 0,
+    "sourceCount": 78,
+    "referenceCount": 259,
+    "candidateSha256": "2c41439cbd1b1794a6dc3e679f6eb40b6504a1c17e80bc3639c75b3d5e1d1896",
+    "responseSha256": "bb2962efd287b5dcecab074c95838f981204fcbfdf396b3ab9f2b4ba4fd5e09f",
+    "resources": {
+      "profile": "Editor",
+      "sampleScope": "1-second sleeps plus query overhead; snapshots, not continuous peaks",
+      "elapsedSeconds": 2.32,
+      "guardStop": null,
+      "exitCode": 0,
+      "samples": [
+        {
+          "elapsed": 0.13,
+          "rssMiB": 29.16,
+          "freeRAMGiB": 6.908
+        },
+        {
+          "elapsed": 1.3,
+          "rssMiB": 178.84,
+          "freeRAMGiB": 6.765
+        }
+      ]
+    }
+  },
+  "Editor-Application": {
+    "exitCode": 0,
+    "sourceCount": 59,
+    "referenceCount": 352,
+    "candidateSha256": "eef7684cdffdc360de247f38fab1b573bbf2691b3fce8d70fe5c1d083607946f",
+    "responseSha256": "546fcbcc1903a143c6482e0204ccdc1e06cdd5f33dee0242eb0113d5881f1ad6",
+    "resources": {
+      "profile": "Editor",
+      "sampleScope": "1-second sleeps plus query overhead; snapshots, not continuous peaks",
+      "elapsedSeconds": 2.34,
+      "guardStop": null,
+      "exitCode": 0,
+      "samples": [
+        {
+          "elapsed": 0.21,
+          "rssMiB": 43.06,
+          "freeRAMGiB": 6.882
+        },
+        {
+          "elapsed": 1.34,
+          "rssMiB": 186.44,
+          "freeRAMGiB": 6.782
+        }
+      ]
+    }
+  },
+  "before": {
+    "rows": [
+      "delay 0.01 recognized 1 spatial 1",
+      "delay 0.35 recognized 1 spatial 1",
+      "delay 1.55 recognized 1 spatial 1",
+      "0 1 1",
+      "1 0 1",
+      "2 0 1",
+      "3 0 1",
+      "4 0 1",
+      "5 0 1"
+    ],
+    "probe": "93a8033757c66b54be0d2315145072ffa51055eba1807356105b378c0a000f20"
+  },
+  "after": {
+    "rows": [
+      "delay 0.01 recognized 1 spatial 1",
+      "delay 0.35 recognized 1 spatial 0",
+      "delay 1.55 recognized 0 spatial 0",
+      "0 1 1",
+      "1 0 1",
+      "2 0 1",
+      "3 0 1",
+      "4 0 1",
+      "5 0 1"
+    ],
+    "probe": "227139cbc6166bd5e01720d50263ec5b3028f37af4d9c1c6f3150cc8335a29c2"
+  },
+  "pairTests": [
+    "5ms",
+    "duplicate",
+    "over5ms",
+    "missingRight",
+    "delayedRight",
+    "cursor",
+    "buffer",
+    "stale"
+  ],
+  "timestampRejectedAfter": [
+    "zero",
+    "previous",
+    "next"
+  ],
+  "columns": [
+    "mode",
+    "oldSpatialGatePasses",
+    "freshSpatialGatePasses"
+  ],
+  "modes": [
+    "continuous",
+    "lost",
+    "positionMissing",
+    "rotationMissing",
+    "paused",
+    "disabled"
+  ]
+}

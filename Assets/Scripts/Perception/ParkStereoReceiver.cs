@@ -38,6 +38,8 @@ namespace Perception
         Vector4 intrinsics;
         float baseline,capturedAt,lastReply;
         long expected,lastId;
+        // Only offline replay fixtures inject frame IDs without calling AcceptPair.
+        long? expectedTimestampMs;
         bool waiting;
         bool capturePoseValid,headTracked;
         void Awake() { texture=new Texture2D(640,480,TextureFormat.RGBA32,false);
@@ -88,6 +90,8 @@ namespace Perception
         public void AcceptPair(byte[] rgba,byte[] l,byte[] r,XrCameraIntrinsics k,XrCameraExtrinsics e,float separation,long timestamp)
         {
             if(!isActiveAndEnabled || waiting || !controller || controller.simulation)return;
+            // Anchor before texture upload, JPEG encoding and TCP enqueue.
+            float receivedAt=Time.realtimeSinceStartup;
             float age=(float)((Now()-timestamp)/1e9);
             if(age<0 || age>maxAge) { Status=age<0?"CAPTURE_CLOCK_MISMATCH":"CAPTURE_TOO_OLD";controller.ExpirePhysicalTargets();return; }
             bool found=false;
@@ -101,7 +105,10 @@ namespace Perception
             if(sender.LastSentWidth!=640 || sender.LastSentHeight!=480) { Status="IMAGE_GEOMETRY_MISMATCH"; return; }
             left=l; right=r; intrinsics=new Vector4(k.focalLength.X,k.focalLength.Y,k.principalPoint.X,k.principalPoint.Y); baseline=separation;
             cameraPose=new Pose(new Vector3(e.pose.Position.X,e.pose.Position.Y,e.pose.Position.Z),new Quaternion(e.pose.Orientation.X,e.pose.Orientation.Y,e.pose.Orientation.Z,e.pose.Orientation.W).normalized);
-            expected=sender.LastSentFrameId; capturedAt=Time.realtimeSinceStartup-age; waiting=true;
+            expected=sender.LastSentFrameId;
+            expectedTimestampMs=sender.LastSentTimestampMs;
+            capturedAt=receivedAt-age;
+            waiting=true;
             RememberHeadImage(rgba);
             var recorder=PicoStereoCapture.Active;
             if(capturePoseValid && recorder && recorder.parkReceiver==this)
@@ -112,7 +119,8 @@ namespace Perception
             DetectionFrameMessage f;
             try { f=JsonUtility.FromJson<DetectionFrameMessage>(json); } catch(Exception ex) { Debug.LogWarning("[ParkDetection] invalid JSON: "+ex.Message); return; }
             float resultAge=Time.realtimeSinceStartup-capturedAt;
-            if(f==null || !waiting || !RecognitionReplyPolicy.AcceptRecognition(f.frame_id,expected,lastId,f.width,f.height,resultAge,maxRecognitionAge))return;
+            if(f==null || !waiting || (expectedTimestampMs.HasValue && f.timestamp!=expectedTimestampMs.Value))return;
+            if(!RecognitionReplyPolicy.AcceptRecognition(f.frame_id,expected,lastId,f.width,f.height,resultAge,maxRecognitionAge))return;
             waiting=false; lastId=f.frame_id; lastReply=Time.realtimeSinceStartup;
             AcceptedResultAge=resultAge;
             var recorder=PicoStereoCapture.Active;
