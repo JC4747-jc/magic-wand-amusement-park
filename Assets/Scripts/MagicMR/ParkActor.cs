@@ -851,6 +851,7 @@ namespace MagicMR
             float danceDuration=Mathf.Max(.3f,transitionSeconds);
             float danceEnd=danceDuration*5f/6f+.68f;
             var rainEye=scenario==ParkScenario.Room && state.rewarded && particleCount>0 ? RainEye() : null;
+            var rewardCamera=scenario==ParkScenario.Pet && particleKind==ParkAction.Reward && age<1.6f ? Camera.main : null;
             var beatCamera=bugDance && age<danceEnd ? Camera.main : null;
             for(int i=0;i<pool.Count;i++) {
                 // Reuse the existing bounded pool for sustained candy rain. No per-frame spawning.
@@ -870,7 +871,7 @@ namespace MagicMR
                     continue;
                 }
                 if(scenario==ParkScenario.Pet && particleKind==ParkAction.Reward){
-                    PosePetHeart(p,i,age);
+                    PosePetHeart(p,i,age,rewardCamera);
                     continue;
                 }
                 if(bugDance) {
@@ -955,7 +956,7 @@ namespace MagicMR
             float pulse=Mathf.SmoothStep(0,1,t/.15f)*Mathf.SmoothStep(0,1,(1-t)/.35f);
             p.localScale=Vector3.one*((echo==0?.027f:.014f)*pulse);
         }
-        void PosePetHeart(Transform p,int i,float age)
+        void PosePetHeart(Transform p,int i,float age,Camera viewer)
         {
             int lane=i/3, echo=i%3, rank=lane/2;
             float side=(lane&1)==0 ? -1f : 1f;
@@ -967,7 +968,13 @@ namespace MagicMR
             float y=.326f+(.391f-.066f*rank)*t+.015f*Mathf.Sin(lane*2f)*spread-.031f*echo;
             float z=.014f*Mathf.Sin(lane*2.4f)*spread;
             p.localPosition=rewardPlane*new Vector3(x,y,z);
-            p.rotation=bubble.rotation*Quaternion.AngleAxis(side*(12f+9f*Mathf.Sin(t*5+lane)),Vector3.forward);
+            var facing=bubble.rotation;
+            if(viewer){
+                Vector3 ray=p.position-viewer.transform.position;
+                if(Vector3.Cross(ray,viewer.transform.up).sqrMagnitude>.000001f)
+                    facing=Quaternion.LookRotation(ray,viewer.transform.up);
+            }
+            p.rotation=facing*Quaternion.AngleAxis(side*(12f+9f*Mathf.Sin(t*5+lane)),Vector3.forward);
             float size=echo==0 ? .070f-.0045f*rank : echo==1 ? .023f : .013f;
             float pulse=Mathf.SmoothStep(0,1,t/.17f)*Mathf.SmoothStep(0,1,(1-t)/.24f);
             p.localScale=Vector3.one*(size*pulse);
