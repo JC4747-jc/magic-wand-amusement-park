@@ -886,7 +886,24 @@ namespace MagicMR
                         bubble.rotation=Quaternion.LookRotation(facing,viewer.transform.up);
                 }
             }
-            if(environmentAnchor && confirmedPlane) { environment.position=environmentAnchor.position; environment.rotation=environmentAnchor.rotation; environment.localScale=Vector3.one*Mathf.Clamp(environmentRadius,.1f,2); }
+            if(environmentAnchor && confirmedPlane) {
+                var center=environmentAnchor.position;
+                float radius=Mathf.Clamp(environmentRadius,.1f,2);
+                if(statueGarden && UsesPreviewCastPoint) {
+                    // Only the unfitted preview uses a near-hand casting point.
+                    // The hand sets ground height while the flowers surround the statue.
+                    var foot=transform.position;
+                    var axis=Vector3.ProjectOnPlane(foot-InteractionCenter,Vector3.up);
+                    if(axis.sqrMagnitude>.001f) {
+                        var forward=axis.normalized;
+                        foot-=.25f*(forward+Vector3.Cross(Vector3.up,forward));
+                    }
+                    center=new Vector3(foot.x,center.y,foot.z);
+                    radius=Mathf.Min(radius,.40f);
+                }
+                environment.SetPositionAndRotation(center,environmentAnchor.rotation);
+                environment.localScale=Vector3.one*radius;
+            }
             float age=Time.unscaledTime-particleStart;
             bool seasonGust=scenario==ParkScenario.Tree && !magicTree && particleKind==ParkAction.Wind;
             bool risingStars=naturalStatueStretch && particleKind==ParkAction.Awaken && particleCount>0;
