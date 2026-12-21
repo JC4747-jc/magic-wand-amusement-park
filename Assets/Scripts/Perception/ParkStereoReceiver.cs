@@ -52,7 +52,22 @@ namespace Perception
 #endif
         }
         void OnEnable() { if(transport)transport.LineReceived+=Receive; }
-        void OnDisable() { if(transport)transport.LineReceived-=Receive; waiting=false; poses.Clear(); EndHeadSession(); controller?.ExpirePhysicalTargets(); }
+        void OnDisable() { if(transport)transport.LineReceived-=Receive; waiting=false; InvalidateTracking(); EndHeadSession(); }
+        void OnApplicationPause(bool paused)
+        {
+            if(paused) InvalidateTracking();
+        }
+        void InvalidateTracking()
+        {
+            // Recovery cannot validate a pose from the previous tracking interval.
+            // Keep the pending frame ID for recognition only.
+            capturePoseValid=false;
+            headTracked=false;
+            poses.Clear();
+            RejectHead();
+            Status="HEAD_TRACKING_LOST";
+            controller?.ExpirePhysicalTargets();
+        }
         void OnDestroy() { if(texture)Destroy(texture); clock?.Dispose(); }
         void Update()
         {
@@ -62,7 +77,7 @@ namespace Perception
             if(tracked && device.TryGetFeatureValue(CommonUsages.devicePosition,out Vector3 p) && device.TryGetFeatureValue(CommonUsages.deviceRotation,out Quaternion q)) {
                 var root=Camera.main?Camera.main.transform.parent:null;
                 poses.Add(new Sample {ns=Now(),pose=new Pose(root?root.TransformPoint(p):p,root?root.rotation*q:q)}); if(poses.Count>180)poses.RemoveAt(0);
-            } else { headTracked=false;poses.Clear(); Status="HEAD_TRACKING_LOST"; controller?.ExpirePhysicalTargets(); }
+            } else InvalidateTracking();
             if(!transport || !transport.IsConnected) { waiting=false; Status="PC_DISCONNECTED"; controller?.ExpirePhysicalTargets(); }
             else if(waiting && Time.realtimeSinceStartup-capturedAt>maxRecognitionAge) { waiting=false; Status="DETECTION_STALE"; controller?.ExpirePhysicalTargets(); }
             else if(waiting && Time.realtimeSinceStartup-capturedAt>maxAge) {Status="LOCATION_RESULT_STALE: recognition pending";controller?.ExpirePhysicalTargets();}

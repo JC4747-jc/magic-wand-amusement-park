@@ -1,0 +1,91 @@
+{
+  "parent": "bec32e8e692d774d29370e54b1d8dcf3b9415db3",
+  "policy": "40ad6718e71ff168a60cb891064b21065c0f72cd7133a0358eecb0c1b9584bb6",
+  "prior": "c6e8f3cd2979314fcbc0ec8057b777bbca9dae4c07e56a21389ca291ab73c24e",
+  "updated": "7f68645cbd3acbdd3c3ccc6d059347be7082835ce2bf10c90c56d821f87af7c1",
+  "Editor": {
+    "exitCode": 0,
+    "sourceCount": 78,
+    "referenceCount": 259,
+    "candidateSha256": "5c1634cfc90e92580fc6aec73b4f6cb8e83fe1ab7251568fa21c9cc694c1598d",
+    "responseSha256": "1fe2b380927d22ffabb2f7895b73f90010843cd6edb47b4b52b83aed5619bf78",
+    "resources": {
+      "profile": "Editor",
+      "sampleScope": "1-second sleeps plus query overhead; snapshots, not continuous peaks",
+      "elapsedSeconds": 2.41,
+      "guardStop": null,
+      "exitCode": 0,
+      "samples": [
+        {
+          "elapsed": 0.23,
+          "rssMiB": 46.59,
+          "freeRAMGiB": 6.27
+        },
+        {
+          "elapsed": 1.39,
+          "rssMiB": 188.32,
+          "freeRAMGiB": 6.102
+        }
+      ]
+    }
+  },
+  "Editor-Application": {
+    "exitCode": 0,
+    "sourceCount": 59,
+    "referenceCount": 352,
+    "candidateSha256": "bbf6d032995a6d153cf20380f24ce729e9a9a05ae34d9bd54fc7b984437c8b71",
+    "responseSha256": "8297ba7708a696b586e2aebf0467e4cb35e136e5d73d01e7d1f7313e4218fc50",
+    "resources": {
+      "profile": "Editor",
+      "sampleScope": "1-second sleeps plus query overhead; snapshots, not continuous peaks",
+      "elapsedSeconds": 2.32,
+      "guardStop": null,
+      "exitCode": 0,
+      "samples": [
+        {
+          "elapsed": 0.14,
+          "rssMiB": 28.75,
+          "freeRAMGiB": 6.27
+        },
+        {
+          "elapsed": 1.3,
+          "rssMiB": 180.08,
+          "freeRAMGiB": 6.114
+        }
+      ]
+    }
+  },
+  "before": {
+    "rows": [
+      "0 1 1",
+      "1 1 1",
+      "2 1 1",
+      "3 1 1"
+    ],
+    "probe": "ecdee3e26d4b9eecdc881fc47a276d3764b0c2004fb5e74d164889a2a466e2ca"
+  },
+  "after": {
+    "rows": [
+      "0 1 1",
+      "1 0 1",
+      "2 0 1",
+      "3 0 1",
+      "4 0 1",
+      "5 0 1"
+    ],
+    "probe": "5c1cb2aedc284e3a6a3432d113e2ac074c87cb16cef418464572cd34d05b3ef7"
+  },
+  "columns": [
+    "mode",
+    "oldSpatialGatePasses",
+    "freshSpatialGatePasses"
+  ],
+  "modes": [
+    "continuous",
+    "lost",
+    "positionMissing",
+    "rotationMissing",
+    "paused",
+    "disabled"
+  ]
+}
