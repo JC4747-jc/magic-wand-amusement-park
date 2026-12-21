@@ -119,12 +119,45 @@ namespace MagicMR
             return new Quaternion(cross.x,cross.y,cross.z,1+dot).normalized;
         }
 
+        // Lift the metal with the stretch. Keep pupils dark and leave shared
+        // materials untouched so switching the cartoon finish is reversible.
+        MaterialPropertyBlock glint;
+        bool lighting;
+        static readonly int Pigment = Shader.PropertyToID("_BaseColor");
+        void LightStretch(float amount)
+        {
+            if (!skin) return;
+            if (amount <= 0)
+            {
+                if (lighting)
+                    for (int slot = 0; slot < 3; slot++) skin.SetPropertyBlock(null, slot);
+                lighting = false;
+                return;
+            }
+            if (!lighting && skin.HasPropertyBlock()) return;
+            if (glint == null) glint = new MaterialPropertyBlock();
+            lighting = true;
+            Tint(0, new Color(.85f, .54f, .25f), amount);
+            Tint(1, new Color(.18f, 1f, .88f), Mathf.Sqrt(amount));
+            Tint(2, new Color(1f, .86f, .42f), Mathf.Sqrt(amount));
+        }
+        void Tint(int slot, Color highlight, float weight)
+        {
+            var metal = ownedMaterials[slot];
+            int source = metal.HasProperty(Pigment) ? Pigment : Shader.PropertyToID("_Color");
+            var color = Color.Lerp(metal.GetColor(source), highlight, weight);
+            glint.SetColor(Pigment, color);
+            if (source != Pigment) glint.SetColor(source, color);
+            skin.SetPropertyBlock(glint, slot);
+        }
+
         public void Sample(float progress)
         {
             Initialize();
             Progress = float.IsFinite(progress) ? Mathf.Clamp01(progress) : 0;
             RestoreBones();
             float amount = BronzeStretchMath.Amount(Progress);
+            LightStretch(amount);
             if (amount == 0) return;
             pelvis.localPosition += new Vector3(0, .014f, .012f) * amount;
             chest.localPosition += new Vector3(0, -.085f, .055f) * amount;
@@ -134,10 +167,10 @@ namespace MagicMR
             jaw.localRotation *= Quaternion.Euler(-7 * amount, 0, 0);
             tail.localRotation *= Quaternion.Euler(0, 8 * amount, -12 * amount);
             foreach (var leg in legs) if (!Plant(leg))
-            { RestoreBones(); Progress = 0; throw new InvalidOperationException("Bronze stretch exceeded planted-leg reach"); }
+            { ResetPose(); throw new InvalidOperationException("Bronze stretch exceeded planted-leg reach"); }
         }
 
-        public void ResetPose() { if (restPositions != null) RestoreBones(); Progress = 0; }
+        public void ResetPose() { LightStretch(0); if (restPositions != null) RestoreBones(); Progress = 0; }
         void OnDisable() { ResetPose(); }
         void OnDestroy()
         {
