@@ -1,0 +1,146 @@
+{
+  "inputs": {
+    "Reports/source-boundary794-20261219/candidate.json": "98c71b9af14ae587d2c768554fafa8fa045fac9aaf9fb3e911307db15242900c",
+    "Reports/source-boundary794-20261219/source-tokens.json": "4a5f3d0fac615c10b1702f8edddb644de6f2ac44545c91b1e05d5d4c063806af",
+    "Reports/bugs-win-source-20261219-r1/report.json": "f1fb821e3d6e213f269cf508fd3afc0eafe3f8cd990ba92059bd4b5d5364e9b7",
+    ".codex-tmp/yolo-training/bugs-context-20261217/acquisition.json": "c8297f4091cece993238d591d697ae6a61fbb2592ea041940cc09c2669a5332d",
+    "Reports/six-win-val-sourcebugs-20261219-r1/report.json": "975405c7a9afc6edec67e2eee21101fb7ed8c61c6f7124fa3fbdcb51c7b1edb0",
+    "Reports/bugs-switch-20261221/evidence.json": "07175e932532630fc97bf64de053cb791099ffd8835027cab17a4508cde5bb3d",
+    "Reports/bugs-switch-20261221/r4-frames.csv": "5d0f05795f239f931da236206606fc36b6c32d98655b9a9507cf012afa404757"
+  },
+  "developmentOnly": true,
+  "deploymentApproved": false,
+  "image": "363522078e6d28a0d36424a6a8cc64359930dc607ea169e00ac5641753d6a428",
+  "taxon": "Ctenolepisma longicaudatum",
+  "sameTaxonInAcquisitionBatch": {
+    "inat-photo-710617067": "valid"
+  },
+  "checked": {
+    "train": {
+      "images": 211,
+      "classes": {
+        "Spider": 95,
+        "Cockroach": 68
+      },
+      "membership": "f21cb176c7e40441bc2d9b25b021edc4a2fdcd1fbe6ef66d7c6699b5bab94f16"
+    },
+    "valid": {
+      "images": 16,
+      "classes": {
+        "Cockroach": 8,
+        "Spider": 7
+      },
+      "membership": "7b78b7566d2855a19fbb17802817ac95ca0579b88ac9bb6ca883e2225937a7aa"
+    }
+  },
+  "sharedImageHashes": 0,
+  "sharedRecordedTokens": 0,
+  "routerConfidence": 0.399,
+  "models": {
+    "prior": {
+      "weight": "f020ff44eccaf9ec7076df5c3b0d61279947f0b858ba3667df1d82a6dfb8c890",
+      "detections": [],
+      "totals": {
+        "Cockroach": {
+          "tp": 8,
+          "fp": 1,
+          "fn": 0
+        },
+        "Spider": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 2
+        }
+      }
+    },
+    "candidate": {
+      "weight": "71431d1eef6f1f878d61e6267bb85a1f60520f36b1df9faf51e8c7fd0f4b54b2",
+      "detections": [
+        [
+          "Cockroach",
+          0.6086392402648926,
+          [
+            284.4466552734375,
+            208.68617248535156,
+            396.0838623046875,
+            343.4354248046875
+          ]
+        ],
+        [
+          "Cockroach",
+          0.4856249690055847,
+          [
+            213.39450073242188,
+            201.849609375,
+            418.0282287597656,
+            464.94989013671875
+          ]
+        ]
+      ],
+      "totals": {
+        "Cockroach": {
+          "tp": 6,
+          "fp": 6,
+          "fn": 2
+        },
+        "Spider": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 1
+        }
+      }
+    },
+    "isolated": {
+      "weight": "005097ff9bbf0657600b7f936a879d851b6fb9c7145e95c005d2f7f619dc8bbe",
+      "detections": [
+        [
+          "Spider",
+          0.7272762060165405,
+          [
+            215.25155639648438,
+            186.28118896484375,
+            417.7768249511719,
+            447.8221435546875
+          ]
+        ],
+        [
+          "Cockroach",
+          0.6438910365104675,
+          [
+            280.9119873046875,
+            193.69436645507812,
+            395.39984130859375,
+            337.6275329589844
+          ]
+        ]
+      ],
+      "totals": {
+        "Cockroach": {
+          "tp": 8,
+          "fp": 1,
+          "fn": 0
+        },
+        "Spider": {
+          "tp": 6,
+          "fp": 2,
+          "fn": 1
+        }
+      }
+    }
+  },
+  "bridgeFrames": [
+    157,
+    162
+  ],
+  "scores": {
+    "Spider": {
+      "original": 0.7272762060165405,
+      "bridge": 0.7373479008674622
+    },
+    "Cockroach": {
+      "original": 0.6438910365104675,
+      "bridge": 0.48920273780822754
+    }
+  },
+  "negativePassed": false
+}
