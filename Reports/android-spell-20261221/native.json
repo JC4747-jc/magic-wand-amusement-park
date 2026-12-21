@@ -1,0 +1,117 @@
+{
+  "source": "f75e86621c560afd25afb609082ab4961e83aca1",
+  "sha256": "d18d90ca87b36ddbe3c1e40ebc2a393e1e4b45e78c8b4dddce6abf979125e6c6",
+  "arm64BuildId": "78ec9ccd268d87980aa0415b9636831e4a91b769",
+  "dag": "b790f50e4fb54fda91491f48e18c909497efa59dab184dad29a99ba5b7f9c0f7",
+  "sampleMinGiB": 4.55,
+  "preflight": "a38df5e26bab15aff61958733b3710ad6c6bce6826cde82602b274e61c6f9594",
+  "receipt": "d7cd5eeaec142718334c8ad91205b0b7053cb09758b85d9fa10f92679c4ddfa7",
+  "methods": {
+    "ParkStereoReceiver_Receive": {
+      "file": "9f4fb1949374fb8a99802210b1d8fe1f8598a2343d31f8e989704a30bc36bb54",
+      "body": "5da8a6813be2389a6ec9a28ecb59ca4e40b4e544a718d332109fba88bc549bbe",
+      "markers": [
+        "___treeSamples",
+        "StereoPatchMatcher_EstimateDepth",
+        "ParkStereoReceiver_DepthFailure",
+        "___treeSamples",
+        "StereoPatchMatcher_HasTreeStereoSupport",
+        "ParkController_Observe"
+      ]
+    },
+    "StereoPatchMatcher_HasTreeStereoSupport": {
+      "file": "66a9f7ffd759d5a0d7bb01d2234d91c1fc9609244e1f26e276dc09e893b748f4",
+      "body": "428ee24eebb36ca8ec7ca81075ecfcdc1b563e1cf1d0fdddc1e9440cb5f7f115",
+      "markers": [
+        "___inlier",
+        "___integerDisparity",
+        "___verticalOffset",
+        "StereoPatchMatcher_ReturnsToSource",
+        "il2cpp_codegen_add",
+        "== ((uint32_t)2)",
+        "return (bool)1"
+      ]
+    },
+    "StereoPatchMatcher_ReturnsToSource": {
+      "file": "66a9f7ffd759d5a0d7bb01d2234d91c1fc9609244e1f26e276dc09e893b748f4",
+      "body": "4af68b87086613749c9327eaae2ea338d74d5c7d045eee9842a17a7b0160551e",
+      "markers": [
+        "StereoPatchMatcher_MatchPoint",
+        "___integerDisparity",
+        "___verticalOffset"
+      ]
+    },
+    "ParkController_Observe": {
+      "file": "8073d1fe6ece49ca99ff34e3091c70fa28c7ed481d9ad4106fb6ab1b41c64ab0",
+      "body": "a54a2470b48b8f96f17c4c55ca15dc927f61e155230f70ef29a24463bc7f5c4b",
+      "markers": [
+        "Vector3_Distance",
+        "0.449999988f",
+        "ParkController_LoseObservation",
+        "___scenario",
+        "___selected",
+        "Object_op_Equality",
+        "___selected = (ParkActor_",
+        ")NULL;",
+        "___waitForPinchRelease = (bool)1",
+        "ParkActor_SetHighlighted",
+        "(bool)0",
+        "Vector3_Distance"
+      ]
+    },
+    "ParkActor_StepPlantAnimation": {
+      "file": "da5305101a10d916d5d4540c29c2701d6059ab6ee5b619f0be969a9954e49084",
+      "body": "171d66dc0d2b6cda9805a12e15b53edad69d7b0d1ab81fbf1104e251e54717a1",
+      "markers": [
+        "___bloomVisibility",
+        "Mathf_SmoothStep",
+        "Transform_set_localScale",
+        "___plantPetals",
+        "Transform_set_localScale",
+        "ParkActor_StepPlantDialogue"
+      ]
+    },
+    "ParkActor_IncludeBloomTop": {
+      "file": "da5305101a10d916d5d4540c29c2701d6059ab6ee5b619f0be969a9954e49084",
+      "body": "158f316a84aff897f98e2f42cc0ca185c708e6b22c161e92758b18e02b19205d",
+      "markers": [
+        "Transform_get_localToWorldMatrix",
+        "Matrix4x4_MultiplyPoint3x4",
+        "Camera_WorldToViewportPoint",
+        "Camera_get_nearClipPlane"
+      ]
+    },
+    "ParkActor_StepPlantDialogue": {
+      "file": "da5305101a10d916d5d4540c29c2701d6059ab6ee5b619f0be969a9954e49084",
+      "body": "7bb1b6caff3cb8a8ccfbf6bebaefff22eaa3ad2f75b99ee35423237ebde9ce8a",
+      "markers": [
+        "___plantCrownCorners",
+        "___plantStem",
+        "ParkActor_IncludeBloomTop",
+        "___plantPetalBounds",
+        "ParkActor_IncludeBloomTop",
+        "0.0350000001f",
+        "Camera_ViewportToWorldPoint",
+        "Transform_set_position"
+      ]
+    },
+    "U3CCaptureAndFlyRoutineU3Ed__24_MoveNext": {
+      "file": "66a9f7ffd759d5a0d7bb01d2234d91c1fc9609244e1f26e276dc09e893b748f4",
+      "body": "18899dfe60c392acf988b21be361998261b23ec8b2f1230cee4624cf3edb6c48",
+      "markers": [
+        "Rect_get_center",
+        "Transform_TransformPoint",
+        "Vector3_Lerp",
+        "Transform_set_position",
+        "____cardInitialScale",
+        "L_108 = V_5;",
+        "L_109 = V_5;",
+        "L_110 = V_5;",
+        "il2cpp_codegen_subtract((1.0f), ((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_multiply(L_108, L_109)), L_110)))",
+        "Transform_set_localScale",
+        "Transform_set_localRotation"
+      ]
+    }
+  },
+  "scope": "Native ARM64 only, no APK or device approval"
+}
