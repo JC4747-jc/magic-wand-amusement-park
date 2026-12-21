@@ -75,7 +75,7 @@ namespace MagicMR
         public float growthTime = .45f;
         public Vector3 windDirection = Vector3.right;
         public float windStrength = .2f;
-        bool autumnGust, springGust;
+        bool autumnGust, springGust, summerGust;
         public string Feedback { get; private set; } = "Ready";
         public bool Busy => motion != null || (roomPortalMode&&roomPortals&&roomPortals.IsTravelling);
         public bool IsExiting {get;private set;}
@@ -545,6 +545,7 @@ namespace MagicMR
             bool seasonalWind=scenario==ParkScenario.Tree && !magicTree && kind==ParkAction.Wind;
             autumnGust=seasonalWind && windSeason==2;
             springGust=seasonalWind && windSeason==0;
+            summerGust=seasonalWind && windSeason==1;
             if(scenario==ParkScenario.Tree && kind==ParkAction.Wind && windSeason==3)particleCount=0;
             for(int i=0;i<particleCount;i++) {
                 var shape=ParkFeedbackShape.Star; var color=Color.yellow;
@@ -571,6 +572,8 @@ namespace MagicMR
                 }
                 if(scenario==ParkScenario.Tree && kind==ParkAction.Wind) { shape=ParkFeedbackShape.Leaf;
                     color=Color.Lerp(new Color(.32f,.61f,.12f),new Color(.78f,.96f,.27f),(i*7%17)/16f); }
+                if(summerGust)
+                    color=Color.Lerp(new Color(.39f,.76f,.20f),new Color(.94f,1f,.35f),(i*7%17)/16f);
                 if(IsSpringPetal(i)) {
                     shape=ParkFeedbackShape.Petal;
                     color=Color.Lerp(new Color(1,.26f,.47f),new Color(1,.85f,.76f),(i*7%17)/16f);
@@ -1059,6 +1062,15 @@ namespace MagicMR
                 lateral=reach*Mathf.Sin(orbit)+.046f*t*Mathf.Sin(flutter);
             }
             float drop=(.6f+.27f*(i*11%23)/22f)*(1-t*(.32f+.68f*t));
+            if(summerGust){
+                // Separate the windward edge from a dense summer crown. The
+                // initial impulse decays into a broad, fluttering descent.
+                float push=1-(1-t)*(1-t)*(1-t);
+                float arc=Mathf.Sin(Mathf.PI*t);
+                downwind+=push*(.28f+.09f*strength+.08f*Mathf.Cos(seed));
+                lateral+=push*.17f*Mathf.Sin(seed)+arc*.05f*Mathf.Sin(flutter);
+                drop+=arc*(.115f+.065f*Mathf.Cos(seed+4*t));
+            }
             // Petals catch a short updraft, then drift ahead of the heavier leaves.
             if(IsSpringPetal(i)){
                 float lift=Mathf.Sin(Mathf.PI*t);
@@ -1073,6 +1085,7 @@ namespace MagicMR
             // Give small fitted trees a legible silhouette without oversizing full-size foliage.
             float fittedHeight=height*Mathf.Abs(representationFit.lossyScale.y);
             float boost=1f+.6f*(1f-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.4f,1.5f,fittedHeight)));
+            if(summerGust)boost*=1.18f;
             p.localScale=Vector3.one*(height*(.039f+.011f*Mathf.Cos(seed))*boost*envelope);
         }
 
