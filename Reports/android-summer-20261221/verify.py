@@ -1,0 +1,243 @@
+from pathlib import Path as P
+import json,subprocess,hashlib,zipfile,re,sys
+def sha(f):
+ with f.open('rb') as stream:return hashlib.file_digest(stream,'sha256').hexdigest()
+def read(f):return json.loads(f.read_bytes())
+base=P(__file__).resolve().parent
+folder=base/sys.argv[1]
+prior=base.parent/'android-flow-20261218'
+previous=read(prior/'acceptance.json')
+src=read(base/'candidate-input.json')
+subprocess.run([sys.executable,str(base/'verify_inputs.py'),src['gitHead']],check=True)
+inputRows=src['payloadFiles']
+subprocess.run([sys.executable,str(base/'check_preflight.py')],check=True)
+proof=read(base/'preflight.json')
+staged=read(base/(base.name+'-r2')/'source-input.json')['payloadFiles']
+assert staged==inputRows
+final=read(folder/'source-input.json')['payloadFiles']
+assert len(final)==1860 and [f['path'] for f in final]==[f['path'] for f in staged]
+assert [x['path'] for x,y in zip(final,staged) if x!=y]==sorted(['Assets/Editor/AllScenesValidationBuild.cs','Assets/Editor/ResourceBoundedAndroidBuild.cs'])
+for x,y in zip(final,staged):
+ if x!=y:assert sha(base/(P(x['path']).name+'.stage'))==x['sha256']
+
+inputs={f['path']:f['sha256'] for f in inputRows}
+delta=read(folder/'staged-delta.json')
+baseline=read(base/'before.json')
+project=P('D:/MagicMRSourceCandidate/20261120')
+assert len(baseline)==1840
+for k,v in baseline.items():assert sha(project/k)==v,k
+for f in delta:
+ p=P('D:/MagicMRSourceCandidate/20261120')/f['path']
+ assert (sha(p) if p.exists() else None)==baseline.get(f['path']),p
+r=read(folder/'build.log.resources.json')
+assert r['outcome']=='FULL_BUILD_COMPLETED' and r['exitCode']==0 and not r['guardStop']
+receipt=read(folder/'apk-source-assets.json')
+inspection,=read(folder/'apk-structure.json')
+assert all(inspection[k] for k in ('crc_pass','signature_pass','unaccepted_candidates_absent','packed_source_assets_pass'))
+assert src['changes']==['Assets/Editor/RoomSpellPreview.cs', 'Assets/Editor/RoomSpellPreview.cs.meta', 'Assets/Scripts/MagicMR/ParkActor.cs', 'Assets/Scripts/MagicMR/RoomPhotoTransfer.cs']
+assert set(inspection['packed_required_sources'])<=set(receipt['sourceAssets'])
+cs=set(re.findall('"([^"]+)"',P('Assets/Editor/ResourceBoundedAndroidBuild.cs').read_text().split('var required=new[]{')[1].split('};')[0]))
+assert len(cs)==40 and cs<=set(receipt['sourceAssets'])
+assert set(inspection['packed_required_sources'])==cs|{'Assets/Resources/MagicMR/NaturalModels/PixelSpider.asset','Assets/Resources/MagicMR/NaturalModels/PixelCockroach.asset'}
+apk=folder/'AllScenesValidation.apk'
+digest=sha(apk)
+assert digest==receipt['sha256']==inspection['sha256']
+assert inspection['packed_scenes']==previous['scenes'] and len(previous['scenes'])==15
+sdk=P('D:/Unity/Hub/Editor/6000.0.26f1/Editor/Data/PlaybackEngines/AndroidPlayer/SDK')
+tools=sdk/'build-tools/34.0.0'
+package=subprocess.check_output([str(tools/'aapt.exe'),'dump','badging',str(apk)]).decode(errors='replace')
+assert ("package: name='"+previous['package']+"'") in package
+signature=subprocess.check_output([str(sdk.parent/'OpenJDK/bin/java.exe'),'-Xmx256m','-jar',str(tools/'lib/apksigner.jar'),'verify','--verbose',str(apk)]).decode()
+assert 'Verified using v2 scheme (APK Signature Scheme v2): true' in signature
+gradle=project/'Library/Bee/Android/Prj/IL2CPP/Gradle'
+assert sha(gradle/'launcher/build/outputs/apk/release/launcher-release.apk')==digest
+subprocess.run([str(sdk/'build-tools/34.0.0/zipalign.exe'),'-c','4',str(apk)],check=True)
+def sceneObjects(b):
+ import struct
+ assert int.from_bytes(b[8:12],'big')==22 and b[16]==0
+ start=int.from_bytes(b[32:40],'big')
+ pos=b.index(b'\0',48)+1
+ def take(fmt):
+  nonlocal pos
+  row=struct.unpack_from('<'+fmt,b,pos)
+  pos+=struct.calcsize('<'+fmt)
+  return row
+ platform,trees,count=take('i?i')
+ assert platform==13 and not trees and 0<count<5000
+ types=[]
+ for _ in range(count):
+  cls,_,_=take('i?h')
+  types.append(cls)
+  pos+=32 if cls==114 else 16
+ n,=take('i')
+ assert 0<n<5000
+ result={}
+ for _ in range(n):
+  pos=(pos+3)&~3
+  key,offset,size,idx=take('qqIi')
+  assert key not in result and start+offset+size<=len(b)
+  result[key]=(types[idx],b[start+offset:start+offset+size])
+ return result
+def node(b,title):
+ import struct
+ objects=sceneObjects(b)
+ for key,(cls,data) in objects.items():
+  if cls!=1:continue
+  count,=struct.unpack_from('<I',data)
+  off=4+12*count+4
+  size,=struct.unpack_from('<I',data,off)
+  if data[off+4:off+4+size]!=title.encode():continue
+  transform,=struct.unpack_from('<q',data,8)
+  t,rect=objects[transform]
+  assert t==224 and struct.unpack_from('<iq',rect)==(0,key)
+  return key,transform,rect[-40:]
+ raise ValueError(title)
+entries={}
+prior=base.parent/'android-spell-20261221'
+previousDigest=read(prior/'acceptance.json')['sha256']
+old=prior/(prior.name+'-r2')/'AllScenesValidation.apk'
+assert sha(old)==previousDigest
+with zipfile.ZipFile(apk) as z,zipfile.ZipFile(old) as before:
+ assert z.testzip() is None and len(set(z.namelist()))==len(z.namelist())
+ root=gradle/'unityLibrary/src/main'
+ exported=[p for p in (root/'assets/bin/Data').rglob('*') if p.is_file()]
+ assert len(exported)>15
+ for p in exported:
+  with z.open(p.relative_to(root).as_posix()) as stream:
+   assert hashlib.file_digest(stream,'sha256').hexdigest()==sha(p),p
+ libs=[n for n in z.namelist() if n.startswith('lib/arm64-v8a/') and n.endswith('.so')]
+ assert len(libs)==16
+ order=[s.decode() for s in re.findall(rb'Assets/Scenes/[A-Za-z0-9_]+\.unity',z.read('assets/bin/Data/globalgamemanagers'))]
+ assert order==previous['scenes'] and order[0].endswith('/BridgeStereoFusion.unity')
+ for i in range(15):assert z.getinfo(f'assets/bin/Data/level{i}').file_size>0
+ markers=previous['metadataMarkers']+['cyberMix','styleProgress','brushWorld','brushWeight','autumnGust','springGust']
+ data=z.read('assets/bin/Data/Managed/Metadata/global-metadata.dat')
+ for literal in (b'_LakeReveal',b'_WorldToLake'):
+  assert literal in data and literal in before.read('assets/bin/Data/Managed/Metadata/global-metadata.dat')
+ for marker in ('treeWakeTime','lastTreeJoy','PoseTreeSmile'):
+  token=marker.encode()+b'\0'
+  assert token in data and token in before.read('assets/bin/Data/Managed/Metadata/global-metadata.dat')
+ assert b'_cardInitialRotation\0' in data and b'_cardInitialRotation\0' in before.read('assets/bin/Data/Managed/Metadata/global-metadata.dat')
+ for token in (b'LightStretch', b'SampleWristLights', b'WristLight', b'leftLight', b'rightLight'):
+  assert token+b'\0' in data and token+b'\0' in before.read('assets/bin/Data/Managed/Metadata/global-metadata.dat')
+ import struct
+ # This Unity version stores Texture2D with length-prefixed name and aligned fields.
+ lakeMeta='Assets/Resources/MagicMR/SwanLake.png.meta'
+ raw=P(lakeMeta).read_bytes()
+ assert hashlib.sha256(raw).hexdigest()==inputs[lakeMeta]
+ prevMeta=subprocess.check_output(['git','show',src['priorBuildSource']+':'+lakeMeta])
+ assert prevMeta==raw
+ lakeKey='assets/bin/Data/'+re.search(rb'(?m)^guid: ([0-9a-f]{32})',raw)[1].decode()
+ lakeProof={}
+ for label,archive,mode,bias in [('previous',before,2,-.45),('current',z,2,-.45)]:
+  asset=archive.read(lakeKey)
+  start=asset.index(b'\x08\0\0\0SwanLake')+12
+  fields=struct.unpack_from('<23I',asset,start)
+  assert fields[1:3]==(683,1024) and fields[5:7]==(3,11)
+  actual=struct.unpack_from('<iif',asset,start+13*4)
+  assert actual[:2]==(mode,1) and abs(actual[2]-bias)<1e-6,actual
+  assert fields[3]==fields[22]==sum(max(1,683>>level)*max(1,1024>>level)*3 for level in range(11))
+  pixels=asset[start+92:start+92+fields[3]]
+  assert len(pixels)==fields[3]
+  lakeProof[label]=dict(size=fields[1:3],levels=fields[6],filter=actual[0],bias=actual[2],pixels=hashlib.sha256(pixels).hexdigest(),asset=hashlib.sha256(asset).hexdigest())
+ assert lakeProof['previous']['pixels']==lakeProof['current']['pixels']
+ layouts={}
+ for scene,title,anchors,v1,v2 in [
+  ('BridgeStereoFusion','Stereo Debug',(.5,.5),(-.5,.12,470,300),(.445,-.365,470,300)),
+  ('SampleScene','Backpack_Icon',(1,0),(-30,30,80,80),(-56,56,80,80)),
+  ('SampleScene','2D_Card_UI',(.5,.5),(0,0,256,384),(0,0,256,256))]:
+  idx=order.index('Assets/Scenes/'+scene+'.unity')
+  key='assets/bin/Data/level'+str(idx)
+  prev,now=before.read(key),z.read(key)
+  def fields(rect):return struct.pack('<10f',*anchors,*anchors,*rect,.5,.5)
+  assert prev.count(fields(v2))==1 and fields(v1) not in prev,title
+  assert now.count(fields(v2))==1 and fields(v1) not in now,title
+  assert title.encode() in now and title.encode() in prev
+  objectId,rectId,actual=node(now,title)
+  assert node(prev,title)[2]==fields(v2) and actual==fields(v2)
+  layouts[title]=dict(gameObject=objectId,rectTransform=rectId,scene=scene,index=idx,before=v2,current=v2,offset=now.index(fields(v2)),levelSha256=hashlib.sha256(now).hexdigest())
+ for marker in markers:assert marker.encode()+b'\0' in data,marker
+ for path in previous['assets']+['Assets/Resources/MagicMR/PhotoCard.shader','Assets/Resources/MagicMR/PetOutline.shader','Assets/MagicMR/NaturalTreeLeaves.shader']:
+  meta=P(path+'.meta')
+  assert sha(meta)==inputs[meta.as_posix()],path
+  guid=re.search(rb'(?m)^guid: ([0-9a-f]{32})\s*$',meta.read_bytes())[1].decode()
+  key='assets/bin/Data/'+guid
+  blob=z.read(key)
+  assert blob and guid not in entries
+  changed=blob!=before.read(key)
+  if path in src['changes']:
+   assert changed and sha(P(path))==inputs[path],path
+  entries[guid]=dict(path=path,changed=changed,packedSha256=hashlib.sha256(blob).hexdigest())
+assert src['priorBuildSource']==read(prior/'acceptance.json')['source']
+assert sha(prior/'candidate-input.json')==src['priorInputSha256']
+priorRows=read(prior/'candidate-input.json')['payloadFiles']
+assert [r['path'] for r in inputRows if r not in priorRows]==src['changes']
+assert {x.relative_to(project).as_posix() for a in ['Assets','Packages','ProjectSettings'] for x in (project/a).rglob('*') if x.is_file()}==set(baseline)
+
+prev=read(prior/'acceptance.json')
+assert sha(prior/'acceptance.json')=='49b63e9047b26aa0485f0f3423d825c9b15a96cf9b70bb482f35691d85a8d93a'
+assert folder.name==base.name+'-r14'
+assert len(entries)==15 and {v['path'] for v in entries.values() if v['changed']}==set()
+buildlog=(folder/'build.log').read_text(errors='replace')
+assert buildlog.count('ANDROID_PREFLIGHT_REUSED: D56BFEF25CD8')==2 and 'assembleRelease' in buildlog
+assert '*** Tundra build success' in buildlog[:buildlog.rindex('assembleRelease')]
+for path,marker in [('Assets/Editor/ResourceBoundedAndroidBuild.cs','ParkNaturalModelChecks.Run();ParkSharedInteractionChecks.Run();'),('Assets/Editor/AllScenesValidationBuild.cs','ProjectSceneAudit.Run();StereoIntegrationChecks.Run();F2GPoseChecks.Run();')]:
+ raw=subprocess.check_output(['git','show',src['gitHead']+':'+path]).decode('utf-8-sig')
+ assert raw.count(marker)==1 and raw.replace(marker,'Debug.Log("ANDROID_PREFLIGHT_REUSED: D56BFEF25CD8");').encode()==(base/(P(path).name+'.stage')).read_bytes()
+db=base/(base.name+'-r8')
+meta=read(db/'prewarm.log.resources.json')
+assert meta['exitCode']==0 and not meta['guardStop'] and meta['editorRpcNodes']==0
+assert sha(P(meta['target']))=='d09f78cef21edcc8cf9fcf3d973c355b525e5e35de1b08f1330cabc6af87870f'
+assert read(db/'source-input.json')['payloadFiles']==staged
+
+assert 'Shader error' not in buildlog
+assert 'ANDROID_PACKED_NATURAL_ASSETS_PASS: 40' in buildlog and 'ALL_SCENES_ANDROID_BUILD_PASS: 15' in buildlog
+assert not any(msg in buildlog for msg in ['OutOfMemoryException','Script Compilation Error','Tundra build failed'])
+checks=prev['variants']
+with zipfile.ZipFile(apk) as z,zipfile.ZipFile(old) as before:
+ lib='lib/arm64-v8a/libil2cpp.so'
+ raw=z.read(lib)
+ native=hashlib.sha256(raw).hexdigest()
+ assert native!=prev['nativeSha256'] and hashlib.sha256(before.read(lib)).hexdigest()==prev['nativeSha256']
+ assert raw==(root/'jniLibs/arm64-v8a/libil2cpp.so').read_bytes()
+ sig=bytes.fromhex('040000001400000003000000474e5500')
+ offset=raw.index(sig,0,65536)+len(sig)
+ build=raw[offset:offset+20].hex()
+ proofNative=read(base/'native.json')
+ assert build==proofNative['arm64BuildId']!=prev['arm64BuildId']
+ assert proofNative['source']==src['gitHead'] and proofNative['preflight']==sha(base/'preflight.json')
+ assert proofNative['sha256']==sha(P(read(base/(base.name+'-r5')/'prewarm.log.resources.json')['target']))
+ assert len(exported)==474 and len(receipt['sourceAssets'])>=42
+ assert set(libs)==set(prev['libs'])
+ assert [k for k in libs if z.read(k)!=before.read(k)]==[lib]
+ for marker in ('ParkController','waitForPinchRelease','SetHighlighted'):
+  token=marker.encode()+b'\0'
+  assert token in data and token in before.read('assets/bin/Data/Managed/Metadata/global-metadata.dat')
+ report=dict(source=src['gitHead'],prior=previousDigest,sha256=digest,bytes=apk.stat().st_size,package=previous['package'],scenes=order,libs=libs,arm64BuildId=build,nativeSha256=native,entries=entries,layouts=layouts,variants=checks,lakeTexture=lakeProof,exportedFiles=len(exported),signature=signature,zipalign=True,crc=True,restored=len(baseline),preflight=sha(base/'preflight.json'),resources={k:v for k,v in r.items() if k.startswith(('minimum','maximum'))},proof={p.name:sha(p) for p in [base/'candidate-input.json',folder/'build.log',*folder.glob('*.json')]})
+ keys={x for x in z.namelist() if x.startswith('assets/bin/Data/')}
+ priorKeys={x for x in before.namelist() if x.startswith('assets/bin/Data/')}
+ assert keys=={p.relative_to(root).as_posix() for p in exported}
+ def digestEntry(z,k):
+  with z.open(k) as stream:return hashlib.file_digest(stream,'sha256').hexdigest()
+ assert len(keys-priorKeys)==len(priorKeys-keys)==2
+ for archive,extra in [(z,keys-priorKeys),(before,priorKeys-keys)]:
+  assert all(sum(label in archive.read(k) for k in extra)==1 for label in [b'PerformanceTestRunInfo',b'PerformanceTestRunSettings'])
+ for token in (b'summerGust',b'BeginFrom'):
+  assert token+b'\0' in data and token+b'\0' not in before.read('assets/bin/Data/Managed/Metadata/global-metadata.dat')
+ for token in (b'RoomSpellPreview',b'SamplePreview'):
+  assert token+b'\0' not in data
+ assert {'ParkActor_EmitForSeason','ParkActor_PoseSeasonLeaf','RoomPhotoTransfer_Begin','RoomPhotoTransfer_BeginFrom'}==set(proofNative['methods'])
+ assert inputs['Assets/Scripts/MagicMR/ParkActor.cs']==read(base.parent/'bridge-motion-20261221/evidence.json')['candidate']['Assets/Scripts/MagicMR/ParkActor.cs']
+ for k,v in read(base.parent/'room-scrub-20261221/evidence.json')['changes'].items():
+  if 'RoomSpellPreview' in k or 'RoomPhotoTransfer' in k:assert inputs[k]==v
+ changes=sorted(k for k in keys&priorKeys if digestEntry(z,k)!=digestEntry(before,k))
+ assert set(changes)=={'assets/bin/Data/'+n for n in ['boot.config','globalgamemanagers','unity_app_guid','Managed/Metadata/global-metadata.dat']+[g for g,v in entries.items() if v['changed']]}
+ report.update(nativeProof=sha(base/'native.json'),changedData=changes,newTestEntries=sorted(keys-priorKeys),oldTestEntries=sorted(priorKeys-keys),sourceReceiptAvailable=True)
+room={'Assets/Resources/MagicMR/RoomPassthroughStyle.shader','Assets/Scripts/MagicMR/RoomMagicVisual.cs','Assets/Scripts/MagicMR/RoomPhotoTransfer.cs',
+      'Assets/Scripts/MagicMR/NaturalJellyfish.cs','Assets/Resources/MagicMR/SwanLake.png',
+      'Assets/Resources/MagicMR/SwanLakeWindow.shader','Assets/MagicMR/NaturalJellyfish.shader',
+      'Assets/MagicMR/NaturalJellyfish/Jellyfish.mat','Assets/MagicMR/NaturalJellyfish/Jellyfish.mesh.asset'}
+assert room<=set(inputs)
+assert all(sha(P(k))==inputs[k] for k in room)
+(base/'acceptance.json').write_text(json.dumps(report,indent=2)+'\n')
+print(digest,report['resources'],checks.keys())
