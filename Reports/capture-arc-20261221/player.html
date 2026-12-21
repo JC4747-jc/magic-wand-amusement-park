@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>魔法乐园 · 卡牌入袋</title>
+<style>
+body{margin:auto;padding:5vw 4vw;background:#101621;color:#f6f4eb;font:16px system-ui;max-width:1140px}
+header,footer{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+h1{margin:0 auto 0 0;font-size:clamp(22px,3vw,34px)}p{color:#a8b8cd;font-size:14px;line-height:1.65}
+button,select{font:inherit;background:#233047;color:inherit;border:1px solid #43536b;border-radius:8px;padding:9px 15px}
+button{cursor:pointer}button:first-child{color:#14231f;background:#83ead1;border:none}
+main{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}
+figure{margin:0;position:relative}canvas{width:100%;display:block;border-radius:14px;background:#263446}
+figcaption{position:absolute;left:16px;top:14px;color:#b2c3d7}figure+figure figcaption{color:#83ead1}
+input{flex:1;accent-color:#83ead1}output{font:15px monospace}
+@media(max-width:650px){main{grid-template-columns:1fr}footer{position:sticky;bottom:0;background:#101621;padding:12px 0}}
+</style>
+<header><h1>卡牌入袋</h1><select id="scene" aria-label="采集场景"><option>DesktopCaptureDemo</option><option>SampleScene</option></select></header>
+<p>拖动时间轴对比轨迹，按左右方向键逐帧查看。青色虚线标出新版卡牌中心的路径。</p>
+<main><figure><figcaption>原版 · 直线</figcaption><canvas width="640" height="480"></canvas></figure><figure><figcaption>新版 · 弧线</figcaption><canvas width="640" height="480"></canvas></figure></main>
+<footer><button id="play" disabled>播放</button><button id="reset">重置</button><input id="seek" type="range" aria-label="采样帧" value="45" min="0" max="90"><output id="time"></output></footer>
+<p id="note">加载中…</p>
+<script src="motion.js"></script><script>
+const el=id=>document.getElementById(id),slider=el('seek'),play=el('play'),scene=el('scene'),pics=[bagSrc,...runs.map(x=>x.card)].map(src=>{let i=new Image;i.src=src;return i})
+let running=false,start,ready=false
+function paint(){
+ if(!ready)return
+ let k=+slider.value
+ el('time').value=k+' / 90'
+ document.querySelectorAll('canvas').forEach((canvas,j)=>{
+  const i=scene.selectedIndex*2+j,r=runs[i],g=canvas.getContext('2d'),[x,y,s,a]=r.frames[k],size=i<2?32:80
+  g.clearRect(0,0,640,480)
+  g.save();g.strokeStyle=j?'#83ead1':'#a8b8cd';g.setLineDash([4,7]);g.beginPath()
+  for(let [u,v] of r.frames)g.lineTo(u,480-v)
+  g.stroke();g.restore()
+  g.drawImage(pics[0],r.bag[0]-size/2,480-r.bag[1]-size/2,size,size)
+  if(s>0){
+   g.save();g.translate(x,480-y);g.rotate(a*Math.PI/180);g.scale(s,s)
+   if(i<2){g.fillStyle='#fff2bf';g.fillRect(-160/3,-160/3,320/3,320/3);g.drawImage(pics[i+1],-148/3,-148/3,296/3,296/3)}
+   else {let h=i===2?384:256;g.drawImage(pics[i+1],-128,-h/2,256,h)}
+   g.restore()
+  }
+ })
+ el('note').textContent=(scene.selectedIndex?'新版背包右侧和底部各留 16 像素，截图保持正方形。':'入袋时与背包中心的距离从 22.6 像素降至 0。')+' 依据 Unity 640 × 480 采样位置、缩放、倾角及截图重绘。每段约 1.5 秒，等间隔取 91 帧，仅展示卡牌与背包。'
+}
+function stop(){running=false;play.textContent='播放'}
+function tick(now){if(!running)return;slider.value=Math.round((now-start)*.06);paint();if(+slider.value===90)stop();else requestAnimationFrame(tick)}
+play.onclick=()=>{if(running)return stop();if(+slider.value===90)slider.value=0;start=performance.now()-slider.value/.06;running=true;play.textContent='暂停';requestAnimationFrame(tick)}
+el('reset').onclick=()=>{stop();slider.value=0;paint()}
+slider.oninput=()=>{stop();paint()};scene.onchange=paint
+document.onkeydown=e=>{if(e.target===scene||!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();stop();slider.value=+slider.value+(e.key==='ArrowLeft'?-1:1);paint()}
+Promise.all(pics.map(i=>new Promise((ok,no)=>{if(i.complete&&i.naturalWidth)ok();else{i.onload=ok;i.onerror=no}}))).then(()=>{ready=true;paint();play.disabled=false;document.body.dataset.ready='yes'}).catch(()=>{el('note').textContent='预览加载失败，请重新打开文件。'})
+</script></html>

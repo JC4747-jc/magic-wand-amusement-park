@@ -22,6 +22,7 @@ public class CaptureTo2D : MonoBehaviour
     public bool IsAnimating => _motion != null;
     Vector3 _cardInitialScale = Vector3.one;
     Vector2 _cardCenterAnchoredPos = Vector2.zero;
+    Quaternion _cardInitialRotation = Quaternion.identity;
     bool _layoutCached;
 
     Transform CardRoot
@@ -138,7 +139,18 @@ public class CaptureTo2D : MonoBehaviour
 
         Debug.Log("[CaptureTo2D] 卡牌已显示在屏幕中央。");
 
-        yield return new WaitForSecondsRealtime(0.5f);
+        var cardRect = CardRoot as RectTransform ?? card2DUI.rectTransform;
+        // Keep the half-second inspection window, including a short settle.
+        float began = Time.unscaledTime;
+        while (Time.unscaledTime - began < .5f)
+        {
+            float reveal = Mathf.Clamp01((Time.unscaledTime - began) / .26f);
+            float rest = 1f - Mathf.SmoothStep(0, 1, reveal);
+            cardRect.localScale = _cardInitialScale * (1f - .32f * rest + .11f * Mathf.Sin(Mathf.PI * reveal));
+            cardRect.localRotation = _cardInitialRotation * Quaternion.Euler(0, 0, -9f * rest);
+            yield return null;
+        }
+        ResetCardToCenter();
 
         if (backpackIcon == null)
         {
@@ -149,21 +161,24 @@ public class CaptureTo2D : MonoBehaviour
             yield break;
         }
 
-        float time = 0f;
-        const float duration = 1.0f;
-
-        var cardRect = CardRoot as RectTransform ?? card2DUI.rectTransform;
         var startPos = cardRect.position;
-        var endPos = backpackIcon.position;
-        var startScale = cardRect.localScale;
-
-        while (time < duration)
+        var bag = backpackIcon as RectTransform;
+        var up = cardRect.parent ? cardRect.parent.up : Vector3.up;
+        float launch = Time.unscaledTime;
+        while (true)
         {
-            time += Time.unscaledDeltaTime;
-            var t = Mathf.Clamp01(time / duration);
-            cardRect.position = Vector3.Lerp(startPos, endPos, t);
-            cardRect.localScale = Vector3.Lerp(startScale, Vector3.zero, t);
+            if (!backpackIcon) break;
+            // Anchor and pivot differ between the desktop and AR canvases.
+            var endPos = bag ? bag.TransformPoint(bag.rect.center) : backpackIcon.position;
+            float t = Mathf.Clamp01(Time.unscaledTime - launch);
+            float travel = Mathf.SmoothStep(0, 1, t);
+            float arc = 4f * travel * (1f - travel);
+            cardRect.position = Vector3.Lerp(startPos, endPos, travel)
+                + up * (.16f * Vector3.Distance(startPos, endPos) * arc);
+            cardRect.localScale = _cardInitialScale * (1f - travel);
+            cardRect.localRotation = _cardInitialRotation * Quaternion.Euler(0, 0, -14f * arc);
             yield return null;
+            if (t >= 1f) break;
         }
 
         if (CardRoot != null)
@@ -229,6 +244,7 @@ public class CaptureTo2D : MonoBehaviour
         cardRect.anchorMax = new Vector2(0.5f, 0.5f);
         cardRect.pivot = new Vector2(0.5f, 0.5f);
         cardRect.anchoredPosition = _cardCenterAnchoredPos;
+        cardRect.localRotation = _cardInitialRotation;
         cardRect.localScale = _cardInitialScale;
     }
 
@@ -238,6 +254,7 @@ public class CaptureTo2D : MonoBehaviour
             return;
 
         var cardRect = CardRoot as RectTransform ?? card2DUI.rectTransform;
+        _cardInitialRotation = cardRect.localRotation;
         _cardInitialScale = cardRect.localScale;
         _cardCenterAnchoredPos = cardRect.anchoredPosition;
         _layoutCached = true;
