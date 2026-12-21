@@ -1,0 +1,84 @@
+[CmdletBinding()]
+param([switch]$Run,[Parameter(Mandatory)][ValidatePattern("^[a-z0-9]+$")][string]$Tag)
+$ErrorActionPreference='Stop'
+$workspace=(Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
+$project='D:/MagicMRSourceCandidate/20261120'
+$manifest=Join-Path $workspace 'Reports/android-fronds-20261221/candidate-input.json'
+if((Get-FileHash $manifest).Hash -ne '48e7cdfc69cc75f898e59279be54331ab7afc88891efb9e6c6451d7091025610'){throw 'Manifest drift'}
+$input=Get-Content $manifest -Raw|ConvertFrom-Json
+$paths=@($input.payloadFiles)
+$receiver='Assets/Scripts/Perception/ParkStereoReceiver.cs'
+$target=@($paths|Where-Object path -eq $receiver)
+if($target.Count -ne 1){throw 'receiver'}
+$target[0].sha256='7823727570e64f7ac827fefbdf3fb17e13cf3a0462e4177ab4ddde7cbc9282e7'
+$testFiles=foreach($name in 'FrameBindingProbe.cs','FrameBindingProbe.cs.meta'){
+    $file=Join-Path $PSScriptRoot "$name.txt"
+    @{path="Assets/Editor/$name";sha256=(Get-FileHash $file).Hash.ToLowerInvariant();source=$file}
+}
+$frozen=@($paths)+@($testFiles | ForEach-Object {[pscustomobject]@{path=$_.path;sha256=$_.sha256}})
+$allowed=[Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+foreach($f in $frozen){
+    if($f.path -cnotmatch '^(Assets|Packages|ProjectSettings)/' -or $f.path -match '(^|/)\.\.(/|$)' -or !$allowed.Add($f.path)){
+        throw "Unexpected or duplicate payload path: $($f.path)"
+    }
+}
+foreach($actual in Get-ChildItem "$project/Assets","$project/Packages","$project/ProjectSettings" -Recurse -File){
+    $rel=$actual.FullName.Substring($project.Length+1).Replace('\','/')
+    if(!$allowed.Contains($rel)){throw "Unexpected fixture input: $rel"}
+}
+$payloadDelta=@(foreach($f in $frozen){
+    $test=@($testFiles|Where-Object path -eq $f.path)
+    $source=if($test.Count){$test[0].source}elseif((Test-Path "$project/$($f.path)") -and (Get-FileHash "$project/$($f.path)").Hash -eq $f.sha256){"$project/$($f.path)"}else{"$workspace/$($f.path)"}
+    if((Get-FileHash -LiteralPath $source).Hash -ne $f.sha256){throw "Candidate input drift: $($f.path)"}
+    $dest=Join-Path $project $f.path
+    $previous=if(Test-Path -LiteralPath $dest -PathType Leaf){(Get-FileHash -LiteralPath $dest).Hash.ToLowerInvariant()}
+    if($previous -ne $f.sha256){[ordered]@{path=$f.path;source=$source;oldSha256=$previous;sha256=$f.sha256}}
+})
+"Production plus tests: $($frozen.Count). Scoped file changes: $($payloadDelta.Count)"
+if(!$Run){return}
+if((Get-Process Unity -ErrorAction SilentlyContinue) -or (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory -lt 6MB){throw 'Wait for native Unity resources'}
+$runId="binding-tcp-20261221-$Tag"
+$artifacts=New-Item -ItemType Directory -Path (Join-Path $PSScriptRoot "stage-$runId")
+$fixtureReceipt=Join-Path $artifacts.FullName 'source-input.json'
+@{candidateRoot=$project;payloadFiles=$frozen;base=(Get-FileHash $manifest).Hash}|ConvertTo-Json -Depth 5|Set-Content $fixtureReceipt
+$payloadDelta|ConvertTo-Json -Depth 4|Set-Content (Join-Path $artifacts.FullName 'staged-delta.json')
+$output="$project/.codex-tmp/binding-tcp"
+$previousOutput="$output-before-$runId"
+$checkedOutput="$output-$runId"
+if((Test-Path $previousOutput) -or (Test-Path $checkedOutput)){throw 'Preserve earlier captures'}
+$backups=Join-Path $artifacts.FullName 'original'
+foreach($delta in $payloadDelta){
+    if($delta.oldSha256){
+        $backup=Join-Path $backups $delta.path
+        [void][IO.Directory]::CreateDirectory((Split-Path $backup))
+        Copy-Item -LiteralPath (Join-Path $project $delta.path) -Destination $backup
+        if((Get-FileHash -LiteralPath $backup).Hash -ne $delta.oldSha256){throw 'Failed backup verification'}
+    }
+}
+if(Test-Path $output){Move-Item -LiteralPath $output -Destination $previousOutput}
+try{
+    foreach($delta in $payloadDelta){
+        $dest=Join-Path $project $delta.path
+        [void][IO.Directory]::CreateDirectory((Split-Path $dest))
+        Copy-Item -LiteralPath $delta.source -Destination $dest
+    }
+    & (Join-Path $PSScriptRoot 'bounded.ps1') -ProjectRoot $project -Check FrameBinding -RunId $runId -ProjectInputManifest $fixtureReceipt
+}finally{
+    $editing=@(Get-CimInstance Win32_Process -Filter "Name='Unity.exe'" | Where-Object {$_.CommandLine -and $_.CommandLine.Replace('\','/').Contains($project)})
+    if($editing.Count){throw 'Fixture Unity still running. Restore only after it exits.'}
+    foreach($delta in $payloadDelta){
+        $dest=Join-Path $project $delta.path
+        $current=if(Test-Path -LiteralPath $dest -PathType Leaf){(Get-FileHash -LiteralPath $dest).Hash.ToLowerInvariant()}
+        if($current -eq $delta.oldSha256){continue}
+        if($current -ne $delta.sha256){throw "Changed during inspection: $($delta.path)"}
+        if($delta.oldSha256){
+            Copy-Item -LiteralPath (Join-Path $backups $delta.path) -Destination $dest
+            if((Get-FileHash -LiteralPath $dest).Hash -ne $delta.oldSha256){throw "Restoration mismatch: $($delta.path)"}
+        }else{
+            Remove-Item -LiteralPath $dest
+        }
+    }
+    if(Test-Path $output){Move-Item -LiteralPath $output -Destination $checkedOutput}
+    if(Test-Path $previousOutput){Move-Item -LiteralPath $previousOutput -Destination $output}
+    "Fixture restored. Review captures under $checkedOutput"
+}

@@ -191,7 +191,7 @@ namespace Perception
                     headDetection=d;headBox=new Vector4(d.x1,y1,d.x2,y2);headDisparity=estimate.disparityPixels;
                 }
             }
-            if(located) { Status="TRANSLATION_ONLY: "+f.model_validation+"; confirm orientation / virtual scale"; Debug.Log($"[ParkDetection] frame={f.frame_id} capture_to_reply_ms={(Time.realtimeSinceStartup-capturedAt)*1000:F1} (PICO clock correlated)"); }
+            if(located) { Status="TRANSLATION_ONLY: "+f.model_validation+"; confirm orientation / virtual scale"; Debug.Log($"[ParkDetection] frame={f.frame_id} capture_to_reply_ms={resultAge*1000:F1} capture_to_observe_ms={(Time.realtimeSinceStartup-capturedAt)*1000:F1}"); }
             else {
                 if(stereoFailure!=null)Status="DEPTH_UNRELIABLE: "+stereoFailure;
                 controller.ExpirePhysicalTargets();

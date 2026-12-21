@@ -1,0 +1,120 @@
+using System;
+using System.IO;
+using System.Net;
+using System.Net.Sockets;
+using System.Collections;
+using System.Reflection;
+using System.Text;
+using System.Threading;
+using Perception;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using Unity.XR.PXR;
+using NetClient=System.Net.Sockets.TcpClient;
+
+public static class FrameBindingProbe {
+    const string Dir=".codex-tmp/binding-tcp";
+    const BindingFlags Flags=BindingFlags.Instance|BindingFlags.NonPublic|BindingFlags.Public;
+    static FieldInfo Field(object o,string n)=>o.GetType().GetField(n,Flags);
+    static void Set(object o,string n,object v)=>Field(o,n).SetValue(o,v);
+    static object Get(object o,string n)=>Field(o,n).GetValue(o);
+    static void Call(object o,string n)=>o.GetType().GetMethod(n,Flags).Invoke(o,null);
+    static void Check(bool b,string n){if(!b)throw new Exception(n);}
+    static void Log(string s)=>File.AppendAllText(Dir+"/trace.txt",s+"\n");
+    public static void Run(){
+        Directory.CreateDirectory(Dir);
+        var listener=new TcpListener(IPAddress.Loopback,0);
+        int exit=1;
+        try{
+            EditorSceneManager.OpenScene("Assets/Scenes/ParkTree.unity");
+            var r=UnityEngine.Object.FindFirstObjectByType<ParkStereoReceiver>();
+            var t=r.transport;
+            var s=r.sender;
+            Check(r.isActiveAndEnabled && r.controller.Profile=="tree" && !r.controller.simulation && !r.discoveryMode,"scene");
+            listener.Start();
+            using var client=new NetClient("127.0.0.1",((IPEndPoint)listener.LocalEndpoint).Port);
+            using var peer=listener.AcceptTcpClient();
+            peer.NoDelay=client.NoDelay=true;
+            peer.ReceiveTimeout=peer.SendTimeout=client.SendTimeout=1500;
+            Set(t,"m_Client",client);Set(t,"m_Stream",client.GetStream());
+            Call(s,"Awake");Call(r,"Awake");Call(r,"OnEnable");
+            Check(Get(s,"m_TcpClient")==t,"transport");
+            int lines=0,accepted=0,delay=0;
+            r.RecognitionAccepted+=_=>accepted++;
+            t.LineReceived+=_=>lines++;
+            s.EncodedFrameSent+=(id,bytes)=>{if(delay>0)Thread.Sleep(delay);};
+            var stream=peer.GetStream();
+            var br=new BinaryReader(stream);
+            var poses=(IList)Get(r,"poses");
+            void PoseAt(long ns){
+                var sample=Activator.CreateInstance(poses.GetType().GetGenericArguments()[0]);
+                Set(sample,"ns",ns);Set(sample,"pose",Pose.identity);poses.Add(sample);
+            }
+            void Reply(long id,long ts){
+                int previous=lines;
+                var msg=new DetectionFrameMessage{frame_id=id,timestamp=ts,scene="tree",width=640,height=480,status="OK",
+                    model_validation="synthetic-test",detections=new[]{new DetectionMessage{class_name="Tree",confidence=.95f,
+                    instance_id=delay==0?"probe":"late",x1=220,y1=120,x2=420,y2=360}}};
+                var bytes=Encoding.UTF8.GetBytes(JsonUtility.ToJson(msg)+"\n");
+                stream.Write(bytes,0,bytes.Length);
+                var limit=Time.realtimeSinceStartupAsDouble+.5;
+                do {Call(t,"Update");} while(lines==previous && Time.realtimeSinceStartupAsDouble<limit);
+                Check(lines==previous+1,"line dispatch "+lines);
+            }
+            var left=new byte[640*480];var right=new byte[left.Length];var rgba=new byte[left.Length*4];
+            new System.Random(473).NextBytes(left);
+            for(int i=0;i<left.Length;i++){
+                rgba[i*4]=rgba[i*4+1]=rgba[i*4+2]=left[i];rgba[i*4+3]=255;
+                if(i%640>=32)right[i-32]=left[i];
+            }
+            var k=new XrCameraIntrinsics(); k.focalLength.X=k.focalLength.Y=512;
+            k.principalPoint.X=320;k.principalPoint.Y=240;
+            var e=new XrCameraExtrinsics();e.pose.Orientation.W=1;
+            uint prev=0;
+            foreach(int ms in new[]{0,360,0,1560,0}){
+                delay=ms;
+                Set(s,"m_NextSendTime",-1f); // Edit mode has no advancing game clock.
+                Set(r,"headTracked",true);
+                poses.Clear();
+                long now=(long)(Time.realtimeSinceStartupAsDouble*1e9);
+                PoseAt(now-20000000);PoseAt(now);
+                int before=accepted;
+                r.AcceptPair(rgba,left,right,k,e,.0625f,now-10000000);
+                Check((bool)Get(r,"waiting") && (bool)Get(r,"capturePoseValid"),"not pending "+r.Status);
+                Check(Encoding.ASCII.GetString(br.ReadBytes(4))=="PICF" && br.ReadByte()==2 && br.ReadByte()==1,"protocol");
+                uint id=br.ReadUInt32();long ts=br.ReadInt64();
+                Check(id>prev && id==s.LastSentFrameId && ts>0 && ts==s.LastSentTimestampMs && br.ReadUInt32()==640 && br.ReadUInt32()==480,"header");
+                int size=br.ReadInt32();Check(size>0 && size<2000000,"size");
+                var jpg=br.ReadBytes(size);Check(jpg.Length==size && jpg[0]==255 && jpg[1]==216,"jpeg");
+                r.AcceptPair(rgba,right,left,k,e,.0625f,now-10000000);
+                Check(s.LastSentFrameId==id && ReferenceEquals(Get(r,"left"),left) && ReferenceEquals(Get(r,"right"),right),"pending pair replaced");
+                Reply(id,ts-1);Reply(id,0);Reply(id,ts+1);Reply(prev,ts);
+                Check(accepted==before && (bool)Get(r,"waiting"),"bad echo consumed");
+                Reply(id,ts);Reply(id,ts);
+                float age=Time.realtimeSinceStartup-(float)Get(r,"capturedAt");
+                float acceptedAge=accepted==before?-1:r.AcceptedResultAge;
+                Check(!GameObject.Find("Anchor_late"),"stale anchor");
+                var anchor=GameObject.Find("Anchor_probe");
+                Check(anchor && Vector3.Distance(anchor.transform.position,Vector3.back)<.01f,"expected 1m depth");
+                if(ms==0)Check(acceptedAge>=0 && acceptedAge<=r.maxAge,"fast age");
+                if(ms==360)Check(acceptedAge>r.maxAge && acceptedAge<=r.maxRecognitionAge,"late age");
+                Check(age>=ms*.001f && accepted-before==(ms>1500?0:1),"age or repeat");
+                if(ms==0)Check(r.Status.StartsWith("TRANSLATION_ONLY"),r.Status);
+                if(ms==360)Check(r.Status.StartsWith("LOCATION_RESULT_STALE"),r.Status);
+                if(ms>1500){
+                    Check((bool)Get(r,"waiting"),"expired accepted");
+                    Call(r,"Update");
+                    Check(!(bool)Get(r,"waiting") && r.Status=="DETECTION_STALE","timeout");
+                }
+                Log($"frame={id} delayMs={ms} gateAge={acceptedAge:F4} afterDispatch={age:F4} accepted={accepted-before} lines={lines} position={anchor.transform.position:F4} status={r.Status}");
+                prev=id;
+            }
+            Check(lines==30 && accepted==4,"counts");
+            t.DisconnectSocket();
+            File.WriteAllText(Dir+"/result.txt","PASS: ParkTree AcceptPair TCP binding");
+            exit=0;
+        }catch(Exception ex){Log(ex.ToString());Debug.LogException(ex);}
+        finally{listener.Stop();EditorApplication.Exit(exit);}
+    }
+}
