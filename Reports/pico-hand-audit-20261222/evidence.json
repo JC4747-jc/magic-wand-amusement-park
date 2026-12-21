@@ -1,0 +1,114 @@
+{
+  "source": "ff384e3fc1b1d8c09e0071d0871a2e932890d4c9",
+  "apk": "ec5a4d7419555fa85f5196d41ae51871d1ba7ce9ecb39c25efbb4addd2ca2660",
+  "nativeProof": "024d7ff1ca10e8dbc3bba768854424f83c3cb029d4f83f483ec445aec056d683",
+  "sdk": "3.4.0",
+  "sdkInputs": {
+    "package.json": "9976137e744996e4d0f3c277bb0238a53a8f45ea5780143977826e1f87d293f6",
+    "Runtime/Scripts/Controller/PXR_ControllerWithHandAnimator.cs.meta": "a6d7445dc7554d3ea7100ad71943c0a9869c0e3c475c4631deb3718ad392c95a",
+    "Runtime/Scripts/Controller/PXR_ControllerPower.cs.meta": "e5fc9306d07726ad284b7d3f12ccb626f5dd5f3aa14a4b9bc44af7df23a2dbcc",
+    "Assets/Resources/Controller/ControllerWithHand/leftHand.prefab": "e3471025c3dc73cf9aeb6a2ff1dc8b0b138f29391a80620b325a4a4d29c22909",
+    "Assets/Resources/Controller/ControllerWithHand/leftHand.prefab.meta": "682263e17b96ebf5a9ef5088785f668a98d47f20353fdbb30cbcb73096c3e6b0",
+    "Assets/Resources/Controller/PICO 4U L WithHand.prefab": "13e1ef357fc98b5fff13cb839dba59d2213b4457c52b43f9dc85ea84634a32e0",
+    "Assets/Resources/Controller/ControllerWithHand/rightHand.prefab": "abc67080585cc22edae2ab16f53ceec27ca32291cb9e7fe8d030589495c24e26",
+    "Assets/Resources/Controller/ControllerWithHand/rightHand.prefab.meta": "dbb9daf4280885221f2a054d3f24c2f0c328b5697ee6b0dbed978fb75212989c",
+    "Assets/Resources/Controller/PICO 4U R WithHand.prefab": "c4f09d4d56775ee68fd55ea15fb39fc1e2b7f8e30d2eb494895beece6962bc48"
+  },
+  "buildLog": "8f8f4932e037019cf8bc0904950b71424a8848e5b508841f2ca32fe0c94e2934",
+  "warnings": [
+    "Script attached to 'leftHand' in asset 'Packages/com.unity.xr.picoxr/Assets/Resources/Controller/ControllerWithHand/leftHand.prefab' is missing or no valid script is attached.",
+    "Script attached to 'rightHand' in asset 'Packages/com.unity.xr.picoxr/Assets/Resources/Controller/ControllerWithHand/rightHand.prefab' is missing or no valid script is attached."
+  ],
+  "missing": "510be29229b88df4f9dd7b7a4a59ee39",
+  "removed": {
+    "left": "3072678336823176712",
+    "right": "4674844603613058633"
+  },
+  "animator": "ad904341cd701b544911a03d77412e1d",
+  "loader": "95e569ddfcf234ba382976476327310b",
+  "permission": true,
+  "handtracking": 1,
+  "methods": {
+    "PXR_HandSubSystem_OnStart": {
+      "offset": "0000000003894c9c",
+      "symbol": "PXR_HandSubSystem_OnStart_m6FACE3BBAFCEE0180099C6C59118ADA7B3D1D607",
+      "markers": [
+        "Debug_Log",
+        "SubsystemUpdater_Start"
+      ],
+      "body": "ea2113a2b1f36f64324e025b6ce83ded9861ce14fa904125d03ab419caeccd44"
+    },
+    "PXR_Loader_Initialize": {
+      "offset": "000000000389a4d4",
+      "symbol": "PXR_Loader_Initialize_m01935C39AD0818CF9A59EA8801F9E196528A8E48",
+      "markers": [
+        "XRLoaderHelper_CreateSubsystem_TisXRHandSubsystemDescriptor"
+      ],
+      "body": "d24824e40ba0af57485d63c330178a80ed22e7f7a87057861cfa6e274dda0736"
+    },
+    "PXR_Loader_Start": {
+      "offset": "000000000389afbc",
+      "symbol": "PXR_Loader_Start_m8C9C9B7976B7E9BEC86404FE44D496E482C312D6",
+      "markers": [
+        "XRLoaderHelper_StartSubsystem_TisXRHandSubsystem"
+      ],
+      "body": "659759c281f54b04f4315eb09888ed476e1ede560d91863da1d9f6b66767bc76"
+    },
+    "PXR_HandSubSystem_RegisterDescriptor": {
+      "offset": "0000000003894b3c",
+      "symbol": "PXR_HandSubSystem_RegisterDescriptor_m437C57AFFC4FB93C152B493AC331D0925261506B",
+      "markers": [
+        "XRHandSubsystemDescriptor_Register"
+      ],
+      "body": "300999b1354c62036702b0ebde044d49a0e7432591b247d4bd9e4472a66b5791"
+    },
+    "PXRHandSubsystemProvider_TryUpdateHands": {
+      "offset": "0000000003895720",
+      "symbol": "PXRHandSubsystemProvider_TryUpdateHands_m562A8B4DFC3AA4BAA6798B3803A65F77FC05389B",
+      "markers": [
+        "PXR_HandTracking_GetJointLocations",
+        "PXRHandSubsystemProvider_CreateXRHandJoint",
+        "PXR_HandTracking_GetJointLocations",
+        "PXRHandSubsystemProvider_CreateXRHandJoint"
+      ],
+      "body": "05f1a65d3019774377b7ff5997fe7e39f5b595c4894ea487215b1311349ee450"
+    },
+    "ParkHandTracking_get_Current": {
+      "offset": "000000000309dbc4",
+      "symbol": "ParkHandTracking_get_Current_mAEC20FA0DA1037F57915BEEFF3EB509F8488D7B4",
+      "markers": [
+        "SubsystemManager_GetSubsystems_TisXRHandSubsystem",
+        "SubsystemWithProvider_get_running"
+      ],
+      "body": "dbcc4ea6dd3c4bbd5715b398f07f9b6a3df375bd74e1285e4034565d5b137634"
+    },
+    "ParkController_Update": {
+      "offset": "000000000309ce38",
+      "symbol": "ParkController_Update_mCE8E7CBB0B20E106A5D263EB3C1565ADDF32DDE6",
+      "markers": [
+        "ParkHandTracking_get_Current",
+        "___updatedHands",
+        "ParkController_OnUpdatedHands"
+      ],
+      "body": "dac7b635a4dab1c59dead2d515353a18f0b2aa38693af86d874e1221289cd26f"
+    },
+    "ParkController_OnUpdatedHands": {
+      "offset": "000000000309ed78",
+      "symbol": "ParkController_OnUpdatedHands_mC6438D0E33681D9DEF4A91B1F9A3D82071D580C9",
+      "markers": [
+        "XRHandSubsystem_get_rightHand",
+        "TabletopHandSample_TryRead",
+        "ParkController_ProcessHandSample"
+      ],
+      "body": "23304fb02582c9e0660849f7f98f80650e95b5821276b75c56de7a69ec4f37f6"
+    }
+  },
+  "metadataStrings": [
+    "PXR_HandSubSystem Start",
+    "PXRLog Failed to load XRHandSubsystem.",
+    "PICO Hands",
+    "Hands: tracking unavailable",
+    "R: UI | Move off menu to cast"
+  ],
+  "scope": "Static inspection on build host only. No device, camera, XR startup or gestures verified."
+}
