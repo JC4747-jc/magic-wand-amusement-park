@@ -375,6 +375,13 @@ namespace MagicMR
             pendingTreePoints.Remove(actor.instanceId);
             confirmations[actor.instanceId]=0;
         }
+        // A neighboring tree can keep the scene live while this tree is missing.
+        // Break the depth confirmation streak without ending the normal tracking grace period.
+        public void EndTreeFrame(HashSet<string> locatedIds) {
+            if(pendingTreePoints.Count==0)return;
+            foreach(var id in actors.Keys)
+                if(!locatedIds.Contains(id))pendingTreePoints.Remove(id);
+        }
         public void ExpirePhysicalTargets() { foreach(var actor in actors.Values)if(!actor.virtualTarget)LoseObservation(actor); }
         public bool RequestFit() {
             if(!selected || !selected.tracked || selected.Busy)return false;
