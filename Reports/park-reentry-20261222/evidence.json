@@ -1,0 +1,1309 @@
+{
+  "parent": "c09ea8cf672e42b0ff90b0a383963445dfecd2a2",
+  "checked": "2026-12-21T18:06:38.7703998Z",
+  "source": {
+    "Assets/Scripts/MagicMR/ParkController.cs": "c4913847ca600980fd823bcf5c5775c8c2fbc4c6269836bcb43b496cab25e91e"
+  },
+  "run": "park-reentry-20261222-BridgeRoutes-v3",
+  "restored": 1840,
+  "scope": "Unity Editor, saved Bridge, synthetic hands and virtual actors only",
+  "hashes": {
+    "unity.log": "ef980226c00696c18655f756aa90fba4dd31fdb33f265060db3628511362481a",
+    "resources.json": "ba45fe8a89cebfe0fe21fd1cb4c57eb9f1ab5e702187aa4388fa8e9fe893d012",
+    "source-input.json": "dafc688dceafd87e63b5cbf770d3768542b3506fc92c347ee0d872ea2e6369c3",
+    "reach-routes.cs.txt": "d06924723d989da76d6f62a72a1176c851b76eff0338de18eb8c230f9def96a8",
+    "run.ps1": "489aa406414aade545ec2dc310cd7d9e43fee9eef5247dbb61fd326d29e14516",
+    "verify.py": "ddc787aa237cf8a16e438abb8117e0ccca4e9bb98902b85ca39ae71498284fa4",
+    "routes.txt": "4d8a87b5a14f6eb8b9baf79d4ac96e8b1d34c958b14fcfe027a98f154982a76f",
+    "casts.tsv": "76dd6b587f4ce1fdeeab9b32315fb2a679288ebfa4042b5f91743fd08b98a91f",
+    "states.tsv": "acb09a18e744264ff2b8b84656670af4fef0cd2ddb2b2a5cbc76a61991c3794f",
+    "timeline.tsv": "96e758264acdb7366a0d27eba413e160be22c7a4d2d005277aa682efe8b47baa",
+    "boundary.tsv": "400291ed07c18645c3b62d700a31c27d204d0f595824afe5ec7157e568483076",
+    "baseline-boundary.tsv": "e0e1f2f90d896de5c7d73ba68e5398f5751c8eb60dcd175b43a349808ab255c6",
+    "baseline-result.txt": "d130fed4e131082a9f04c6fc16c415dfc86a54f46b633ff757d588ca0ca48c12",
+    "baseline-routes.cs.txt": "a126f6f75277d00a3b4af87fed3170c7ae3b487f873e7f9485eb8adc777cb943",
+    "baseline.ps1.txt": "4ceec00d8f369829d6bce046fe46cbf786f729f4741397a91277bc4b95f02504"
+  },
+  "samples": [
+    {
+      "case": "Tree",
+      "dimension": "Appearance",
+      "gap": 0.0151,
+      "feedback": "Season tree: anime canopy",
+      "phases": [
+        {
+          "file": "Tree-A-before.png",
+          "sha256": "ef7adecb2164499a2c962cd24151aa338f89e325d513a426568becbf6ba4ebee",
+          "frame": 48,
+          "seconds": 8.8985,
+          "age": -1.0,
+          "revision": 1
+        },
+        {
+          "file": "Tree-A-early.png",
+          "sha256": "5233be8c71aac017f4611dbc5ecb817f175b7a2fac80ef09a4877d2481466ae9",
+          "frame": 94,
+          "seconds": 9.9586,
+          "age": 0.1806,
+          "revision": 1
+        },
+        {
+          "file": "Tree-A-peak.png",
+          "sha256": "993b19f50cca62f7164f1b38874fbd1dc05a1d194dad09cbc1c2756cff12c1cf",
+          "frame": 128,
+          "seconds": 10.4377,
+          "age": 0.6597,
+          "revision": 2
+        },
+        {
+          "file": "Tree-A-end.png",
+          "sha256": "fc13bbcef567b7e1d6091abbfc52e706dc8781d80198050555aadbcb30369717",
+          "frame": 171,
+          "seconds": 11.0354,
+          "age": 1.2574,
+          "revision": 2
+        }
+      ]
+    },
+    {
+      "case": "Tree",
+      "dimension": "Agency",
+      "gap": 0.0157,
+      "feedback": "Season tree awakened",
+      "phases": [
+        {
+          "file": "Tree-B-before.png",
+          "sha256": "18fccd7bc6ab254d869639715961c90f16319c09c5c100471f16363603d1aaeb",
+          "frame": 204,
+          "seconds": 11.4938,
+          "age": -1.0,
+          "revision": 2
+        },
+        {
+          "file": "Tree-B-early.png",
+          "sha256": "4feae529409bf6af24b1c87b432e42840c505fae349ea0a2ddd9c03937a4e177",
+          "frame": 299,
+          "seconds": 12.8132,
+          "age": 0.1806,
+          "revision": 2
+        },
+        {
+          "file": "Tree-B-peak.png",
+          "sha256": "04aa1fc7108dc2457478300c8dc55c93559f6042254e719d716351724d9897a3",
+          "frame": 333,
+          "seconds": 13.2854,
+          "age": 0.6528,
+          "revision": 3
+        },
+        {
+          "file": "Tree-B-end.png",
+          "sha256": "0229c9f10f22b055e33e1df407e660c395028fe8d63a8d6ca44cfb1244c7d391",
+          "frame": 377,
+          "seconds": 13.8965,
+          "age": 1.2639,
+          "revision": 3
+        }
+      ]
+    },
+    {
+      "case": "Tree",
+      "dimension": "Rule",
+      "gap": 0.0158,
+      "feedback": "Season: Summer",
+      "phases": [
+        {
+          "file": "Tree-C-before.png",
+          "sha256": "e8626e7a17d638fd80dac8bcb2b780a47d57e710c152676c4bb1ec82d22e5d50",
+          "frame": 410,
+          "seconds": 14.3553,
+          "age": -1.0,
+          "revision": 3
+        },
+        {
+          "file": "Tree-C-early.png",
+          "sha256": "a973c5144f52da33079e0ad660f727766958a1e2db9b89d5e0f390984ae8490e",
+          "frame": 470,
+          "seconds": 15.1887,
+          "age": 0.1806,
+          "revision": 3
+        },
+        {
+          "file": "Tree-C-peak.png",
+          "sha256": "a6e30a6f1a0fa45f1db60fcc4850b160ea230886ed1a975d91ed6f9ff47dd43c",
+          "frame": 504,
+          "seconds": 15.6609,
+          "age": 0.6527,
+          "revision": 4
+        },
+        {
+          "file": "Tree-C-end.png",
+          "sha256": "4c973147c661c59b886f0439a702831a42a410495427f04f88d0b5ae145c7d90",
+          "frame": 548,
+          "seconds": 16.272,
+          "age": 1.2639,
+          "revision": 4
+        }
+      ]
+    },
+    {
+      "case": "Tree",
+      "dimension": "Deconstruction",
+      "gap": 0.0148,
+      "feedback": "Seasonal gust: falling foliage",
+      "phases": [
+        {
+          "file": "Tree-D-before.png",
+          "sha256": "d51b56363b099bd9194748f833f141bb2a6b719f5eaee116f4b4f7654aa979e7",
+          "frame": 581,
+          "seconds": 16.7306,
+          "age": -1.0,
+          "revision": 4
+        },
+        {
+          "file": "Tree-D-early.png",
+          "sha256": "773d017b16c59467cf94553dc857669b83c6da5f07f404b9e18d2d9b0692d7bb",
+          "frame": 626,
+          "seconds": 17.3554,
+          "age": 0.1806,
+          "revision": 4
+        },
+        {
+          "file": "Tree-D-peak.png",
+          "sha256": "86829bf26523ff80583f3ff3ae8fbbfb7c3c18238eeebad1965f174d5e4aac07",
+          "frame": 660,
+          "seconds": 17.8283,
+          "age": 0.6535,
+          "revision": 5
+        },
+        {
+          "file": "Tree-D-end.png",
+          "sha256": "3deaafccba5ef875a920a0f9873af0fbc4ecbfe9abb585a8380d2de434c2047f",
+          "frame": 703,
+          "seconds": 18.4261,
+          "age": 1.2513,
+          "revision": 5
+        }
+      ]
+    },
+    {
+      "case": "Bugs",
+      "dimension": "Appearance",
+      "gap": 0.0141,
+      "feedback": "Insect: 8bit voxel appearance",
+      "phases": [
+        {
+          "file": "Bugs-A-before.png",
+          "sha256": "191fba4f8ac1113d7b4f17a0f2ec5d7d091f3efbea4dabcaaaf06c597f7e8406",
+          "frame": 784,
+          "seconds": 19.5828,
+          "age": -1.0,
+          "revision": 1
+        },
+        {
+          "file": "Bugs-A-early.png",
+          "sha256": "c6c1f86ec277aad2cc7785ffa4ebc9374bb7568e79d059e1e453d5bd551d5a18",
+          "frame": 829,
+          "seconds": 20.2078,
+          "age": 0.1806,
+          "revision": 1
+        },
+        {
+          "file": "Bugs-A-peak.png",
+          "sha256": "b5fe9bc958ee6f80e01147fd17cdf5011bfc9475cee1fac96aef9504bfcb0091",
+          "frame": 863,
+          "seconds": 20.68,
+          "age": 0.6528,
+          "revision": 2
+        },
+        {
+          "file": "Bugs-A-end.png",
+          "sha256": "760e34d00bbb9e10ee269fece92b16e0453320dd55905d51de79cfd589fa66f2",
+          "frame": 906,
+          "seconds": 21.2773,
+          "age": 1.25,
+          "revision": 2
+        }
+      ]
+    },
+    {
+      "case": "Bugs",
+      "dimension": "Agency",
+      "gap": 0.0161,
+      "feedback": "Accepted: Awaken",
+      "phases": [
+        {
+          "file": "Bugs-B-before.png",
+          "sha256": "5f205912ebfe068123114f7d32b47119e2641fa463503d29ff9a4efbce4e7f16",
+          "frame": 939,
+          "seconds": 21.7356,
+          "age": -1.0,
+          "revision": 2
+        },
+        {
+          "file": "Bugs-B-early.png",
+          "sha256": "91903e37f4aa3cbef822fbb6017fed98dcc5f7431e26a070c776f321c4e5b2d2",
+          "frame": 1034,
+          "seconds": 23.055,
+          "age": 0.1806,
+          "revision": 2
+        },
+        {
+          "file": "Bugs-B-peak.png",
+          "sha256": "aaa3e223de5a03f9da6c91ba729eade65ff6dd7c1b4e2602eaed18d7de9fea24",
+          "frame": 1068,
+          "seconds": 23.5274,
+          "age": 0.6529,
+          "revision": 3
+        },
+        {
+          "file": "Bugs-B-end.png",
+          "sha256": "bd6d4aea459c769d5c9cccc97bc86a47916647bec7a36d277a64b7ca9ae8b90c",
+          "frame": 1112,
+          "seconds": 24.1384,
+          "age": 1.264,
+          "revision": 3
+        }
+      ]
+    },
+    {
+      "case": "Bugs",
+      "dimension": "Rule",
+      "gap": 0.0149,
+      "feedback": "Accepted: Wind",
+      "phases": [
+        {
+          "file": "Bugs-C-before.png",
+          "sha256": "50602894510acf5c8979d28602a9c5946281df0595bbae77397b3dd6fcde43e3",
+          "frame": 1145,
+          "seconds": 24.5967,
+          "age": -1.0,
+          "revision": 3
+        },
+        {
+          "file": "Bugs-C-early.png",
+          "sha256": "b365d42d6618c54e41a43a4a6a20704411de20f7ac82179028b9f23b2e01ee32",
+          "frame": 1205,
+          "seconds": 25.4301,
+          "age": 0.1806,
+          "revision": 3
+        },
+        {
+          "file": "Bugs-C-peak.png",
+          "sha256": "fbbaf58314069132668dd36b06d9304692206597d0c94a12260473673acbbada",
+          "frame": 1239,
+          "seconds": 25.9022,
+          "age": 0.6527,
+          "revision": 4
+        },
+        {
+          "file": "Bugs-C-end.png",
+          "sha256": "2638297b1325921b2be46f19ab06dc663e95a239cf29761d5ea8b100971a71e3",
+          "frame": 1283,
+          "seconds": 26.5134,
+          "age": 1.2639,
+          "revision": 4
+        }
+      ]
+    },
+    {
+      "case": "Bugs",
+      "dimension": "Deconstruction",
+      "gap": 0.0148,
+      "feedback": "+100 virtual EXP / coins; physical insect remains visible",
+      "phases": [
+        {
+          "file": "Bugs-D-before.png",
+          "sha256": "22de6928909833b45677550b5d42a125127606d23a4e3ad96c7aa67157865539",
+          "frame": 1316,
+          "seconds": 26.9717,
+          "age": -1.0,
+          "revision": 4
+        },
+        {
+          "file": "Bugs-D-early.png",
+          "sha256": "c095832a2518fd193e4dc26781235aabd41f763c826e19420d83e4d4d6f69227",
+          "frame": 1361,
+          "seconds": 27.5968,
+          "age": 0.1806,
+          "revision": 4
+        },
+        {
+          "file": "Bugs-D-peak.png",
+          "sha256": "7161c400950430f30d5c718f85a6310179a3017bc474f2e8cd69acd0e267f547",
+          "frame": 1395,
+          "seconds": 28.069,
+          "age": 0.6528,
+          "revision": 5
+        },
+        {
+          "file": "Bugs-D-end.png",
+          "sha256": "9c695e6d909c50b1126c34925193d31336ee53a950cf96a5d465ff0b18ff88ba",
+          "frame": 1439,
+          "seconds": 28.68,
+          "age": 1.2638,
+          "revision": 5
+        }
+      ]
+    },
+    {
+      "case": "Statue",
+      "dimension": "Appearance",
+      "gap": 0.018,
+      "feedback": "Statue: cartoon appearance",
+      "phases": [
+        {
+          "file": "Statue-A-before.png",
+          "sha256": "1c3ed5a0d8f37008f9355bed872c1f17e96419da69202e18c75f963b099c6b48",
+          "frame": 1520,
+          "seconds": 29.8747,
+          "age": -1.0,
+          "revision": 1
+        },
+        {
+          "file": "Statue-A-early.png",
+          "sha256": "e314c36f2486091a1f585e346869d3633c9a96a94e069042401207fc5e32e0da",
+          "frame": 1565,
+          "seconds": 30.4997,
+          "age": 0.1804,
+          "revision": 1
+        },
+        {
+          "file": "Statue-A-peak.png",
+          "sha256": "225a66d545b31b089d7635753589fd8d55f38e76f83845cd9150fcbae8c66c69",
+          "frame": 1599,
+          "seconds": 30.9719,
+          "age": 0.6527,
+          "revision": 2
+        },
+        {
+          "file": "Statue-A-end.png",
+          "sha256": "c6c4786acbbba8caaeb08287bd6e2e906859f62e9125c3cd0acfd424a1d25270",
+          "frame": 1643,
+          "seconds": 31.5831,
+          "age": 1.2639,
+          "revision": 2
+        }
+      ]
+    },
+    {
+      "case": "Statue",
+      "dimension": "Agency",
+      "gap": 0.0152,
+      "feedback": "Virtual statue: stretching and returning to rest",
+      "phases": [
+        {
+          "file": "Statue-B-before.png",
+          "sha256": "225a66d545b31b089d7635753589fd8d55f38e76f83845cd9150fcbae8c66c69",
+          "frame": 1676,
+          "seconds": 32.0413,
+          "age": -1.0,
+          "revision": 2
+        },
+        {
+          "file": "Statue-B-early.png",
+          "sha256": "cb47ba49eea8e17247a42e312109677b075aa59ff8e42b814280b67fda4d8550",
+          "frame": 1771,
+          "seconds": 33.3608,
+          "age": 0.1805,
+          "revision": 2
+        },
+        {
+          "file": "Statue-B-peak.png",
+          "sha256": "46580f33bb0abe8c3f5fb42a87ab9395af65cb7fa417c1ae123168574ba39685",
+          "frame": 1805,
+          "seconds": 33.833,
+          "age": 0.6527,
+          "revision": 3
+        },
+        {
+          "file": "Statue-B-end.png",
+          "sha256": "331c9d80e16c08db4def435eb86f3a5167bc2842aae155e1281b4713bafeebf5",
+          "frame": 2145,
+          "seconds": 38.5553,
+          "age": 5.375,
+          "revision": 3
+        }
+      ]
+    },
+    {
+      "case": "Statue",
+      "dimension": "Rule",
+      "gap": 0.0166,
+      "feedback": "I watched the seasons from a quiet pedestal. One night, a wind carried a seed to my feet. I woke to shelter its first leaf. Now each visitor helps my little garden grow. Source: Original fantasy; this monument's history is not identified",
+      "phases": [
+        {
+          "file": "Statue-C-before.png",
+          "sha256": "bff99539aab2ec6e1d45cf6614aac8fede0392f53f8ebbc1cc63c261a6abe82b",
+          "frame": 2178,
+          "seconds": 39.0136,
+          "age": -1.0,
+          "revision": 3
+        },
+        {
+          "file": "Statue-C-early.png",
+          "sha256": "496976ba60a50a5bfe043f870ebef48c2bee0e27140eda21841a7965f238cf79",
+          "frame": 2238,
+          "seconds": 39.8469,
+          "age": 0.1805,
+          "revision": 3
+        },
+        {
+          "file": "Statue-C-peak.png",
+          "sha256": "9ff6cb6432710c1ea60b0f053d3a8a1ba74fb29099b107856c8da3ef69508e13",
+          "frame": 2312,
+          "seconds": 40.8747,
+          "age": 1.2083,
+          "revision": 4
+        },
+        {
+          "file": "Statue-C-end.png",
+          "sha256": "dad806f748e30dd09d25f4a06934ba14d2b62dc4faee0b1ace7e0c0e642c6b86",
+          "frame": 2348,
+          "seconds": 41.3747,
+          "age": 1.7084,
+          "revision": 4
+        }
+      ]
+    },
+    {
+      "case": "Statue",
+      "dimension": "Deconstruction",
+      "gap": 0.0151,
+      "feedback": "Virtual lotus wish tree unfolding on the confirmed ground",
+      "phases": [
+        {
+          "file": "Statue-D-before.png",
+          "sha256": "6f3c42876e5a5863db62f131db98e2fd04a39b0d94a24f6ebf7b068f0a571483",
+          "frame": 2381,
+          "seconds": 41.833,
+          "age": -1.0,
+          "revision": 4
+        },
+        {
+          "file": "Statue-D-early.png",
+          "sha256": "a79ef6441096910d24dc4e400b0c09d24830b37c832aa6a64a9a50622ca9c42d",
+          "frame": 2427,
+          "seconds": 42.4719,
+          "age": 0.1935,
+          "revision": 4
+        },
+        {
+          "file": "Statue-D-peak.png",
+          "sha256": "d325fe8079c0b0ddc466927367dcd101711c7b65ecac25eb466877918e003a4a",
+          "frame": 2460,
+          "seconds": 42.9303,
+          "age": 0.6518,
+          "revision": 5
+        },
+        {
+          "file": "Statue-D-end.png",
+          "sha256": "245435c2167727d7f07409a356b4df95992858826f65008f0f83c95140850152",
+          "frame": 2504,
+          "seconds": 43.5415,
+          "age": 1.263,
+          "revision": 5
+        }
+      ]
+    },
+    {
+      "case": "Room",
+      "dimension": "Appearance",
+      "gap": 0.0143,
+      "feedback": "Room: watercolor wash",
+      "phases": [
+        {
+          "file": "Room-A-before.png",
+          "sha256": "6302b0178db2c4b9351885803c685e2ecf9af5307f36501cc2edda0d4a9867d7",
+          "frame": 2586,
+          "seconds": 44.7137,
+          "age": -1.0,
+          "revision": 1
+        },
+        {
+          "file": "Room-A-early.png",
+          "sha256": "875f71b60874b902c6a3e967479ce716d09986a7b46721b1bd04ad095efdb96e",
+          "frame": 2631,
+          "seconds": 45.3389,
+          "age": 0.1805,
+          "revision": 1
+        },
+        {
+          "file": "Room-A-peak.png",
+          "sha256": "9fa0ed130ac4b085e068817991e33bb3a69783942d045f3182072da2a4ad52d9",
+          "frame": 2665,
+          "seconds": 45.8112,
+          "age": 0.6528,
+          "revision": 2
+        },
+        {
+          "file": "Room-A-end.png",
+          "sha256": "f638b9af1d1c60dd8670184af2376b27ab1cac8c43be999908dce92c40c42e39",
+          "frame": 2709,
+          "seconds": 46.4223,
+          "age": 1.2639,
+          "revision": 2
+        }
+      ]
+    },
+    {
+      "case": "Room",
+      "dimension": "Agency",
+      "gap": 0.0143,
+      "feedback": "Room photo gathers at casting hand, then releases into the virtual window",
+      "phases": [
+        {
+          "file": "Room-B-before.png",
+          "sha256": "b692f8577b0b08585c8ff423588ea7d38fb80f3867e53a5224040a1a9c11bdb8",
+          "frame": 2742,
+          "seconds": 46.8806,
+          "age": -1.0,
+          "revision": 2
+        },
+        {
+          "file": "Room-B-early.png",
+          "sha256": "1418d8167458a166bdd165e6793b68624b0643b00e7e1a739bfdc9b4e96c8966",
+          "frame": 2837,
+          "seconds": 48.2001,
+          "age": 0.1806,
+          "revision": 2
+        },
+        {
+          "file": "Room-B-peak.png",
+          "sha256": "2749486defe5f1279ef9d5e988e3154d5529f830ccd978f7d45a2cd0a426256c",
+          "frame": 2972,
+          "seconds": 50.0751,
+          "age": 2.0555,
+          "revision": 3
+        },
+        {
+          "file": "Room-B-end.png",
+          "sha256": "40d6d37a3896b8add90ec83d6b2a02f9c101bb12ea24f7ba8120b3da01b24388",
+          "frame": 3008,
+          "seconds": 50.5777,
+          "age": 2.5581,
+          "revision": 3
+        }
+      ]
+    },
+    {
+      "case": "Room",
+      "dimension": "Rule",
+      "gap": 0.0153,
+      "feedback": "Room: jellyfish lamp floating",
+      "phases": [
+        {
+          "file": "Room-C-before.png",
+          "sha256": "fb5c73cc244b4189bfa021e4be35b672b7518b7a5e6c949c5f49acdd0a18ef6f",
+          "frame": 3041,
+          "seconds": 51.0396,
+          "age": -1.0,
+          "revision": 3
+        },
+        {
+          "file": "Room-C-early.png",
+          "sha256": "08c507418e784ba405e8b8859eb79d79f122977d6fe43dda014cbe1a98e0f00b",
+          "frame": 3101,
+          "seconds": 51.8709,
+          "age": 0.1806,
+          "revision": 3
+        },
+        {
+          "file": "Room-C-peak.png",
+          "sha256": "1e2864b0cda061449d3ca068432902da5536a9e74a47e6168e32fb86640c117e",
+          "frame": 3135,
+          "seconds": 52.3432,
+          "age": 0.6528,
+          "revision": 4
+        },
+        {
+          "file": "Room-C-end.png",
+          "sha256": "0a435b2d6e1d44ad245853d17a21231cab69d53c2ba27d8edecddf9aa94dba6c",
+          "frame": 3178,
+          "seconds": 52.9404,
+          "age": 1.25,
+          "revision": 4
+        }
+      ]
+    },
+    {
+      "case": "Room",
+      "dimension": "Deconstruction",
+      "gap": 0.0153,
+      "feedback": "Room: candy rain below confirmed ceiling",
+      "phases": [
+        {
+          "file": "Room-D-before.png",
+          "sha256": "18329583d271af25448a7529930912a9785549751994ae200e5c99b662edb25c",
+          "frame": 3211,
+          "seconds": 53.3987,
+          "age": -1.0,
+          "revision": 4
+        },
+        {
+          "file": "Room-D-early.png",
+          "sha256": "b1f4ef00345ae20c08d656d49c86dd72e9c16a6eafaf267b6fccbfd6ee0cf6f0",
+          "frame": 3256,
+          "seconds": 54.0237,
+          "age": 0.1806,
+          "revision": 4
+        },
+        {
+          "file": "Room-D-peak.png",
+          "sha256": "6313ea1e7d805678d8437429f9f8c420dc6a38628856db27fd15f4f667f5e782",
+          "frame": 3290,
+          "seconds": 54.4959,
+          "age": 0.6528,
+          "revision": 5
+        },
+        {
+          "file": "Room-D-end.png",
+          "sha256": "734f7f6d4b2f356ab1cbb939f1d9451cf484bce363770ccd344a56bfe087ff7f",
+          "frame": 3333,
+          "seconds": 55.0933,
+          "age": 1.2502,
+          "revision": 5
+        }
+      ]
+    },
+    {
+      "case": "Plant",
+      "dimension": "Appearance",
+      "gap": 0.0146,
+      "feedback": "Plant selected",
+      "phases": [
+        {
+          "file": "Plant-A-before.png",
+          "sha256": "fe3d6d9a713feb5e5cc8a3deff733b5ec862f6a607fa6f3ea1bdffa2f3365e89",
+          "frame": 3600,
+          "seconds": 58.8485,
+          "age": -1.0,
+          "revision": 1
+        },
+        {
+          "file": "Plant-A-early.png",
+          "sha256": "80ebc139899445e1ae7b5eedb3a991898747713f860505bbdee7b3e8c69b47ef",
+          "frame": 3645,
+          "seconds": 59.5082,
+          "age": 0.1806,
+          "revision": 1
+        },
+        {
+          "file": "Plant-A-peak.png",
+          "sha256": "7757b64cbcaad4687f6e30f5ed3801744dafbe330ce511ec578a4218b1054968",
+          "frame": 3679,
+          "seconds": 59.9804,
+          "age": 0.6528,
+          "revision": 2
+        },
+        {
+          "file": "Plant-A-end.png",
+          "sha256": "fa3c788c04990e7f5aa76952c657a1b961b719b550928977812b7be1ba9384ad",
+          "frame": 3723,
+          "seconds": 60.5915,
+          "age": 1.2639,
+          "revision": 2
+        }
+      ]
+    },
+    {
+      "case": "Plant",
+      "dimension": "Agency",
+      "gap": 0.015,
+      "feedback": "Virtual plant: A little light helps me grow.",
+      "phases": [
+        {
+          "file": "Plant-B-before.png",
+          "sha256": "d576a0d7fe899a584aaf4c87f7d2b2f77a78b55755104d9212b3cd2cf5596a29",
+          "frame": 3756,
+          "seconds": 61.0498,
+          "age": -1.0,
+          "revision": 2
+        },
+        {
+          "file": "Plant-B-early.png",
+          "sha256": "6829d5bc3bacbdb134e5cbca2af2ce3e774a605f0a213e6c4418c21c69e65fe5",
+          "frame": 3851,
+          "seconds": 62.3693,
+          "age": 0.1806,
+          "revision": 2
+        },
+        {
+          "file": "Plant-B-peak.png",
+          "sha256": "df8d3609b22c8442b5e1bdb68b15a1ccd8b1978e55a9f6e3def8b72c69a12947",
+          "frame": 3885,
+          "seconds": 62.8416,
+          "age": 0.6528,
+          "revision": 3
+        },
+        {
+          "file": "Plant-B-end.png",
+          "sha256": "407ca2a5e70b176f0d82aa5b65d30eb8d142e2a870757a98831b8e1b59140a66",
+          "frame": 3929,
+          "seconds": 63.4527,
+          "age": 1.2639,
+          "revision": 3
+        }
+      ]
+    },
+    {
+      "case": "Plant",
+      "dimension": "Rule",
+      "gap": 0.0154,
+      "feedback": "Plant growing",
+      "phases": [
+        {
+          "file": "Plant-C-before.png",
+          "sha256": "470486ce44a802ac503fc972896fe44d423a236fa3ed4f5d7afa374749e19860",
+          "frame": 3962,
+          "seconds": 63.9109,
+          "age": -1.0,
+          "revision": 3
+        },
+        {
+          "file": "Plant-C-early.png",
+          "sha256": "d370f085ddebc9e545bbe909ab75030d6738ffcca9c51b70a80e1cab37c984c2",
+          "frame": 4022,
+          "seconds": 64.7442,
+          "age": 0.1805,
+          "revision": 3
+        },
+        {
+          "file": "Plant-C-peak.png",
+          "sha256": "db6475e4b41f40330f56a1f3653e53362f7040f70222f5bee050bc64d9079cb8",
+          "frame": 4056,
+          "seconds": 65.2165,
+          "age": 0.6528,
+          "revision": 4
+        },
+        {
+          "file": "Plant-C-end.png",
+          "sha256": "9418c78c46e237cbbf46eb007ea705c4055bb7460917cb390df6b7cfba3a8d13",
+          "frame": 4100,
+          "seconds": 65.8277,
+          "age": 1.2639,
+          "revision": 4
+        }
+      ]
+    },
+    {
+      "case": "Plant",
+      "dimension": "Deconstruction",
+      "gap": 0.0152,
+      "feedback": "Plant effects cleared; placement retained",
+      "phases": [
+        {
+          "file": "Plant-D-before.png",
+          "sha256": "01d3d5028dc92390cf68ef1a29061a7ce1746020294a01580c7393a19ed44eac",
+          "frame": 4133,
+          "seconds": 66.286,
+          "age": -1.0,
+          "revision": 4
+        },
+        {
+          "file": "Plant-D-early.png",
+          "sha256": "b27a0d1c06e1504d5acb7099d0d60b1be889b2cdd0fbeb8bda39c8de0053b941",
+          "frame": 4178,
+          "seconds": 66.9109,
+          "age": 0.1805,
+          "revision": 4
+        },
+        {
+          "file": "Plant-D-peak.png",
+          "sha256": "7fbe4c453cbc60ab48b4b05e6bc5e2fd2b658933957c1e33ced6a115d3adc72b",
+          "frame": 4212,
+          "seconds": 67.3832,
+          "age": 0.6528,
+          "revision": 5
+        },
+        {
+          "file": "Plant-D-end.png",
+          "sha256": "41ca017cda55ceecec8ae9222ba4337e73beb072926d2eead4a45763ea1be402",
+          "frame": 4255,
+          "seconds": 67.9804,
+          "age": 1.25,
+          "revision": 5
+        }
+      ]
+    },
+    {
+      "case": "Pet",
+      "dimension": "Appearance",
+      "gap": 0.0141,
+      "feedback": "Pet: manga outline",
+      "phases": [
+        {
+          "file": "Pet-A-before.png",
+          "sha256": "856f9868ab4d62b253edfa985f227b93f2d4bcc71bbd48e6b6b7d9c7c1e217c5",
+          "frame": 4336,
+          "seconds": 69.1515,
+          "age": -1.0,
+          "revision": 1
+        },
+        {
+          "file": "Pet-A-early.png",
+          "sha256": "9f2e30deee03ccce29eeb0b554eb6a701edbc07b7b2c6484c6918cc1511c0b98",
+          "frame": 4381,
+          "seconds": 69.8073,
+          "age": 0.1805,
+          "revision": 1
+        },
+        {
+          "file": "Pet-A-peak.png",
+          "sha256": "fe4f66215f920e3efce3cc7ce03c071b72a2d0c2c3dc0bf478fc5f84b346e6ef",
+          "frame": 4415,
+          "seconds": 70.2795,
+          "age": 0.6528,
+          "revision": 2
+        },
+        {
+          "file": "Pet-A-end.png",
+          "sha256": "418eff5fc61f7fa7baef5d4a6dae71a68cb222110af233a45290ea1a01da8b72",
+          "frame": 4459,
+          "seconds": 70.8906,
+          "age": 1.2638,
+          "revision": 2
+        }
+      ]
+    },
+    {
+      "case": "Pet",
+      "dimension": "Agency",
+      "gap": 0.0162,
+      "feedback": "Dream opened; swipe to pop",
+      "phases": [
+        {
+          "file": "Pet-B-before.png",
+          "sha256": "a087de20c6fc330f6aa801d051892e9b011a4840912e5f2b507504a02dbdc71d",
+          "frame": 4492,
+          "seconds": 71.3489,
+          "age": -1.0,
+          "revision": 2
+        },
+        {
+          "file": "Pet-B-early.png",
+          "sha256": "02673e083d0d01a9c3ffff5395afe2a8e8704b3f3a89d5b376d6c28c61b25bcc",
+          "frame": 4587,
+          "seconds": 72.6684,
+          "age": 0.1806,
+          "revision": 2
+        },
+        {
+          "file": "Pet-B-peak.png",
+          "sha256": "f0972b47f266840e9607e19386d2858f52c9ef2a92bafb4f626f32de18461cde",
+          "frame": 4621,
+          "seconds": 73.1407,
+          "age": 0.6528,
+          "revision": 3
+        },
+        {
+          "file": "Pet-B-end.png",
+          "sha256": "5477d82da3e3c243339dd89d4d89bdf0d4cd58d99e5c7b743d2ef776c67f5972",
+          "frame": 4665,
+          "seconds": 73.7517,
+          "age": 1.2639,
+          "revision": 3
+        }
+      ]
+    },
+    {
+      "case": "Pet",
+      "dimension": "Rule",
+      "gap": 0.016,
+      "feedback": "Dream popped",
+      "phases": [
+        {
+          "file": "Pet-C-before.png",
+          "sha256": "47fb1cb8968fb40c5f1cab11c8daaca0e1374566f0022dca3b53d5075f2bc5ec",
+          "frame": 4698,
+          "seconds": 74.2101,
+          "age": -1.0,
+          "revision": 3
+        },
+        {
+          "file": "Pet-C-early.png",
+          "sha256": "6288a3569ce756adefdf5eb3a36762809542c2dba3331bcffb6d5af525956d35",
+          "frame": 4758,
+          "seconds": 75.0434,
+          "age": 0.1806,
+          "revision": 3
+        },
+        {
+          "file": "Pet-C-peak.png",
+          "sha256": "05cea5503c115441a39967bd97756c957f2db4043ad17bee31a3416908dbc3a6",
+          "frame": 4778,
+          "seconds": 75.3213,
+          "age": 0.4585,
+          "revision": 4
+        },
+        {
+          "file": "Pet-C-end.png",
+          "sha256": "6497383580d0708849d2ad97bdaeba74e737e9496473356e3681e67604ab65b3",
+          "frame": 4835,
+          "seconds": 76.1128,
+          "age": 1.25,
+          "revision": 4
+        }
+      ]
+    },
+    {
+      "case": "Pet",
+      "dimension": "Deconstruction",
+      "gap": 0.0151,
+      "feedback": "Accepted: Reward",
+      "phases": [
+        {
+          "file": "Pet-D-before.png",
+          "sha256": "13d0e32cc8ef89e355b594f9537afbeed9c30008ef5051e6c807e24b11ba3353",
+          "frame": 4868,
+          "seconds": 76.5711,
+          "age": -1.0,
+          "revision": 4
+        },
+        {
+          "file": "Pet-D-early.png",
+          "sha256": "112974f178df3ebe1e7f7ee502217dd992f36d13e55acd54b7ff10bf155f2e3f",
+          "frame": 4913,
+          "seconds": 77.1961,
+          "age": 0.1805,
+          "revision": 4
+        },
+        {
+          "file": "Pet-D-peak.png",
+          "sha256": "5f302f6e62b5d09a54e7ec5c669395b16a46417bc4f46bb77a11d74b3993d5cf",
+          "frame": 4947,
+          "seconds": 77.6695,
+          "age": 0.6538,
+          "revision": 5
+        },
+        {
+          "file": "Pet-D-end.png",
+          "sha256": "a0365801661388527fb60002baf14423b7ae149421ef03437d2b784ad34d77b5",
+          "frame": 4990,
+          "seconds": 78.2657,
+          "age": 1.2501,
+          "revision": 5
+        }
+      ]
+    },
+    {
+      "case": "Willow",
+      "dimension": "Appearance",
+      "gap": 0.014,
+      "feedback": "Willow: dark woodland",
+      "phases": [
+        {
+          "file": "Willow-A-before.png",
+          "sha256": "70b7b6413a99fe1c702dfa69eeedd0cb59c4f9a7e9bf93e3563deb5936b85f9c",
+          "frame": 5071,
+          "seconds": 79.44,
+          "age": -1.0,
+          "revision": 2
+        },
+        {
+          "file": "Willow-A-early.png",
+          "sha256": "c6f56330562db07c771e9ced2fc54470e23f46b8aee6f6ac401de4e68fd116e2",
+          "frame": 5117,
+          "seconds": 80.1451,
+          "age": 0.1805,
+          "revision": 2
+        },
+        {
+          "file": "Willow-A-peak.png",
+          "sha256": "6878b374a9e74de4fe5c31cee1fb0938934e695f65cd98676ba8d96da58c77bf",
+          "frame": 5151,
+          "seconds": 80.6166,
+          "age": 0.652,
+          "revision": 3
+        },
+        {
+          "file": "Willow-A-end.png",
+          "sha256": "9d45f00498150895e3f15ba9c53d36093b8a3f455f27ba0aafc54d806294cbc9",
+          "frame": 5194,
+          "seconds": 81.2146,
+          "age": 1.25,
+          "revision": 3
+        }
+      ]
+    },
+    {
+      "case": "Willow",
+      "dimension": "Agency",
+      "gap": 0.015,
+      "feedback": "Willow: branch lash and recovery",
+      "phases": [
+        {
+          "file": "Willow-B-before.png",
+          "sha256": "c48bb384bf454fddab1dcc8c1ef1f351cd765af466a20a87003365b4ac23dd70",
+          "frame": 5227,
+          "seconds": 81.6729,
+          "age": -1.0,
+          "revision": 3
+        },
+        {
+          "file": "Willow-B-early.png",
+          "sha256": "a8031976d75761c8eeddc9bc660a4727fdf4f336c2cb4c903816e97e522a7514",
+          "frame": 5322,
+          "seconds": 82.9941,
+          "age": 0.1823,
+          "revision": 3
+        },
+        {
+          "file": "Willow-B-peak.png",
+          "sha256": "39ceb047c900fa696b829cc4098f27f982a60e53c438073c988765fb07aaec9e",
+          "frame": 5346,
+          "seconds": 83.3258,
+          "age": 0.514,
+          "revision": 4
+        },
+        {
+          "file": "Willow-B-end.png",
+          "sha256": "94c3df44ccc56ad59510944103735664eda2a40660627c2c67f8b953ad1aceaf",
+          "frame": 5400,
+          "seconds": 84.0765,
+          "age": 1.2647,
+          "revision": 4
+        }
+      ]
+    },
+    {
+      "case": "Willow",
+      "dimension": "Rule",
+      "gap": 0.0158,
+      "feedback": "Willow: breathing bark mark; fist-open to seal",
+      "phases": [
+        {
+          "file": "Willow-C-before.png",
+          "sha256": "55f4975da15a7ff7c4f3847caa7bd7f432ca52dcad6b2106dd79751ca86a9bc6",
+          "frame": 5433,
+          "seconds": 84.5343,
+          "age": -1.0,
+          "revision": 4
+        },
+        {
+          "file": "Willow-C-early.png",
+          "sha256": "4480e281eb21e7d1e5d90e50b2ac9e6962655aec9c6040aed87aad2bf484c43f",
+          "frame": 5493,
+          "seconds": 85.3677,
+          "age": 0.1806,
+          "revision": 4
+        },
+        {
+          "file": "Willow-C-peak.png",
+          "sha256": "bc58816f240d577b4260f273fb0c68a63ffe6812e010c37b5cd24280065aeb15",
+          "frame": 5527,
+          "seconds": 85.84,
+          "age": 0.6528,
+          "revision": 5
+        },
+        {
+          "file": "Willow-C-end.png",
+          "sha256": "50dbdaa4dcd97aa3370af8ae10b0492cf362e0571010745dd825f8651df80f94",
+          "frame": 5570,
+          "seconds": 86.4373,
+          "age": 1.2502,
+          "revision": 5
+        }
+      ]
+    },
+    {
+      "case": "Willow",
+      "dimension": "Deconstruction",
+      "gap": 0.0154,
+      "feedback": "Willow sealed; treasure revealed",
+      "phases": [
+        {
+          "file": "Willow-D-before.png",
+          "sha256": "9e4be02cee8e726b34d7a0dd2fbc6be2498f10b2153eebe10a1f0c24f55f15f7",
+          "frame": 5603,
+          "seconds": 86.8954,
+          "age": -1.0,
+          "revision": 5
+        },
+        {
+          "file": "Willow-D-early.png",
+          "sha256": "ab63889a4105fd7e1a9f279cace21211e93b851dddc0d87db2ac95a6b04902d3",
+          "frame": 5648,
+          "seconds": 87.5205,
+          "age": 0.1806,
+          "revision": 5
+        },
+        {
+          "file": "Willow-D-peak.png",
+          "sha256": "2c1c67b52e9bc4cc78da3caeeff82d5bc226f340e2ac4ab0af1bb4f6dd91385a",
+          "frame": 5682,
+          "seconds": 87.9927,
+          "age": 0.6528,
+          "revision": 6
+        },
+        {
+          "file": "Willow-D-end.png",
+          "sha256": "ad79efb38b91ee34c5a2409c2645247b1db2d229cd8ea14c4a879105a2796b09",
+          "frame": 5726,
+          "seconds": 88.6038,
+          "age": 1.2639,
+          "revision": 6
+        }
+      ]
+    },
+    {
+      "case": "Flower",
+      "dimension": "Appearance",
+      "gap": 0.0157,
+      "feedback": "Point flower palette changed",
+      "phases": [
+        {
+          "file": "Flower-A-before.png",
+          "sha256": "d9091bdeee0991cc51e53cce26e09e7dc550f2a0ae7fe2123019e3ca841de7c6",
+          "frame": 5806,
+          "seconds": 89.7485,
+          "age": -1.0,
+          "revision": 2
+        },
+        {
+          "file": "Flower-A-early.png",
+          "sha256": "a9d52304b01d6cdcadbc936a0baf003a1a902bc6d471584bb2e2306048cdcc8a",
+          "frame": 5851,
+          "seconds": 90.4038,
+          "age": 0.1806,
+          "revision": 3
+        },
+        {
+          "file": "Flower-A-peak.png",
+          "sha256": "49b0faaa32c516e7381f5dc70f03553a3a16488d8cb396e7d624d61b4d98db06",
+          "frame": 5885,
+          "seconds": 90.876,
+          "age": 0.6528,
+          "revision": 3
+        },
+        {
+          "file": "Flower-A-end.png",
+          "sha256": "8dc1ffc8262a722f1634cf48752ed20805c27ff3eb94c2c1d1c3a7d9b7951f51",
+          "frame": 5928,
+          "seconds": 91.4732,
+          "age": 1.25,
+          "revision": 3
+        }
+      ]
+    },
+    {
+      "case": "Flower",
+      "dimension": "Agency",
+      "gap": 0.0158,
+      "feedback": "Point flower is breathing and turning",
+      "phases": [
+        {
+          "file": "Flower-B-before.png",
+          "sha256": "33d6a831fcc6024105bea87857afff0cbe314f412289149fc0f389115cb027e3",
+          "frame": 5961,
+          "seconds": 91.9315,
+          "age": -1.0,
+          "revision": 3
+        },
+        {
+          "file": "Flower-B-early.png",
+          "sha256": "1e9642d2334aed43f27c430a35241e36ee101209621bff8f56ec2f3235295b0e",
+          "frame": 6056,
+          "seconds": 93.251,
+          "age": 0.1805,
+          "revision": 4
+        },
+        {
+          "file": "Flower-B-peak.png",
+          "sha256": "c5b7d51eff36ccd02274b2c3e3355874be70dd784c82a20da53e70af2b2f3a7e",
+          "frame": 6090,
+          "seconds": 93.7232,
+          "age": 0.6527,
+          "revision": 4
+        },
+        {
+          "file": "Flower-B-end.png",
+          "sha256": "900ad1e2510d8e72a09600a893519f49b0086753d8a6f62ed4fa2d4450c8311b",
+          "frame": 6133,
+          "seconds": 94.3205,
+          "age": 1.25,
+          "revision": 4
+        }
+      ]
+    },
+    {
+      "case": "Flower",
+      "dimension": "Rule",
+      "gap": 0.0148,
+      "feedback": "Morphing: sphere",
+      "phases": [
+        {
+          "file": "Flower-C-before.png",
+          "sha256": "03743a59d4d49940392ad1ca5d11d2033661bee949fa5256cfe3080ba8e0286a",
+          "frame": 6166,
+          "seconds": 94.7788,
+          "age": -1.0,
+          "revision": 4
+        },
+        {
+          "file": "Flower-C-early.png",
+          "sha256": "72d5791cea7e28e3414bc4dcff8ae337792dd06495256142b4a86a53aac5d91b",
+          "frame": 6226,
+          "seconds": 95.6132,
+          "age": 0.1805,
+          "revision": 5
+        },
+        {
+          "file": "Flower-C-peak.png",
+          "sha256": "1b604787d0ae3afab58b7a2e5d126a31ae2892878b7e62258d62e596158a6fb6",
+          "frame": 6260,
+          "seconds": 96.0854,
+          "age": 0.6527,
+          "revision": 5
+        },
+        {
+          "file": "Flower-C-end.png",
+          "sha256": "367830e724624e0d6a0782ca1cbc43015388cd18d42e38bb2d85fee8236e7f12",
+          "frame": 6303,
+          "seconds": 96.6827,
+          "age": 1.25,
+          "revision": 5
+        }
+      ]
+    },
+    {
+      "case": "Flower",
+      "dimension": "Deconstruction",
+      "gap": 0.0147,
+      "feedback": "Point flower scatters and regroups",
+      "phases": [
+        {
+          "file": "Flower-D-before.png",
+          "sha256": "15fca4a1e0bd6f1638c6207abd4d9efd9117adf453c73fba1320bb3c74a32904",
+          "frame": 6336,
+          "seconds": 97.141,
+          "age": -1.0,
+          "revision": 5
+        },
+        {
+          "file": "Flower-D-early.png",
+          "sha256": "a754a722dd29ddc9d70c6d8ed975f59bf0636590a4d5da20ed68a276676214d0",
+          "frame": 6381,
+          "seconds": 97.7669,
+          "age": 0.1815,
+          "revision": 6
+        },
+        {
+          "file": "Flower-D-peak.png",
+          "sha256": "9e754b91c812073d7013101b7f7d96449881d52aeaba27203964be5cb2c23ec1",
+          "frame": 6415,
+          "seconds": 98.2403,
+          "age": 0.6549,
+          "revision": 6
+        },
+        {
+          "file": "Flower-D-end.png",
+          "sha256": "e84e8e17ddb0f2ce907b87beee72634c04348945a17a2eff6bf4b95b44ad6fb6",
+          "frame": 6458,
+          "seconds": 98.8376,
+          "age": 1.2522,
+          "revision": 6
+        }
+      ]
+    }
+  ]
+}
