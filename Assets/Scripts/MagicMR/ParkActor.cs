@@ -67,6 +67,7 @@ namespace MagicMR
         public AudioClip storyAudio;
         public bool virtualTarget = true;
         public string instanceId;
+        [System.NonSerialized] public ParkHandEvidence.SourceFrame latestSource, selectionSource;
         public bool tracked = true;
         public Transform visual;
         public Material sharedMaterial;

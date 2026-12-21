@@ -367,7 +367,8 @@ namespace MagicMR
                 selected.PlacePreviewCastPoint(cam.position,cam.forward,cam.right,cam.up);
             status="VIRTUAL TEST: point/pinch to select; no YOLO/depth claim";
         }
-        public void Observe(string id,string cls,Vector3 point)
+        public void Observe(string id,string cls,Vector3 point) => ObserveFrame(id,cls,point,default);
+        public void ObserveFrame(string id,string cls,Vector3 point,ParkHandEvidence.SourceFrame source)
         {
             if(!string.IsNullOrEmpty(recognitionLock) && id!=recognitionLock)return;
             if(simulation || !Allows(cls))return;
@@ -406,6 +407,7 @@ namespace MagicMR
             float dt=Mathf.Max(0,Time.unscaledTime-seen[id]);
             float blend=1-Mathf.Exp(-dt/.08f);
             actor.transform.position=Vector3.Lerp(actor.transform.position,point,blend); actor.SetTracked(true); seen[id]=Time.unscaledTime;
+            actor.latestSource=source;
             // Never silently switch the selected instance on each frame.
             status="2D class + stereo translation. Point to select; Place confirms virtual orientation.";
         }
@@ -420,6 +422,7 @@ namespace MagicMR
             // SetTracked(false) handles actor-specific cleanup, including pet state.
             if(actor.tracked && actor==selected) ResetHandState(false);
             actor.SetTracked(false);
+            actor.latestSource=default;
             ReleaseSurface(actor);
             pendingTreePoints.Remove(actor.instanceId);
             confirmations[actor.instanceId]=0;
@@ -623,6 +626,7 @@ namespace MagicMR
                     rules.Interrupt();gestureReach.Reset();gestureTarget=null;hasPalm=false;pullArmed=clapArmed=false;
                     openPalmHold.Reset();openPalmSince=-1;openPalmFired=false;
                 }
+                candidate.selectionSource=candidate.latestSource;
                 selected=candidate; status="Locked instance "+selected.instanceId;
             }
             return candidate;
@@ -850,6 +854,10 @@ namespace MagicMR
                 }
             }
             row.target_after=selected?selected.instanceId:null;
+            if(selected && !selected.virtualTarget && valid && recognized!=EditDimension.None) {
+                row.selection_source=selected.selectionSource;
+                if(selected.tracked)row.latest_source=selected.latestSource;
+            }
             row.in_reach_after=gestureReach.Allowed;
             row.recognized=recognized;
             row.spell_accepted=recognized!=EditDimension.None&&LastMagicAccepted;

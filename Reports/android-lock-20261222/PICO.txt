@@ -1,0 +1,13 @@
+﻿魔法乐园 · PICO 测试版 2c6535a3 · 源码基线 mr/jc fa7851f7
+APK SHA256 2c6535a3d116f1d6149b1e253844e07e9660b9fadca63d6fec7d47710ad68e30
+解压后使用组内的安装方式更新测试应用 com.yn.picmagicmr.validation。若已配置 ADB，先运行 adb devices，确认只有一台已授权的目标头显后，在解压目录运行 adb install -r AllScenesValidation.apk。签名冲突请保留原安装并记录报错。
+
+一、动画和手势（无需电脑 YOLO）
+开启手部追踪，方便的话录屏。确认周围有活动空间，镜头避开个人信息。
+1. Confirm room → Pet → Virtual test，选 Preview Cat 或 Preview Dog。右手移开菜单，在宠物附近停稳。
+2. 每次动作间隔约三秒。快速捏合松开切换外观，食指画圈唤醒，张掌横挥看风的反馈，握拳再张开看爱心。留意宠物大小、爱心是否挡菜单、每个动作是否只触发一次。用 Reset 后换另一只测试。
+3. 若有时间，回到 Room → Virtual test 复测出租屋。快速捏合松开切换风格，食指画圈展开雪景，张掌横挥召唤水母，点 Stop 后检查水母是否消失。
+反馈请注明 2c6535a3、场景、手势和大致时间点。
+
+二、实物识别排查（可选，须连接电脑运行 YOLO）
+实物录制会保存相机画面和手部数据。只在获准的私有测试环境启用。按仓库 Reports/pet-wire-20261222/README.md 设置开关并启动记录。进入 Pet 实物模式，待目标稳定后指向并捏合选中，依界面提示完成确认，再做手势。请勿使用 Virtual test 代替。结束移除两项开关。核对日志请运行 Reports/selection-frame-20261222/join.py，传入头显录制目录和本次电脑记录目录。仅本地核对，勿公开原始记录。

@@ -20,6 +20,7 @@ public static class ParkHandEvidenceChecks
             VerifyLimit("byte-limit",ParkHandEvidence.MaxSamples+2,3000);
             VerifyDeadline();
             VerifySavedSceneBindings();
+            VerifySource();
             File.WriteAllText(Path.Combine(Output,"result.txt"),"PASS: Park hand evidence opt-in, recorded reply binding, valid/invalid rows, row/byte/time caps, close and saved scene bindings.\n");
             EditorApplication.Exit(0);
         }
@@ -91,6 +92,43 @@ public static class ParkHandEvidenceChecks
         trace.Append(default,ParkHandEvidence.MaxSeconds);
         Require(!trace.IsOpen&&File.ReadLines(Directory.GetFiles(folder,"hand-samples-*.jsonl").Single()).Count()==1,
             "Deadline did not close and flush");
+    }
+
+    static void VerifySource()
+    {
+        EditorSceneManager.OpenScene("Assets/Scenes/ParkPet.unity");
+        var park=UnityEngine.Object.FindFirstObjectByType<ParkController>();
+        Require(park && park.scenario==ParkScenario.Pet && !park.simulation,"Expected physical ParkPet controller");
+        const BindingFlags flags=BindingFlags.Instance|BindingFlags.NonPublic;
+        var point=typeof(ParkController).GetMethod("Point",flags);
+        var outcome=typeof(ParkController).GetMethod("RecordHandOutcome",flags);
+        var origin=new Vector3(8,1,0);
+        var pos=origin+Vector3.forward;
+        void See(long id,Vector3 p) => park.ObserveFrame("cat", "Cat",p,
+            new ParkHandEvidence.SourceFrame {frame_id=id,capture_ns=10000000000L+id,sent_timestamp_ms=5000+id,label="Cat"});
+        void Select() => point.Invoke(park,new object[]{origin,Vector3.forward,true});
+        See(1,pos); See(2,pos); Select();
+        Require(!park.selected,"Locked before three confirmations");
+        See(3,pos); Select();
+        Require(park.selected && park.selected.selectionSource.frame_id==3,"Selection lost frame 3");
+        See(4,pos);
+        Require(park.selected.selectionSource.frame_id==3 && park.selected.latestSource.frame_id==4,"Frame 4 rewrote selection");
+        string dir=Make("selection");
+        using(var trace=Enable(dir)) {
+            trace.NoteRecordedReply(1,10000000001L,Time.unscaledTime);
+            outcome.Invoke(park,new object[]{trace,default(ParkHandEvidence.Row),null,true,EditDimension.Appearance});
+        }
+        var sample=JsonUtility.FromJson<ParkHandEvidence.Row>(File.ReadAllLines(Directory.GetFiles(dir,"hand-samples-*.jsonl").Single()).Single());
+        Require(sample.target_after=="cat" && sample.last_recorded_reply_frame_id==1 &&
+                sample.selection_source.frame_id==3 && sample.selection_source.sent_timestamp_ms==5003 &&
+                sample.latest_source.capture_ns==10000000004L && sample.latest_source.label=="Cat","Wrong serialized evidence");
+        See(5,pos+Vector3.right);
+        Require(!park.selected.tracked && park.selected.latestSource.frame_id==0,"Jump retained latest source");
+        See(6,pos); See(7,pos); See(8,pos); Select();
+        Require(park.selected.selectionSource.frame_id==8,"Reselection kept old source");
+        park.Observe("cat","Cat",pos);
+        Require(park.selected.latestSource.frame_id==0,"Unbound input reused a frame");
+        File.WriteAllText(Path.Combine(Output,"selection.json"),JsonUtility.ToJson(sample,true));
     }
 
     static void VerifySavedSceneBindings()

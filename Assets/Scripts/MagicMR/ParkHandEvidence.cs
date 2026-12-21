@@ -15,9 +15,18 @@ namespace MagicMR
         static readonly Encoding Utf8 = new UTF8Encoding(false);
 
         [Serializable]
+        public struct SourceFrame
+        {
+            public long frame_id, sent_timestamp_ms, capture_ns;
+            public string label;
+        }
+
+        [Serializable]
         public struct Row
         {
             public int schema, sequence;
+            // Zero frame IDs mean no physical source. Only populate for recorded selections.
+            public SourceFrame selection_source, latest_source;
             public float elapsed_seconds, sample_seconds, pinch_m, target_distance_m;
             public Vector3 palm, index_tip, thumb_tip, index_base, swipe_axis;
             public Vector4 extension;

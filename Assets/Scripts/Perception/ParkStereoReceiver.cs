@@ -39,7 +39,7 @@ namespace Perception
         Pose capturePose,cameraPose;
         Vector4 intrinsics;
         float baseline,capturedAt,lastReply;
-        long expected,lastId;
+        long expected,lastId,expectedCaptureNs;
         // Only offline replay fixtures inject frame IDs without calling AcceptPair.
         long? expectedTimestampMs;
         bool waiting;
@@ -123,6 +123,7 @@ namespace Perception
             left=l; right=r; intrinsics=new Vector4(k.focalLength.X,k.focalLength.Y,k.principalPoint.X,k.principalPoint.Y); baseline=separation;
             cameraPose=new Pose(new Vector3(e.pose.Position.X,e.pose.Position.Y,e.pose.Position.Z),new Quaternion(e.pose.Orientation.X,e.pose.Orientation.Y,e.pose.Orientation.Z,e.pose.Orientation.W).normalized);
             expected=sender.LastSentFrameId;
+            expectedCaptureNs=timestamp;
             expectedTimestampMs=sender.LastSentTimestampMs;
             capturedAt=receivedAt-age;
             waiting=true;
@@ -232,7 +233,10 @@ namespace Perception
                 Vector3 optical=new Vector3((u-intrinsics.z)*estimate.depthMeters/intrinsics.x,(v-intrinsics.w)*estimate.depthMeters/intrinsics.y,estimate.depthMeters);
                 Vector3 world=capturePose.position+capturePose.rotation*StereoFusionGeometry.OpticalToHead(optical,cameraPose);
                 if(treeFrame)frameTreeIds.Add(d.instance_id);
-                controller.Observe(d.instance_id,cls,world); located=true;
+                controller.ObserveFrame(d.instance_id,cls,world,new MagicMR.ParkHandEvidence.SourceFrame {
+                    frame_id=f.frame_id,sent_timestamp_ms=f.timestamp,capture_ns=expectedCaptureNs,label=cls
+                });
+                located=true;
                 if(petHeadPort>0 && controller.PhysicalPetForHead(d.instance_id)) {
                     potentialHeads++;
                     headDetection=d;headBox=new Vector4(d.x1,y1,d.x2,y2);headDisparity=estimate.disparityPixels;
