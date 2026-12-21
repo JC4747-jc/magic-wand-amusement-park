@@ -1,0 +1,186 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using MagicMR;
+using Perception;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+// Synthetic stereo and synthetic detections only.
+// Pending-frame state and head/camera poses are explicit test fixtures.
+[InitializeOnLoad]
+public static class ParkBridgeRouteChecks
+{
+    const string Running = "MagicMR.CalibratedParkReplay";
+    const string Furniture = "MagicMR.CalibratedParkFurnitureReplay";
+    const int Width = 640, Height = 480;
+    static readonly string[] Datasets = { "Playroom", "Jadeplant" };
+    static readonly string[] Scenes = { "ParkTree","ParkBugs","ParkStatue","ParkRoom","ParkPlant","ParkPet" };
+    static readonly string[] FurnitureDatasets = { "Couch-detail", "Couch-depth", "Classroom1" };
+    static readonly Pose HeadPose = new Pose(new Vector3(.12f, -.04f, .3f), Quaternion.Euler(0f, 20f, 0f));
+    static readonly Pose CameraPose = new Pose(new Vector3(.03f, .01f, 0f), Quaternion.identity);
+    static bool IsFurniture => SessionState.GetBool(Furniture, false);
+    static string Input => Path.GetFullPath(IsFurniture ? ".codex-tmp/park-furniture-fixture" : ".codex-tmp/park-calibrated-fixture");
+    static string Output => Path.GetFullPath(IsFurniture ? ".codex-tmp/park-furniture-checks" : ".codex-tmp/park-bridge-route-checks");
+    static int sceneIndex;
+    static double settle;
+
+    [Serializable]
+    sealed class InputConfig
+    {
+        public float[] intrinsics;
+        public float baselineMetres;
+        public float[] hostSeconds;
+    }
+
+    static ParkBridgeRouteChecks() => EditorApplication.update += Tick;
+
+    public static void Run() => StartReplay(false);
+    public static void RunFurniture() => StartReplay(true);
+
+    static void StartReplay(bool furniture)
+    {
+        SessionState.SetBool(Furniture, furniture);
+        sceneIndex = 0;
+        settle = 0;
+        if (!Directory.Exists(Input) || Directory.Exists(Output))
+            throw new InvalidOperationException("Expected a calibrated input fixture and a fresh output directory.");
+        Directory.CreateDirectory(Output);
+        File.WriteAllText(Path.Combine(Output, "result.txt"), "RUNNING");
+        SessionState.SetBool(Running, true);
+        EditorSceneManager.OpenScene(ScenePath(Scenes[0]));
+        EditorApplication.EnterPlaymode();
+    }
+
+    static string ScenePath(string name) => $"Assets/Scenes/{name}.unity";
+
+    static void Tick()
+    {
+        if (!SessionState.GetBool(Running, false) || !EditorApplication.isPlaying ||
+            !Application.isPlaying || EditorApplication.timeSinceStartup < settle) return;
+        try
+        {
+            var scene = SceneManager.GetActiveScene();
+            int count = IsFurniture ? FurnitureDatasets.Length : Scenes.Length;
+            Require(scene.path == ScenePath(IsFurniture ? Scenes[0] : Scenes[sceneIndex]), "Unexpected saved scene.");
+
+            CheckScene(scene);
+            if (++sceneIndex < count)
+            {
+                settle = EditorApplication.timeSinceStartup + .3;
+                EditorSceneManager.LoadSceneInPlayMode(ScenePath(IsFurniture ? Scenes[0] : Scenes[sceneIndex]), new LoadSceneParameters(LoadSceneMode.Single));
+                return;
+            }
+            Finish(0, IsFurniture
+                ? "PASS: saved ParkRoom furniture holdout PICF replay; see measured target and matcher outcomes."
+                : "PASS: recorded six synthetic identity traces.");
+        }
+        catch (Exception error)
+        {
+            Debug.LogException(error);
+            Finish(2, "FAIL: " + error);
+        }
+    }
+
+    static void Finish(int code, string message)
+    {
+        File.WriteAllText(Path.Combine(Output, "result.txt"), message);
+        SessionState.SetBool(Running, false);
+        SessionState.SetBool(Furniture, false);
+        EditorApplication.Exit(code);
+    }
+
+    static void Require(bool state, string message)
+    {
+        if (!state) throw new InvalidOperationException(message);
+    }
+
+    internal static void Set(ParkStereoReceiver receiver, string name, object value)
+    {
+        var field = typeof(ParkStereoReceiver).GetField(name, BindingFlags.Instance | BindingFlags.NonPublic);
+        Require(field != null, "Receiver test field missing: " + name);
+        field.SetValue(receiver, value);
+    }
+
+    internal static void Supply(ParkStereoReceiver receiver, string raw, float age, bool hasPose = true)
+    {
+        var reply = JsonUtility.FromJson<DetectionFrameMessage>(raw);
+        Set(receiver, "waiting", true);
+        Set(receiver, "expected", reply.frame_id);
+        Set(receiver, "capturedAt", Time.realtimeSinceStartup - age);
+        Set(receiver, "capturePoseValid", hasPose);
+        Set(receiver, "headTracked", true);
+        receiver.Receive(raw);
+    }
+
+    static ParkActor FindActor(ParkController controller, string id) =>
+        controller.gameObject.scene.GetRootGameObjects()
+            .SelectMany(root => root.GetComponentsInChildren<ParkActor>(true))
+            .FirstOrDefault(a => a.instanceId == id);
+
+    static (ParkController controller, ParkStereoReceiver receiver) ConfigureRoomReceiver(Scene scene)
+    {
+        var controller = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<ParkController>(true)).Single();
+        var receiver = controller.receiver as ParkStereoReceiver;
+        Require(receiver && receiver.controller == controller && receiver.sender && receiver.transport,
+            "Saved scene receiver wiring is incomplete.");
+        Require(receiver.sender.FlipVerticallyBeforeEncode, "Fixture's raw byte-row convention differs from saved sender.");
+        receiver.enabled = false; // Prevent disconnected/live headset Update from expiring the replay midway.
+        receiver.discoveryMode = false; // Exercise the saved per-scene Room/Plant profile.
+        controller.simulation = false;
+        return (controller, receiver);
+    }
+
+    static void ConfigureStereo(ParkStereoReceiver receiver, byte[] left, byte[] right, Vector4 k, float baseline)
+    {
+        Require(left.Length == Width * Height && right.Length == left.Length, "Replay image sizes differ from the saved input size.");
+        Set(receiver, "left", left);
+        Set(receiver, "right", right);
+        Set(receiver, "intrinsics", k);
+        Set(receiver, "baseline", baseline);
+        Set(receiver, "capturePose", HeadPose);
+        Set(receiver, "cameraPose", CameraPose);
+    }
+
+    static void CheckScene(Scene scene)
+    {
+        var (controller, receiver)=ConfigureRoomReceiver(scene);
+        var left=new byte[Width*Height];
+        var right=new byte[left.Length];
+        new System.Random(731).NextBytes(left);
+        for(int y=0;y<Height;y++)Array.Copy(left,y*Width+32,right,y*Width,Width-32);
+        ConfigureStereo(receiver,left,right,new Vector4(500,500,320,240),.06f);
+        string cls=new[]{"Tree","Cockroach","Statue","chair","PottedPlant","Dog"}[sceneIndex];
+        DetectionMessage Box(string id,int x) => new DetectionMessage{
+            instance_id=id,class_name=cls,x1=x-55,y1=180,x2=x+55,y2=300,confidence=.94f};
+        void Send(int frame,params DetectionMessage[] items){
+            var f=new DetectionFrameMessage{scene=controller.Profile,status="OK",frame_id=frame,width=Width,height=Height,
+                timestamp=1000+frame,detections=items,model_validation="SYNTHETIC"};
+            Set(receiver,"expectedCaptureNs",(long)(100000+frame));
+            Supply(receiver,JsonUtility.ToJson(f),.02f);
+        }
+        string State(string id){
+            var a=FindActor(controller,id);
+            return !a?"absent":!a.tracked?"pending":a.latestSource.frame_id.ToString();
+        }
+        void Record(int frame){
+            File.AppendAllText(Path.Combine(Output,"identity.tsv"),$"{controller.Profile}\t{frame}\t{State("dup")}\t{State("ok")}\n");
+        }
+        var a=Box("dup",220);
+        var b=Box("ok",420);
+        Send(1,a,b,a,a);Record(1);
+        Send(2,b,a);Record(2);
+        Send(3,a,b);Record(3);
+        Require(State("ok")=="3","Control missing "+controller.Profile+" "+receiver.Status);
+        Send(4,b,a);Record(4);
+        Require(State("dup")=="4","Three clean observations did not confirm");
+        Send(5,Box("dup",225),a,b);Record(5);
+        Send(6,b,a,Box("dup",225));Record(6);
+        Send(7,a,b);Record(7);
+        Require(State("ok")=="7" && State("dup")=="7","Recovery failed");
+    }
+}

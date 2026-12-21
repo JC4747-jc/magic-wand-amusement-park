@@ -174,18 +174,17 @@ namespace Perception
             int potentialHeads=0;
             Status="NO_RELIABLE_TARGET";
             bool treeFrame=controller.scenario==ParkScenario.Tree;
-            if(treeFrame) {
-                // Reject both copies of an ambiguous ID, regardless of detection order.
-                frameTreeIds.Clear();
-                ambiguousTreeIds.Clear();
-                foreach(var item in f.detections)
-                    if(item!=null && !string.IsNullOrEmpty(item.instance_id) && !frameTreeIds.Add(item.instance_id))
-                        ambiguousTreeIds.Add(item.instance_id);
-                frameTreeIds.Clear();
-            }
+            // One location update per ID per frame. Reuse the tree buffers so
+            // duplicate boxes cannot satisfy depth confirmation in a single reply.
+            frameTreeIds.Clear();
+            ambiguousTreeIds.Clear();
+            foreach(var item in f.detections)
+                if(item!=null && !string.IsNullOrEmpty(item.instance_id) && !frameTreeIds.Add(item.instance_id))
+                    ambiguousTreeIds.Add(item.instance_id);
+            frameTreeIds.Clear();
             foreach(var d in f.detections) {
                 if(d==null)continue;
-                if(treeFrame && ambiguousTreeIds.Contains(d.instance_id)) { Status="AMBIGUOUS_TREE_ID";continue; }
+                if(ambiguousTreeIds.Contains(d.instance_id)) { Status=treeFrame?"AMBIGUOUS_TREE_ID":"AMBIGUOUS_INSTANCE_ID";continue; }
                 if(discoveryMode && (d.instance_id!=discovery.LockedId || d.target_scene!=controller.Profile))continue;
                 string cls=string.IsNullOrEmpty(d.class_name)?d.@class:d.class_name;
                 if(!Finite(d.x1)||!Finite(d.x2)||!Finite(d.y1)||!Finite(d.y2)||!Finite(d.confidence)) { Status="INVALID_DETECTION_COORDINATES";continue; }
