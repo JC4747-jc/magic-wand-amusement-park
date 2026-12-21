@@ -724,7 +724,7 @@ namespace MagicMR
             if(gestureTarget!=selected) {rules.Interrupt();gestureReach.Reset();gestureTarget=selected;}
             if(requireGestureRelease) {
                 rules.Interrupt();gestureReach.Reset();
-                if(!frame.gesture.open||frame.gesture.pinch<TabletopGestureRules.PinchReleaseMeters) {status="Open hand after UI/selection before casting";return EditDimension.None;}
+                if(!frame.gesture.open||frame.gesture.pinch<TabletopGestureRules.PinchReleaseMeters) {status="Open hand before starting a new gesture";return EditDimension.None;}
                 requireGestureRelease=false;return EditDimension.None;
             }
             selected.ObservePointFlowerHand(frame.gesture.index);
@@ -732,6 +732,11 @@ namespace MagicMR
             var query=frame.ClosestTo(center);
             float metres=Vector3.Distance(query,center);
             if(!gestureReach.Observe(true,metres,frame.gesture.time)) {
+                // A rejected sample ends the previous reach window. Returning to the
+                // grace band alone cannot start another gesture.
+                gestureReach.Reset();
+                if(frame.gesture.fist || frame.gesture.pinch<=StudySpec.PinchDistanceThreshold)
+                    requireGestureRelease=true;
                 rules.Interrupt();status=selected.RoomPortalMode&&selected.RoomPortals&&selected.RoomPortals.UsesConfirmedSurface
                     ? "Move hand within 20 cm of the placed portal centre"
                     : selected.virtualTarget ? VirtualRangeHint(metres,selected.UsesPreviewCastPoint,center-query) : "Move hand within 20 cm of selected real target";
