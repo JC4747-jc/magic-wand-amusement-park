@@ -1219,14 +1219,21 @@ namespace MagicMR
             var right=Vector3.ProjectOnPlane(transform.right,Vector3.up).normalized;
             if(right.sqrMagnitude<.5f)right=Vector3.right;
             var forward=Vector3.Cross(right,Vector3.up);
-            p.position=environmentAnchor.position+right*x+forward*z-Vector3.up*(.028f+t*(.045f+.232f*t));
+            // Only narrow the near virtual rain. Keep the confirmed ceiling,
+            // vertical fall and world-space tracking fixed as the user turns.
+            float spread=1f;
+            if(UsesPreviewCastPoint) {
+                float distance=Vector3.ProjectOnPlane(environmentAnchor.position-InteractionCenter,Vector3.up).magnitude;
+                spread=Mathf.Lerp(.50f,1f,Mathf.SmoothStep(0,1,distance/.32f));
+            }
+            p.position=environmentAnchor.position+(right*x+forward*z)*spread-Vector3.up*(.028f+t*(.045f+.232f*t));
             float roll=side*(t*(185+13*(i%9))+18*drift);
             p.rotation=Quaternion.LookRotation(forward)*Quaternion.Euler(i*31+roll,22*drift,47*Mathf.Sin(phase+t*4));
             float envelope=Mathf.SmoothStep(0,1,t/.095f)*Mathf.SmoothStep(0,1,(1-t)/.16f);
             // Keep the wrapper size in world units when a user refits the room.
             float scale=Mathf.Max(.01f,Mathf.Abs(p.parent.lossyScale.x));
             // Thicken the pleats across the spin axis while keeping the lane-length limit.
-            p.localScale=new Vector3(1f,1.32f,1.32f)*((.047f+.002f*Mathf.Cos(phase))*envelope/scale);
+            p.localScale=new Vector3(1f,1.32f,1.32f)*((.047f+.002f*Mathf.Cos(phase))*spread*envelope/scale);
         }
     }
 }
