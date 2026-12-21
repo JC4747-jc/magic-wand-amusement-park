@@ -411,6 +411,18 @@ namespace MagicMR
             audioSource.PlayOneShot(MagicMRAudioFactory.Whoosh,.6f);
             while(elapsed<.3f) { elapsed+=Time.unscaledDeltaTime; spell.localPosition=Vector3.Lerp(from,Vector3.up*.15f,Mathf.SmoothStep(0,1,elapsed/.3f)); yield return null; }
             spell.gameObject.SetActive(false); Revision++;
+            if (scenario == ParkScenario.Tree && magicTree && state.wind &&
+                (action == ParkAction.Awaken || action == ParkAction.Wind ||
+                 action == ParkAction.Reward || action == ParkAction.Poke))
+            {
+                // The cast can finish while the previous lash is still rebounding.
+                // Start at the displayed pose, not the new curve's neutral origin.
+                if (willowFrom == null || willowFrom.Length != branches.Count)
+                    willowFrom = new Quaternion[branches.Count];
+                for (int i = 0; i < branches.Count; i++)
+                    willowFrom[i] = branches[i].localRotation;
+                willowBlendStart = Time.unscaledTime;
+            }
             switch(action)
             {
                 case ParkAction.Style:
@@ -652,7 +664,9 @@ namespace MagicMR
             if(scenario==ParkScenario.Plant && branchRoot)branchRoot.localScale=new Vector3(1,Mathf.Lerp(.15f,1.4f,.45f),1);
             if(built) ApplyVisibility();
         }
-        void Cancel() { if(roomSnow)roomSnow.Clear();if(pointFlower)pointFlower.ResetCloud(); if(roomPortals)roomPortals.Clear(); if(roomMagic)roomMagic.CancelPhotoScene(); StopStatueNarrative(); StopPlantVoice(); if(statueScan)statueScan.gameObject.SetActive(false);StopPetMeal();if(naturalBronze)naturalBronze.ResetPose();if(naturalStatueStretch)naturalStatueStretch.ResetPose();if(bronzeStretch)bronzeStretch.ResetPose();StopAllCoroutines(); RestoreStoppedScales();motion=null; if(audioSource)audioSource.Stop(); particleCount=0; foreach(var p in pool)if(p)p.gameObject.SetActive(false); if(preview)preview.gameObject.SetActive(false); if(spell)spell.gameObject.SetActive(false); bend=spin=stretch=0; dance=Vector3.zero; }
+        void Cancel() {
+            willowBlendStart = float.NegativeInfinity;
+            if(roomSnow)roomSnow.Clear();if(pointFlower)pointFlower.ResetCloud(); if(roomPortals)roomPortals.Clear(); if(roomMagic)roomMagic.CancelPhotoScene(); StopStatueNarrative(); StopPlantVoice(); if(statueScan)statueScan.gameObject.SetActive(false);StopPetMeal();if(naturalBronze)naturalBronze.ResetPose();if(naturalStatueStretch)naturalStatueStretch.ResetPose();if(bronzeStretch)bronzeStretch.ResetPose();StopAllCoroutines(); RestoreStoppedScales();motion=null; if(audioSource)audioSource.Stop(); particleCount=0; foreach(var p in pool)if(p)p.gameObject.SetActive(false); if(preview)preview.gameObject.SetActive(false); if(spell)spell.gameObject.SetActive(false); bend=spin=stretch=0; dance=Vector3.zero; }
         public void ExitAndDestroy() {
             if(IsExiting)return;
             if(!Application.isPlaying || !isActiveAndEnabled || !built || !visual) {Destroy(gameObject);return;}
@@ -701,6 +715,8 @@ namespace MagicMR
             bubble.localScale=dreamRestScale*Mathf.SmoothStep(0,1,dreamVisibility);
             bubble.gameObject.SetActive(state.bubble || dreamVisibility>0);
         }
+        Quaternion[] willowFrom;
+        float willowBlendStart = float.NegativeInfinity;
         const float WillowLashDuration = 2.4f;
 
         // Let the five sectors follow one another. Each turn has zero velocity
@@ -721,6 +737,9 @@ namespace MagicMR
             bool valid=float.IsFinite(dt) && dt>=0 && float.IsFinite(now) && float.IsFinite(windStrength) && FinitePoint(windDirection);
             if(valid)windBlend=Mathf.MoveTowards(windBlend,state.wind && !state.sealedTree?1:0,dt/.25f);
             else windBlend=0;
+            float blendAge = now - willowBlendStart;
+            bool blending = valid && magicTree && blendAge >= 0f && blendAge < .18f;
+            float weight = blending ? Mathf.SmoothStep(0f, 1f, blendAge / .18f) : 1f;
             float sway=valid?Mathf.Clamp01(windStrength)*10*windBlend:0;
             for(int i=0;i<branches.Count;i++) {
                 float wave=valid?Mathf.Sin(now+i)*sway:0;
@@ -731,7 +750,8 @@ namespace MagicMR
                 var direction=valid?Vector3.ProjectOnPlane(windDirection,Vector3.up):Vector3.zero;
                 var axis=Vector3.Cross(Vector3.up,direction);
                 var localAxis=axis.sqrMagnitude>.00001f?branch.parent.InverseTransformDirection(axis.normalized):Vector3.right;
-                branch.localRotation=Quaternion.AngleAxis(wave+bend,localAxis)*treeBranchRest[i];
+                var target = Quaternion.AngleAxis(wave+bend,localAxis)*treeBranchRest[i];
+                branch.localRotation = blending ? Quaternion.Slerp(willowFrom[i], target, weight) : target;
             }
         }
         void ApplyBugDefeatPose() {
