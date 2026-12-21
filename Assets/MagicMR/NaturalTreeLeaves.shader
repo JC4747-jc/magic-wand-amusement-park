@@ -64,7 +64,10 @@ Shader "MagicMR/NaturalTreeLeaves"
                 half grazing=1-saturate(abs(dot(normal,GetWorldSpaceNormalizeViewDir(input.positionWS))));
                 // Preserve the authored variation in the fronds even on the unlit side.
                 half silver=lerp(.68,1.0,saturate(luminance*2))*(.55+.45*grazing*grazing);
-                colour+=half3(.105,.245,.194)*(_WillowNightFill*silver);
+                // Lift edge-on willow blades against the dark view, retaining vein contrast.
+                half edgeFill=_LeafVertexTint*(.014+.064*grazing*grazing);
+                colour+=half3(.42,.94,.76)*(edgeFill*lerp(.45,1.0,saturate(luminance*2)));
+                colour+=half3(.126,.29,.235)*(_WillowNightFill*silver);
                 half3 celAlbedo=lerp(half3(.24,.42,.14),_SeasonTint.rgb,_SeasonMix)*lerp(1,clamp(luminance*2,.55,1.2),.25);
                 half celDiffuse=saturate(dot(normalize(input.normalWS)*IS_FRONT_VFACE(front,1,-1),light.direction));
                 half celShade=celDiffuse>.65?.95:celDiffuse>.25?.68:.4;

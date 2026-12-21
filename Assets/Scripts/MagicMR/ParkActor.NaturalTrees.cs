@@ -220,6 +220,8 @@ namespace MagicMR
             }
             willowTreeLeaves=Canopy("Willow leaves",willowCanopy.leaves,willowCanopy.leafMaterial,leafSkin.bones);
             willowTreeBranches=Canopy("Willow branches",willowCanopy.branches,treeBranchSkin.sharedMaterial,treeBranchSkin.bones);
+            // Thin twigs lose contrast at distance. Keep the shared trunk material untouched.
+            componentColors[willowTreeBranches]=new Color(2.2f,2.35f,2.5f,1);
         }
         void ApplyTreeCanopyVariant()
         {
