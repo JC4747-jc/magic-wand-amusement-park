@@ -955,12 +955,13 @@ namespace MagicMR
             float delay=.055f*((lane*5)%8)+.075f*echo;
             float t=Mathf.Clamp01((age-delay)/(1.6f-delay));
             float spread=1f-(1f-t)*(1f-t)*(1f-t);
-            float x=side*(.014f+(.035f+.088f*rank)*spread+.004f*Mathf.Sin(t*7+lane));
-            float y=.225f+(.391f-.066f*rank)*t+.015f*Mathf.Sin(lane*2f)*spread-.024f*echo;
+            // Clear the ears early and leave room for each heart silhouette.
+            float x=side*(.022f+(.039f+.105f*rank)*spread+.004f*Mathf.Sin(t*7+lane));
+            float y=.326f+(.391f-.066f*rank)*t+.015f*Mathf.Sin(lane*2f)*spread-.031f*echo;
             float z=.014f*Mathf.Sin(lane*2.4f)*spread;
             p.localPosition=rewardPlane*new Vector3(x,y,z);
             p.rotation=bubble.rotation*Quaternion.AngleAxis(side*(12f+9f*Mathf.Sin(t*5+lane)),Vector3.forward);
-            float size=echo==0 ? .057f-.004f*rank : echo==1 ? .018f : .010f;
+            float size=echo==0 ? .070f-.0045f*rank : echo==1 ? .023f : .013f;
             float pulse=Mathf.SmoothStep(0,1,t/.17f)*Mathf.SmoothStep(0,1,(1-t)/.24f);
             p.localScale=Vector3.one*(size*pulse);
         }
