@@ -139,11 +139,18 @@ public static class HciSeasonTreeChecks
     static void Cast(EditDimension dimension){
         controller.ProcessHandSample(default,false);clock=0;eventCount=0;lighter=new TabletopGestureRules();trace=new List<TabletopHandSample>();traceIndex=0;nextSampleAt=Time.unscaledTime;expectedDimension=dimension;holdValid=false;
         void Feed(TabletopHandSample f)=>trace.Add(f);
-        Feed(Frame(clock,"open"));
-        Feed(Frame(clock+.02f,"open")); // First open releases selection/UI ownership; second seeds both recognizers.
+        Vector3 start=dimension==EditDimension.Rule ? Vector3.left*.09f : Vector3.zero;
+        Feed(Frame(clock,"open",delta:start));
+        Feed(Frame(clock+.02f,"open",delta:start)); // First open releases selection/UI ownership; second seeds both recognizers.
         if(dimension==EditDimension.Appearance){for(int n=1;n<=8;n++)Feed(Frame(clock+n*.02f,"open",.02f));Feed(Frame(clock+.18f,"open"));}
         else if(dimension==EditDimension.Agency){for(int n=0;n<=32;n++){float a=n/32f*Mathf.PI*2;Feed(Frame(clock+.02f+n*.02f,"point",.08f,new Vector3(Mathf.Cos(a),Mathf.Sin(a),0)*.04f));}}
-        else if(dimension==EditDimension.Rule){for(int n=1;n<=6;n++)Feed(Frame(clock+n*.03f,"open",.08f,Vector3.right*n*.03f));}
+        else if(dimension==EditDimension.Rule){
+            // A centred 18 cm stroke with a velocity peak after the shared 100 ms minimum.
+            // At 72 Hz a requested 30 ms interval can span three frames (41.7 ms).
+            float[] distances={.018f,.045f,.078f,.136f,.18f};
+            for(int n=0;n<distances.Length;n++)
+                Feed(Frame(clock+.02f+(n+1)*SampleCadenceSeconds,"open",.08f,start+Vector3.right*distances[n]));
+        }
         else{
             fistBeganAt=-1;plannedFistSamples=Mathf.CeilToInt(TabletopGestureRules.FistMinimumSeconds/SampleCadenceSeconds)+1;
             Require(plannedFistSamples*TabletopGestureRules.MaximumSampleGapSeconds<TabletopGestureRules.FistMaximumSeconds,"Synthetic D cannot fit the current burst window");
@@ -155,6 +162,11 @@ public static class HciSeasonTreeChecks
             if(Time.unscaledTime<nextSampleAt)return true;
             var f=trace[traceIndex++];f.gesture.time=Time.unscaledTime;nextSampleAt=Time.unscaledTime+SampleCadenceSeconds;
             if(expectedDimension==EditDimension.Deconstruction&&f.gesture.fist&&fistBeganAt<0)fistBeganAt=f.gesture.time;
+            if(expectedDimension==EditDimension.Rule && traceIndex>1){
+                float dt=f.gesture.time-heldSample.gesture.time;
+                float dx=f.gesture.palm.x-heldSample.gesture.palm.x;
+                File.AppendAllText(Output+"/swipe.tsv",FormattableString.Invariant($"{traceIndex}\t{dt:F5}\t{dx:F5}\t{dx/dt:F4}\n"));
+            }
             var expected=traceIndex==1?EditDimension.None:lighter.Step(f.gesture);var actual=controller.ProcessHandSample(f,true);
             Require(expected==actual,"Recognition diverged from lighter: sample="+traceIndex+" expected="+expected+" actual="+actual+" time="+f.gesture.time+" status="+controller.InteractionStatus);
             if(actual!=EditDimension.None){eventCount++;Require(actual==expectedDimension&&controller.LastMagicAccepted,"Wrong/rejected gesture: "+controller.InteractionStatus);}
@@ -177,7 +189,7 @@ public static class HciSeasonTreeChecks
         if(!Willow)File.AppendAllText(Output+"/leaf-mask-groups.txt",name+" retained_mask_bins="+LeafMaskBins()+" total_mask_bins="+LeafMaskBins(false)+" retained_triangles="+LeafMaskTriangles()+" total_triangles="+LeafMaskTriangles(true)+" uniform_triangle_mask=true tint="+ColourProperty("_SeasonTint")+"\n");
         var camera=new GameObject("Synthetic tree review camera").AddComponent<Camera>();camera.orthographic=true;camera.orthographicSize=.38f;camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=new Color(.16f,.18f,.20f);camera.nearClipPlane=.01f;
         var target=actor.ConfirmedBottomWorld+Vector3.up*.29f;camera.transform.position=target+new Vector3(0,.10f,-1.2f);camera.transform.LookAt(target);
-        if(closeFace){var focus=Willow?scarRenderer.transform:face;camera.orthographicSize=.025f;camera.transform.position=focus.position+focus.forward*.2f;camera.transform.LookAt(focus.position,focus.up);}
+        if(closeFace){var focus=Willow?scarRenderer.transform:face;camera.orthographicSize=Willow?.025f:.096f;camera.transform.position=focus.position+focus.forward*.2f;camera.transform.LookAt(focus.position,focus.up);}
         if(name=="06-chest-detail"||name=="07-treasure-detail")ConfigureChestCamera(camera,actor.visual.Find("Reward chest"),name=="07-treasure-detail");
         var rt=new RenderTexture(800,800,24);var pixels=new Texture2D(800,800,TextureFormat.RGB24,false);var old=RenderTexture.active;
         try{camera.targetTexture=rt;camera.Render();RenderTexture.active=rt;pixels.ReadPixels(new Rect(0,0,800,800),0,0);pixels.Apply();File.WriteAllBytes(Output+"/"+name+".png",pixels.EncodeToPNG());}
@@ -292,7 +304,7 @@ public static class HciSeasonTreeChecks
             if(Willow){TickWillow();return;}
             if(phase==2){springCoverage=Property("_LeafCoverage");springTint=ColourProperty("_SeasonTint");springMaskBins=LeafMaskBins();allMaskBins=LeafMaskBins(false);Require(springCoverage>.3f&&springCoverage<.6f&&springMaskBins>=allMaskBins*.25f&&springMaskBins<=allMaskBins*.7f,"Spring is not a sparse whole-leaf canopy");Capture("00-natural-spring");Cast(EditDimension.Appearance);Later(3);}
             else if(phase==3){Capture("01-anime-spring");Require(Property("_ToonMix")>.99f&&Mathf.Abs(actor.seasonTime)<.001f,"A changed season or lacks anime shading: toon="+Property("_ToonMix")+" season="+actor.seasonTime+" fantasy="+actor.magicTree+" feedback="+actor.Feedback+" busy="+actor.Busy);Cast(EditDimension.Agency);Later(4);}
-            else if(phase==4){Require(face.gameObject.activeInHierarchy&&face.GetComponentsInChildren<Renderer>().Length==5,"B face incomplete");Capture("02-awake");Capture("08-face-detail",true);Cast(EditDimension.Rule);Later(5,2);}
+            else if(phase==4){Require(face.gameObject.activeInHierarchy&&face.GetComponentsInChildren<Renderer>().Length==11 && face.Find("Seed heart") && face.Find("Tree smile"),"B face incomplete");Capture("02-awake");Capture("08-face-detail",true);Cast(EditDimension.Rule);Later(5,2);}
             else if(phase==5){Require(Mathf.Abs(actor.seasonTime-.25f)<.001f,"C did not select summer");Require(Property("_LeafCoverage")>.99f&&Property("_SeasonMix")<.001f&&LeafMaskBins()==allMaskBins&&LeafMaskBins()>springMaskBins,"Summer did not restore complete original foliage");Capture("03-summer");Cast(EditDimension.Rule);Later(6,2);}
             else if(phase==6){Require(Mathf.Abs(actor.seasonTime-.5f)<.001f&&Property("_SeasonMix")>.9f,"C did not select autumn");Capture("04-autumn");Cast(EditDimension.Deconstruction);Later(7,.65);}
             else if(phase==7){
@@ -319,7 +331,7 @@ public static class HciSeasonTreeChecks
             else if(phase==12){
                 Require(!actor.Busy&&!face.gameObject.activeInHierarchy&&actor.seasonTime==0&&Property("_ToonMix")<.001f,"Mid-action reset leaked effects");
                 Require(minimumEyeHeight<maximumEyeHeight*.5f,"B eyes did not blink");
-                File.WriteAllText(Output+"/result.txt","PASS: saved ParkTree natural mode, synthetic joint traces through production ProcessHandSample match lighter exactly once; A reversible anime canopy without season change; B five-renderer face with measured blink; C summer/autumn/winter/spring including leaf shedding/recovery; D bounded gust with no fantasy chest; Undo; fit/anchor stable; interrupted Reset. Actual PNG list and timing/motion receipts retained; no real YOLO/XR/PICO or Android acceptance.\n");FinishLiveEvidence();SessionState.SetBool(Key+".Done",true);EditorApplication.ExitPlaymode();
+                File.WriteAllText(Output+"/result.txt","PASS: saved ParkTree natural mode, synthetic joint traces through production ProcessHandSample match lighter exactly once; A reversible anime canopy without season change; B seed face with measured blink; C summer/autumn/winter/spring including leaf shedding/recovery; D bounded gust with no fantasy chest; Undo; fit/anchor stable; interrupted Reset. Actual PNG list and timing/motion receipts retained; no real YOLO/XR/PICO or Android acceptance.\n");FinishLiveEvidence();SessionState.SetBool(Key+".Done",true);EditorApplication.ExitPlaymode();
             }
         }catch(Exception e){Fail(e);}
     }

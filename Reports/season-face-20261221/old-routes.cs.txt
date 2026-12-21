@@ -1,0 +1,410 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using MagicMR;
+using Perception;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+[InitializeOnLoad]
+public static class ParkBridgeRouteChecks
+{
+    const string Running = "MagicMR.ParkBridgeRouteChecks";
+    const string Bridge = "BridgeStereoFusion";
+    static readonly string[] Destinations = { "Tree", "Bugs", "Statue", "Room", "Plant", "Pet", "Tree" };
+    static readonly string Output = Path.GetFullPath(".codex-tmp/park-bridge-route-checks");
+    static readonly List<string> Evidence = new List<string>();
+    enum Stage { BridgeReady, RoomBarrier, ParkReady, ReturnReady }
+    static Stage stage;
+    static int index;
+    static bool high,low;
+    static int faceShot;
+    static readonly float[] milestones={.08f,.4f,.85f,1.95f,2.27f};
+    static readonly System.Reflection.FieldInfo wake=typeof(ParkActor).GetField("treeWakeTime",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance);
+    static bool InspectFace(ParkActor actor,float now){
+        if(faceShot==milestones.Length)return true;
+        float started=(float)wake.GetValue(actor);
+        if(started<0||now-started<milestones[faceShot])return false;
+        var face=actor.visual.GetComponentsInChildren<Transform>(true).Single(t=>t.name=="Eyes");
+        var all=face.GetComponentsInChildren<Renderer>();
+        var eyes=all.Where(r=>r.name=="Tree eye").ToArray();
+        var smile=face.GetComponentInChildren<LineRenderer>();
+        Require(eyes.Length==2 && all.Length==5 && smile && face.gameObject.activeInHierarchy,"Face missing");
+        string label="face-"+faceShot;
+        var cam=Camera.main;
+        float facing=Vector3.Dot(face.forward,(cam.transform.position-face.position).normalized);
+        Save(label);
+        try{foreach(var r in all)r.enabled=false;Save(label+"-off");}
+        finally{foreach(var r in all)r.enabled=true;}
+        if(faceShot==2){
+            foreach(var r in all){
+                r.enabled=false;
+                try{Save("omit-"+Array.IndexOf(all,r));}
+                finally{r.enabled=true;}
+            }
+            File.WriteAllLines(Path.Combine(Output,"names.txt"),all.Select(r=>r.name));
+        }
+        var rotation=cam.transform.rotation;
+        float fov=cam.fieldOfView;
+        try{
+            cam.transform.LookAt(face.position,Vector3.up);
+            cam.fieldOfView=6;
+            Save(label+"-detail");
+        }finally{cam.fieldOfView=fov;cam.transform.rotation=rotation;}
+        float arc=smile.GetPosition(0).y-smile.GetPosition(4).y;
+        File.AppendAllText(Path.Combine(Output,"face.tsv"),FormattableString.Invariant($"{faceShot}\t{now-started:F4}\t{facing:F4}\t{eyes[0].transform.localScale.y:F6}\t{arc:F6}\t{Vector3.Distance(cam.transform.position,face.position):F5}\n"));
+        faceShot++;return faceShot==milestones.Length;
+    }
+    static int phase,baseRevision;
+    static float start,stamp=-1,gesture;
+    static bool Interrupt(ParkActor a,float now){
+        if(phase==9){
+            if(!previousController.AnimationBusy)return true;
+            if(now>stamp){
+                stamp=now;
+                Require(previousController.ProcessHandSample(Hand(2,now,now-gesture,"cast"),true)==EditDimension.None,"Unexpected final gesture");
+            }
+            return false;
+        }
+        if(now<=stamp)return false;
+        stamp=now;
+        var c=previousController;
+        var hand=a.InteractionCenter;
+        var scar=a.visual.GetComponentsInChildren<Transform>(true).Single(t=>t.name=="Virtual scar");
+        if(phase==0){
+            a.ResetEffects(); start=now;baseRevision=a.Revision;
+            Require(c.DispatchDimension(EditDimension.Agency,hand,true),"B refused");
+            phase=1;
+        }
+        Require(now-start<14,"Interrupted test timed out "+phase+" "+a.Feedback);
+        float age=now-((float)until.GetValue(a)-2.4f);
+        var line=FormattableString.Invariant($"{now-start:F5}\t{phase}\t{a.Revision-baseRevision}\t{age:F5}\t{(scar.gameObject.activeInHierarchy?1:0)}");
+        float largest=0;
+        for(int i=0;i<5;i++){
+            var q=bones[i].localRotation*Quaternion.Inverse(rest[i]);
+            var axis=bones[i].parent.InverseTransformDirection(Vector3.Cross(Vector3.up,a.windDirection).normalized);
+            float angle=2*Mathf.Atan2(Vector3.Dot(new Vector3(q.x,q.y,q.z),axis),q.w)*Mathf.Rad2Deg;
+            largest=Mathf.Max(largest,Mathf.Abs(angle));
+            line+=FormattableString.Invariant($"\t{angle:F4}");
+        }
+        File.AppendAllText(Path.Combine(Output,"interrupt.tsv"),line+"\n");
+        if(phase<=2 && !c.AnimationBusy){
+            Require(a.Revision==baseRevision+phase && age<1.8f,"Missed active lash");
+            Require(c.DispatchDimension(phase==1?EditDimension.Agency:EditDimension.Rule,hand,true),"Interruption refused");
+            phase++;
+        }else if(phase==3 && !c.AnimationBusy){
+            Require(a.Revision==baseRevision+3 && scar.gameObject.activeInHierarchy && largest<.05f,"C did not settle");
+            Save("interrupted");
+            Require(c.DispatchDimension(EditDimension.Agency,hand,true),"Pre-loss cast failed");
+            phase=4;
+        }else if(phase==4 && a.Revision==baseRevision+4 && age>.64f){
+            Require(largest>20,"No lash to interrupt");
+            Save("before-loss");
+            a.SetTracked(false);
+            Require(!a.visual.gameObject.activeSelf && !a.Busy && !scar.gameObject.activeSelf,"Loss cleanup");
+            Require(!c.DispatchDimension(EditDimension.Agency,hand,true),"Lost target cast accepted");
+            gesture=now;phase=5;
+        }else if(phase==5 && now-gesture>.3f){
+            a.SetTracked(true);
+            Require(largest<.05f && !scar.gameObject.activeSelf && a.magicTree,"Stale pose");
+            gesture=now;phase=6;
+        }else if(phase==6 && now-gesture>.45f){
+            Require(largest<.05f && a.tracked && a.visual.gameObject.activeInHierarchy,"Stale motion");
+            Save("recovered");gesture=now;phase=7;
+        }else if(phase==7){
+            var dim=c.ProcessHandSample(Hand(2,now,now-gesture,"cast"),true);
+            if(dim!=EditDimension.None){
+                Require(dim==EditDimension.Agency && c.LastMagicAccepted,"Recast failed");
+                phase=8;
+            }
+        }else if(phase==8){
+            Require(c.ProcessHandSample(Hand(2,now,now-gesture,"cast"),true)==EditDimension.None,"Duplicate recast");
+            if(a.Revision!=baseRevision+6 || age<=.64f || age>=1)return false;
+            Require(largest>20 && !scar.gameObject.activeSelf,"Stale recast");
+            Save("recast");phase=9;
+        }
+        return false;
+    }
+    static Transform[] bones;
+    static Quaternion[] rest;
+    static Transform trunk;
+    static Matrix4x4 fixedTrunk;
+    static int shot;
+    static readonly float[] times={.01f,.30f,.54f,.65f,.78f,1.08f,1.51f,1.96f,2.44f};
+    static readonly System.Reflection.FieldInfo until=typeof(ParkActor).GetField("treeGustUntil", System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance);
+    static bool InspectLash(ParkActor actor,float now){
+        if (bones==null){
+            bones=actor.visual.GetComponentsInChildren<Transform>(true).Where(t=>t.name.StartsWith("Branch_")).OrderBy(t=>t.name).ToArray();
+            Require(bones.Length==5,"Branch count");
+            rest=bones.Select(t=>t.localRotation).ToArray();
+            trunk=actor.visual.GetComponentsInChildren<Renderer>().Single(r=>r.name=="Trunk").transform;
+            fixedTrunk=trunk.localToWorldMatrix;
+        }
+        float age=now-((float)until.GetValue(actor)-2.4f);
+        if(!float.IsFinite(age)||age<0)return false;
+        var m=trunk.localToWorldMatrix;
+        float drift=0;
+        for(int k=0;k<16;k++)drift=Mathf.Max(drift,Mathf.Abs(m[k]-fixedTrunk[k]));
+        Require(drift<.0001f,"Trunk drift "+drift);
+        var line=FormattableString.Invariant($"{age:F5}\t{drift:F7}");
+        for(int i=0;i<5;i++){
+            var q=bones[i].localRotation*Quaternion.Inverse(rest[i]);
+            var axis=bones[i].parent.InverseTransformDirection(Vector3.Cross(Vector3.up,actor.windDirection).normalized);
+            var angle=2*Mathf.Atan2(Vector3.Dot(new Vector3(q.x,q.y,q.z),axis),q.w)*Mathf.Rad2Deg;
+            line+=FormattableString.Invariant($"\t{angle:F4}");
+        }
+        File.AppendAllText(Path.Combine(Output,"lash.tsv"),line+"\n");
+        if(shot<times.Length && age>=times[shot])Save("lash-"+(shot++));
+        return shot==times.Length;
+    }
+    static void InspectMark(ParkActor actor){
+        var scar=actor.visual.GetComponentsInChildren<Transform>(true).Single(t=>t.name=="Virtual scar");
+        var lines=scar.GetComponentsInChildren<LineRenderer>(true);
+        if(pass==4){
+            Require(lines.Length==2 && !scar.gameObject.activeInHierarchy,"Seal left trails");
+            return;
+        }
+        Require(lines.Length==2 && lines.All(x=>x.enabled && x.gameObject.activeInHierarchy),"Missing arcs");
+        var b=new MaterialPropertyBlock();
+        scar.GetComponent<Renderer>().GetPropertyBlock(b);
+        float pulse=b.GetFloat("_Breath");
+        if((pulse>.94f&&!high)||(pulse<.06f&&!low)){
+            bool peak=pulse>.94f;
+            if(peak)high=true;else low=true;
+            string label=peak?"peak":"low";
+            var p=Camera.main.WorldToViewportPoint(scar.position);
+            Require(p.z>0 && p.x>0 && p.x<1 && p.y>0 && p.y<1,"Mark outside frame");
+            var end=lines[0].GetPosition(25);
+            File.AppendAllText(Path.Combine(Output,"pulse.tsv"),FormattableString.Invariant($"{label}\t{pulse:F4}\t{p.x*768:F2}\t{(1-p.y)*432:F2}\t{new Vector2(end.x,end.y).magnitude:F4}\n"));
+            Save(label);
+            foreach(var l in lines)l.enabled=false;
+            try{ Save(label+"-off"); }finally{ foreach(var l in lines)l.enabled=true; }
+        }
+    }
+    static double deadline;
+    static float previewStart;
+
+    static ParkController previousController;
+    static ParkActor previousActor;
+
+    static ParkBridgeRouteChecks()
+    {
+        EditorApplication.update += Tick;
+    }
+
+    public static void Run()
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode || Directory.Exists(Output))
+            throw new InvalidOperationException("Route test requires an idle editor and a fresh output directory.");
+        Directory.CreateDirectory(Output);
+        SessionState.SetBool(Running,true);
+        EditorSceneManager.OpenScene($"Assets/Scenes/{Bridge}.unity");
+        EditorApplication.EnterPlaymode();
+    }
+
+    static void Require(bool condition,string message)
+    {
+        if (!condition) throw new InvalidOperationException(message);
+    }
+
+    static Button FindButton(string name)
+    {
+        return UnityEngine.Object.FindObjectsByType<Button>(FindObjectsInactive.Exclude,FindObjectsSortMode.None)
+            .SingleOrDefault(button => button.name == name && button.isActiveAndEnabled && button.interactable);
+    }
+
+    static int pass,hits,frames,revision;
+    static float lastSample,maxGap,castAt;
+    static TabletopHandSample Hand(int spell,float t,float elapsed,string test){
+        float duration=test=="slow"?.7f:test=="brief"?.02f:spell==2?1f:.2f;
+        float u=(elapsed-.22f)/duration;
+        bool active=u>=0&&u<1;
+        float pinch=active&&spell==4?.020f:active&&spell==1?.045f:.08f;
+        if(spell==3){
+            var q=previousActor.InteractionCenter+Vector3.right*((Mathf.Clamp01((elapsed-.53f)/.18f)-.5f)*.18f);
+            return TabletopHandSample.Create(t,q,q+Vector3.up*.04f,q+Vector3.up*.04f+Vector3.right*.08f,q-Vector3.up*.02f,Vector4.one*.95f,Vector3.right,.08f);
+        }
+        var p=previousActor.InteractionCenter+Vector3.up*.05f;
+        if(test=="far")p+=Vector3.forward*.7f;
+        var fingers=Vector4.one*(active&&spell==4?.55f:.95f);
+        if(spell==2){
+            float a=2*Mathf.PI*Mathf.Clamp01(u);
+            p+=new Vector3(Mathf.Cos(a),Mathf.Sin(a),0)*.04f;
+            if(active)fingers=new Vector4(.95f,.55f,.55f,.55f);
+        }
+        return TabletopHandSample.Create(t,p-Vector3.up*.03f,p,p+Vector3.right*pinch,p-Vector3.forward*.04f,fingers,Vector3.right,pinch);
+    }
+    static string Case=>index==6?"Willow":Destinations[index];
+    static float hitTime;
+    static bool saved;
+    static void Advance(){
+        var a=previousActor;
+        float now=Time.unscaledTime;
+        if(now<=lastSample)return;
+        if(lastSample>=0)maxGap=Mathf.Max(maxGap,now-lastSample);
+        lastSample=now;frames++;
+        var dim=previousController.ProcessHandSample(Hand(pass,now,now-castAt,"cast"),true);
+        if(dim==EditDimension.None)return;
+        var wanted=new[]{EditDimension.Appearance,EditDimension.Agency,EditDimension.Rule,EditDimension.Deconstruction}[pass-1];
+        Require(dim==wanted&&previousController.LastMagicAccepted&&++hits==1,
+            $"{Case} {pass} got {dim} {previousController.InteractionStatus} {a.Feedback}");
+        hitTime=now;
+        Evidence.Add($"{Case} {pass} {dim} {a.Feedback}");
+        File.AppendAllText(Path.Combine(Output,"casts.tsv"),FormattableString.Invariant($"{Case}\t{pass}\t{dim}\t{frames}\t{maxGap:F4}\t{a.Revision}\t{a.Feedback}\n"));
+    }
+    static void Save(string scene){
+                var camera=Camera.main;
+                Require(camera && camera.isActiveAndEnabled,"No active main camera");
+                var old=camera.targetTexture;
+                var active=RenderTexture.active;
+                var rt=RenderTexture.GetTemporary(768,432,24);
+                var pixels=new Texture2D(768,432,TextureFormat.RGBA32,false);
+                try{
+                    camera.targetTexture=rt;
+                    camera.Render();
+                    RenderTexture.active=rt;
+                    pixels.ReadPixels(new Rect(0,0,768,432),0,0);
+                    pixels.Apply();
+                    File.WriteAllBytes(Path.Combine(Output,scene+".png"),pixels.EncodeToPNG());
+                }finally{
+                    camera.targetTexture=old;
+                    RenderTexture.active=active;
+                    RenderTexture.ReleaseTemporary(rt);
+                    UnityEngine.Object.DestroyImmediate(pixels);
+                }
+    }
+    static void Tick()
+    {
+        if (!SessionState.GetBool(Running,false) || !EditorApplication.isPlaying) return;
+        if (deadline == 0) deadline = EditorApplication.timeSinceStartup+185;
+        try
+        {
+            string scene = SceneManager.GetActiveScene().name;
+            Require(EditorApplication.timeSinceStartup<deadline,$"Timed out in {scene} at {stage}.");
+            var ui = UnityEngine.Object.FindFirstObjectByType<ParkSharedInterface>();
+            if (!ui) return;
+
+            if (stage==Stage.BridgeReady && scene==Bridge)
+            {
+                Require(!ui.controller && UnityEngine.Object.FindFirstObjectByType<StereoYoloLocator>(),
+                    "The saved Bridge is missing its original capture and recognition entry.");
+                Require(!previousController&&!previousActor,"Returning to Bridge retained a previous Park actor or controller.");
+                if (index==Destinations.Length)
+                {
+                    Finish(0,"PASS: original Bridge menu opened and returned from all six Park scenes.");
+                    return;
+                }
+                var route=FindButton(Destinations[index]);
+                if (!route) return;
+                route.onClick.Invoke();
+                stage=Destinations[index]=="Room" ? Stage.RoomBarrier : Stage.ParkReady;
+                return;
+            }
+
+            if (stage==Stage.RoomBarrier)
+            {
+                Require(scene==Bridge && ui.Feedback.Contains("Confirm room"),"Room opened before acknowledgement.");
+                var confirm=FindButton("Confirm room");
+                var room=FindButton("Room");
+                if (!confirm || !room) return;
+                confirm.onClick.Invoke();
+                room.onClick.Invoke();
+                Evidence.Add("Room route stayed on Bridge until its manual confirmation button was used.");
+                stage=Stage.ParkReady;
+                return;
+            }
+
+            if (stage==Stage.ParkReady && scene=="Park"+Destinations[index])
+            {
+                var park=ui.controller;
+                if (!park) return;
+                var preview=FindButton("Virtual test");
+                if (!preview) return;
+                Require(park.scenario.ToString()==Destinations[index] && park.actorPrefab &&
+                        park.actorPrefab.scenario==park.scenario && !park.simulation && !park.selected,
+                    $"{scene} did not open cleanly with its own production actor template.");
+                preview.onClick.Invoke();
+                Require(park.simulation && park.selected && park.selected.virtualTarget && park.selected.scenario==park.scenario,
+                    $"{scene} did not start the original local preview.");
+                if(park.scenario==ParkScenario.Tree)Require(park.SetVirtualTreeMode(index==6)&&park.selected.magicTree==(index==6),"Wrong tree mode");
+                previousController=park;
+                previousActor=park.selected;
+                pass=0;castAt=-1;previewStart=Time.unscaledTime;
+                stage=Stage.ReturnReady;
+                return;
+            }
+
+            if (stage==Stage.ReturnReady && ui.controller==previousController &&
+                previousController)
+            {
+                var a=previousActor;
+                float now=Time.unscaledTime;
+                if(Case=="Willow" && pass==4 && castAt<0 && now-previewStart>=.45f && !Interrupt(a,now))return;
+                Require(previousController.selected==a && a.tracked && a.virtualTarget,"Lost preview "+Case);
+                if(castAt>=0){
+                    Advance();
+                    Require(hits==1||now-castAt<2.4f,"No cast "+Case+" "+pass+" "+previousController.InteractionStatus);
+                    if(hits==0)return;
+                    if(Case=="Tree" && pass==2 && !InspectFace(a,now)){Require(now-hitTime<4,"Face sequence timeout");}
+                    bool recovered=Case!="Willow"||pass!=2||InspectLash(a,now);
+                    float delay=pass==2&&Case=="Room"?2.05f:pass==3&&Case=="Pet"?.45f:
+                        pass==2&&Case=="Willow"?.51f:pass==3&&Case=="Statue"?1.2f:.65f;
+                    if(!saved && now-hitTime>=delay){
+                        Require(a.Revision>revision,"No effect revision");
+                        var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+                        object Field(string k)=>typeof(ParkActor).GetField(k,flags).GetValue(a);
+                        var state=Field("state");
+                        bool Flag(string k)=>(bool)state.GetType().GetField(k).GetValue(state);
+                        int Count(string k)=>(int)state.GetType().GetField(k).GetValue(state);
+                        bool valid=pass==1 ? Case=="Plant"?a.Feedback=="Plant selected":Case=="Pet"?Flag("petComic"):Count("style")==(Case=="Bugs"?2:1)
+                            :pass==2 ? Flag("awake") && (Case!="Pet"||Flag("bubble")) && (Case!="Willow"||Flag("wind"))
+                            :pass==3 ? Case=="Tree"?(float)Field("targetSeason")>0:Case=="Willow"?Flag("scar"):Case=="Bugs"?Mathf.Abs((float)Field("spin"))>0:Case=="Pet"?!Flag("bubble"):Case=="Room"?Flag("bubble"):Case=="Plant"?(float)Field("targetGrowth")==1:Flag("wind")
+                            :Case=="Tree"?Flag("wind"):Case=="Plant"?!Flag("awake")&&(float)Field("targetGrowth")==.45f:Flag("rewarded")&&(Case!="Pet"||Count("affection")==1)&&(Case!="Willow"||Flag("sealedTree"));
+                        Require(valid,$"{Case} {pass} missing state {a.Feedback}");
+                        File.AppendAllText(Path.Combine(Output,"states.tsv"),FormattableString.Invariant($"{Case}\t{pass}\t{a.Revision}\t{now-hitTime:F3}\t{a.Feedback.Replace('\n',' ')}\n"));
+                        Save(Case+"-"+"ABCD"[pass-1]);saved=true;
+                    }
+                    if(saved && Case=="Willow" && pass>=3){
+                        InspectMark(a);
+                        if(!high||!low){Require(now-hitTime<5,"No complete breath");return;}
+                    }
+                    if(Case=="Tree" && pass==2 && faceShot<milestones.Length)return;
+                    if(!recovered||!saved||now-hitTime<1.25f||previousController.AnimationBusy)return;
+                    castAt=-1;previewStart=now;return;
+                }
+                if(now-previewStart<.45f)return;
+                if(pass==3&&(Case=="Room"||Case=="Statue")){
+                    var point=a.InteractionCenter+Vector3.up*(Case=="Room"?.35f:-.1f);
+                    Require(previousController.RequestManualPlane()&&previousController.ConfirmManualPlane(point,true)&&a.confirmedPlane,"Missing surface");
+                }
+                if(pass<4){
+                    pass++;hits=frames=0;lastSample=-1;maxGap=0;revision=a.Revision;saved=false;
+                    castAt=now;Advance();return;
+                }
+                var back=FindButton("Lighter");
+                if (!back) return;
+                Require(previousActor && previousActor.gameObject.activeInHierarchy && previousActor.virtualTarget,"Virtual actor vanished");
+                Evidence.Add($"{scene}: saved Bridge route, correct actor, and actual virtual preview; Lighter requested return.");
+                index++;
+                stage=Stage.BridgeReady;
+                back.onClick.Invoke();
+            }
+        }
+        catch (Exception error)
+        {
+            Finish(1,"FAIL: "+error);
+        }
+    }
+
+    static void Finish(int code,string result)
+    {
+        File.WriteAllLines(Path.Combine(Output,"routes.txt"),Evidence);
+        File.WriteAllText(Path.Combine(Output,"result.txt"),result+"\n");
+        SessionState.SetBool(Running,false);
+        EditorApplication.Exit(code);
+    }
+}
