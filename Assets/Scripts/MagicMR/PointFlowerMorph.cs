@@ -24,6 +24,7 @@ namespace MagicMR
         public int OwnedMaterialCount=>material?1:0;
         public string Status {get;private set;}="Particle flower: A colors, B breathing, C flower/sphere/cube/ring, D scatter and regroup";
         public Vector3[] CurrentPoints=>current;
+        internal Vector3 CloudCenter=>root.position;
         Transform root;ParticleSystem cloud;Material material;
         ParticleSystem.Particle[] particles;Vector3[] current,starts;Vector3[][] targets;Color[] flowerColors;
         struct State {public int shape,palette;public bool alive;public float burst;}

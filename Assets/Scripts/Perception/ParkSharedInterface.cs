@@ -536,9 +536,9 @@ namespace MagicMR {
             bool petChoice=controller && controller.scenario==ParkScenario.Pet;
             var focus=(treeChoice || roomChoice || plantChoice || petChoice) && !simulated ? controller.selected : null;
             bool focused=focus && focus.tracked && !focus.virtualTarget;
-            if(status && roomChoice && controller.simulation && controller.selected &&
+            if(status && (roomChoice || plantChoice) && controller.simulation && controller.selected &&
                 controller.selected.UsesPreviewCastPoint) {
-                status.text=PreviewPanel(ParkHandTracking.Status,rightUiCapture,leftUiCapture,
+                status.text=PreviewPanel(plantChoice,ParkHandTracking.Status,rightUiCapture,leftUiCapture,
                     controller.InteractionStatus,controller.GestureHint,Time.unscaledTime<actionFeedbackUntil?actionFeedback:null);
             }
             else if(status)status.text=(replayMode?"REPLAY / SIMULATION":simulated?"VIRTUAL SIMULATION":"LIVE TCP")+" | "+(controller?controller.Profile:"lighter")+
@@ -627,10 +627,10 @@ namespace MagicMR {
             var plane=new Plane(rect.forward,rect.position);
             return plane.Raycast(ray,out distance) && float.IsFinite(distance) && distance>=0 && distance<=3 && rect.rect.Contains(rect.InverseTransformPoint(ray.GetPoint(distance)));
         }
-        static string PreviewPanel(string hands,bool rightUi,bool leftUi,string interaction,string hint,string feedback) {
+        static string PreviewPanel(bool plant,string hands,bool rightUi,bool leftUi,string interaction,string hint,string feedback) {
             string focus=rightUi?"R: UI | Move off menu to cast":hands.Contains("R: lost")||hands.Contains("unavailable")
                 ?"Show your right hand":CompactStatus(interaction);
-            return "VIRTUAL SIMULATION | Room\nLocation: NOT MEASURED\n"+
+            return "VIRTUAL SIMULATION | "+(plant?"Plant":"Room")+"\nLocation: NOT MEASURED\n"+
                 hands+(leftUi?" | L: UI":"")+"\n"+focus+"\n"+
                 (string.IsNullOrEmpty(feedback)?"":CompactStatus(feedback)+"\n")+hint;
         }

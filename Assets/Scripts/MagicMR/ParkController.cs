@@ -363,8 +363,8 @@ namespace MagicMR
             string species=scenario==ParkScenario.Pet?(string.Equals(recognizedClass?.Trim(),"Dog",System.StringComparison.OrdinalIgnoreCase)?"Dog":"Cat"):scenario==ParkScenario.Bugs?(string.Equals(recognizedClass?.Trim(),"Spider",System.StringComparison.OrdinalIgnoreCase)?"Spider":"Cockroach"):scenario==ParkScenario.Statue?(string.Equals(recognizedClass?.Trim(),"BronzeBeast",System.StringComparison.OrdinalIgnoreCase)?"BronzeBeast":"Statue"):scenario.ToString();
             selected=Create("virtual:"+actors.Count,species,point,true);
             selected.SetVirtualPreviewSize(scenario==ParkScenario.Room ? .82f : .35f);
-            if(simulation && scenario==ParkScenario.Room)
-                selected.PlaceRoomPreviewCastPoint(cam.position,cam.forward,cam.right,cam.up);
+            if(simulation && (scenario==ParkScenario.Room || scenario==ParkScenario.Plant))
+                selected.PlacePreviewCastPoint(cam.position,cam.forward,cam.right,cam.up);
             status="VIRTUAL TEST: point/pinch to select; no YOLO/depth claim";
         }
         public void Observe(string id,string cls,Vector3 point)
@@ -671,6 +671,13 @@ namespace MagicMR
 #endif
         }
         string Hint() {
+            if(scenario==ParkScenario.Plant && selected && selected.UsesPreviewCastPoint) {
+                if(FitConfirmationPending || PlaneConfirmationPending)return "Finish Fit or Plane before casting.";
+                return "Start 40 cm forward, 15 cm right and down. Stay within 20 cm of that point.\n"+
+                    (selected.PointFlowerMode
+                    ? "Pinch: color | Circle: breathe\nSwipe: shape | Fist-open: scatter\nPoint to brush the petals."
+                    : "Pinch: select | Circle: awaken\nSwipe: grow | Fist-open: reset");
+            }
             if(scenario==ParkScenario.Room && selected && !selected.RoomSnowMode && !selected.RoomPortalMode) {
                 if(FitConfirmationPending || PlaneConfirmationPending)
                     return "Finish Fit or Plane before casting. Open your hand after confirming.";

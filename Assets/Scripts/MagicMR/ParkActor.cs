@@ -98,15 +98,15 @@ namespace MagicMR
         public bool RoomSnowMode=>roomSnowMode;
         public bool PointFlowerMode=>pointFlowerMode;
         public RoomPortalPuzzle RoomPortals=>roomPortals;
-        // Virtual Magic Window only. Store the cast point once, in world space.
+        // Virtual Magic Window and potted plant only. Store the cast point once, in world space.
         // Moving the headset must not move the spell or extend real-object reach.
         Vector3? previewCastPoint;
-        internal void PlaceRoomPreviewCastPoint(Vector3 eye,Vector3 forward,Vector3 right,Vector3 up) {
-            if(!virtualTarget || scenario!=ParkScenario.Room)return;
+        internal void PlacePreviewCastPoint(Vector3 eye,Vector3 forward,Vector3 right,Vector3 up) {
+            if(!virtualTarget || (scenario!=ParkScenario.Room && scenario!=ParkScenario.Plant))return;
             Vector3 point=eye+forward*.40f+right*.15f-up*.15f;
             if(FinitePoint(point))previewCastPoint=point;
         }
-        public bool UsesPreviewCastPoint=>virtualTarget && scenario==ParkScenario.Room &&
+        public bool UsesPreviewCastPoint=>virtualTarget && (scenario==ParkScenario.Room || scenario==ParkScenario.Plant) &&
             !roomPortalMode && !roomSnowMode && !sizeConfirmed && previewCastPoint.HasValue;
         public Vector3 InteractionCenter => roomPortalMode && roomPortals && roomPortals.UsesConfirmedSurface
             ? roomPortals.SurfaceInteractionCenter : UsesPreviewCastPoint?previewCastPoint.Value:transform.position;
@@ -145,7 +145,8 @@ namespace MagicMR
             Feedback=value?"Particle flower: A colors; B breathing; C flower/sphere/cube/ring; D scatter":"Original plant effects restored";return true;
         }
         public void ObserveExperienceHand(Vector3 hand,float time){if(roomPortalMode&&roomPortals)roomPortals.ObserveHand(hand,time);if(roomSnowMode&&roomSnow)roomSnow.ObserveHand(hand,time);}
-        internal void ObservePointFlowerHand(Vector3 hand){if(pointFlowerMode&&pointFlower)pointFlower.ObserveHand(hand);}
+        internal void ObservePointFlowerHand(Vector3 hand){if(pointFlowerMode&&pointFlower)
+                pointFlower.ObserveHand(UsesPreviewCastPoint ? pointFlower.CloudCenter+(hand-InteractionCenter) : hand);}
         public int Revision { get; private set; }
 
         [Serializable] struct State { public int style, affection; public bool awake, rewarded, bubble, sealedTree, scar, wind, bloom, petComic; public float growth, season, rainStart; }
