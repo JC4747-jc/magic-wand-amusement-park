@@ -327,7 +327,17 @@ namespace MagicMR
             // observation before overwriting its time, even during depth confirmation.
             if(Time.unscaledTime-seen[id]>lostAfter) LoseObservation(actor);
             // Large jumps require re-selection rather than animating a false tracked path.
-            if(Vector3.Distance(actor.transform.position,point)>.45f) { LoseObservation(actor); status="Depth jump rejected; select a newly verified target"; return; }
+            if(Vector3.Distance(actor.transform.position,point)>.45f) {
+                LoseObservation(actor);
+                // An IoU track can reuse the selected tree ID across a discontinuity.
+                // Ordinary missed frames still recover without losing the selection.
+                if(scenario==ParkScenario.Tree && selected==actor) {
+                    selected=null;
+                    waitForPinchRelease=true;
+                    actor.SetHighlighted(false);
+                }
+                status="Depth jump rejected; select a newly verified target"; return;
+            }
             if(!actor.tracked) {
                 if(Vector3.Distance(actor.transform.position,point)>.12f)confirmations[id]=0;
                 actor.transform.position=point; seen[id]=Time.unscaledTime;
