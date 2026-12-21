@@ -201,6 +201,23 @@ namespace Perception
                 var estimate=StereoPatchMatcher.EstimateDepth(left,right,640,480,u,v,intrinsics.x,baseline,sx,sy,
                     samples:controller.scenario==ParkScenario.Tree ? treeSamples : null,
                     checkLeftRight:controller.scenario==ParkScenario.Room);
+                if(controller.scenario==ParkScenario.Bugs && estimate.valid && estimate.acceptedSamples==4 &&
+                    estimate.confidence>=.04f && estimate.depthMeters>=minDepth && estimate.depthMeters<=maxDepth) {
+                    // A smooth abdomen can leave the central grid one sample short.
+                    // Keep patches inside this box, and require reciprocal matches at the same depth.
+                    int wideX=Mathf.Min(48,Mathf.FloorToInt((d.x2-d.x1)*.3f)-5);
+                    int wideY=Mathf.Min(32,Mathf.FloorToInt((d.y2-d.y1)*.3f)-4);
+                    if(wideX>sx && wideY>sy) {
+                        var wide=StereoPatchMatcher.EstimateDepth(left,right,640,480,u,v,intrinsics.x,baseline,
+                            wideX,wideY,checkLeftRight:true);
+                        bool useWide=DepthFailure(wide)==null &&
+                            Mathf.Abs(wide.disparityPixels-estimate.disparityPixels)<=Mathf.Min(2f,.05f*estimate.disparityPixels);
+#if UNITY_EDITOR
+                        Debug.Log(FormattableString.Invariant($"[BugDepth] {f.frame_id} {d.instance_id} {u} {v} {estimate.acceptedSamples} {wide.acceptedSamples} {estimate.disparityPixels:F3} {wide.disparityPixels:F3} {useWide}"));
+#endif
+                        if(useWide)estimate=wide;
+                    }
+                }
                 string failure=DepthFailure(estimate);
                 if(failure==null && controller.scenario==ParkScenario.Tree &&
                     !StereoPatchMatcher.HasTreeStereoSupport(left,right,640,480,treeSamples))
