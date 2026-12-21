@@ -52,8 +52,47 @@ namespace MagicMR
             }
             return chest;
         }
+        readonly LineRenderer[] willowWisps = new LineRenderer[2];
+        void StepBarkMark(float now)
+        {
+            if (!treeScarRenderer) return;
+            bool visible = magicTree && state.scar && !state.sealedTree;
+            float breath = visible ? .5f + .5f * Mathf.Sin(now * 2.5f) : 0f;
+            treeScarRenderer.GetPropertyBlock(block);
+            block.SetFloat("_Breath", breath);
+            treeScarRenderer.SetPropertyBlock(block);
+            if (!visible) return;
+
+            // Keep the fitted mesh and touch target fixed. Two tapered trails curl around it.
+            for (int side = 0; side < willowWisps.Length; side++)
+            {
+                var arc = willowWisps[side];
+                if (!arc)
+                {
+                    arc = willowWisps[side] = new GameObject("Willow wisp").AddComponent<LineRenderer>();
+                    arc.transform.SetParent(scar, false);
+                    arc.useWorldSpace = false;
+                    arc.sharedMaterial = sharedMaterial;
+                    arc.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                    arc.positionCount = 26;
+                    arc.numCapVertices = 3;
+                    arc.startWidth = .001f;
+                    arc.endWidth = .015f;
+                }
+                block.Clear();
+                block.SetColor("_BaseColor", Color.Lerp(new Color(2f,.42f,.04f), new Color(3f,1.4f,.22f), breath));
+                arc.SetPropertyBlock(block);
+                for (int j = 0; j < arc.positionCount; j++)
+                {
+                    float t = j / (arc.positionCount - 1f);
+                    float angle = side * Mathf.PI + now * 1.65f + t * 2.65f;
+                    float radius = Mathf.Lerp(.034f, .063f, breath) * (.6f + .4f * t);
+                    arc.SetPosition(j, new Vector3(radius * Mathf.Cos(angle), radius * Mathf.Sin(angle), .008f + .012f * t));
+                }
+            }
+        }
         void StepWillowEffects(float dt,float now){
-            if(treeScarRenderer){treeScarRenderer.GetPropertyBlock(block);block.SetFloat("_Breath",magicTree&&state.scar&&!state.sealedTree?.5f+.5f*Mathf.Sin(now*2.5f):0);treeScarRenderer.SetPropertyBlock(block);}
+            StepBarkMark(now);
             treeChestOpen=Mathf.MoveTowards(treeChestOpen,magicTree&&state.rewarded?1:0,dt/.65f);
             if(!treeChestLid)return;
             treeChestLid.localRotation=Quaternion.Euler(Mathf.SmoothStep(0,1,treeChestOpen)*105,0,0);
