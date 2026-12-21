@@ -1,0 +1,121 @@
+{
+  "mode": "INFERENCE_ONLY",
+  "deployment_approved": false,
+  "models": [
+    {
+      "name": "candidate",
+      "path": ".codex-tmp/yolo-training/artifacts/tree-win-716-fit-20261219/best.pt",
+      "sha256": "83ba1296c7d9f78deb463634f8d17c07cce164cf1e83c5a9c623eb5a32aeae24"
+    },
+    {
+      "name": "confusers",
+      "path": ".codex-tmp/yolo-training/artifacts/tree-win-confusers-20261218-1/best.pt",
+      "sha256": "e5c3d3e1444d07a58bb3535901fc74a3eabf5c50d6611f15e88102d2f224e70d"
+    },
+    {
+      "name": "prior",
+      "path": ".codex-tmp/yolo-training/artifacts/tree-win-transfer-20261218/best.pt",
+      "sha256": "25da06d3524c7e721e467f3de057a82af9036111a6a4ecafc8584310904ce78d"
+    },
+    {
+      "name": "r2",
+      "path": ".codex-tmp/yolo-training/artifacts/tree-win-r2-20261218-1/best.pt",
+      "sha256": "e5bd1fb249efc881e5788f8d7e4d46e629956de0eb2a03988d19f81d882c5432"
+    },
+    {
+      "name": "oiv7",
+      "path": ".codex-tmp/yolo-training/oiv7-baseline-20261120/yolov8n-oiv7.pt",
+      "sha256": "3851dfbf39ed2a076b1f39215cc22dba64eb5646f282bf964703785b0bed6a41"
+    },
+    {
+      "name": "contrast",
+      "path": ".codex-tmp/yolo-training/artifacts/tree-win-contrast-fit-20261221/best.pt",
+      "sha256": "cd08ec0ae337b90667296ff78dfceaccbf055c1fb6bbfaa8fdea7424da83497e"
+    },
+    {
+      "name": "coverage",
+      "path": ".codex-tmp/yolo-training/artifacts/tree-win-coverage-fit-20261221/best.pt",
+      "sha256": "5e4a4a68f284492396521d92a8fac0a93395d21071b342f005d7214588b83c10"
+    }
+  ],
+  "diagnostic_images": [
+    {
+      "image_id": "tree/commons-180772202",
+      "source_path": ".codex-tmp/yolo-training/tree-saplings-20261221/180772202.jpg",
+      "sha256": "2b3e00a9b2b6bd301c155da6e8fa39fa6196fc826763f18a68967477e5d683ec",
+      "size": [
+        500,
+        667
+      ],
+      "role": "previously_observed_diagnostic",
+      "split": "saplings",
+      "target": [
+        166,
+        35,
+        340,
+        514
+      ]
+    },
+    {
+      "image_id": "tree/commons-203400277",
+      "source_path": ".codex-tmp/yolo-training/tree-saplings-20261221/203400277.jpg",
+      "sha256": "3a7da6405fee5a8363bca7e8ba9fad427d1c1ab767949affc8ccecdcb5feedf9",
+      "size": [
+        500,
+        667
+      ],
+      "role": "previously_observed_diagnostic",
+      "split": "saplings",
+      "target": [
+        60,
+        56,
+        430,
+        614
+      ]
+    },
+    {
+      "image_id": "tree/commons-7439457",
+      "source_path": ".codex-tmp/yolo-training/tree-saplings-20261221/7439457.jpg",
+      "sha256": "704f9d4b544e262c76c562162fd29e94bb8697edf1e7c7f97fb98505aab8e309",
+      "size": [
+        500,
+        667
+      ],
+      "role": "previously_observed_diagnostic",
+      "split": "saplings",
+      "target": [
+        78,
+        39,
+        405,
+        578
+      ]
+    },
+    {
+      "image_id": "tree/commons-12287197",
+      "source_path": ".codex-tmp/yolo-training/tree-saplings-20261221/12287197.jpg",
+      "sha256": "4e3e29f23342cdd6d4f91d4ec042acee8e5c62e589a73ee05865cba2a96d0a5f",
+      "size": [
+        500,
+        344
+      ],
+      "role": "previously_observed_diagnostic",
+      "split": "saplings",
+      "target": [
+        102,
+        89,
+        285,
+        320
+      ]
+    }
+  ],
+  "protected_inputs": {
+    "Reports/tree-context-20261221/plan.json": "06ff90c19bd3f028d0eacc77672b99ee324883f4802450b1f68a950334c5d087",
+    "Reports/tree-replay-20261221/plan.json": "7791e0a80c8632fa37b8e09036606066717d3a8afde1f78cd5724dd7085e2114",
+    "Reports/tree-coverage-20261221/plan.json": "184c59647560603a76ead35b2e3ed34431508b8b0bae98e08e0b0de204fec782",
+    "Reports/tree-saplings-20261221/binding.json": "24fb1d1ecf74c1006842f32096bed22398261fbe5f9c761f7c7895522dc907e3",
+    "Reports/tree-saplings-20261221/labels.zip": "b00df67a69b6cb79529d9c4227ab39d1eca3f9d570db72dbb8fd81ff01a40f91"
+  },
+  "limitations": [
+    "Draft labels. Not blind, stereo, device or production acceptance."
+  ]
+}
