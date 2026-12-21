@@ -23,6 +23,23 @@ class PetHeadProtocolTests(unittest.TestCase):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 bridge.validate(value)
 
+    def test_only_nose_inside_original_box_can_be_verified(self):
+        packet = header()
+        box, disparity, scale = bridge.validate(packet)
+        rgba = np.zeros((480,640,4), dtype=np.uint8)
+        gray = np.zeros((480,640), dtype=np.uint8)
+        for x,y,valid in [(250,240,True),(220,180,True),(319.9,339.9,True),
+                          (219,240,False),(320,240,False),(250,179,False),
+                          (250,340,False),(float('nan'),240,False)]:
+            with self.subTest(x=x,y=y), mock.patch.object(
+                    bridge,'head_pixels',return_value={'nose':{'xy':(x,y)}}), mock.patch.object(
+                    bridge,'stereo_nose_disparity',return_value=80), mock.patch.object(
+                    bridge,'match_face_patches',return_value={'left_eye':(), 'right_eye':()}):
+                result=bridge.estimate(None,packet,box,disparity,scale,rgba,gray)
+                self.assertEqual(result['verified'],valid)
+                self.assertEqual(set(result),set(bridge.IDENTITY_KEYS)|{'verified'}|
+                                 ({'x','y','disparity'} if valid else set()))
+
     def test_crop_restores_native_coordinates(self):
         sender, receiver = socket.socketpair()
         with sender, receiver:

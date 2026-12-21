@@ -1,0 +1,394 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using MagicMR;
+using Perception;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+[InitializeOnLoad]
+public static class ParkBridgeRouteChecks
+{
+    const string Running = "MagicMR.ParkBridgeRouteChecks";
+    const string Bridge = "BridgeStereoFusion";
+    static readonly string[] Destinations = { "Tree", "Bugs", "Statue", "Room", "Plant", "Pet", "Tree" };
+    static readonly string Output = Path.GetFullPath(".codex-tmp/park-bridge-route-checks");
+    static readonly List<string> Evidence = new List<string>();
+    enum Stage { BridgeReady, RoomBarrier, ParkReady, ReturnReady }
+    static Stage stage;
+    static float dreamStarted=-1;
+    static int index;
+    static double deadline;
+    static float previewStart;
+
+    static ParkController previousController;
+    static ParkActor previousActor;
+
+    static void CheckPetHeads(ParkController park,ParkActor first,Action switchBack)
+    {
+        var second=park.selected;
+        var type=typeof(ParkStereoReceiver).Assembly.GetType("Perception.PetStereoHeadClient",true);
+        const System.Reflection.BindingFlags hidden=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+        var pending=type.GetNestedType("Pending",System.Reflection.BindingFlags.NonPublic);
+        var request=type.GetNestedType("Request",System.Reflection.BindingFlags.NonPublic);
+        using var client=(IDisposable)Activator.CreateInstance(type,new object[]{"127.0.0.1",15006});
+        void Set(object o,string k,object v)=>o.GetType().GetField(k).SetValue(o,v);
+        void Poll()=>type.GetMethod("Poll").Invoke(client,new object[]{park,true,.30f});
+        long frame=0;
+        void Reply(ParkActor actor,float x,float y,bool delay=false){
+            frame++;
+            var op=Activator.CreateInstance(pending);
+            var req=Activator.CreateInstance(request);
+            type.GetField("target",hidden).SetValue(client,actor);
+            Set(req,"session","fixture");Set(req,"instance_id",actor.instanceId);
+            Set(req,"frame_id",frame);Set(req,"timestamp",frame);
+            Set(req,"x1",280f);Set(req,"x2",360f);Set(req,"y1",170f);Set(req,"y2",310f);
+            Set(req,"disparity",30f);Set(req,"baseline",.06f);Set(req,"focal",500f);
+            Set(op,"generation",type.GetField("generation",hidden).GetValue(client));
+            Set(op,"request",req);Set(op,"optics",new Vector4(500,500,320,240));
+            Set(op,"head",new Pose(actor.transform.position-Vector3.forward,Quaternion.identity));
+            Set(op,"camera",Pose.identity);
+            Set(op,"captureTime",Time.realtimeSinceStartup-.18f+.003f*frame);
+            string json=JsonUtility.ToJson(req).TrimEnd('}')+FormattableString.Invariant($",\"verified\":true,\"x\":{x},\"y\":{y}")+"}";
+            Set(op,"reply",System.Threading.Tasks.Task.FromResult(json));
+            type.GetField("operation",hidden).SetValue(client,op);
+            if(!delay)Poll();
+        }
+        void Check(bool ok,string label){
+            File.AppendAllText(Path.Combine(Output,"head.txt"),label+" "+ok+"\n");
+            Require(ok,label);
+        }
+        Check(!park.PhysicalPetForHead("first")&&park.PhysicalPetForHead("second")==second,"Only selected pet eligible");
+        for(int i=0;i<3;i++)Reply(second,385,240);
+        Check(!second.headAnchor&&!second.reliableHeadPose,"Outside detector box rejected");
+        foreach(var pt in new[]{new Vector2(270,240),new Vector2(320,155),new Vector2(320,315)}){
+            for(int i=0;i<3;i++)Reply(second,pt.x,pt.y);
+            Check(!second.headAnchor&&!second.reliableHeadPose,"Other edge rejected");
+        }
+        Reply(second,320,240);Reply(second,320,240);
+        Check(!second.headAnchor,"Two replies insufficient");
+        Reply(second,320,240);
+        Check(second.headAnchor&&second.reliableHeadPose,"Third reply attaches");
+        Vector3 old=second.headAnchor.position;
+        Reply(second,385,240);
+        Check(!second.headAnchor&&!park.Dispatch(ParkAction.Feed,old,true),"Bad update clears contact");
+        for(int i=0;i<3;i++)Reply(second,320,240);
+        Check(second.reliableHeadPose,"Reconfirmed");
+        park.Observe("first","Cat",first.transform.position);
+        park.Observe("first","Cat",first.transform.position);
+        park.Observe("first","Cat",first.transform.position);
+        Reply(second,320,240,true);switchBack();Poll();
+        Check(park.selected==first&&!second.headAnchor&&!first.headAnchor&&!second.reliableHeadPose&&!first.reliableHeadPose,"Late reply isolated");
+        Check(!park.Dispatch(ParkAction.Feed,old,true),"Old position cannot feed");
+        for(int i=0;i<3;i++)Reply(first,320,240);
+        Check(first.reliableHeadPose&&first.headAnchor&&!second.headAnchor,"New selection confirms independently");
+        var head=first.headAnchor.position;
+        Require(!park.Dispatch(ParkAction.Feed,head+Vector3.right*.2f,true),"Accepted distant feed");
+        bool fed=park.Dispatch(ParkAction.Feed,head,true);
+        File.AppendAllText(Path.Combine(Output,"feedback.txt"),first.Feedback+" "+park.InteractionStatus);
+        Check(fed,"Feed only in range");
+        park.ExpirePhysicalTargets();Poll();
+        Check(!first.reliableHeadPose&&!first.headAnchor&&!park.Dispatch(ParkAction.Feed,head,true),"Expiry clears contact");
+    }
+    static ParkBridgeRouteChecks()
+    {
+        EditorApplication.update += Tick;
+    }
+
+    public static void Run()
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode || Directory.Exists(Output))
+            throw new InvalidOperationException("Route test requires an idle editor and a fresh output directory.");
+        Directory.CreateDirectory(Output);
+        SessionState.SetBool(Running,true);
+        EditorSceneManager.OpenScene($"Assets/Scenes/{Bridge}.unity");
+        EditorApplication.EnterPlaymode();
+    }
+
+    static void Require(bool condition,string message)
+    {
+        if (!condition) throw new InvalidOperationException(message);
+    }
+
+    static Button FindButton(string name)
+    {
+        return UnityEngine.Object.FindObjectsByType<Button>(FindObjectsInactive.Exclude,FindObjectsSortMode.None)
+            .SingleOrDefault(button => button.name == name && button.isActiveAndEnabled && button.interactable);
+    }
+
+    static int pass,hits,frames,revision;
+    static float lastSample,maxGap,castAt;
+    static TabletopHandSample Hand(int spell,float t,float elapsed,string test){
+        float duration=test=="slow"?.7f:test=="brief"?.02f:spell==2?1f:.2f;
+        float u=(elapsed-.22f)/duration;
+        bool active=u>=0&&u<1;
+        float pinch=active&&spell==4?.020f:active&&spell==1?.045f:.08f;
+        if(spell==3){
+            var q=previousActor.InteractionCenter+Vector3.right*((Mathf.Clamp01((elapsed-.53f)/.18f)-.5f)*.18f);
+            return TabletopHandSample.Create(t,q,q+Vector3.up*.04f,q+Vector3.up*.04f+Vector3.right*.08f,q-Vector3.up*.02f,Vector4.one*.95f,Vector3.right,.08f);
+        }
+        var p=previousActor.InteractionCenter+Vector3.up*.05f;
+        if(test=="far")p+=Vector3.forward*.7f;
+        var fingers=Vector4.one*(active&&spell==4?.55f:.95f);
+        if(spell==2){
+            float a=2*Mathf.PI*Mathf.Clamp01(u);
+            p+=new Vector3(Mathf.Cos(a),Mathf.Sin(a),0)*.04f;
+            if(active)fingers=new Vector4(.95f,.55f,.55f,.55f);
+        }
+        return TabletopHandSample.Create(t,p-Vector3.up*.03f,p,p+Vector3.right*pinch,p-Vector3.forward*.04f,fingers,Vector3.right,pinch);
+    }
+    static string Case=>index==6?"Willow":Destinations[index];
+    static float hitTime;
+    static bool saved,early;
+    static readonly System.Collections.Generic.List<string> debug=new();
+    static void Sample(string tag,float age){
+        string name=Case+"-"+"ABCD"[pass-1]+"-"+tag;
+        CompareMark(name,age);
+        File.AppendAllText(Path.Combine(Output,"samples.tsv"),FormattableString.Invariant($"{name}\t{age:F4}\t{Time.frameCount}\n"));
+    }
+    static void CompareMark(string name,float age){
+        Save(name);
+        if(Case!="Willow"||pass<3||age<0)return;
+        var strokes=previousActor.GetComponentsInChildren<MeshRenderer>().Where(x=>x.name=="Willow trails").ToArray();
+        bool visible=(pass==3)!=name.EndsWith("-start");
+        Require(strokes.Length==(visible?1:0),"Willow trail lifetime "+name+" "+age+" count "+strokes.Length+" "+previousActor.Feedback);
+        if(visible){
+            var mesh=strokes[0];
+            Require(mesh.enabled,"Hidden trail renderer");
+            var point=Camera.main.WorldToViewportPoint(previousActor.TreeScarWorldPosition);
+            File.AppendAllText(Path.Combine(Output,"mark.tsv"),FormattableString.Invariant($"{name}\t{age:F4}\t{point.x:F6}\t{point.y:F6}\t{point.z:F6}\n"));
+            try{mesh.enabled=false;Save(name+"-off");}finally{mesh.enabled=true;}
+        }
+    }
+    static void Advance(){
+        var a=previousActor;
+        float now=Time.unscaledTime;
+        if(now<=lastSample)return;
+        if(lastSample>=0)maxGap=Mathf.Max(maxGap,now-lastSample);
+        lastSample=now;frames++;
+        var dim=previousController.ProcessHandSample(Hand(pass,now,now-castAt,"cast"),true);
+        if(hits==0 && now-castAt<1.5f)debug.Add(FormattableString.Invariant($"{Case} {pass} {now-castAt:F4} {maxGap:F4} {previousController.InteractionStatus}"));
+        if(dim==EditDimension.None)return;
+        var wanted=new[]{EditDimension.Appearance,EditDimension.Agency,EditDimension.Rule,EditDimension.Deconstruction}[pass-1];
+        Require(dim==wanted&&previousController.LastMagicAccepted&&++hits==1,
+            $"{Case} {pass} got {dim} {previousController.InteractionStatus} {a.Feedback}");
+        hitTime=now;
+        Evidence.Add($"{Case} {pass} {dim} {a.Feedback}");
+        File.AppendAllText(Path.Combine(Output,"casts.tsv"),FormattableString.Invariant($"{Case}\t{pass}\t{dim}\t{frames}\t{maxGap:F4}\t{a.Revision}\t{a.Feedback}\n"));
+    }
+    static void Save(string scene){
+                var camera=Camera.main;
+                Require(camera && camera.isActiveAndEnabled,"No active main camera");
+                var old=camera.targetTexture;
+                var active=RenderTexture.active;
+                var rt=RenderTexture.GetTemporary(768,432,24);
+                var pixels=new Texture2D(768,432,TextureFormat.RGBA32,false);
+                try{
+                    camera.targetTexture=rt;
+                    camera.Render();
+                    RenderTexture.active=rt;
+                    pixels.ReadPixels(new Rect(0,0,768,432),0,0);
+                    pixels.Apply();
+                    File.WriteAllBytes(Path.Combine(Output,scene+".png"),pixels.EncodeToPNG());
+                }finally{
+                    camera.targetTexture=old;
+                    RenderTexture.active=active;
+                    RenderTexture.ReleaseTemporary(rt);
+                    UnityEngine.Object.DestroyImmediate(pixels);
+                }
+    }
+    static void Tick()
+    {
+        if (!SessionState.GetBool(Running,false) || !EditorApplication.isPlaying) return;
+        if (deadline == 0) deadline = EditorApplication.timeSinceStartup+185;
+        try
+        {
+            string scene = SceneManager.GetActiveScene().name;
+            Require(EditorApplication.timeSinceStartup<deadline,$"Timed out in {scene} at {stage}.");
+            var ui = UnityEngine.Object.FindFirstObjectByType<ParkSharedInterface>();
+            if (!ui) return;
+
+            if (stage==Stage.BridgeReady && scene==Bridge)
+            {
+                Require(!ui.controller && UnityEngine.Object.FindFirstObjectByType<StereoYoloLocator>(),
+                    "The saved Bridge is missing its original capture and recognition entry.");
+                Require(!previousController&&!previousActor,"Returning to Bridge retained a previous Park actor or controller.");
+                if (index==Destinations.Length)
+                {
+                    Finish(0,"PASS: original Bridge menu opened and returned from all six Park scenes.");
+                    return;
+                }
+                if(index==0 && new[]{"1","4"}.Contains(Environment.GetEnvironmentVariable("MAGICMR_TAG")))index=5;
+                var route=FindButton(Destinations[index]);
+                if (!route) return;
+                route.onClick.Invoke();
+                stage=Destinations[index]=="Room" ? Stage.RoomBarrier : Stage.ParkReady;
+                return;
+            }
+
+            if (stage==Stage.RoomBarrier)
+            {
+                Require(scene==Bridge && ui.Feedback.Contains("Confirm room"),"Room opened before acknowledgement.");
+                var confirm=FindButton("Confirm room");
+                var room=FindButton("Room");
+                if (!confirm || !room) return;
+                confirm.onClick.Invoke();
+                room.onClick.Invoke();
+                Evidence.Add("Room route stayed on Bridge until its manual confirmation button was used.");
+                stage=Stage.ParkReady;
+                return;
+            }
+
+            if (stage==Stage.ParkReady && scene=="Park"+Destinations[index])
+            {
+                var park=ui.controller;
+                if (!park) return;
+                var preview=FindButton("Virtual test");
+                if (!preview) return;
+                Require(park.scenario.ToString()==Destinations[index] && park.actorPrefab &&
+                        park.actorPrefab.scenario==park.scenario && !park.simulation && (!park.selected || (Case=="Pet" && dreamStarted>=0)),
+                    $"{scene} did not open cleanly with its own production actor template.");
+                string cls=new[]{"Tree","Cockroach","Statue","chair","PottedPlant","Cat","Tree"}[index];
+                var left=new Vector3(-.30f,1,1);
+                var right=new Vector3(.30f,1,1);
+                void Sample(Vector3 pt,float gap,bool fist=false){
+                    var v=pt-Vector3.forward*.09f;
+                    var h=TabletopHandSample.Create(Time.unscaledTime,v-Vector3.up*.03f,v,v+Vector3.right*gap,v-Vector3.forward*.04f,fist?Vector4.zero:new Vector4(.95f,.55f,.55f,.55f),Vector3.right,gap);
+                    Require(park.ProcessHandSample(h,true)==EditDimension.None&&!park.LastMagicAccepted,"selection leaked cast "+Case);
+                }
+                // These two observations are injected directly. A disconnected
+                // transport expires them every Update during the dream animation.
+                var rx=UnityEngine.Object.FindFirstObjectByType<ParkStereoReceiver>();
+                if(Case=="Pet" && dreamStarted<0)rx.enabled=false;
+                for(int i=0;i<3;i++){park.Observe("first",cls,left);park.Observe("second",cls,right);}
+                if(dreamStarted<0){Sample(left,.08f);Sample(left,.02f);}
+                var first=park.selected;
+                Require(first&&first.instanceId=="first"&&first.tracked,"initial lock "+Case);
+                if(Case=="Pet"){
+                    if(dreamStarted<0){
+                        Require(park.Dispatch(ParkAction.Awaken,first.InteractionCenter,true),"Open dream before feeding");
+                        dreamStarted=Time.unscaledTime;
+                        return;
+                    }
+                    Sample(left,.08f);
+                    if(first.Busy || Time.unscaledTime-dreamStarted<1.5f)return;
+                    Require(first.GetComponentsInChildren<Transform>(true).Any(x=>x.name=="Dream bubble"&&x.gameObject.activeInHierarchy),"Dream inactive "+first.Feedback);
+                    dreamStarted=-1;
+                }
+                park.ExpirePhysicalTargets();
+                for(int i=0;i<2;i++){
+                    park.Observe("second",cls,right);
+                    Sample(right,.08f);Sample(right,.02f);
+                    Require(park.selected==first&&!first.tracked,"early switch "+Case);
+                }
+                park.Observe("second",cls,right);
+                Sample(right,.02f);
+                Require(park.selected==first,"held press "+Case);
+                park.SetRightHandUiCapture(true);
+                Sample(right,.08f);Sample(right,.02f);
+                park.SetRightHandUiCapture(false);
+                Sample(right,.02f);
+                Require(park.selected==first,"UI leaked "+Case);
+                Sample(right,.08f);Sample(right,.02f,true);Sample(right,.02f);
+                Require(park.selected==first,"fist leaked "+Case);
+                Sample(right,.08f);Sample(right,.02f);Sample(right,.08f);
+                File.AppendAllText(Path.Combine(Output,"selection.tsv"),Case+"\t"+park.selected.instanceId+"\n");
+                Require(park.selected.tracked&&park.selected.instanceId=="second","reselect failed "+Case);
+                if(Case=="Pet")CheckPetHeads(park,first,()=>{Sample(left,.08f);Sample(left,.02f);Sample(left,.08f);});
+                park.ResetScene();
+                if(Case=="Pet")rx.enabled=true;
+                preview.onClick.Invoke();
+                Require(park.simulation && park.selected && park.selected.virtualTarget && park.selected.scenario==park.scenario,
+                    $"{scene} did not start the original local preview.");
+                if(park.scenario==ParkScenario.Tree)Require(park.SetVirtualTreeMode(index==6)&&park.selected.magicTree==(index==6),"Wrong tree mode");
+                previousController=park;
+                previousActor=park.selected;
+                pass=0;castAt=-1;previewStart=Time.unscaledTime;
+                stage=Stage.ReturnReady;
+                return;
+            }
+
+            if (stage==Stage.ReturnReady && ui.controller==previousController &&
+                previousController)
+            {
+                var a=previousActor;
+                float now=Time.unscaledTime;
+                Require(previousController.selected==a && a.tracked && a.virtualTarget,"Lost preview "+Case);
+                if(Case=="Room" && pass>0 && (pass<4 || castAt==-2) && castAt<0 && now>lastSample){
+                    var idle=previousController.ProcessHandSample(Hand(0,now,0,"idle"),true);
+                    Require(idle==EditDimension.None,"Idle cast");
+                    lastSample=now;
+                }
+                if(castAt==-2){if(now-previewStart<.60f)return;castAt=now;Advance();return;}
+                if(castAt>=0){
+                    Advance();
+                    if(hits==0 && now-castAt>=2.4f)File.WriteAllLines(Path.Combine(Output,"failed-samples.txt"),debug);
+                    Require(hits==1||now-castAt<2.4f,"No cast "+Case+" "+pass+" "+previousController.InteractionStatus);
+                    if(hits==0)return;
+                    float delay=pass==2&&Case=="Room"?2.05f:pass==3&&Case=="Pet"?.45f:
+                        pass==2&&Case=="Willow"?.51f:pass==3&&Case=="Statue"?1.2f:.65f;
+                    if(!early && now-hitTime>=.14f){Sample("start",now-hitTime);early=true;return;}
+                    if(!saved && now-hitTime>=delay){
+                        Require(a.Revision>revision,"No effect revision");
+                        var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+                        object Field(string k)=>typeof(ParkActor).GetField(k,flags).GetValue(a);
+                        var state=Field("state");
+                        bool Flag(string k)=>(bool)state.GetType().GetField(k).GetValue(state);
+                        int Count(string k)=>(int)state.GetType().GetField(k).GetValue(state);
+                        bool valid=pass==1 ? Case=="Plant"?a.Feedback=="Plant selected":Case=="Pet"?Flag("petComic"):Count("style")==(Case=="Bugs"?2:1)
+                            :pass==2 ? Flag("awake") && (Case!="Pet"||Flag("bubble")) && (Case!="Willow"||Flag("wind"))
+                            :pass==3 ? Case=="Tree"?(float)Field("targetSeason")>0:Case=="Willow"?Flag("scar"):Case=="Bugs"?Mathf.Abs((float)Field("spin"))>0:Case=="Pet"?!Flag("bubble"):Case=="Room"?Flag("bubble"):Case=="Plant"?(float)Field("targetGrowth")==1:Flag("wind")
+                            :Case=="Tree"?Flag("wind"):Case=="Plant"?!Flag("awake")&&(float)Field("targetGrowth")==.45f:Flag("rewarded")&&(Case!="Pet"||Count("affection")==1)&&(Case!="Willow"||Flag("sealedTree"));
+                        Require(valid,$"{Case} {pass} missing state {a.Feedback}");
+                        File.AppendAllText(Path.Combine(Output,"states.tsv"),FormattableString.Invariant($"{Case}\t{pass}\t{a.Revision}\t{now-hitTime:F3}\t{a.Feedback.Replace('\n',' ')}\n"));
+                        if(Case=="Room" && pass>=3)Require(Flag("awake") && Flag("bubble"),"Room layers lost");
+                        CompareMark(Case+"-"+"ABCD"[pass-1],now-hitTime);saved=true;return;
+                    }
+                    if(!saved||now-hitTime<Mathf.Max(1.25f,delay+.5f)||previousController.AnimationBusy)return;
+                    Sample("end",now-hitTime);
+                    castAt=-1;previewStart=now;return;
+                }
+                if(now-previewStart<.45f)return;
+                if(pass==3&&(Case=="Room"||Case=="Statue")){
+                    var point=a.InteractionCenter+Vector3.up*(Case=="Room"?.35f:-.1f);
+                    Require(previousController.RequestManualPlane()&&previousController.ConfirmManualPlane(point,true)&&a.confirmedPlane,"Missing surface");
+                }
+                if(pass<4){
+                    pass++;hits=frames=0;lastSample=-1;maxGap=0;revision=a.Revision;saved=false;
+                    early=false;Sample("before",-1);previewStart=now;castAt=-2;return;
+                }
+                if(Case=="Room"){
+                    Require(previousController.ProcessHandSample(Hand(0,now,0,"idle"),true)==EditDimension.None,"Resume cast");
+                    var state=a.GetType().GetField("state",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance).GetValue(a);
+                    foreach(var key in new[]{"awake","bubble","rewarded"})
+                        Require(!(bool)state.GetType().GetField(key).GetValue(state),"Lost hand retained "+key);
+                    Save("Room-loss");
+                    Evidence.Add("Room: layers persisted through D, cleared on input gap");
+                }
+                var back=FindButton("Lighter");
+                if (!back) return;
+                Require(previousActor && previousActor.gameObject.activeInHierarchy && previousActor.virtualTarget,"Virtual actor vanished");
+                Evidence.Add($"{scene}: saved Bridge route, correct actor, and actual virtual preview; Lighter requested return.");
+                index++;
+                stage=Stage.BridgeReady;
+                back.onClick.Invoke();
+            }
+        }
+        catch (Exception error)
+        {
+            Finish(1,"FAIL: "+error);
+        }
+    }
+
+    static void Finish(int code,string result)
+    {
+        File.WriteAllLines(Path.Combine(Output,"routes.txt"),Evidence);
+        File.WriteAllText(Path.Combine(Output,"result.txt"),result+"\n");
+        SessionState.SetBool(Running,false);
+        EditorApplication.Exit(code);
+    }
+}

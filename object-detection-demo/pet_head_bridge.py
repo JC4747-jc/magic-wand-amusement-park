@@ -74,6 +74,9 @@ def estimate(net, header, box, disparity, scale, rgba, gray_right):
     matches = match_face_patches(left_pose,right_pose,(pxr_luminance(left),gray_right),nose,120)
     if 'nose' in matches or len(matches)>=2:
         x,y = left_pose['nose']['xy']
+        # Padding supplies context to AP-10K, not additional contact area.
+        if not (box[0] <= x < box[2] and box[1] <= y < box[3]):
+            return record
         d = round(x)-matches['nose'][0] if 'nose' in matches else nose
         record.update(verified=True,x=x,y=y,disparity=d)
     return record

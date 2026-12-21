@@ -166,6 +166,10 @@ namespace Perception
 
         static bool InRange(Reply reply, Request request)
         {
+            // The pose crop is padded and can include another pet. Only the
+            // detector's original left-eye box belongs to this request.
+            if (!(reply.x >= request.x1 && reply.x < request.x2 &&
+                  reply.y >= request.y1 && reply.y < request.y2)) return false;
             if (!(reply.x >= 0 && reply.x < PairWidth && reply.y >= 0 && reply.y < PairHeight &&
                   reply.disparity>=2 && reply.disparity<120)) return false;
             float scale = request.focal*request.baseline;
