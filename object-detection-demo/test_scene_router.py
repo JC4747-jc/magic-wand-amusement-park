@@ -65,6 +65,33 @@ class SceneRouterTests(unittest.TestCase):
     def infer(self, scene, frame_id=1):
         return self.router.infer(SimpleNamespace(scene=scene, frame_id=frame_id, image=None))[0]
 
+    def test_warmup_does_not_consume_ids_and_reconnect_resets_tracking(self):
+        digest = self.router.prewarm('pet', None)
+        self.assertFalse(self.router.trackers)
+        first = self.infer('pet')
+        self.assertEqual(first['weights_sha256'], digest)
+        self.assertEqual(self.calls[0], self.calls[1])
+        self.infer('discovery')
+        self.assertIsNotNone(self.router.pool)
+        self.router.end_session()
+        self.assertIsNone(self.router.pool)
+        self.assertFalse(self.router.trackers)
+        self.router.prewarm('pet', None)
+        count = len(self.loaded)
+        second = self.infer('pet')
+        self.assertNotEqual(first['detections'][0]['instance_id'], second['detections'][0]['instance_id'])
+        self.assertEqual(len(self.loaded), count)
+
+    def test_warmup_requires_local_weights_and_checks_drift(self):
+        (self.root/'plant.pt').unlink()
+        with self.assertRaisesRegex(ValueError, 'SCENE_NOT_CONFIGURED'):
+            self.router.prewarm('plant', None)
+        self.assertFalse(self.loaded)
+        self.router.prewarm('pet', None)
+        (self.root/'pet.pt').write_bytes(b'changed weight')
+        self.assertTrue(self.infer('pet')['status'].startswith('MODEL_CHANGED_RESTART_REQUIRED'))
+        self.assertEqual(len(self.calls), 1)
+
     def test_missing_scene_does_not_load_or_infer(self):
         self.assertTrue(self.infer('tree')['status'].startswith('SCENE_NOT_CONFIGURED'))
         self.assertEqual(self.loaded, [])

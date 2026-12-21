@@ -89,6 +89,26 @@ class SceneRouter:
         self.models.move_to_end(path)
         return entry['model'], entry['policies'][key], entry['digest']
 
+    def _scene_model(self, scene):
+        profile = load_profile(scene, self.config_path)
+        path = (self.base / profile['weights']).resolve()
+        model, profile, digest = self._model(path, profile)
+        config = replace(self.config, conf=profile.get('confidence', self.config.conf),
+                         max_det=detection_limit(profile.get('max_det', 8)))
+        return path, model, profile, digest, config
+
+    def prewarm(self, scene, image):
+        """Run the real scene predictor without publishing a frame or tracking detections."""
+        _, model, profile, digest, config = self._scene_model(scene)
+        self.predict(model, image, self.device, config, native_class_filter(model.names, profile))[0]
+        return digest
+
+    def end_session(self):
+        # Called only after both TCP threads have joined. Retain the bounded
+        # predictor cache but never a previous client's IDs or discovery cursor.
+        self.trackers.clear()
+        self.pool = None
+
     def infer(self, frame):
         scene = frame.scene
         try:
@@ -108,11 +128,8 @@ class SceneRouter:
                 tracker = source['tracker']
                 path = source['path']
             else:
-                profile = load_profile(scene, self.config_path)
+                path, model, profile, digest, config = self._scene_model(scene)
                 dedup = set(profile['allowed']) if profile.get('deduplicate_overlaps') else set()
-                path = (self.base / profile['weights']).resolve()
-                model, profile, digest = self._model(path, profile)
-                config = replace(self.config, conf=profile.get('confidence', self.config.conf), max_det=detection_limit(profile.get('max_det', 8)))
                 validation = profile['validation']
                 tracker = self.trackers.get(scene)
                 if tracker is None:

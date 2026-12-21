@@ -520,9 +520,9 @@ def inference_loop(
   send_lock: threading.Lock,
   resolved_device: str,
   config: InferenceConfig,
+  router=None,
 ) -> None:
   last_generation = 0
-  router = None
   lighter_tracks = InstanceTracker()
   try:
     while not stop_event.is_set():
@@ -614,14 +614,14 @@ def shutdown_client(conn: socket.socket) -> None:
     pass
 
 
-def serve_client(conn, model, resolved_device, config, headless):
+def serve_client(conn, model, resolved_device, config, headless, router=None):
   buffer = LatestFrameBuffer()
   perf = PerfAggregator()
   stop_event = threading.Event()
   receiver = threading.Thread(target=receiver_loop,
     args=(conn, buffer, perf, stop_event), name="picf-receiver")
   worker = threading.Thread(target=inference_loop,
-    args=(conn, model, buffer, perf, stop_event, headless, threading.Lock(), resolved_device, config),
+    args=(conn, model, buffer, perf, stop_event, headless, threading.Lock(), resolved_device, config, router),
     name="yolo-worker")
   receiver.start()
   worker.start()
@@ -635,11 +635,15 @@ def serve_client(conn, model, resolved_device, config, headless):
       buffer._cond.notify_all()
     receiver.join()
     worker.join()
+    if router is not None:
+      router.end_session()
     conn.close()
 
 
 def parse_args() -> argparse.Namespace:
   parser = argparse.ArgumentParser(description="PICO PICF JPEG -> YOLO TCP bridge")
+  parser.add_argument("--prewarm-scene", choices=("room", "plant", "pet"),
+    help="Validate and warm one local scene predictor before listening (default: lazy loading)")
   parser.add_argument("--profiles", type=Path, default=PROFILE_CONFIG,
     help="Local v2 scene profile configuration; missing weights never trigger downloads")
   parser.add_argument("--host", default=HOST, help="Listener address; use 127.0.0.1 for local ADB forwarding")
@@ -701,6 +705,12 @@ def main() -> None:
 
   model, resolved_device = load_model(config)
   warmup_model(model, config, resolved_device)
+  router = None
+  if args.prewarm_scene:
+    router = SceneRouter(model, WEIGHTS_PATH, PROFILE_CONFIG, run_yolo_predict, detections_from_result, config, resolved_device)
+    started = time.perf_counter()
+    digest = router.prewarm(args.prewarm_scene, np.zeros((480, 640, 3), dtype=np.uint8))
+    print(f"[Python] Prewarmed {args.prewarm_scene} sha256={digest} elapsed_ms={(time.perf_counter()-started)*1000:.1f}")
   POSE_AVAILABILITY.expected_detector = model.magicmr_detector_identity
   POSE_AVAILABILITY.start()
 
@@ -721,7 +731,7 @@ def main() -> None:
     while True:
       conn, addr = server.accept()
       print(f"[Python] Client connected: {addr}")
-      serve_client(conn, model, resolved_device, config, headless)
+      serve_client(conn, model, resolved_device, config, headless, router)
       if not headless:
         break
       print("[Python] Client session ended; waiting for reconnect...")
