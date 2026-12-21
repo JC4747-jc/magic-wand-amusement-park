@@ -86,7 +86,7 @@ public static class BridgeStereoBuild
         panel.transform.SetParent(camera.transform, false);
         var canvas = panel.GetComponent<Canvas>(); canvas.renderMode = RenderMode.WorldSpace; canvas.worldCamera = camera;
         var rt = panel.GetComponent<RectTransform>(); rt.sizeDelta = new Vector2(470, repair ? 420 : withPose ? 350 : 300);
-        rt.localScale = Vector3.one * .001f; rt.localPosition = new Vector3(-.5f, .12f, 1.2f);
+        rt.localScale = Vector3.one * .001f; rt.localPosition = withPose || repair ? new Vector3(-.5f, .12f, 1.2f) : new Vector3(.445f, -.365f, 1.2f);
         panel.GetComponent<Image>().color = new Color(.01f,.02f,.04f,.8f);
         var textGo = new GameObject("Status", typeof(Text)); textGo.transform.SetParent(panel.transform,false);
         var text = textGo.GetComponent<Text>(); text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
