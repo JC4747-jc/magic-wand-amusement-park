@@ -691,7 +691,7 @@ namespace MagicMR
                 if(FitConfirmationPending || PlaneConfirmationPending)
                     return "Finish Fit or Plane before casting. Open your hand after confirming.";
                 if(rightHandUiCapture)return "Menu active. Release the pinch and move off the buttons before casting.";
-                return "A Style: pinch, release under 0.5 s\nB Lake: close an 8-12 cm index circle in 1 s\nC Jelly: open palm, sweep 18 cm in 0.2 s\nD Candy: Plane, fist then open";
+                return "A Style: pinch, release in <0.5s\nB Lake: index circle 8-12cm in 1s\nC Jelly: palm swipe 18cm in 0.2s\nD Candy: Plane, fist then open";
             }
             return selected&&selected.PointFlowerMode?"Point with your index finger to move nearby points. A colors | B breathing | C morph | D scatter/regroup":selected&&selected.RoomSnowMode?"Snow room: A on/off | B gather | C wind | D freeze/unfreeze":selected&&selected.RoomPortalMode?"Portal room: Plane places both doors | A pick/release | B open/close | C send seed | D celebrate\nCast within 20 cm of the interaction centre; Undo/Reset: controls.":"Same as lighter: pinch-release A | point-circle B | palm-swipe C | fist-open D\nMove hand within 20 cm; UI Fit/Plane owns input while confirming. Undo/Reset: controls.";
         }

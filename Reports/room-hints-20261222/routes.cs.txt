@@ -1,0 +1,279 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using MagicMR;
+using Perception;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+[InitializeOnLoad]
+public static class ParkBridgeRouteChecks
+{
+    const string Running = "MagicMR.ParkBridgeRouteChecks";
+    const string Bridge = "BridgeStereoFusion";
+    static readonly string[] Destinations = { "Tree", "Bugs", "Statue", "Room", "Plant", "Pet", "Tree" };
+    static readonly string Output = Path.GetFullPath(".codex-tmp/park-bridge-route-checks");
+    static readonly List<string> Evidence = new List<string>();
+    enum Stage { BridgeReady, RoomBarrier, ParkReady, ReturnReady }
+    static Stage stage;
+    static int index;
+    static double deadline;
+    static float previewStart;
+
+    static ParkController previousController;
+    static ParkActor previousActor;
+
+    static ParkBridgeRouteChecks()
+    {
+        EditorApplication.update += Tick;
+    }
+
+    public static void Run()
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode || Directory.Exists(Output))
+            throw new InvalidOperationException("Route test requires an idle editor and a fresh output directory.");
+        Directory.CreateDirectory(Output);
+        SessionState.SetBool(Running,true);
+        EditorSceneManager.OpenScene($"Assets/Scenes/{Bridge}.unity");
+        EditorApplication.EnterPlaymode();
+    }
+
+    static void Require(bool condition,string message)
+    {
+        if (!condition) throw new InvalidOperationException(message);
+    }
+
+    static Button FindButton(string name)
+    {
+        return UnityEngine.Object.FindObjectsByType<Button>(FindObjectsInactive.Exclude,FindObjectsSortMode.None)
+            .SingleOrDefault(button => button.name == name && button.isActiveAndEnabled && button.interactable);
+    }
+
+    static int pass,hits,frames,revision;
+    static float lastSample,maxGap,castAt;
+    static TabletopHandSample Hand(int spell,float t,float elapsed,string test){
+        float duration=test=="slow"?.7f:test=="brief"?.02f:spell==2?1f:.2f;
+        float u=(elapsed-.22f)/duration;
+        bool active=u>=0&&u<1;
+        float pinch=active&&spell==4?.020f:active&&spell==1?.045f:.08f;
+        if(spell==3){
+            var q=previousActor.InteractionCenter+Vector3.right*((Mathf.Clamp01((elapsed-.53f)/.18f)-.5f)*.18f);
+            return TabletopHandSample.Create(t,q,q+Vector3.up*.04f,q+Vector3.up*.04f+Vector3.right*.08f,q-Vector3.up*.02f,Vector4.one*.95f,Vector3.right,.08f);
+        }
+        var p=previousActor.InteractionCenter+Vector3.up*.05f;
+        if(test=="far")p+=Vector3.forward*.7f;
+        var fingers=Vector4.one*(active&&spell==4?.55f:.95f);
+        if(spell==2){
+            float a=2*Mathf.PI*Mathf.Clamp01(u);
+            p+=new Vector3(Mathf.Cos(a),Mathf.Sin(a),0)*.04f;
+            if(active)fingers=new Vector4(.95f,.55f,.55f,.55f);
+        }
+        return TabletopHandSample.Create(t,p-Vector3.up*.03f,p,p+Vector3.right*pinch,p-Vector3.forward*.04f,fingers,Vector3.right,pinch);
+    }
+    static string Case=>index==6?"Willow":Destinations[index];
+    static float hitTime;
+    static bool saved;
+    static void Advance(){
+        var a=previousActor;
+        float now=Time.unscaledTime;
+        if(now<=lastSample)return;
+        if(lastSample>=0)maxGap=Mathf.Max(maxGap,now-lastSample);
+        lastSample=now;frames++;
+        var dim=previousController.ProcessHandSample(Hand(pass,now,now-castAt,"cast"),true);
+        if(dim==EditDimension.None)return;
+        var wanted=new[]{EditDimension.Appearance,EditDimension.Agency,EditDimension.Rule,EditDimension.Deconstruction}[pass-1];
+        Require(dim==wanted&&previousController.LastMagicAccepted&&++hits==1,
+            $"{Case} {pass} got {dim} {previousController.InteractionStatus} {a.Feedback}");
+        hitTime=now;
+        Evidence.Add($"{Case} {pass} {dim} {a.Feedback}");
+        File.AppendAllText(Path.Combine(Output,"casts.tsv"),FormattableString.Invariant($"{Case}\t{pass}\t{dim}\t{frames}\t{maxGap:F4}\t{a.Revision}\t{a.Feedback}\n"));
+    }
+    static bool baseline;
+    static float nextSample;
+    static int nightIndex;
+    static void Night(ParkActor actor,float seconds){
+        const System.Reflection.BindingFlags flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+        object Get(string k)=>typeof(ParkActor).GetField(k,flags).GetValue(actor);
+        var leaves=(Renderer)Get("naturalTreeLeaves");
+        var block=new MaterialPropertyBlock();
+        leaves.GetPropertyBlock(block);
+        Require(actor.magicTree&&leaves.enabled&&leaves.sharedMaterial.shader.name=="MagicMR/NaturalTreeLeaves","Wrong leaf mesh");
+        var fill=block.GetFloat("_WillowNightFill");
+        Require(block.GetFloat("_ToonMix")==0&&Mathf.Abs(Mathf.Clamp01((float)Get("styleMix")*2)-fill)<.001f,"Invalid dark leaf parameters");
+        var id="dark-"+(++nightIndex).ToString("D2");
+        Save(id);
+        File.AppendAllText(Path.Combine(Output,"night.tsv"),FormattableString.Invariant($"{id}\t{seconds:F4}\t{fill:F5}\n"));
+        nextSample=seconds+.08f;
+    }
+    static void MeasureHints(){
+        var hint=previousController.GestureHint;
+        var t=UnityEngine.Object.FindObjectsByType<Text>(FindObjectsInactive.Exclude,FindObjectsSortMode.None)
+            .Single(x=>x.name=="Status" && x.text.Contains("VIRTUAL SIMULATION | Room"));
+        Require(t.text.EndsWith(hint) && hint.StartsWith("A Style:"),"Unexpected Room HUD");
+        var original="A Style: pinch, release under 0.5 s\nB Lake: close an 8-12 cm index circle in 1 s\nC Jelly: open palm, sweep 18 cm in 0.2 s\nD Candy: Plane, fist then open";
+        var settings=t.GetGenerationSettings(t.rectTransform.rect.size);
+        var prefix=t.text.Substring(0,t.text.Length-hint.Length);
+        foreach(var tips in new[]{original,hint}){
+            using(var gen=new TextGenerator()){
+                var value=prefix+tips;
+                Require(gen.Populate(value,settings),"HUD text failed");
+                var breaks=gen.lines.Select(l=>l.startCharIdx).Where(i=>i>=prefix.Length).ToArray();
+                var segments=breaks.Select((n,i)=>value.Substring(n,(i+1<breaks.Length?breaks[i+1]:value.Length)-n).TrimEnd()).ToArray();
+                File.AppendAllText(Path.Combine(Output,"hints.tsv"),pass+"\t"+(tips==hint?"after":"before")+"\t"+gen.fontSizeUsedForBestFit+"\t"+string.Join("|",segments)+"\n");
+                if(tips==hint)Require(segments.SequenceEqual(hint.Split('\n')),"Wrapped or missing room hints");
+            }
+        }
+    }
+    static void Save(string scene){
+                var camera=Camera.main;
+                Require(camera && camera.isActiveAndEnabled,"No active main camera");
+                var old=camera.targetTexture;
+                var active=RenderTexture.active;
+                var rt=RenderTexture.GetTemporary(768,432,24);
+                var pixels=new Texture2D(768,432,TextureFormat.RGBA32,false);
+                try{
+                    camera.targetTexture=rt;
+                    camera.Render();
+                    RenderTexture.active=rt;
+                    pixels.ReadPixels(new Rect(0,0,768,432),0,0);
+                    pixels.Apply();
+                    File.WriteAllBytes(Path.Combine(Output,scene+".png"),pixels.EncodeToPNG());
+                }finally{
+                    camera.targetTexture=old;
+                    RenderTexture.active=active;
+                    RenderTexture.ReleaseTemporary(rt);
+                    UnityEngine.Object.DestroyImmediate(pixels);
+                }
+    }
+    static void Tick()
+    {
+        if (!SessionState.GetBool(Running,false) || !EditorApplication.isPlaying) return;
+        if (deadline == 0) deadline = EditorApplication.timeSinceStartup+185;
+        try
+        {
+            string scene = SceneManager.GetActiveScene().name;
+            Require(EditorApplication.timeSinceStartup<deadline,$"Timed out in {scene} at {stage}.");
+            var ui = UnityEngine.Object.FindFirstObjectByType<ParkSharedInterface>();
+            if (!ui) return;
+
+            if (stage==Stage.BridgeReady && scene==Bridge)
+            {
+                Require(!ui.controller && UnityEngine.Object.FindFirstObjectByType<StereoYoloLocator>(),
+                    "The saved Bridge is missing its original capture and recognition entry.");
+                Require(!previousController&&!previousActor,"Returning to Bridge retained a previous Park actor or controller.");
+                if (index==Destinations.Length)
+                {
+                    Finish(0,"PASS: original Bridge menu opened and returned from all six Park scenes.");
+                    return;
+                }
+                var route=FindButton(Destinations[index]);
+                if (!route) return;
+                route.onClick.Invoke();
+                stage=Destinations[index]=="Room" ? Stage.RoomBarrier : Stage.ParkReady;
+                return;
+            }
+
+            if (stage==Stage.RoomBarrier)
+            {
+                Require(scene==Bridge && ui.Feedback.Contains("Confirm room"),"Room opened before acknowledgement.");
+                var confirm=FindButton("Confirm room");
+                var room=FindButton("Room");
+                if (!confirm || !room) return;
+                confirm.onClick.Invoke();
+                room.onClick.Invoke();
+                Evidence.Add("Room route stayed on Bridge until its manual confirmation button was used.");
+                stage=Stage.ParkReady;
+                return;
+            }
+
+            if (stage==Stage.ParkReady && scene=="Park"+Destinations[index])
+            {
+                var park=ui.controller;
+                if (!park) return;
+                var preview=FindButton("Virtual test");
+                if (!preview) return;
+                Require(park.scenario.ToString()==Destinations[index] && park.actorPrefab &&
+                        park.actorPrefab.scenario==park.scenario && !park.simulation && !park.selected,
+                    $"{scene} did not open cleanly with its own production actor template.");
+                preview.onClick.Invoke();
+                Require(park.simulation && park.selected && park.selected.virtualTarget && park.selected.scenario==park.scenario,
+                    $"{scene} did not start the original local preview.");
+                if(park.scenario==ParkScenario.Tree)Require(park.SetVirtualTreeMode(index==6)&&park.selected.magicTree==(index==6),"Wrong tree mode");
+                previousController=park;
+                previousActor=park.selected;
+                pass=0;castAt=-1;previewStart=Time.unscaledTime;
+                stage=Stage.ReturnReady;
+                return;
+            }
+
+            if (stage==Stage.ReturnReady && ui.controller==previousController &&
+                previousController)
+            {
+                var a=previousActor;
+                float now=Time.unscaledTime;
+                Require(previousController.selected==a && a.tracked && a.virtualTarget,"Lost preview "+Case);
+                if(castAt>=0){
+                    Advance();
+                    Require(hits==1||now-castAt<2.4f,"No cast "+Case+" "+pass+" "+previousController.InteractionStatus);
+                    if(hits==0)return;
+                    if(Case=="Willow"&&pass==1&&now-hitTime>=nextSample)Night(a,now-hitTime);
+                    float delay=pass==2&&Case=="Room"?2.05f:pass==3&&Case=="Pet"?.45f:
+                        pass==2&&Case=="Willow"?.51f:pass==3&&Case=="Statue"?1.2f:.65f;
+                    if(!saved && now-hitTime>=delay){
+                        Require(a.Revision>revision,"No effect revision");
+                        var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+                        object Field(string k)=>typeof(ParkActor).GetField(k,flags).GetValue(a);
+                        var state=Field("state");
+                        bool Flag(string k)=>(bool)state.GetType().GetField(k).GetValue(state);
+                        int Count(string k)=>(int)state.GetType().GetField(k).GetValue(state);
+                        bool valid=pass==1 ? Case=="Plant"?a.Feedback=="Plant selected":Case=="Pet"?Flag("petComic"):Count("style")==(Case=="Bugs"?2:1)
+                            :pass==2 ? Flag("awake") && (Case!="Pet"||Flag("bubble")) && (Case!="Willow"||Flag("wind"))
+                            :pass==3 ? Case=="Tree"?(float)Field("targetSeason")>0:Case=="Willow"?Flag("scar"):Case=="Bugs"?Mathf.Abs((float)Field("spin"))>0:Case=="Pet"?!Flag("bubble"):Case=="Room"?Flag("bubble"):Case=="Plant"?(float)Field("targetGrowth")==1:Flag("wind")
+                            :Case=="Tree"?Flag("wind"):Case=="Plant"?!Flag("awake")&&(float)Field("targetGrowth")==.45f:Flag("rewarded")&&(Case!="Pet"||Count("affection")==1)&&(Case!="Willow"||Flag("sealedTree"));
+                        Require(valid,$"{Case} {pass} missing state {a.Feedback}");
+                        File.AppendAllText(Path.Combine(Output,"states.tsv"),FormattableString.Invariant($"{Case}\t{pass}\t{a.Revision}\t{now-hitTime:F3}\t{a.Feedback.Replace('\n',' ')}\n"));
+                        if(Case=="Room")MeasureHints();
+                        Save(Case+"-"+"ABCD"[pass-1]);saved=true;
+                    }
+                    if(!saved||now-hitTime<1.25f||previousController.AnimationBusy)return;
+                    castAt=-1;previewStart=now;return;
+                }
+                if(now-previewStart<.45f)return;
+                if(Case=="Willow"&&pass==0&&!baseline){
+                    Night(a,-1);baseline=true;previewStart=now;return;
+                }
+                if(pass==3&&(Case=="Room"||Case=="Statue")){
+                    var point=a.InteractionCenter+Vector3.up*(Case=="Room"?.35f:-.1f);
+                    Require(previousController.RequestManualPlane()&&previousController.ConfirmManualPlane(point,true)&&a.confirmedPlane,"Missing surface");
+                }
+                if(pass<4){
+                    pass++;hits=frames=0;lastSample=-1;maxGap=0;revision=a.Revision;saved=false;
+                    castAt=now;Advance();return;
+                }
+                var back=FindButton("Lighter");
+                if (!back) return;
+                Require(previousActor && previousActor.gameObject.activeInHierarchy && previousActor.virtualTarget,"Virtual actor vanished");
+                Evidence.Add($"{scene}: saved Bridge route, correct actor, and actual virtual preview; Lighter requested return.");
+                index++;
+                stage=Stage.BridgeReady;
+                back.onClick.Invoke();
+            }
+        }
+        catch (Exception error)
+        {
+            Finish(1,"FAIL: "+error);
+        }
+    }
+
+    static void Finish(int code,string result)
+    {
+        File.WriteAllLines(Path.Combine(Output,"routes.txt"),Evidence);
+        File.WriteAllText(Path.Combine(Output,"result.txt"),result+"\n");
+        SessionState.SetBool(Running,false);
+        EditorApplication.Exit(code);
+    }
+}
