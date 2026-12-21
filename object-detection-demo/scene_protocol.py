@@ -100,6 +100,14 @@ class InstanceTracker:
         for score,n,k in edges:
             if score >= 0.25 and n not in ambiguous and n not in assignments and k not in used:
                 assignments[n]=k; used.add(k)
+        # A merged pet can cover both old boxes. Retire contested IDs now:
+        # otherwise two pets separating before TTL can reclaim each other's state.
+        # Keep tracks with an unambiguous match elsewhere in this frame.
+        if ambiguous:
+            for score, n, k in edges:
+                if (n in ambiguous and k not in used and score >= .25
+                        and detections[n]['class'] in ('Cat', 'Dog')):
+                    self.tracks.pop(k, None)
         for n,d in enumerate(detections):
             if n not in assignments:
                 self.serial += 1
