@@ -1,0 +1,237 @@
+{
+  "source": "9ce99531ae5391dc5e6361406562e0a19cbc8ce8",
+  "sha256": "94f697f32a72f63665bd89b2b4ad68d3e53b7875a4a6fa5f896cbc672e6d058a",
+  "arm64BuildId": "afad1c753e8af76e460b7fd04c1301d2e47e70fc",
+  "dag": "792c953dede3c76d1818f452eb8551730a302893ac13ef3ac3d46eaa9d6adefa",
+  "sampleMinGiB": 4.716,
+  "preflight": "6fa807d4fc372cdd94f0c1877e46a6ab8245839221139212e7fb4fc7ed831069",
+  "receipt": "0d4b4043007967afff4884e4c04713533b64ebbc0fa46d6022fa990c92d5b285",
+  "methods": {
+    "ParkController_Observe": {
+      "file": "3d208b89cb640ec9cf58c8224590f9b6ef8ef11e09ef01845e155402b5b3417f",
+      "body": "1aad1285d373df234acbecc0dfe4e5770e19087d6657217807f27629d84e7815",
+      "markers": [
+        "ParkController_LoseObservation",
+        "Vector3_Distance",
+        "0.449999988f",
+        "ParkController_LoseObservation",
+        "return;",
+        "___tracked",
+        "0.119999997f",
+        "return;",
+        "___scenario",
+        "___tracked",
+        "0.119999997f",
+        "___pendingTreePoints",
+        "Dictionary_2_TryGetValue",
+        "Vector3_Distance",
+        "0.119999997f",
+        "___pendingTreePoints",
+        "Dictionary_2_set_Item",
+        "return;",
+        "___pendingTreePoints",
+        "Dictionary_2_Remove",
+        "0.0799999982f",
+        "Vector3_Lerp",
+        "Dictionary_2_set_Item"
+      ]
+    },
+    "ParkController_LoseObservation": {
+      "file": "3d208b89cb640ec9cf58c8224590f9b6ef8ef11e09ef01845e155402b5b3417f",
+      "body": "165ca7f665f4c95681c3232c93ff1abaf61f00ddab515648d0837f73ac38ffba",
+      "markers": [
+        "___tracked",
+        "___pendingTreePoints",
+        "Dictionary_2_Remove",
+        "Dictionary_2_set_Item"
+      ]
+    },
+    "ParkController_Clear": {
+      "file": "3d208b89cb640ec9cf58c8224590f9b6ef8ef11e09ef01845e155402b5b3417f",
+      "body": "c29f69dc4cbba123341eccc7878568fde98ec74fd8e0768dd7794143a90cf14c",
+      "markers": [
+        "___pendingTreePoints",
+        "Dictionary_2_Clear"
+      ]
+    },
+    "RoomPhotoTransfer_Draw": {
+      "file": "23c13f4beb4bbbce41aa21d61421f8112cd181b7ccb24ee88af3497077846977",
+      "body": "f7fe35011bc25c55bc48ee68912a7063cbf92283ed1e5ee8b9d48b2c0c29efc1",
+      "markers": [
+        "2.09439516f",
+        "8.0f",
+        "5.0f",
+        "0.319999993f",
+        "Vector3_Lerp",
+        "0.860000014f",
+        "0.0209999997f",
+        "0.0329999998f",
+        "0.0460000001f",
+        "0.142000005f",
+        "0.00159999996f",
+        "0.00209999993f",
+        "0.00170000002f",
+        "0.119999997f",
+        "1.14999998f",
+        "ParticleSystem_SetParticles"
+      ]
+    },
+    "ParkStereoReceiver_AcceptPair": {
+      "file": "87147b1b0c45372b2ccf1f02a1f1651d03ebb56e996987fb0f45fdcb9ae23b19",
+      "body": "33e3c915697fc414c5b0c19771a7bfb680b591f627423a8cc4d1497a86767828",
+      "markers": [
+        "___waiting",
+        "Time_get_realtimeSinceStartup",
+        "ParkStereoReceiver_Now",
+        "PicoYoloFrameSender_TrySendTexture",
+        "PicoYoloFrameSender_get_LastSentFrameId",
+        "___expected =",
+        "PicoYoloFrameSender_get_LastSentTimestampMs",
+        "___expectedTimestampMs =",
+        "___capturedAt = ((float)il2cpp_codegen_subtract",
+        "___waiting = (bool)1"
+      ]
+    },
+    "ParkStereoReceiver_Receive": {
+      "file": "87147b1b0c45372b2ccf1f02a1f1651d03ebb56e996987fb0f45fdcb9ae23b19",
+      "body": "26c5b2841efb5ae97dc1d0ddfb8d6b464662844176bca7de9b03f5e4c31b75f7",
+      "markers": [
+        "___capturedAt",
+        "___waiting",
+        "___expectedTimestampMs",
+        "Nullable_1_get_HasValue",
+        "___timestamp",
+        "___expectedTimestampMs",
+        "Nullable_1_get_Value",
+        "if ((((int64_t)L_13) == ((int64_t)L_15)))",
+        "goto IL_005f;",
+        "IL_005e:",
+        "return;",
+        "IL_005f:",
+        "___frame_id",
+        "RecognitionReplyPolicy_AcceptRecognition",
+        "___waiting = (bool)0",
+        "RecognitionReplyPolicy_AcceptSpatial",
+        "StereoPatchMatcher_EstimateDepth",
+        "ParkController_Observe"
+      ]
+    },
+    "ParkActor_RestingTreeCoin": {
+      "file": "dd18aa3fe65da30b222e6b02928583118f264c22c8282821313feba60e4749fd",
+      "body": "d47f3678e4b5f629603cc7fd16ecb504d6b7ba49cf998ec1c1b2b7a64233c474",
+      "markers": [
+        "0.0280000009f",
+        "0.0160000008f",
+        "0.0260000005f",
+        "-0.0140000004f"
+      ]
+    },
+    "ParkActor_StepWillowEffects": {
+      "file": "dd18aa3fe65da30b222e6b02928583118f264c22c8282821313feba60e4749fd",
+      "body": "2d11f05e4a8ebfd2065a451332da942a77f8de454f96a371beb1731c2917c9d6",
+      "markers": [
+        "0.569999993f",
+        "0.939999998f",
+        "ParkActor_RestingTreeCoin",
+        "0.101000004f",
+        "0.0710000023f",
+        "0.839999974f",
+        "0.600000024f",
+        "-68.0f",
+        "Transform_SetLocalPositionAndRotation"
+      ]
+    },
+    "ParkActor_BuildNaturalTree": {
+      "file": "dd18aa3fe65da30b222e6b02928583118f264c22c8282821313feba60e4749fd",
+      "body": "46374775c9d0c225c685e813a6a98a113826eb756075eb21691f27133d7bbf9d",
+      "markers": [
+        "___willowTreeBranches",
+        "2.20000005f",
+        "2.3499999f",
+        "2.5f"
+      ]
+    },
+    "ParkActor_ProtectLakeView": {
+      "file": "dd18aa3fe65da30b222e6b02928583118f264c22c8282821313feba60e4749fd",
+      "body": "04bcff98d6d248f0c0df14eff06c484b3fc920498d8d7d9e9c8b19af131b49bf",
+      "markers": [
+        "RoomWindowLandscape_LakePoint",
+        "Mathf_SmoothStep",
+        "RoomMagicVisual_get_WindowProgress",
+        "Mathf_Lerp"
+      ]
+    },
+    "RoomMagicVisual_PrepareLake": {
+      "file": "9e4d475f7fe74a6e5c855f668424d0032de1433044c011eba126f88ab4557176",
+      "body": "e1ed0c59c91853c65575b337e89069a55d121bf97665b41500266af0b45e0602",
+      "markers": [
+        "Shader_get_isSupported",
+        "ShaderVariantCollection_Add",
+        "ShaderVariantCollection_WarmUp",
+        "ShaderVariantCollection_get_isWarmedUp"
+      ]
+    },
+    "ParkSharedInterface_PrepareRoomView": {
+      "file": "7578bfc3c9cf7d4b8fa8ffb7aa74a38fec1210968294fd3c0887ecffd25cad48",
+      "body": "d72d7cdac5177b1f5f1b9b229d2a2144661b3d0023d1e420d5afff45e5173fa7",
+      "markers": [
+        "ParkSharedInterface_LayoutRoomPanels",
+        "Canvas_ForceUpdateCanvases"
+      ]
+    },
+    "ParkSharedInterface_LayoutRoomPanels": {
+      "file": "7578bfc3c9cf7d4b8fa8ffb7aa74a38fec1210968294fd3c0887ecffd25cad48",
+      "body": "757216834d43f141c48ab7cef2c8b37c2500bbf262502386ee7cbddd9f6b05d2",
+      "markers": [
+        "LeftInset",
+        "Camera_get_stereoEnabled",
+        "Mathf_Clamp",
+        "MoveU7C"
+      ]
+    },
+    "ParkActor_EmitForSeason": {
+      "file": "dd18aa3fe65da30b222e6b02928583118f264c22c8282821313feba60e4749fd",
+      "body": "561b46655d26dc5c0941dd9a98013107a9be07a9fc28f3376d7c043f86461437",
+      "markers": [
+        "___summerGust =",
+        "___summerGust",
+        "0.389999986f",
+        "0.939999998f"
+      ]
+    },
+    "ParkActor_PoseSeasonLeaf": {
+      "file": "dd18aa3fe65da30b222e6b02928583118f264c22c8282821313feba60e4749fd",
+      "body": "f5dccecf10112efabbba2e5519d349ddfefe7c55764deb2efec69395e2321359",
+      "markers": [
+        "___summerGust",
+        "0.280",
+        "0.170",
+        "0.115",
+        "ParkActor_get_ConfirmedBottomWorld",
+        "Transform_set_position",
+        "___summerGust",
+        "1.17999995f",
+        "Transform_set_localScale"
+      ]
+    },
+    "RoomPhotoTransfer_Begin": {
+      "file": "23c13f4beb4bbbce41aa21d61421f8112cd181b7ccb24ee88af3497077846977",
+      "body": "70fdcaa69d1a45a14dc590bd51766497548facef65f832d1431895e8a271f56f",
+      "markers": [
+        "Camera_get_main",
+        "RoomPhotoTransfer_BeginFrom"
+      ]
+    },
+    "RoomPhotoTransfer_BeginFrom": {
+      "file": "23c13f4beb4bbbce41aa21d61421f8112cd181b7ccb24ee88af3497077846977",
+      "body": "ee1147ab8639a188125ee83f8dc3df1d5049dbcdd257ac92c5ff7a71dd477c46",
+      "markers": [
+        "RoomPhotoTransfer_Prepare",
+        "RoomPhotoTransfer_Cancel",
+        "Quaternion_LookRotation",
+        "RoomPhotoTransfer_Draw"
+      ]
+    }
+  },
+  "scope": "Native ARM64 only, no APK or device approval"
+}
