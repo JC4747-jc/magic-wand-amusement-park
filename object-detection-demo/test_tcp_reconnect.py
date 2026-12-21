@@ -15,6 +15,16 @@ import tcp_server as server
 
 
 class ReconnectTests(unittest.TestCase):
+  def test_prewarm_options(self):
+    with patch('sys.argv', ['tcp_server.py']):
+      self.assertIsNone(server.parse_args().prewarm_scene)
+    for name in ('room', 'plant', 'pet', 'tree', 'bugs', 'statue'):
+      with patch('sys.argv', ['tcp_server.py', '--prewarm-scene', name, '--profiles', 'trial.json']):
+        options = server.parse_args()
+        self.assertEqual(options.prewarm_scene, name)
+        self.assertEqual(str(options.profiles), 'trial.json')
+
+
   def test_newest_frame_is_processed_without_waiting_for_a_third(self):
     config=server.InferenceConfig('cpu',False,640,.4,.7,1)
     result=SimpleNamespace(names={0:'lighter'},boxes=[],speed={})

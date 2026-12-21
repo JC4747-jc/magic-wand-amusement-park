@@ -642,7 +642,7 @@ def serve_client(conn, model, resolved_device, config, headless, router=None):
 
 def parse_args() -> argparse.Namespace:
   parser = argparse.ArgumentParser(description="PICO PICF JPEG -> YOLO TCP bridge")
-  parser.add_argument("--prewarm-scene", choices=("room", "plant", "pet"),
+  parser.add_argument("--prewarm-scene", choices=("room", "plant", "pet", "tree", "bugs", "statue"),
     help="Validate and warm one local scene predictor before listening (default: lazy loading)")
   parser.add_argument("--profiles", type=Path, default=PROFILE_CONFIG,
     help="Local v2 scene profile configuration; missing weights never trigger downloads")

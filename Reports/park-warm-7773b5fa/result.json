@@ -1,0 +1,1661 @@
+{
+ "base": "83d1a1b4f00360d511f97507a6d4018843bbb448",
+ "at": "2026-12-22T06:43:20.897897+08:00",
+ "inputs": {
+  "object-detection-demo/Start-ParkBridge.ps1": "04f4f96b8e77430590f04b2958999cc1b827bf7669236e4098e84dae36b7fe0d",
+  "object-detection-demo/tcp_server.py": "4a56d5eed44c97e8c389e15420716a2e4c77a9fc177ce03214a9c34d4403662b",
+  "object-detection-demo/test_tcp_reconnect.py": "0649bd46823ec8f0ade490484761a08a0577905d7915d6302ea9c517f5ba4cdf",
+  "object-detection-demo/scene_protocol.py": "572161ba751277c13fca21147f24d9aa405572e343e83f4b613145165aaede21",
+  "object-detection-demo/scene_router.py": "566b74b4f0a783915eb074d9960731870763bdb92f66bc192fa6ac1d17428fb9",
+  "object-detection-demo/discovery.py": "b91a3a354fdb05ba31c6e81ab4e248a1732c1a953c31a73e7b182f1be399c036",
+  "object-detection-demo/model_artifact.py": "521b330e8b38ee6a93fe6475e168d8dc90aa9a6bcad035db8d17e07ee1060cab",
+  "object-detection-demo/scene_profiles.json": "4c3a776c4133c60ff9be810630c1aa7002775230f98a03bb3fdfa020d78f8781",
+  "object-detection-demo/detector_config.py": "b047405f41cd10523d6e51ab25ee8a1673a8219de8ce4ece7a684277b2f5640b",
+  "object-detection-demo/weights/best_yolo26n_assgn2_v6_50e.pt": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+  "Reports/park-candidates-7773b5fa/candidate.py": "40eeeac649375b4e09ecf11df2809670932491906b3b7e7dd71f24f622ac7f89",
+  "Reports/park-candidates-7773b5fa/pins.json": "da34da28d5415b3792b87eb4a8c60ecc146d6ecbf8386a034119484afd1a3c97",
+  "Assets/Scripts/Perception/DiscoverySelection.cs": "34eb2fc5fe22f2f00b47f6610ef8aac3bfab55632fa3a57fa2562859c9a6de11",
+  "Assets/Scripts/Perception/ParkStereoReceiver.cs": "7e9b1acdd33af25f3ade660eaa1e76b4922ba4a7e4beccbd6daa1c8b2340ead9",
+  "Reports/bugs-neighbors-20261221/candidate.json": "ea231a5d2ab30de9e9c13f28ed7487e52fe2086b5a742024aea014a017fdac66",
+  "Reports/park-warm-7773b5fa/probe.py": "09bebf912fa7f11b6ac4a39d99e71bf56ca18950d5fef4a7af3522f4f780e9f0",
+  "Reports/park-warm-7773b5fa/unit.py": "a38611b75da0c718afe8c3f4d3df5b75a58b848af878185879b3a10677be46a6",
+  "Reports/park-warm-7773b5fa/unit/service.log": "e5d2d8cd4616c95be1632b5e82ae34052a30c1316b750a64b5aae7150b06695b",
+  "Reports/park-warm-7773b5fa/unit/resources.json": "822d0fb8fb5a6a4bcbb749bd061bb265aa122420b84bf25d60c5eec40cb082dc",
+  "Reports/park-warm-7773b5fa/unit2/service.log": "139c3121666a3a12ebd0d07cec9319fbaf8ead6be71fe0331d92416519551df1",
+  "Reports/park-warm-7773b5fa/unit2/resources.json": "1e9cda5cc41526903a38941c12200f1c5289ff811c11d3cf829f03ac591dbf35"
+ },
+ "roaches": {
+  "inat-photo-665739413": [
+   "07cdb33c7c6cd189e90b6207be3ef6d67d530c9873ab421dc76c0ecb4785b1a6",
+   [
+    [
+     "Cockroach",
+     [
+      258.0,
+      151.99999992000002,
+      372.0,
+      299.99999976
+     ]
+    ]
+   ]
+  ],
+  "inat-photo-766251363": [
+   "f2792a2b9463862f011d989dd846de41a543da4ed0b6c1273faff6aa21472477",
+   [
+    [
+     "Cockroach",
+     [
+      234.00000000000003,
+      134.00000016,
+      538.0,
+      272.00000016
+     ]
+    ]
+   ]
+  ],
+  "inat-photo-773551260": [
+   "e926e3d52fe183fa8d1c4034e60efc54f32af2abe6f5233f438d2481ce839cac",
+   [
+    [
+     "Cockroach",
+     [
+      224.0,
+      150.00000024000002,
+      431.99999999999994,
+      388.00000008
+     ]
+    ]
+   ]
+  ],
+  "inat-photo-640964060": [
+   "ef2b20e07788d2d03ea8ed53a63a56e667d8aecfe045d0258c722e41cea00cab",
+   [
+    [
+     "Cockroach",
+     [
+      194.99999999999997,
+      134.99999999999997,
+      455.99999999999994,
+      386.99999999999994
+     ]
+    ]
+   ]
+  ],
+  "inat-photo-647738957": [
+   "dcd721e9f12217fa78eefb60fe91c6c88628c19bb528ef17a1b14059461f4199",
+   [
+    [
+     "Cockroach",
+     [
+      88.99999999999999,
+      198.0,
+      389.0,
+      473.99999999999994
+     ]
+    ]
+   ]
+  ]
+ },
+ "unit": [
+  "test_consecutive_sessions_have_fresh_buffers (test_tcp_reconnect.ReconnectTests.test_consecutive_sessions_have_fresh_buffers) ... ok",
+  "test_newest_frame_is_processed_without_waiting_for_a_third (test_tcp_reconnect.ReconnectTests.test_newest_frame_is_processed_without_waiting_for_a_third) ... ok",
+  "test_prewarm_options (test_tcp_reconnect.ReconnectTests.test_prewarm_options) ... ok",
+  "test_warmed_room_predictor_survives_reconnect_without_reusing_ids (test_tcp_reconnect.ReconnectTests.test_warmed_room_predictor_survives_reconnect_without_reusing_ids) ... ok",
+  "test_worker_failure_unblocks_receiver (test_tcp_reconnect.ReconnectTests.test_worker_failure_unblocks_receiver) ... ok",
+  "test_keep_neighbors_same_label_and_other_classes (test_scene_router.InsectConflictTests.test_keep_neighbors_same_label_and_other_classes) ... ok",
+  "test_nested_conflict_is_order_independent (test_scene_router.InsectConflictTests.test_nested_conflict_is_order_independent) ... ok",
+  "test_invalid_size_or_conflicting_shared_sizes (test_scene_router.SceneRouterTests.test_invalid_size_or_conflicting_shared_sizes) ... ok",
+  "test_missing_scene_does_not_load_or_infer (test_scene_router.SceneRouterTests.test_missing_scene_does_not_load_or_infer) ... ok",
+  "test_park_target_keeps_id_across_brief_observation_dropout (test_scene_router.SceneRouterTests.test_park_target_keeps_id_across_brief_observation_dropout) ... ok",
+  "test_route_identity_validation_and_weights_change (test_scene_router.SceneRouterTests.test_route_identity_validation_and_weights_change) ... ok",
+  "test_size_is_local_to_profile_and_discovery_source (test_scene_router.SceneRouterTests.test_size_is_local_to_profile_and_discovery_source) ... ok",
+  "test_switching_keeps_only_main_and_one_auxiliary (test_scene_router.SceneRouterTests.test_switching_keeps_only_main_and_one_auxiliary) ... ok",
+  "test_v1_v2_packet_boundaries_and_unknown_profile (test_scene_router.SceneRouterTests.test_v1_v2_packet_boundaries_and_unknown_profile) ... ok",
+  "test_warmup_does_not_consume_ids_and_reconnect_resets_tracking (test_scene_router.SceneRouterTests.test_warmup_does_not_consume_ids_and_reconnect_resets_tracking) ... ok",
+  "test_warmup_requires_local_weights_and_checks_drift (test_scene_router.SceneRouterTests.test_warmup_requires_local_weights_and_checks_drift) ... ok",
+  "test_empty_or_invalid_status_cannot_escape_validation_gate (test_profile_validation.ProfileValidationTests.test_empty_or_invalid_status_cannot_escape_validation_gate) ... ok",
+  "test_explicit_rejection_and_lighter_baseline_preserved (test_profile_validation.ProfileValidationTests.test_explicit_rejection_and_lighter_baseline_preserved) ... ok",
+  "test_unspecified_non_lighter_status_is_not_baseline (test_profile_validation.ProfileValidationTests.test_unspecified_non_lighter_status_is_not_baseline) ... ok",
+  "test_auxiliary_alias_cannot_become_interactive_target (test_model_artifact.ArtifactTests.test_auxiliary_alias_cannot_become_interactive_target) ... ok",
+  "test_cached_weight_cannot_adopt_replacement_metadata (test_model_artifact.ArtifactTests.test_cached_weight_cannot_adopt_replacement_metadata) ... ok",
+  "test_declared_native_allowlist_and_legacy_profiles_remain_usable (test_model_artifact.ArtifactTests.test_declared_native_allowlist_and_legacy_profiles_remain_usable) ... ok",
+  "test_discovery_cannot_hide_artifact_rejection (test_model_artifact.ArtifactTests.test_discovery_cannot_hide_artifact_rejection) ... ok",
+  "test_hash_mismatch_rejected (test_model_artifact.ArtifactTests.test_hash_mismatch_rejected) ... ok",
+  "test_invalid_declared_allowlist_fails_closed (test_model_artifact.ArtifactTests.test_invalid_declared_allowlist_fails_closed) ... ok",
+  "test_legacy_metadata_without_status_preserves_pending (test_model_artifact.ArtifactTests.test_legacy_metadata_without_status_preserves_pending) ... ok",
+  "test_legacy_without_sidecar (test_model_artifact.ArtifactTests.test_legacy_without_sidecar) ... ok",
+  "test_malformed_metadata (test_model_artifact.ArtifactTests.test_malformed_metadata) ... ok",
+  "test_sidecar_cannot_promote_profile (test_model_artifact.ArtifactTests.test_sidecar_cannot_promote_profile) ... ok",
+  "test_unchanged_cached_weight_remains_usable (test_model_artifact.ArtifactTests.test_unchanged_cached_weight_remains_usable) ... ok",
+  "test_bronze_beast_existing_class_routes_to_statue (test_discovery.DiscoveryTests.test_bronze_beast_existing_class_routes_to_statue) ... ok",
+  "test_dense_capacity_filters_before_output_limit (test_discovery.DiscoveryTests.test_dense_capacity_filters_before_output_limit) ... ok",
+  "test_invalid_capacity_rejected (test_discovery.DiscoveryTests.test_invalid_capacity_rejected) ... ok",
+  "test_name_mapping_shared_weight_budget_and_missing (test_discovery.DiscoveryTests.test_name_mapping_shared_weight_budget_and_missing) ... ok",
+  "test_profile_capacity_shared_model_and_lighter_default (test_discovery.DiscoveryTests.test_profile_capacity_shared_model_and_lighter_default) ... ok",
+  "test_spider_only_profile_does_not_enable_other_bug_class (test_discovery.DiscoveryTests.test_spider_only_profile_does_not_enable_other_bug_class) ... ok",
+  "test_unmapped_classes_fail_explicitly (test_discovery.DiscoveryTests.test_unmapped_classes_fail_explicitly) ... ok",
+  "Ran 37 tests in 0.254s",
+  "OK"
+ ],
+ "runs": {
+  "r1": {
+   "warmup": "[Python] Prewarmed statue sha256=21ffa3718c577ac23e708e4c0544c49a20682efa03914d5f816166b54e8fd3fe elapsed_ms=371.8",
+   "profiles": {
+    "tree": {
+     "allowed": [
+      "Tree"
+     ],
+     "aliases": {
+      "tree": "Tree"
+     },
+     "max_det": 8,
+     "weights": "C:/Users/Administrator/Documents/ChatGPT/mr/.codex-tmp/yolo-training/artifacts/tree-win-716-fit-20261219/best.pt",
+     "validation": "DEV_REPLAY_ONLY_PICO_PENDING",
+     "inference_size": 960
+    },
+    "bugs": {
+     "allowed": [
+      "Cockroach",
+      "Spider"
+     ],
+     "aliases": {
+      "cockroach": "Cockroach",
+      "spider": "Spider"
+     },
+     "max_det": 8,
+     "deduplicate_overlaps": true,
+     "weights": "C:/Users/Administrator/Documents/ChatGPT/mr/.codex-tmp/yolo-training/artifacts/bugs-win-positive-20261221-r1/best.pt",
+     "validation": "DEV_REPLAY_ONLY_PICO_PENDING",
+     "inference_size": 960
+    },
+    "statue": {
+     "allowed": [
+      "Statue"
+     ],
+     "aliases": {
+      "sculpture": "Statue"
+     },
+     "confidence": 0.399,
+     "max_det": 32,
+     "weights": "D:/MagicMRTraining/public-statue-hci-picf-v2-20261123/candidate-m/yolov8m-oiv7.pt",
+     "validation": "DEV_REPLAY_ONLY_PICO_PENDING",
+     "inference_size": 640
+    }
+   },
+   "frames": [
+    [
+     "statue",
+     "statue",
+     "statue",
+     220.37,
+     [
+      [
+       "Statue",
+       0.6616,
+       null,
+       "96e2d592514f:left:1"
+      ]
+     ]
+    ],
+    [
+     "statue",
+     "statue",
+     "statue",
+     190.74,
+     [
+      [
+       "Statue",
+       0.6616,
+       null,
+       "96e2d592514f:left:1"
+      ]
+     ]
+    ],
+    [
+     "statue",
+     "statue",
+     "statue",
+     186.65,
+     [
+      [
+       "Statue",
+       0.6616,
+       null,
+       "96e2d592514f:left:1"
+      ]
+     ]
+    ],
+    [
+     "bugs",
+     "bugs",
+     "bugs",
+     206.9,
+     [
+      [
+       "Spider",
+       0.8903,
+       null,
+       "4e3e2a8a0aa2:left:1"
+      ],
+      [
+       "Spider",
+       0.509,
+       null,
+       "4e3e2a8a0aa2:left:2"
+      ]
+     ]
+    ],
+    [
+     "inat-photo-665739413",
+     "bugs",
+     "bugs",
+     60.12,
+     []
+    ],
+    [
+     "inat-photo-766251363",
+     "bugs",
+     "bugs",
+     64.37,
+     [
+      [
+       "Cockroach",
+       0.5866,
+       0.8642,
+       "4e3e2a8a0aa2:left:3"
+      ]
+     ]
+    ],
+    [
+     "inat-photo-773551260",
+     "bugs",
+     "bugs",
+     66.05,
+     [
+      [
+       "Cockroach",
+       0.8394,
+       0.8901,
+       "4e3e2a8a0aa2:left:3"
+      ]
+     ]
+    ],
+    [
+     "inat-photo-640964060",
+     "bugs",
+     "bugs",
+     62.8,
+     []
+    ],
+    [
+     "inat-photo-647738957",
+     "bugs",
+     "bugs",
+     58.64,
+     []
+    ],
+    [
+     "tree",
+     "tree",
+     "tree",
+     195.41,
+     [
+      [
+       "Tree",
+       0.6355,
+       null,
+       "c77905ed206f:left:1"
+      ],
+      [
+       "Tree",
+       0.4963,
+       null,
+       "c77905ed206f:left:2"
+      ]
+     ]
+    ],
+    [
+     "tree",
+     "discovery",
+     "tree",
+     139.98,
+     [
+      [
+       "Tree",
+       0.6355,
+       null,
+       "0700cb4605d8:left:1"
+      ],
+      [
+       "Tree",
+       0.4963,
+       null,
+       "0700cb4605d8:left:2"
+      ]
+     ]
+    ],
+    [
+     "inat-photo-665739413",
+     "discovery",
+     "bugs",
+     194.42,
+     []
+    ],
+    [
+     "statue",
+     "discovery",
+     "statue",
+     455.93,
+     [
+      [
+       "Statue",
+       0.6616,
+       null,
+       "50140341aad3:left:1"
+      ]
+     ]
+    ],
+    [
+     "tree",
+     "discovery",
+     "tree",
+     260.34,
+     [
+      [
+       "Tree",
+       0.6355,
+       null,
+       "0700cb4605d8:left:1"
+      ],
+      [
+       "Tree",
+       0.4963,
+       null,
+       "0700cb4605d8:left:2"
+      ]
+     ]
+    ],
+    [
+     "bugs",
+     "discovery",
+     "bugs",
+     219.41,
+     [
+      [
+       "Spider",
+       0.8903,
+       null,
+       "277a218cf38b:left:1"
+      ],
+      [
+       "Spider",
+       0.509,
+       null,
+       "277a218cf38b:left:2"
+      ]
+     ]
+    ],
+    [
+     "statue",
+     "discovery",
+     "statue",
+     437.17,
+     [
+      [
+       "Statue",
+       0.6616,
+       null,
+       "50140341aad3:left:1"
+      ]
+     ]
+    ],
+    [
+     "tree",
+     "discovery",
+     "tree",
+     264.31,
+     [
+      [
+       "Tree",
+       0.6355,
+       null,
+       "8b073b3a605d:left:1"
+      ],
+      [
+       "Tree",
+       0.4963,
+       null,
+       "8b073b3a605d:left:2"
+      ]
+     ]
+    ],
+    [
+     "inat-photo-665739413",
+     "discovery",
+     "bugs",
+     203.23,
+     []
+    ],
+    [
+     "statue",
+     "discovery",
+     "statue",
+     444.58,
+     [
+      [
+       "Statue",
+       0.6616,
+       null,
+       "79c486ed132b:left:1"
+      ]
+     ]
+    ],
+    [
+     "tree",
+     "discovery",
+     "tree",
+     204.84,
+     [
+      [
+       "Tree",
+       0.6355,
+       null,
+       "8b073b3a605d:left:1"
+      ],
+      [
+       "Tree",
+       0.4963,
+       null,
+       "8b073b3a605d:left:2"
+      ]
+     ]
+    ],
+    [
+     "bugs",
+     "discovery",
+     "bugs",
+     194.83,
+     [
+      [
+       "Spider",
+       0.8903,
+       null,
+       "7bc48dd95367:left:1"
+      ],
+      [
+       "Spider",
+       0.509,
+       null,
+       "7bc48dd95367:left:2"
+      ]
+     ]
+    ],
+    [
+     "statue",
+     "discovery",
+     "statue",
+     443.14,
+     [
+      [
+       "Statue",
+       0.6616,
+       null,
+       "79c486ed132b:left:1"
+      ]
+     ]
+    ],
+    [
+     "statue",
+     "statue",
+     "statue",
+     244.97,
+     [
+      [
+       "Statue",
+       0.6616,
+       null,
+       "bc143b75f623:left:1"
+      ]
+     ]
+    ],
+    [
+     "statue",
+     "statue",
+     "statue",
+     185.51,
+     [
+      [
+       "Statue",
+       0.6616,
+       null,
+       "bc143b75f623:left:1"
+      ]
+     ]
+    ],
+    [
+     "statue",
+     "statue",
+     "statue",
+     188.07,
+     [
+      [
+       "Statue",
+       0.6616,
+       null,
+       "bc143b75f623:left:1"
+      ]
+     ]
+    ],
+    [
+     "bugs",
+     "bugs",
+     "bugs",
+     207.41,
+     [
+      [
+       "Spider",
+       0.8903,
+       null,
+       "13d29af0ffca:left:1"
+      ],
+      [
+       "Spider",
+       0.509,
+       null,
+       "13d29af0ffca:left:2"
+      ]
+     ]
+    ],
+    [
+     "inat-photo-665739413",
+     "bugs",
+     "bugs",
+     62.85,
+     []
+    ],
+    [
+     "inat-photo-766251363",
+     "bugs",
+     "bugs",
+     65.5,
+     [
+      [
+       "Cockroach",
+       0.5866,
+       0.8642,
+       "13d29af0ffca:left:3"
+      ]
+     ]
+    ],
+    [
+     "inat-photo-773551260",
+     "bugs",
+     "bugs",
+     58.85,
+     [
+      [
+       "Cockroach",
+       0.8394,
+       0.8901,
+       "13d29af0ffca:left:3"
+      ]
+     ]
+    ],
+    [
+     "inat-photo-640964060",
+     "bugs",
+     "bugs",
+     58.78,
+     []
+    ],
+    [
+     "inat-photo-647738957",
+     "bugs",
+     "bugs",
+     58.03,
+     []
+    ],
+    [
+     "tree",
+     "tree",
+     "tree",
+     200.88,
+     [
+      [
+       "Tree",
+       0.6355,
+       null,
+       "b83ff7e2ccbb:left:1"
+      ],
+      [
+       "Tree",
+       0.4963,
+       null,
+       "b83ff7e2ccbb:left:2"
+      ]
+     ]
+    ]
+   ],
+   "minimumFreeGiB": 5.069,
+   "maxRSSMiB": 1338.24,
+   "hashes": {
+    "resources.json": "8beca6ec9e323bdd4d7dfcafc0caeada3a24f656bf12d2e13b880f9f84b7b9d9",
+    "service.log": "16ba4a390e2520bac34086bda240b15a7cfa00da833cb2b8255156effa4e2ac7",
+    "rows.json": "9c8fbd4dfd19c79c68275497ef68581dadba3b1596b7ebc712fd71638ec5454d",
+    "profiles.json": "09980995d8a799f85c091eaec7649b236a72c5ad4f19855f0fd0ef82b1c7d9c2"
+   }
+  },
+  "r2": {
+   "warmup": "[Python] Prewarmed tree sha256=83ba1296c7d9f78deb463634f8d17c07cce164cf1e83c5a9c623eb5a32aeae24 elapsed_ms=137.1",
+   "profiles": {
+    "tree": {
+     "allowed": [
+      "Tree"
+     ],
+     "aliases": {
+      "tree": "Tree"
+     },
+     "max_det": 8,
+     "weights": "C:/Users/Administrator/Documents/ChatGPT/mr/.codex-tmp/yolo-training/artifacts/tree-win-716-fit-20261219/best.pt",
+     "validation": "DEV_REPLAY_ONLY_PICO_PENDING",
+     "inference_size": 960
+    },
+    "bugs": {
+     "allowed": [
+      "Cockroach",
+      "Spider"
+     ],
+     "aliases": {
+      "cockroach": "Cockroach",
+      "spider": "Spider"
+     },
+     "max_det": 8,
+     "deduplicate_overlaps": true,
+     "weights": "C:/Users/Administrator/Documents/ChatGPT/mr/.codex-tmp/yolo-training/artifacts/bugs-win-positive-20261221-r1/best.pt",
+     "validation": "DEV_REPLAY_ONLY_PICO_PENDING",
+     "inference_size": 960
+    },
+    "statue": {
+     "allowed": [
+      "Statue"
+     ],
+     "aliases": {
+      "sculpture": "Statue"
+     },
+     "confidence": 0.399,
+     "max_det": 32,
+     "weights": "D:/MagicMRTraining/public-statue-hci-picf-v2-20261123/candidate-m/yolov8m-oiv7.pt",
+     "validation": "DEV_REPLAY_ONLY_PICO_PENDING",
+     "inference_size": 640
+    }
+   },
+   "frames": [
+    [
+     "bugs",
+     "discovery",
+     "tree",
+     150.49,
+     []
+    ],
+    [
+     "bugs",
+     "discovery",
+     "bugs",
+     194.32,
+     [
+      [
+       "Spider",
+       0.8903,
+       null,
+       "69ee725b2f07:left:1"
+      ],
+      [
+       "Spider",
+       0.509,
+       null,
+       "69ee725b2f07:left:2"
+      ]
+     ]
+    ],
+    [
+     "bugs",
+     "discovery",
+     "statue",
+     459.54,
+     []
+    ],
+    [
+     "tree",
+     "discovery",
+     "tree",
+     208.42,
+     [
+      [
+       "Tree",
+       0.6355,
+       null,
+       "563a97abbcfa:left:1"
+      ],
+      [
+       "Tree",
+       0.4963,
+       null,
+       "563a97abbcfa:left:2"
+      ]
+     ]
+    ],
+    [
+     "tree",
+     "discovery",
+     "bugs",
+     188.46,
+     []
+    ],
+    [
+     "tree",
+     "discovery",
+     "statue",
+     452.12,
+     []
+    ],
+    [
+     "statue",
+     "discovery",
+     "tree",
+     219.82,
+     []
+    ],
+    [
+     "statue",
+     "discovery",
+     "bugs",
+     190.0,
+     []
+    ],
+    [
+     "statue",
+     "discovery",
+     "statue",
+     442.45,
+     [
+      [
+       "Statue",
+       0.6616,
+       null,
+       "dfedd4cfc78f:left:1"
+      ]
+     ]
+    ],
+    [
+     "inat-photo-665739413",
+     "discovery",
+     "tree",
+     212.9,
+     []
+    ],
+    [
+     "inat-photo-665739413",
+     "discovery",
+     "bugs",
+     189.03,
+     []
+    ],
+    [
+     "inat-photo-665739413",
+     "discovery",
+     "statue",
+     445.04,
+     []
+    ],
+    [
+     "inat-photo-766251363",
+     "discovery",
+     "tree",
+     209.13,
+     []
+    ],
+    [
+     "inat-photo-766251363",
+     "discovery",
+     "bugs",
+     204.46,
+     [
+      [
+       "Cockroach",
+       0.5866,
+       0.8642,
+       "69ee725b2f07:left:3"
+      ]
+     ]
+    ],
+    [
+     "inat-photo-766251363",
+     "discovery",
+     "statue",
+     441.89,
+     []
+    ],
+    [
+     "inat-photo-773551260",
+     "discovery",
+     "tree",
+     206.58,
+     []
+    ],
+    [
+     "inat-photo-773551260",
+     "discovery",
+     "bugs",
+     207.02,
+     [
+      [
+       "Cockroach",
+       0.8394,
+       0.8901,
+       "69ee725b2f07:left:3"
+      ]
+     ]
+    ],
+    [
+     "inat-photo-773551260",
+     "discovery",
+     "statue",
+     446.27,
+     []
+    ],
+    [
+     "inat-photo-640964060",
+     "discovery",
+     "tree",
+     202.06,
+     []
+    ],
+    [
+     "inat-photo-640964060",
+     "discovery",
+     "bugs",
+     202.22,
+     []
+    ],
+    [
+     "inat-photo-640964060",
+     "discovery",
+     "statue",
+     450.13,
+     []
+    ],
+    [
+     "inat-photo-647738957",
+     "discovery",
+     "tree",
+     214.22,
+     []
+    ],
+    [
+     "inat-photo-647738957",
+     "discovery",
+     "bugs",
+     206.29,
+     []
+    ],
+    [
+     "inat-photo-647738957",
+     "discovery",
+     "statue",
+     437.14,
+     []
+    ],
+    [
+     "bugs",
+     "discovery",
+     "tree",
+     264.19,
+     []
+    ],
+    [
+     "bugs",
+     "discovery",
+     "bugs",
+     222.46,
+     [
+      [
+       "Spider",
+       0.8903,
+       null,
+       "60d3244082d7:left:1"
+      ],
+      [
+       "Spider",
+       0.509,
+       null,
+       "60d3244082d7:left:2"
+      ]
+     ]
+    ],
+    [
+     "bugs",
+     "discovery",
+     "statue",
+     449.73,
+     []
+    ],
+    [
+     "tree",
+     "discovery",
+     "tree",
+     220.01,
+     [
+      [
+       "Tree",
+       0.6355,
+       null,
+       "a17803a924f2:left:1"
+      ],
+      [
+       "Tree",
+       0.4963,
+       null,
+       "a17803a924f2:left:2"
+      ]
+     ]
+    ],
+    [
+     "tree",
+     "discovery",
+     "bugs",
+     194.55,
+     []
+    ],
+    [
+     "tree",
+     "discovery",
+     "statue",
+     454.28,
+     []
+    ],
+    [
+     "statue",
+     "discovery",
+     "tree",
+     195.09,
+     []
+    ],
+    [
+     "statue",
+     "discovery",
+     "bugs",
+     200.71,
+     []
+    ],
+    [
+     "statue",
+     "discovery",
+     "statue",
+     455.44,
+     [
+      [
+       "Statue",
+       0.6616,
+       null,
+       "8b2eb690622f:left:1"
+      ]
+     ]
+    ],
+    [
+     "inat-photo-665739413",
+     "discovery",
+     "tree",
+     202.61,
+     []
+    ],
+    [
+     "inat-photo-665739413",
+     "discovery",
+     "bugs",
+     187.75,
+     []
+    ],
+    [
+     "inat-photo-665739413",
+     "discovery",
+     "statue",
+     443.22,
+     []
+    ],
+    [
+     "inat-photo-766251363",
+     "discovery",
+     "tree",
+     221.66,
+     []
+    ],
+    [
+     "inat-photo-766251363",
+     "discovery",
+     "bugs",
+     191.67,
+     [
+      [
+       "Cockroach",
+       0.5866,
+       0.8642,
+       "60d3244082d7:left:3"
+      ]
+     ]
+    ],
+    [
+     "inat-photo-766251363",
+     "discovery",
+     "statue",
+     442.4,
+     []
+    ],
+    [
+     "inat-photo-773551260",
+     "discovery",
+     "tree",
+     206.71,
+     []
+    ],
+    [
+     "inat-photo-773551260",
+     "discovery",
+     "bugs",
+     190.25,
+     [
+      [
+       "Cockroach",
+       0.8394,
+       0.8901,
+       "60d3244082d7:left:3"
+      ]
+     ]
+    ],
+    [
+     "inat-photo-773551260",
+     "discovery",
+     "statue",
+     442.66,
+     []
+    ],
+    [
+     "inat-photo-640964060",
+     "discovery",
+     "tree",
+     206.0,
+     []
+    ],
+    [
+     "inat-photo-640964060",
+     "discovery",
+     "bugs",
+     194.76,
+     []
+    ],
+    [
+     "inat-photo-640964060",
+     "discovery",
+     "statue",
+     458.27,
+     []
+    ],
+    [
+     "inat-photo-647738957",
+     "discovery",
+     "tree",
+     211.46,
+     []
+    ],
+    [
+     "inat-photo-647738957",
+     "discovery",
+     "bugs",
+     187.83,
+     []
+    ],
+    [
+     "inat-photo-647738957",
+     "discovery",
+     "statue",
+     442.66,
+     []
+    ]
+   ],
+   "minimumFreeGiB": 5.19,
+   "maxRSSMiB": 1132.39,
+   "hashes": {
+    "resources.json": "a80476d715851e810cedbe7ca5e8efa111e6b2a1db6f35436d84029f571cd8e8",
+    "service.log": "5a01c9cd6ff58fe5d1f363ec2bcc27116cd4969822d6e5eef1bbe04e344facb5",
+    "rows.json": "0d35205b48f0618da378b2d439c9c8ccc230315175ba2b3539baf2752d53cce7",
+    "profiles.json": "09980995d8a799f85c091eaec7649b236a72c5ad4f19855f0fd0ef82b1c7d9c2"
+   }
+  },
+  "r3": {
+   "warmup": "[Python] Prewarmed bugs sha256=863d2a49d253afa1eaff4bfa756f6fdf9e680b3e7ef0311c0092066d4e495d19 elapsed_ms=95.8",
+   "profiles": {
+    "tree": {
+     "allowed": [
+      "Tree"
+     ],
+     "aliases": {
+      "tree": "Tree"
+     },
+     "max_det": 8,
+     "weights": "C:/Users/Administrator/Documents/ChatGPT/mr/.codex-tmp/yolo-training/artifacts/tree-win-716-fit-20261219/best.pt",
+     "validation": "DEV_REPLAY_ONLY_PICO_PENDING",
+     "inference_size": 960
+    },
+    "bugs": {
+     "allowed": [
+      "Cockroach",
+      "Spider"
+     ],
+     "aliases": {
+      "cockroach": "Cockroach",
+      "spider": "Spider"
+     },
+     "max_det": 8,
+     "deduplicate_overlaps": true,
+     "weights": "C:/Users/Administrator/Documents/ChatGPT/mr/.codex-tmp/yolo-training/artifacts/bugs-win-positive-20261221-r1/best.pt",
+     "validation": "DEV_REPLAY_ONLY_PICO_PENDING",
+     "inference_size": 640
+    },
+    "statue": {
+     "allowed": [
+      "Statue"
+     ],
+     "aliases": {
+      "sculpture": "Statue"
+     },
+     "confidence": 0.399,
+     "max_det": 32,
+     "weights": "D:/MagicMRTraining/public-statue-hci-picf-v2-20261123/candidate-m/yolov8m-oiv7.pt",
+     "validation": "DEV_REPLAY_ONLY_PICO_PENDING",
+     "inference_size": 640
+    }
+   },
+   "frames": [
+    [
+     "bugs",
+     "discovery",
+     "tree",
+     272.04,
+     []
+    ],
+    [
+     "bugs",
+     "discovery",
+     "bugs",
+     154.64,
+     [
+      [
+       "Spider",
+       0.7696,
+       null,
+       "b20bc39fb3df:left:1"
+      ],
+      [
+       "Spider",
+       0.7366,
+       null,
+       "b20bc39fb3df:left:2"
+      ]
+     ]
+    ],
+    [
+     "bugs",
+     "discovery",
+     "statue",
+     457.27,
+     []
+    ],
+    [
+     "tree",
+     "discovery",
+     "tree",
+     208.63,
+     [
+      [
+       "Tree",
+       0.6355,
+       null,
+       "6d730364917b:left:1"
+      ],
+      [
+       "Tree",
+       0.4963,
+       null,
+       "6d730364917b:left:2"
+      ]
+     ]
+    ],
+    [
+     "tree",
+     "discovery",
+     "bugs",
+     163.57,
+     []
+    ],
+    [
+     "tree",
+     "discovery",
+     "statue",
+     442.31,
+     []
+    ],
+    [
+     "statue",
+     "discovery",
+     "tree",
+     202.96,
+     []
+    ],
+    [
+     "statue",
+     "discovery",
+     "bugs",
+     159.31,
+     [
+      [
+       "Cockroach",
+       0.7021,
+       null,
+       "b20bc39fb3df:left:3"
+      ]
+     ]
+    ],
+    [
+     "statue",
+     "discovery",
+     "statue",
+     434.18,
+     [
+      [
+       "Statue",
+       0.6616,
+       null,
+       "5bcbe687c7e4:left:1"
+      ]
+     ]
+    ],
+    [
+     "inat-photo-665739413",
+     "discovery",
+     "tree",
+     200.0,
+     []
+    ],
+    [
+     "inat-photo-665739413",
+     "discovery",
+     "bugs",
+     158.6,
+     [
+      [
+       "Cockroach",
+       0.6449,
+       0.5633,
+       "b20bc39fb3df:left:3"
+      ]
+     ]
+    ],
+    [
+     "inat-photo-665739413",
+     "discovery",
+     "statue",
+     437.66,
+     []
+    ],
+    [
+     "inat-photo-766251363",
+     "discovery",
+     "tree",
+     221.26,
+     []
+    ],
+    [
+     "inat-photo-766251363",
+     "discovery",
+     "bugs",
+     166.28,
+     []
+    ],
+    [
+     "inat-photo-766251363",
+     "discovery",
+     "statue",
+     431.82,
+     []
+    ],
+    [
+     "inat-photo-773551260",
+     "discovery",
+     "tree",
+     207.82,
+     []
+    ],
+    [
+     "inat-photo-773551260",
+     "discovery",
+     "bugs",
+     173.83,
+     [
+      [
+       "Cockroach",
+       0.9072,
+       0.9159,
+       "b20bc39fb3df:left:4"
+      ]
+     ]
+    ],
+    [
+     "inat-photo-773551260",
+     "discovery",
+     "statue",
+     441.06,
+     []
+    ],
+    [
+     "inat-photo-640964060",
+     "discovery",
+     "tree",
+     207.39,
+     []
+    ],
+    [
+     "inat-photo-640964060",
+     "discovery",
+     "bugs",
+     166.82,
+     [
+      [
+       "Cockroach",
+       0.7659,
+       0.7473,
+       "b20bc39fb3df:left:4"
+      ]
+     ]
+    ],
+    [
+     "inat-photo-640964060",
+     "discovery",
+     "statue",
+     446.26,
+     []
+    ],
+    [
+     "inat-photo-647738957",
+     "discovery",
+     "tree",
+     218.82,
+     []
+    ],
+    [
+     "inat-photo-647738957",
+     "discovery",
+     "bugs",
+     160.5,
+     [
+      [
+       "Cockroach",
+       0.6286,
+       0.8631,
+       "b20bc39fb3df:left:4"
+      ]
+     ]
+    ],
+    [
+     "inat-photo-647738957",
+     "discovery",
+     "statue",
+     446.55,
+     []
+    ],
+    [
+     "bugs",
+     "discovery",
+     "tree",
+     268.61,
+     []
+    ],
+    [
+     "bugs",
+     "discovery",
+     "bugs",
+     169.75,
+     [
+      [
+       "Spider",
+       0.7696,
+       null,
+       "c36d2b693fb6:left:1"
+      ],
+      [
+       "Spider",
+       0.7366,
+       null,
+       "c36d2b693fb6:left:2"
+      ]
+     ]
+    ],
+    [
+     "bugs",
+     "discovery",
+     "statue",
+     446.51,
+     []
+    ],
+    [
+     "tree",
+     "discovery",
+     "tree",
+     211.27,
+     [
+      [
+       "Tree",
+       0.6355,
+       null,
+       "b8bfdc526447:left:1"
+      ],
+      [
+       "Tree",
+       0.4963,
+       null,
+       "b8bfdc526447:left:2"
+      ]
+     ]
+    ],
+    [
+     "tree",
+     "discovery",
+     "bugs",
+     167.57,
+     []
+    ],
+    [
+     "tree",
+     "discovery",
+     "statue",
+     438.78,
+     []
+    ],
+    [
+     "statue",
+     "discovery",
+     "tree",
+     203.49,
+     []
+    ],
+    [
+     "statue",
+     "discovery",
+     "bugs",
+     170.12,
+     [
+      [
+       "Cockroach",
+       0.7021,
+       null,
+       "c36d2b693fb6:left:3"
+      ]
+     ]
+    ],
+    [
+     "statue",
+     "discovery",
+     "statue",
+     444.04,
+     [
+      [
+       "Statue",
+       0.6616,
+       null,
+       "f86508ef2485:left:1"
+      ]
+     ]
+    ],
+    [
+     "inat-photo-665739413",
+     "discovery",
+     "tree",
+     204.82,
+     []
+    ],
+    [
+     "inat-photo-665739413",
+     "discovery",
+     "bugs",
+     163.22,
+     [
+      [
+       "Cockroach",
+       0.6449,
+       0.5633,
+       "c36d2b693fb6:left:3"
+      ]
+     ]
+    ],
+    [
+     "inat-photo-665739413",
+     "discovery",
+     "statue",
+     446.5,
+     []
+    ],
+    [
+     "inat-photo-766251363",
+     "discovery",
+     "tree",
+     225.59,
+     []
+    ],
+    [
+     "inat-photo-766251363",
+     "discovery",
+     "bugs",
+     164.21,
+     []
+    ],
+    [
+     "inat-photo-766251363",
+     "discovery",
+     "statue",
+     441.04,
+     []
+    ],
+    [
+     "inat-photo-773551260",
+     "discovery",
+     "tree",
+     206.96,
+     []
+    ],
+    [
+     "inat-photo-773551260",
+     "discovery",
+     "bugs",
+     170.53,
+     [
+      [
+       "Cockroach",
+       0.9072,
+       0.9159,
+       "c36d2b693fb6:left:4"
+      ]
+     ]
+    ],
+    [
+     "inat-photo-773551260",
+     "discovery",
+     "statue",
+     451.08,
+     []
+    ],
+    [
+     "inat-photo-640964060",
+     "discovery",
+     "tree",
+     204.9,
+     []
+    ],
+    [
+     "inat-photo-640964060",
+     "discovery",
+     "bugs",
+     169.48,
+     [
+      [
+       "Cockroach",
+       0.7659,
+       0.7473,
+       "c36d2b693fb6:left:4"
+      ]
+     ]
+    ],
+    [
+     "inat-photo-640964060",
+     "discovery",
+     "statue",
+     464.3,
+     []
+    ],
+    [
+     "inat-photo-647738957",
+     "discovery",
+     "tree",
+     219.41,
+     []
+    ],
+    [
+     "inat-photo-647738957",
+     "discovery",
+     "bugs",
+     163.92,
+     [
+      [
+       "Cockroach",
+       0.6286,
+       0.8631,
+       "c36d2b693fb6:left:4"
+      ]
+     ]
+    ],
+    [
+     "inat-photo-647738957",
+     "discovery",
+     "statue",
+     438.55,
+     []
+    ]
+   ],
+   "minimumFreeGiB": 5.258,
+   "maxRSSMiB": 1131.57,
+   "hashes": {
+    "resources.json": "6248318625920fbe38949536f65c5fe455bb1cdb2c16eaf7f5f9777d9e830c63",
+    "service.log": "21606ab809af2696b2df8234be77bcfc72d2cc13805ed7f61c12a3458f576b9d",
+    "rows.json": "ec2d988095a5b74f40cc6ad887d6cb96bc807376086a75aada42b89a8f362ccc",
+    "profiles.json": "4b1f1743be82668354f305312df5e94ed7d2129dfd5ec3a98c95588dbc248e2a"
+   }
+  }
+ }
+}

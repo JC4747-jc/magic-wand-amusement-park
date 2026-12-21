@@ -1,9 +1,10 @@
 # Start the standard PICF service for a local client or adb reverse tcp:5005 tcp:5005.
 [CmdletBinding()]
 param(
-    [ValidateSet('room','plant','pet','none')][string]$Prewarm = 'room',
+    [ValidateSet('room','plant','pet','tree','bugs','statue','none')][string]$Prewarm = 'room',
     [string]$Python = $env:MAGICMR_PYTHON,
-    [ValidateSet('cpu','auto','cuda')][string]$Device = 'cpu'
+    [ValidateSet('cpu','auto','cuda')][string]$Device = 'cpu',
+    [string]$Profiles
 )
 $ErrorActionPreference = 'Stop'
 if (!$Python) {
@@ -12,6 +13,11 @@ if (!$Python) {
 }
 $opts = @('--host','127.0.0.1','--headless','--device',$Device)
 if ($Prewarm -ne 'none') { $opts += @('--prewarm-scene',$Prewarm.ToLowerInvariant()) }
+if ($Profiles) {
+    $file = Get-Item -LiteralPath $Profiles -ErrorAction Stop
+    if ($file -isnot [System.IO.FileInfo]) { throw 'Expected a local profile JSON file' }
+    $opts += @('--profiles', $file.FullName)
+}
 $old = @{}
 try {
     foreach ($key in 'OMP_NUM_THREADS','MKL_NUM_THREADS','OPENBLAS_NUM_THREADS','YOLO_OFFLINE') {
