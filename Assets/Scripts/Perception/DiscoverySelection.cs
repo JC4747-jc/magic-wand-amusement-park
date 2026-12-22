@@ -11,6 +11,7 @@ namespace MagicMR {
         public string LockedScene {get;private set;}
         public readonly List<DetectionMessage> Candidates=new List<DetectionMessage>();
         string lockedSource;
+        public string LockedValidation => lockedSource!=null && sourceValidation.TryGetValue(lockedSource,out var marker) ? marker : null;
         // Discovery rotates models. A different model cannot confirm or lose this target.
         public bool IsOtherSource(DetectionFrameMessage frame) =>
             LockedId!=null && !string.IsNullOrEmpty(lockedSource) &&

@@ -366,7 +366,7 @@ namespace MagicMR {
                 requestDemonLighter=false;SceneManager.LoadScene("BridgeStereoFusion");return;
             }
             if(controller && controller.SwitchContent(profile,id)) {
-                Feedback="Selected "+profile+"; waiting for location";
+                Feedback="Selected "+profile;
                 if(controller.simulation) {
                     var candidate=Selection.Candidates.Find(d=>d.instance_id==id);
                     string recognized=candidate==null?null:string.IsNullOrWhiteSpace(candidate.class_name)?candidate.@class:candidate.class_name;
@@ -532,6 +532,10 @@ namespace MagicMR {
             }
             bool fresh=Time.unscaledTime-receivedAt<=staleAfter && (replayMode || (transport && transport.IsConnected));
             bool simulated=replayMode || (controller && controller.simulation);
+            bool lockedLive=!simulated && receiver && receiver.discoveryMode && controller &&
+                Selection.LockedId!=null && controller.recognitionLock==Selection.LockedId;
+            bool located=lockedLive && fresh && controller.TrackedTargetCount>0;
+            bool polling=lockedLive && CurrentFrame!=null && Selection.IsOtherSource(CurrentFrame);
             // Keep recognition running, but leave the tracked effect unobstructed.
             bool petChoice=controller && controller.scenario==ParkScenario.Pet;
             var focus=(treeChoice || roomChoice || plantChoice || petChoice) && !simulated ? controller.selected : null;
@@ -549,13 +553,14 @@ namespace MagicMR {
                 "\nTarget class: "+(controller?controller.TargetClasses:"Lighter")+
                 "\nRecognition: "+(fresh?Feedback:"stale / waiting")+
                 "\nImage: "+(focused?(treeChoice?"tree view active":plantChoice?"plant view active":petChoice?"pet view active":"room view active"):simulated?(matchedPreview && matchedPreview.enabled?"source JPEG replay":"simulation, no image"):fresh && matchedPreview && matchedPreview.enabled?"exact sent frame":"matching frame unavailable")+
-                "\nLocation: "+(simulated?"NOT MEASURED":receiver?receiver.Status:LighterLocation())+
+                "\nLocation: "+(simulated?"NOT MEASURED":located && (receiver.Status.StartsWith("TRANSLATION_ONLY") ||
+                    receiver.Status=="DISCOVERY: waiting for selected model") ? "Tracked | translation only" : receiver?receiver.Status:LighterLocation())+
                 (controller && receiver && !receiver.discoveryMode && !simulated
                     ? "\nTracked: "+controller.TrackedTargetCount
                     : "\nTargets: "+Selection.Candidates.Count)+" | Selected: "+(Selection.LockedId??(controller && controller.selected?controller.selected.instanceId:"none"))+
                 (controller && controller.scenario==ParkScenario.Bugs && controller.selected?" | Virtual score: "+controller.selected.VirtualScore:"")+
                 (controller && controller.scenario==ParkScenario.Tree && controller.selected?"\nExperience: "+(controller.selected.magicTree?"Whomping willow":"Four seasons"):"")+
-                "\nAuto: "+Selection.automatic+" | "+ShortModelStatus(CurrentFrame?.model_validation)+
+                "\nAuto: "+Selection.automatic+" | "+ShortModelStatus(polling ? Selection.LockedValidation : CurrentFrame?.model_validation)+
                 "\n"+ParkHandTracking.Status+(rightUiCapture?" | R: UI":"")+(leftUiCapture?" | L: UI":"")+" | Gestures: device validation pending"+
                 (controller?"\n"+controller.MotionGestureStatus+" | "+CompactStatus(controller.InteractionStatus):"")+
                 "\n"+(Time.unscaledTime<actionFeedbackUntil?actionFeedback:controller?controller.GestureHint:"Main lighter gestures + wrist Reset");
