@@ -92,6 +92,27 @@ class InstanceTracker:
                         for k,t in self.tracks.items() if d['class']==t[0]['class']], reverse=True)
         # Crossing/overlapping same-class objects cannot be resolved by IoU alone.
         # Break identity and require re-selection instead of silently stealing a lock.
+        # A transient box spanning both pots can compete with two otherwise
+        # stable tracks after it disappears. Ignore that tie only if both
+        # pots have separate, much stronger matches in both directions.
+
+        def stable_pot_pair(candidates):
+            if len(candidates) != 2:
+                return False
+            a, b = (detections[e[1]] for e in candidates)
+            if a['class'] != 'PottedPlant' or iou(a, b) > .2:
+                return False
+            for overlap, n, _ in candidates:
+                best, track = max((s, key) for s, j, key in edges if j == n)
+                if best < .75 or best - overlap < .2:
+                    return False
+                for score, other, key in edges:
+                    same_box = other == n and key != track
+                    same_track = key == track and other != n
+                    if (same_box or same_track) and best - score < .2:
+                        return False
+            return True
+
         ambiguous=set()
         for n in range(len(detections)):
             scores=[e[0] for e in edges if e[1]==n and e[0]>=.25]
@@ -99,18 +120,19 @@ class InstanceTracker:
         for k in self.tracks:
             candidates=[e for e in edges if e[2]==k and e[0]>=.25]
             if len(candidates)>1 and candidates[0][0]-candidates[1][0]<.1:
-                ambiguous.update(e[1] for e in candidates)
+                if not stable_pot_pair(candidates):
+                    ambiguous.update(e[1] for e in candidates)
         assignments, used = {}, set()
         for score,n,k in edges:
             if score >= 0.25 and n not in ambiguous and n not in assignments and k not in used:
                 assignments[n]=k; used.add(k)
-        # A merged pet can cover both old boxes. Retire contested IDs now:
-        # otherwise two pets separating before TTL can reclaim each other's state.
+        # A merged detection can cover both old boxes. Retire contested IDs now:
+        # otherwise objects separating before TTL can reclaim each other's state.
         # Keep tracks with an unambiguous match elsewhere in this frame.
         if ambiguous:
             for score, n, k in edges:
                 if (n in ambiguous and k not in used and score >= .25
-                        and detections[n]['class'] in ('Cat', 'Dog')):
+                        and detections[n]['class'] in ('Cat', 'Dog', 'PottedPlant')):
                     self.tracks.pop(k, None)
         for n,d in enumerate(detections):
             if n not in assignments:
