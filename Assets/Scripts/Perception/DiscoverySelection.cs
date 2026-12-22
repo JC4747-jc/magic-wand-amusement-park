@@ -62,16 +62,60 @@ namespace MagicMR {
         readonly Dictionary<string,string> sourceValidation=new Dictionary<string,string>();
         readonly List<string> expiredSources=new List<string>();
         public float candidateLifetime=3f;
+        // Only a fresh observation of the same tracked pot may keep its manual button.
+        // Never extrapolate a missing box or refresh the strong timestamp on weak evidence.
+        const float ManualPlantFloor=.5f, MaxStrongAge=2.75f, MaxPlantGap=.7f;
+        readonly Dictionary<DetectionMessage,(DetectionMessage strong,float time)> plantEvidence=
+            new Dictionary<DetectionMessage,(DetectionMessage,float)>();
+
+        static bool MatchesPot(DetectionMessage a,DetectionMessage b) {
+            float w=System.Math.Min(a.x2,b.x2)-System.Math.Max(a.x1,b.x1);
+            float h=System.Math.Min(a.y2,b.y2)-System.Math.Max(a.y1,b.y1);
+            float area=(a.x2-a.x1)*(a.y2-a.y1)+(b.x2-b.x1)*(b.y2-b.y1);
+            return w>0 && h>0 && w*h>=.6f*(area-w*h);
+        }
+
+        void RefreshList(float now) {
+            Candidates.Clear();
+            foreach(var pair in sources) {
+                float age=now-sourceTimes[pair.Key];
+                if(age>candidateLifetime)continue;
+                foreach(var d in pair.Value) {
+                    if(d.confidence>=minimumConfidence || (age<=MaxPlantGap &&
+                       plantEvidence.TryGetValue(d,out var prior) && now-prior.time<=MaxStrongAge))
+                        Candidates.Add(d);
+                }
+            }
+        }
+
+        bool Admit(DetectionFrameMessage frame,DetectionMessage d,string source,float now) {
+            bool strong=d.confidence>=minimumConfidence;
+            if(d.target_scene!="plant" || string.IsNullOrEmpty(frame.weights) ||
+               d.track_scope!="session:left:temporal_iou")return strong;
+            if(strong) {
+                plantEvidence[d]=(d,now);
+                return true;
+            }
+            if(d.confidence<ManualPlantFloor || !sources.TryGetValue(source,out var previous) ||
+               now-sourceTimes[source]>MaxPlantGap)return false;
+            foreach(var old in previous) {
+                if(old.instance_id!=d.instance_id || !plantEvidence.TryGetValue(old,out var prior) ||
+                   now-prior.time>MaxStrongAge || !MatchesPot(prior.strong,d))continue;
+                plantEvidence[d]=prior;
+                return true;
+            }
+            return false;
+        }
+
         void RemoveExpiredSources(float now) {
             expiredSources.Clear();
             foreach(var pair in sourceTimes)if(now-pair.Value>candidateLifetime)expiredSources.Add(pair.Key);
-            foreach(var source in expiredSources) {sources.Remove(source);sourceTimes.Remove(source);sourceValidation.Remove(source);}
+            foreach(var source in expiredSources) {foreach(var d in sources[source])plantEvidence.Remove(d);sources.Remove(source);sourceTimes.Remove(source);sourceValidation.Remove(source);}
             expiredSources.Clear();
         }
         public void Tick(float now,bool busy) {
             RemoveExpiredSources(now);
-            Candidates.Clear();
-            foreach(var pair in sources)if(now-sourceTimes[pair.Key]<=candidateLifetime)Candidates.AddRange(pair.Value);
+            RefreshList(now);
             if(!Candidates.Exists(d=>d.instance_id==pendingId)) {pendingId=null;confirmations=0;}
             if(LockedId!=null && !busy && now-lastSeen>=exitWaitSeconds)Return(now);
         }
@@ -81,17 +125,19 @@ namespace MagicMR {
             lastFrame=frame.frame_id;
             string source=frame.weights??"default";var current=new List<DetectionMessage>();
             foreach(var d in frame.detections??System.Array.Empty<DetectionMessage>())
-                if(ValidCandidate(d,frame.width,frame.height) && d.confidence>=minimumConfidence)current.Add(d);
+                if(ValidCandidate(d,frame.width,frame.height) && Admit(frame,d,source,now))current.Add(d);
+            if(sources.TryGetValue(source,out var retired))
+                foreach(var old in retired)if(!current.Contains(old))plantEvidence.Remove(old);
             sources[source]=current;sourceTimes[source]=now;
             sourceValidation[source]=frame.model_validation;
-            Candidates.Clear();foreach(var pair in sources)if(now-sourceTimes[pair.Key]<=candidateLifetime)Candidates.AddRange(pair.Value);
+            RefreshList(now);
             if(LockedId!=null) {
                 if(IsOtherSource(frame)) { Tick(now,busy);return null; }
-                foreach(var d in current)if(d.instance_id==LockedId && d.target_scene==LockedScene) {lastSeen=now;return null;}
+                foreach(var d in current)if(d.confidence>=minimumConfidence && d.instance_id==LockedId && d.target_scene==LockedScene) {lastSeen=now;return null;}
                 if(!busy && now-lastSeen>=exitWaitSeconds)Return(now);
                 return null;
             }
-            if(busy || !automatic || now<nextSwitch || Candidates.Count!=1) {pendingId=null;confirmations=0;return null;}
+            if(busy || !automatic || now<nextSwitch || Candidates.Count!=1 || Candidates[0].confidence<minimumConfidence) {pendingId=null;confirmations=0;return null;}
             var candidate=Candidates[0];
             foreach(var pair in sources)if(pair.Value.Exists(d=>d.instance_id==candidate.instance_id) && !AllowsAutomaticRouting(sourceValidation[pair.Key],candidate.target_scene)) {pendingId=null;confirmations=0;return null;}
             if(pendingId!=candidate.instance_id) {pendingId=candidate.instance_id;pendingSince=now;confirmations=1;return null;}
@@ -161,7 +207,7 @@ namespace MagicMR {
                    float.IsFinite(d.x1) && float.IsFinite(d.y1) && float.IsFinite(d.x2) && float.IsFinite(d.y2) &&
                    d.x1>=0 && d.y1>=0 && d.x1<d.x2 && d.y1<d.y2 && d.x2<=width && d.y2<=height;
         }
-        public void Return(float now) {LockedId=null;LockedScene=null;lockedSource=null;pendingId=null;confirmations=0;Candidates.Clear();sources.Clear();sourceTimes.Clear();sourceValidation.Clear();nextSwitch=now+cooldownSeconds;}
+        public void Return(float now) {LockedId=null;LockedScene=null;lockedSource=null;pendingId=null;confirmations=0;Candidates.Clear();plantEvidence.Clear();sources.Clear();sourceTimes.Clear();sourceValidation.Clear();nextSwitch=now+cooldownSeconds;}
         // A new input stream may restart its frame counter. Ordinary Reset keeps ordering.
         public void ResetSession(float now) {Return(now);lastFrame=-1;}
     }
