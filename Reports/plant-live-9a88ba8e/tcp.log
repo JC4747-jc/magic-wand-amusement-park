@@ -1,0 +1,36 @@
+[Detector] weights=D:\MagicMRSourceCandidate\plant-track-2b9216bb\weights\best_yolo26n_assgn2_v6_50e.pt sha256=999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a conf=0.399 imgsz=640 iou=0.7 names={0: 'lighter'}
+[Python] Model names={0: 'lighter'}
+[Python] CPU: Intel64 Family 6 Model 154 Stepping 3, GenuineIntel (Windows)
+[Python] PyTorch: 2.14.1+cu126
+[Python] CUDA available: True
+[Python] GPU (torch): NVIDIA GeForce RTX 4050 Laptop GPU
+[Python] Weights: best_yolo26n_assgn2_v6_50e.pt (5.14 MB)
+[Python] ACTIVE MODEL = best_yolo26n_assgn2_v6_50e
+[Python] Inference: device=cpu imgsz=640 half=False dtype=FP32 conf=0.399 iou=0.7 max_det=1
+[Python] Input source = PICO Camera JPEG (no PC Webcam)
+[Python] Warming up YOLO predictor...
+[Python] Predictor device: cpu
+[SceneRouter] Loaded auxiliary yolov8n.pt sha256=f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36
+[Python] Prewarmed plant sha256=f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36 elapsed_ms=101.7
+[Python] TCP server listening on 127.0.0.1:5005
+[Python] Waiting for Unity (PICO) client to send PICF JPEG frames...
+[Python] Pipeline: receiver thread + latest-frame buffer + YOLO worker
+[Python] Headless mode: debug window disabled.
+[Python] Client connected: ('127.0.0.1', 49679)
+[PERF] recv=182.7ms decode=1.0ms preprocess=1.2ms infer=28.9ms postprocess=2.1ms total_inference=41.2ms json=0.0ms send=0.1ms total=41.3ms fps=4.5 input_fps=5.4 inference_fps=4.5 output_fps=4.5 dropped_frames=0 stale_skips=0
+[PERF] recv=205.5ms decode=0.7ms preprocess=0.6ms infer=26.4ms postprocess=0.6ms total_inference=28.4ms json=0.0ms send=0.1ms total=28.6ms fps=4.8 input_fps=4.8 inference_fps=4.8 output_fps=4.8 dropped_frames=0 stale_skips=0
+[PERF] recv=204.4ms decode=0.7ms preprocess=0.6ms infer=25.4ms postprocess=0.5ms total_inference=27.3ms json=0.0ms send=0.1ms total=27.4ms fps=4.9 input_fps=4.9 inference_fps=4.9 output_fps=4.9 dropped_frames=0 stale_skips=0
+[PERF] recv=204.8ms decode=0.7ms preprocess=0.6ms infer=25.5ms postprocess=0.5ms total_inference=27.5ms json=0.0ms send=0.1ms total=27.6ms fps=4.9 input_fps=4.9 inference_fps=4.9 output_fps=4.9 dropped_frames=0 stale_skips=0
+[PERF] recv=204.1ms decode=0.7ms preprocess=0.6ms infer=25.0ms postprocess=0.5ms total_inference=26.9ms json=0.0ms send=0.1ms total=27.0ms fps=4.9 input_fps=4.9 inference_fps=4.9 output_fps=4.9 dropped_frames=0 stale_skips=0
+[PERF] recv=204.7ms decode=0.6ms preprocess=0.6ms infer=25.6ms postprocess=0.6ms total_inference=27.6ms json=0.0ms send=0.1ms total=27.7ms fps=4.9 input_fps=4.9 inference_fps=4.9 output_fps=4.9 dropped_frames=0 stale_skips=0
+[PERF] recv=203.9ms decode=0.6ms preprocess=0.7ms infer=24.8ms postprocess=0.5ms total_inference=26.7ms json=0.0ms send=0.1ms total=26.8ms fps=4.9 input_fps=4.9 inference_fps=4.9 output_fps=4.9 dropped_frames=0 stale_skips=0
+[PERF] recv=204.9ms decode=0.6ms preprocess=0.6ms infer=25.9ms postprocess=0.5ms total_inference=27.9ms json=0.0ms send=0.1ms total=28.0ms fps=4.9 input_fps=4.9 inference_fps=4.9 output_fps=4.9 dropped_frames=0 stale_skips=0
+[PERF] recv=203.3ms decode=0.6ms preprocess=0.6ms infer=24.5ms postprocess=0.5ms total_inference=26.3ms json=0.0ms send=0.1ms total=26.4ms fps=4.9 input_fps=4.9 inference_fps=4.9 output_fps=4.9 dropped_frames=0 stale_skips=0
+[PERF] recv=204.4ms decode=0.6ms preprocess=0.7ms infer=25.3ms postprocess=0.6ms total_inference=27.5ms json=0.0ms send=0.1ms total=27.6ms fps=4.9 input_fps=4.9 inference_fps=4.9 output_fps=4.9 dropped_frames=0 stale_skips=0
+[PERF] recv=203.5ms decode=0.6ms preprocess=0.6ms infer=24.6ms postprocess=0.5ms total_inference=26.5ms json=0.0ms send=0.1ms total=26.6ms fps=4.9 input_fps=4.9 inference_fps=4.9 output_fps=4.9 dropped_frames=0 stale_skips=0
+[PERF] recv=204.6ms decode=0.8ms preprocess=0.6ms infer=25.4ms postprocess=0.6ms total_inference=27.4ms json=0.0ms send=0.1ms total=27.5ms fps=4.9 input_fps=4.9 inference_fps=4.9 output_fps=4.9 dropped_frames=0 stale_skips=0
+[PERF] recv=208.2ms decode=0.8ms preprocess=0.6ms infer=29.0ms postprocess=0.6ms total_inference=31.1ms json=0.0ms send=0.1ms total=31.2ms fps=4.8 input_fps=4.8 inference_fps=4.8 output_fps=4.8 dropped_frames=0 stale_skips=0
+[PERF] recv=204.4ms decode=0.7ms preprocess=0.6ms infer=25.3ms postprocess=0.6ms total_inference=27.4ms json=0.0ms send=0.1ms total=27.5ms fps=4.9 input_fps=4.9 inference_fps=4.9 output_fps=4.9 dropped_frames=0 stale_skips=0
+[PERF] recv=205.0ms decode=0.7ms preprocess=0.6ms infer=26.0ms postprocess=0.5ms total_inference=28.0ms json=0.0ms send=0.1ms total=28.1ms fps=4.9 input_fps=4.9 inference_fps=4.9 output_fps=4.9 dropped_frames=0 stale_skips=0
+[Python] Client disconnected: client closed while reading
+[Python] Client session ended; waiting for reconnect...
