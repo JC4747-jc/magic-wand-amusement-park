@@ -22,7 +22,7 @@ namespace Perception
         public float minDepth=.2f, maxDepth=3f;
         [Tooltip("Optional per-frame pet head candidate service on the detector host. Zero disables it.")]
         [SerializeField] int petHeadPort;
-        readonly HashSet<string> frameTreeIds=new HashSet<string>();
+        readonly HashSet<string> locatedIds=new HashSet<string>();
         readonly HashSet<string> ambiguousTreeIds=new HashSet<string>();
         readonly StereoPatchMatcher.Sample[] treeSamples = new StereoPatchMatcher.Sample[9];
         PetStereoHeadClient petHead;
@@ -176,12 +176,12 @@ namespace Perception
             bool treeFrame=controller.scenario==ParkScenario.Tree;
             // One location update per ID per frame. Reuse the tree buffers so
             // duplicate boxes cannot satisfy depth confirmation in a single reply.
-            frameTreeIds.Clear();
+            locatedIds.Clear();
             ambiguousTreeIds.Clear();
             foreach(var item in f.detections)
-                if(item!=null && !string.IsNullOrEmpty(item.instance_id) && !frameTreeIds.Add(item.instance_id))
+                if(item!=null && !string.IsNullOrEmpty(item.instance_id) && !locatedIds.Add(item.instance_id))
                     ambiguousTreeIds.Add(item.instance_id);
-            frameTreeIds.Clear();
+            locatedIds.Clear();
             foreach(var d in f.detections) {
                 if(d==null)continue;
                 if(ambiguousTreeIds.Contains(d.instance_id)) { Status=treeFrame?"AMBIGUOUS_TREE_ID":"AMBIGUOUS_INSTANCE_ID";continue; }
@@ -231,7 +231,7 @@ namespace Perception
                 }
                 Vector3 optical=new Vector3((u-intrinsics.z)*estimate.depthMeters/intrinsics.x,(v-intrinsics.w)*estimate.depthMeters/intrinsics.y,estimate.depthMeters);
                 Vector3 world=capturePose.position+capturePose.rotation*StereoFusionGeometry.OpticalToHead(optical,cameraPose);
-                if(treeFrame)frameTreeIds.Add(d.instance_id);
+                if(treeFrame || controller.scenario==ParkScenario.Plant)locatedIds.Add(d.instance_id);
                 controller.ObserveFrame(d.instance_id,cls,world,new MagicMR.ParkHandEvidence.SourceFrame {
                     frame_id=f.frame_id,sent_timestamp_ms=f.timestamp,capture_ns=expectedCaptureNs,label=cls
                 });
@@ -241,7 +241,8 @@ namespace Perception
                     headDetection=d;headBox=new Vector4(d.x1,y1,d.x2,y2);headDisparity=estimate.disparityPixels;
                 }
             }
-            if(treeFrame)controller.EndTreeFrame(frameTreeIds);
+            if(treeFrame)controller.EndTreeFrame(locatedIds);
+            else if(controller.scenario==ParkScenario.Plant)controller.EndPlantFrame(locatedIds);
             if(located) { Status="TRANSLATION_ONLY: "+f.model_validation+"; confirm orientation / virtual scale"; Debug.Log($"[ParkDetection] frame={f.frame_id} capture_to_reply_ms={resultAge*1000:F1} capture_to_observe_ms={(Time.realtimeSinceStartup-capturedAt)*1000:F1}"); }
             else {
                 if(stereoFailure!=null)Status="DEPTH_UNRELIABLE: "+stereoFailure;

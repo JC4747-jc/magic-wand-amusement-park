@@ -427,6 +427,13 @@ namespace MagicMR
             pendingTreePoints.Remove(actor.instanceId);
             confirmations[actor.instanceId]=0;
         }
+        // An intermittent merged pot box can survive the loss timeout at high frame rates.
+        // Require consecutive depth hits only during acquisition and reacquisition.
+        public void EndPlantFrame(HashSet<string> locatedIds) {
+            foreach(var pair in actors)
+                if(!pair.Value.virtualTarget && !pair.Value.tracked && !locatedIds.Contains(pair.Key))
+                    confirmations[pair.Key]=0;
+        }
         // A neighboring tree can keep the scene live while this tree is missing.
         // Break the depth confirmation streak without ending the normal tracking grace period.
         public void EndTreeFrame(HashSet<string> locatedIds) {
