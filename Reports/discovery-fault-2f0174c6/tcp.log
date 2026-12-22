@@ -1,0 +1,26 @@
+[Detector] weights=D:\MagicMRSourceCandidate\tmpiu1_b66f\weights\best_yolo26n_assgn2_v6_50e.pt sha256=999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a conf=0.399 imgsz=640 iou=0.7 names={0: 'lighter'}
+[Python] Model names={0: 'lighter'}
+[Python] CPU: Intel64 Family 6 Model 154 Stepping 3, GenuineIntel (Windows)
+[Python] PyTorch: 2.14.1+cu126
+[Python] CUDA available: True
+[Python] GPU (torch): NVIDIA GeForce RTX 4050 Laptop GPU
+[Python] Weights: best_yolo26n_assgn2_v6_50e.pt (5.14 MB)
+[Python] ACTIVE MODEL = best_yolo26n_assgn2_v6_50e
+[Python] Inference: device=cpu imgsz=640 half=False dtype=FP32 conf=0.399 iou=0.7 max_det=1
+[Python] Input source = PICO Camera JPEG (no PC Webcam)
+[Python] Warming up YOLO predictor...
+[Python] Predictor device: cpu
+[SceneRouter] Loaded auxiliary yolov8n.pt sha256=f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36
+[Python] Prewarmed plant sha256=f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36 elapsed_ms=247.7
+[Python] TCP server listening on 127.0.0.1:5005
+[Python] Waiting for Unity (PICO) client to send PICF JPEG frames...
+[Python] Pipeline: receiver thread + latest-frame buffer + YOLO worker
+[Python] Headless mode: debug window disabled.
+[Python] Client connected: ('127.0.0.1', 50257)
+[PERF] recv=201.7ms decode=1.6ms preprocess=2.6ms infer=93.4ms postprocess=3.4ms total_inference=116.2ms json=0.0ms send=0.1ms total=87.4ms fps=3.9 input_fps=4.9 inference_fps=2.9 output_fps=3.9 dropped_frames=0 stale_skips=0
+[PERF] recv=253.0ms decode=1.3ms preprocess=1.1ms infer=94.8ms postprocess=0.9ms total_inference=97.8ms json=0.0ms send=0.1ms total=73.6ms fps=3.9 input_fps=3.9 inference_fps=2.9 output_fps=3.9 dropped_frames=0 stale_skips=0
+[PERF] recv=254.3ms decode=1.3ms preprocess=1.2ms infer=99.0ms postprocess=0.6ms total_inference=101.8ms json=0.0ms send=0.1ms total=51.2ms fps=3.9 input_fps=3.9 inference_fps=2.0 output_fps=3.9 dropped_frames=0 stale_skips=0
+[PERF] recv=253.8ms decode=1.0ms preprocess=1.2ms infer=84.9ms postprocess=0.7ms total_inference=87.5ms json=0.0ms send=0.1ms total=44.1ms fps=3.9 input_fps=3.9 inference_fps=2.0 output_fps=3.9 dropped_frames=0 stale_skips=0
+[PERF] recv=254.2ms decode=1.3ms preprocess=1.4ms infer=91.0ms postprocess=0.8ms total_inference=94.2ms json=0.0ms send=0.1ms total=70.9ms fps=3.9 input_fps=3.9 inference_fps=2.9 output_fps=3.9 dropped_frames=0 stale_skips=0
+[Python] Client disconnected: client closed while reading
+[Python] Client session ended; waiting for reconnect...
