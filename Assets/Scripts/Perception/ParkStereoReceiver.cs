@@ -160,6 +160,11 @@ namespace Perception
             }
             if(!string.IsNullOrEmpty(f.status) && f.status!="OK") { Status=f.status; RejectHead(); controller.ExpirePhysicalTargets(); return; }
             if(f.scene!=controller.Profile && !(discoveryMode && f.scene=="discovery")) { Status="SCENE_MISMATCH"; RejectHead(); controller.ExpirePhysicalTargets(); return; }
+            if(discoveryMode && f.scene=="discovery" && f.status=="OK" && discovery.IsOtherSource(f) &&
+                RecognitionReplyPolicy.AcceptSpatial(resultAge,maxAge,capturePoseValid,headTracked)) {
+                Status="DISCOVERY: waiting for selected model";
+                return;
+            }
             if(f.detections==null || f.detections.Length==0) { Status="NO_TARGET"; RejectHead(); controller.ExpirePhysicalTargets(); return; }
             if(!RecognitionReplyPolicy.AcceptSpatial(resultAge,maxAge,capturePoseValid,headTracked)) {
                 Status=!capturePoseValid?"CAPTURE_POSE_UNAVAILABLE: recognition only":!headTracked?"HEAD_TRACKING_LOST: recognition only":"LOCATION_RESULT_STALE: recognition only";

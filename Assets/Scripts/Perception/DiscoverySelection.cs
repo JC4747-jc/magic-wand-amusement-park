@@ -10,6 +10,11 @@ namespace MagicMR {
         public string LockedId {get;private set;}
         public string LockedScene {get;private set;}
         public readonly List<DetectionMessage> Candidates=new List<DetectionMessage>();
+        string lockedSource;
+        // Discovery rotates models. A different model cannot confirm or lose this target.
+        public bool IsOtherSource(DetectionFrameMessage frame) =>
+            LockedId!=null && !string.IsNullOrEmpty(lockedSource) &&
+            !string.IsNullOrEmpty(frame.weights) && frame.weights!=lockedSource;
         string pendingId;float pendingSince,lastSeen,nextSwitch;int confirmations;
         long lastFrame=-1;
         readonly Dictionary<string,List<DetectionMessage>> sources=new Dictionary<string,List<DetectionMessage>>();
@@ -41,6 +46,7 @@ namespace MagicMR {
             sourceValidation[source]=frame.model_validation;
             Candidates.Clear();foreach(var pair in sources)if(now-sourceTimes[pair.Key]<=candidateLifetime)Candidates.AddRange(pair.Value);
             if(LockedId!=null) {
+                if(IsOtherSource(frame)) { Tick(now,busy);return null; }
                 foreach(var d in current)if(d.instance_id==LockedId && d.target_scene==LockedScene) {lastSeen=now;return null;}
                 if(!busy && now-lastSeen>=exitWaitSeconds)Return(now);
                 return null;
@@ -58,6 +64,9 @@ namespace MagicMR {
             Tick(now,busy);
             if(busy || now<nextSwitch)return null;
             foreach(var d in Candidates)if(d.instance_id==id) {
+                lockedSource=null;
+                foreach(var pair in sources)
+                    if(pair.Value.Contains(d)) {lockedSource=pair.Key=="default"?null:pair.Key;break;}
                 LockedId=id;LockedScene=d.target_scene;lastSeen=now;nextSwitch=now+cooldownSeconds;
                 pendingId=null;confirmations=0;return LockedScene;
             }
@@ -103,7 +112,7 @@ namespace MagicMR {
                    float.IsFinite(d.x1) && float.IsFinite(d.y1) && float.IsFinite(d.x2) && float.IsFinite(d.y2) &&
                    d.x1>=0 && d.y1>=0 && d.x1<d.x2 && d.y1<d.y2 && d.x2<=width && d.y2<=height;
         }
-        public void Return(float now) {LockedId=null;LockedScene=null;pendingId=null;confirmations=0;Candidates.Clear();sources.Clear();sourceTimes.Clear();sourceValidation.Clear();nextSwitch=now+cooldownSeconds;}
+        public void Return(float now) {LockedId=null;LockedScene=null;lockedSource=null;pendingId=null;confirmations=0;Candidates.Clear();sources.Clear();sourceTimes.Clear();sourceValidation.Clear();nextSwitch=now+cooldownSeconds;}
         // A new input stream may restart its frame counter. Ordinary Reset keeps ordering.
         public void ResetSession(float now) {Return(now);lastFrame=-1;}
     }
