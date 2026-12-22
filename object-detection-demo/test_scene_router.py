@@ -90,6 +90,48 @@ class SceneRouterTests(unittest.TestCase):
     def infer(self, scene, frame_id=1):
         return self.router.infer(SimpleNamespace(scene=scene, frame_id=frame_id, image=None))[0]
 
+    def test_insect_conflict_is_rejected_before_id_assignment_in_both_routes(self):
+        self.config_path.write_text(json.dumps({"bugs": {
+            "weights": "main.pt", "allowed": ["Spider", "Cockroach"],
+            "validation": "DEV_REPLAY_ONLY_PICO_PENDING", "deduplicate_overlaps": True,
+        }}))
+        self.router.main_model.names = {0: "Spider", 1: "Cockroach"}
+        def box(label, x, y, side):
+            return {"class": label, "confidence": .87, "x1": x, "y1": y, "x2": x+side, "y2": y+side}
+        conflict = [box("Spider", 30, 30, 40), box("Cockroach", 0, 0, 100)]
+        separate = box("Spider", 110, 10, 75)
+        for route in ("bugs", "discovery"):
+            with self.subTest(route=route):
+                self.router.decode = lambda _: [x.copy() for x in conflict]
+                result = self.infer(route, 1)
+                self.assertEqual(result["status"], "OK")
+                self.assertEqual(result["detections"], [])
+                self.router.decode = lambda _: [x.copy() for x in [separate, *reversed(conflict)]]
+                surviving, = self.infer(route, 2)["detections"]
+                self.assertEqual((surviving["target_scene"], surviving["x1"]), ("bugs", 110))
+                self.router.decode = lambda _: [separate.copy(), conflict[1].copy()]
+                restored = self.infer(route, 3)["detections"]
+                self.assertEqual(len(restored), 2)
+                self.assertEqual(surviving["instance_id"], restored[0]["instance_id"])
+
+    def test_discovery_insect_conflicts_obey_class_thresholds_before_output_cap(self):
+        self.config_path.write_text(json.dumps({
+            "bugs": dict(weights="main.pt", allowed=["Cockroach", "Spider"],
+                         confidence=.65, discovery_max_det=2),
+            "pet": dict(weights="main.pt", allowed=["Cat"], confidence=.4, discovery_max_det=2),
+        }))
+        self.router.main_model.names = {0: "Spider", 1: "Cockroach", 2: "Cat"}
+        def box(label, score, x=0):
+            return {"class": label, "confidence": score, "x1": x, "y1": 0, "x2": x+50, "y2": 50}
+        self.router.decode = lambda _: [box("Spider", .82), box("Cockroach", .64), box("Cat", .55)]
+        first = self.infer("discovery", 1)
+        self.assertEqual([d["class"] for d in first["detections"]], ["Spider", "Cat"])
+        self.router.decode = lambda _: [box("Spider", .82), box("Cockroach", .75),
+                                        box("Spider", .65, 70), box("Cat", .55)]
+        second = self.infer("discovery", 2)
+        self.assertEqual([(d["target_scene"], d["x1"]) for d in second["detections"]],
+                         [("bugs", 70), ("pet", 0)])
+
     def test_size_is_local_to_profile_and_discovery_source(self):
         self.profiles['plant']['inference_size'] = 960
         self.config_path.write_text(json.dumps(self.profiles))

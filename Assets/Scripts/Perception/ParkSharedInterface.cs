@@ -50,6 +50,7 @@ namespace MagicMR {
         GameObject statusRoot,menuRoot;
         bool statusOnRight;
         GameObject candidatesRoot;
+        Button moreTargets;
         readonly Button[] candidateButtons=new Button[DiscoveryButtonSlots.Count];
         readonly string[] candidateIds=new string[DiscoveryButtonSlots.Count];
         readonly DiscoveryButtonSlots candidateSlots=new DiscoveryButtonSlots();
@@ -77,6 +78,9 @@ namespace MagicMR {
             foreach(var box in boxes)if(box) {box.SetActive(false);ReleaseGenerated(box);}boxes.Clear();
             foreach(var button in candidateButtons)if(button) {buttons.Remove(button);button.gameObject.SetActive(false);ReleaseGenerated(button.gameObject);}Array.Clear(candidateButtons,0,candidateButtons.Length);
             Array.Clear(candidateIds,0,candidateIds.Length);
+            candidateSlots.Reset();
+            if(moreTargets)moreTargets.gameObject.SetActive(false);
+            if(candidatesRoot)candidatesRoot.SetActive(false);
             if(detectionPanel)detectionPanel.gameObject.SetActive(false);
         }
         void OnEnable() {
@@ -102,6 +106,7 @@ namespace MagicMR {
             if(detectionPanel)RetirePanel(detectionPanel.gameObject);
             statusRoot=null;menuRoot=null;candidatesRoot=null;detectionPanel=null;menuRect=null;status=null;matchedPreview=null;roomWallButton=null;
             hoveredButton=null;Array.Clear(candidateIds,0,candidateIds.Length);candidateSlots.Reset();interfaceInitialized=false;
+            moreTargets=null;
             Array.Clear(candidateButtons,0,candidateButtons.Length);plantSimulationButtons.Clear();petSimulationButtons.Clear();
             bugSimulationButtons.Clear();treeSimulationButtons.Clear();statueSimulationButtons.Clear();roomExperienceButtons.Clear();plantExperienceButtons.Clear();
             CurrentFrame=null;boxes.Clear();buttons.Clear();
@@ -178,6 +183,13 @@ namespace MagicMR {
             previewSender=receiver?receiver.sender:FindFirstObjectByType<PicoYoloFrameSender>();
             if(previewSender)previewSender.EncodedFrameSent+=CacheSentImage;
             candidatesRoot=ControlPanel("Choose recognized target",-.48f,180);
+            AddButton(candidatesRoot.transform,"More targets",new Vector2(0,-114),()=>{
+                candidateSlots.ShowMore(Selection.Candidates,Time.unscaledTime);
+            });
+            moreTargets=buttons[buttons.Count-1];
+            moreTargets.GetComponent<RectTransform>().sizeDelta=new Vector2(220,42);
+            moreTargets.GetComponentInChildren<Text>().rectTransform.sizeDelta=new Vector2(218,42);
+            moreTargets.gameObject.SetActive(false);
             if(receiver && enterDiscovery) { receiver.discoveryMode=true;enterDiscovery=false; }
             if(recordedReplay)replay=Resources.Load<TextAsset>("MagicMR/recorded-recognition-replay.jsonl");
             if(replay)replayLines=replay.text.Split(new[]{'\r','\n'},StringSplitOptions.RemoveEmptyEntries);
@@ -319,6 +331,7 @@ namespace MagicMR {
             if(!detectionPanel)return;
             foreach(var d in frame.detections??Array.Empty<DetectionMessage>()) {
                 if(d==null||!float.IsFinite(d.x1)||!float.IsFinite(d.y1)||!float.IsFinite(d.x2)||!float.IsFinite(d.y2)||!float.IsFinite(d.confidence)||d.confidence<0||d.confidence>1||d.x1<0||d.y1<0||d.x2>frame.width||d.y2>frame.height||d.x2<=d.x1||d.y2<=d.y1)continue;
+                if(DiscoverySelection.SpansTwoPots(frame,d))continue;
                 var go=new GameObject("Detection "+d.instance_id,typeof(RectTransform),typeof(Image),typeof(Button));go.transform.SetParent(detectionPanel,false);go.layer=detectionPanel.gameObject.layer;boxes.Add(go);
                 var rt=go.GetComponent<RectTransform>();rt.sizeDelta=new Vector2((d.x2-d.x1)*640/frame.width,(d.y2-d.y1)*480/frame.height);
                 rt.anchoredPosition=new Vector2((d.x1+d.x2)*320/frame.width-320,240-(d.y1+d.y2)*240/frame.height);
@@ -370,6 +383,8 @@ namespace MagicMR {
                 candidateButtons[i]=button;
                 candidateIds[i]=id;
             }
+            if(moreTargets && moreTargets.gameObject.activeSelf!=candidateSlots.HasMore)
+                moreTargets.gameObject.SetActive(candidateSlots.HasMore);
             if(candidatesRoot.activeSelf!=any)candidatesRoot.SetActive(any);
         }
         void ShowActionFeedback() {actionFeedback=Feedback;actionFeedbackUntil=Time.unscaledTime+3;}

@@ -10,10 +10,30 @@ namespace MagicMR {
         readonly string[] ids=new string[Count];
         readonly float[] lastVisible=new float[Count];
         public readonly DetectionMessage[] Visible=new DetectionMessage[Count];
+        // Queue IDs, not detections: a page change must always use the newest box.
+        readonly List<string> waiting=new List<string>();
+        readonly HashSet<string> hidden=new HashSet<string>();
+        public bool HasMore => waiting.Count>0 && System.Array.IndexOf(Visible,null)<0;
 
         public void Reset() {
             System.Array.Clear(ids,0,Count);
             System.Array.Clear(Visible,0,Count);
+            waiting.Clear();
+            hidden.Clear();
+        }
+
+        // Only a deliberate click may displace live targets. A vacant slot is
+        // still subject to the normal pinch guard, even during a page change.
+        public void ShowMore(List<DetectionMessage> candidates,float now) {
+            Refresh(candidates,now);
+            if(!HasMore)return;
+            int count=System.Math.Min(Count,waiting.Count);
+            for(int i=0;i<count;i++) {
+                waiting.Add(ids[i]);
+                ids[i]=waiting[i];
+            }
+            waiting.RemoveRange(0,count);
+            Refresh(candidates,now);
         }
 
         public void Refresh(List<DetectionMessage> candidates,float now) {
@@ -30,15 +50,24 @@ namespace MagicMR {
             }
             for(int slot=0;slot<Count;slot++)
                 if(Visible[slot]==null && now-lastVisible[slot]>=HoldSeconds)ids[slot]=null;
+            hidden.Clear();
             for(int i=0;i<length;i++) {
                 var d=candidates[i];
                 if(System.Array.IndexOf(ids,d.instance_id)>=0)continue;
                 int slot=System.Array.IndexOf(ids,null);
-                if(slot<0)break;
+                if(slot<0) {
+                    hidden.Add(d.instance_id);
+                    continue;
+                }
                 ids[slot]=d.instance_id;
                 Visible[slot]=d;
                 lastVisible[slot]=now;
             }
+            // Preserve queue order across model rotations, dropping expired IDs.
+            for(int i=waiting.Count-1;i>=0;i--)
+                if(!hidden.Remove(waiting[i]))waiting.RemoveAt(i);
+            if(hidden.Count>0)foreach(var d in candidates)
+                if(hidden.Remove(d.instance_id))waiting.Add(d.instance_id);
         }
     }
 
@@ -74,6 +103,33 @@ namespace MagicMR {
             float h=System.Math.Min(a.y2,b.y2)-System.Math.Max(a.y1,b.y1);
             float area=(a.x2-a.x1)*(a.y2-a.y1)+(b.x2-b.x1)*(b.y2-b.y1);
             return w>0 && h>0 && w*h>=.6f*(area-w*h);
+        }
+
+        // Sometimes YOLO returns the two individual pots AND their union.
+        // Only reject the union when two distinct, similarly tall detections
+        // explain opposite sides in this same image. Never infer missing boxes.
+        public static bool SpansTwoPots(DetectionFrameMessage frame,DetectionMessage box) {
+            if(frame==null || box==null || frame.detections==null || frame.detections.Length<3)return false;
+            // Direct plant replies can omit target_scene; discovery replies cannot.
+            bool direct=frame.scene=="plant";
+            if(!direct && box.target_scene!="plant")return false;
+            float width=box.x2-box.x1,height=box.y2-box.y1;
+            string left=null,right=null;
+            foreach(var part in frame.detections) {
+                if(part==null || part.instance_id==box.instance_id || (!direct && part.target_scene!="plant") ||
+                   part.confidence<ManualPlantFloor)continue;
+                float w=part.x2-part.x1,h=part.y2-part.y1;
+                if(w<.35f*width || w>.72f*width || h<.7f*height)continue;
+                if(!ValidForScene(part,frame.width,frame.height,"plant"))continue;
+                float overlapX=System.Math.Min(box.x2,part.x2)-System.Math.Max(box.x1,part.x1);
+                float overlapY=System.Math.Min(box.y2,part.y2)-System.Math.Max(box.y1,part.y1);
+                if(overlapX<=0 || overlapY<=0 || overlapX*overlapY<.85f*w*h)continue;
+                float center=(part.x1+part.x2)*.5f-box.x1;
+                if(center<=.36f*width)left=part.instance_id;
+                if(center>=.64f*width)right=part.instance_id;
+                if(left!=null && right!=null && left!=right)return true;
+            }
+            return false;
         }
 
         void RefreshList(float now) {
@@ -140,7 +196,7 @@ namespace MagicMR {
             }
             string source=frame.weights??"default";var current=new List<DetectionMessage>();
             foreach(var d in frame.detections??System.Array.Empty<DetectionMessage>())
-                if(ValidCandidate(d,frame.width,frame.height) && Admit(frame,d,source,now))current.Add(d);
+                if(ValidCandidate(d,frame.width,frame.height) && !SpansTwoPots(frame,d) && Admit(frame,d,source,now))current.Add(d);
             if(sources.TryGetValue(source,out var retired))
                 foreach(var old in retired)if(!current.Contains(old))plantEvidence.Remove(old);
             sources[source]=current;sourceTimes[source]=now;
@@ -167,7 +223,8 @@ namespace MagicMR {
             if(LockedId==null || lockedSource==null || frame==null || frame.frame_id!=lastFrame ||
                frame.scene!="discovery" || frame.status!="OK" || frame.weights!=lockedSource ||
                !ValidCandidate(detection,frame.width,frame.height) || detection.confidence<.5f ||
-               detection.instance_id!=LockedId || detection.target_scene!=LockedScene)return;
+               detection.instance_id!=LockedId || detection.target_scene!=LockedScene ||
+               SpansTwoPots(frame,detection))return;
             lastSeen=now;
         }
         public string Choose(string id,float now,bool busy) {
@@ -212,11 +269,14 @@ namespace MagicMR {
             }
         }
         public static bool ValidCandidate(DetectionMessage d,int width,int height) {
+            return d!=null && ValidForScene(d,width,height,d.target_scene);
+        }
+        static bool ValidForScene(DetectionMessage d,int width,int height,string scene) {
             if(d==null || string.IsNullOrEmpty(d.instance_id) || width<=0 || height<=0)return false;
-            if(d.target_scene!="lighter" && d.target_scene!="tree" && d.target_scene!="bugs" &&
-               d.target_scene!="statue" && d.target_scene!="plant" && d.target_scene!="pet")return false;
+            if(scene!="lighter" && scene!="tree" && scene!="bugs" &&
+               scene!="statue" && scene!="plant" && scene!="pet")return false;
             string label=string.IsNullOrWhiteSpace(d.class_name)?d.@class:d.class_name;
-            if(SceneForClass(label)!=d.target_scene)return false;
+            if(SceneForClass(label)!=scene)return false;
             if(!string.IsNullOrWhiteSpace(d.class_name) && !string.IsNullOrWhiteSpace(d.@class) && CanonicalClass(d.@class)!=CanonicalClass(d.class_name))return false;
             return float.IsFinite(d.confidence) && d.confidence>=0 && d.confidence<=1 &&
                    float.IsFinite(d.x1) && float.IsFinite(d.y1) && float.IsFinite(d.x2) && float.IsFinite(d.y2) &&

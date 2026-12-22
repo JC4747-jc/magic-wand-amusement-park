@@ -208,6 +208,7 @@ namespace Perception
                 if(d.confidence<.5f) { Status="LOW_DETECTION_CONFIDENCE";continue; }
                 if(string.IsNullOrEmpty(d.instance_id)) { Status="INSTANCE_ID_UNAVAILABLE";continue; }
                 if(d.x1<4 || d.y1<4 || d.x2>636 || d.y2>476 || d.x2<=d.x1 || d.y2<=d.y1) { Status="TARGET_CLIPPED_OR_INVALID_BOX";continue; }
+                if(controller.Profile=="plant" && DiscoverySelection.SpansTwoPots(f,d)) { Status="AMBIGUOUS_PLANT_BOX";continue; }
                 int sx=Mathf.Min(24,Mathf.FloorToInt((d.x2-d.x1)*.3f)-5),sy=Mathf.Min(16,Mathf.FloorToInt((d.y2-d.y1)*.3f)-4);
                 if(sx<2 || sy<2) { Status="DEPTH_UNRELIABLE: small target"; continue; }
                 // Match the raw camera row convention used by the lighter pipeline.

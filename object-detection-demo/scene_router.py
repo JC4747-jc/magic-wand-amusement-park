@@ -19,11 +19,14 @@ PARK_TRACK_REACQUIRE_SECONDS = 1.5
 def reject_ambiguous_bugs(detections):
     """Abstain when different insect labels describe the same central region."""
     rejected = set()
+    by_label = {'Cockroach': [], 'Spider': []}
     for i, a in enumerate(detections):
-        for j in range(i):
+        label = a['class']
+        if label not in by_label:
+            continue
+        by_label[label].append(i)
+        for j in by_label['Spider' if label == 'Cockroach' else 'Cockroach']:
             b = detections[j]
-            if {a['class'], b['class']} != {'Cockroach', 'Spider'}:
-                continue
             x, y, r, s = a['bbox']
             u, v, w, h = b['bbox']
             overlap = max(0, min(r, w) - max(x, u)) * max(0, min(s, h) - max(y, v))
@@ -195,7 +198,13 @@ class SceneRouter:
                     continue
                 detection.update({'class': label, 'class_name': label, 'bbox': [detection[k] for k in ('x1', 'y1', 'x2', 'y2')]})
                 detections.append(detection)
-            if scene == 'bugs':
+            if scene == 'discovery' and 'bugs' in profile['routes'].values():
+                # Mixed models infer at the lowest class threshold. A subthreshold
+                # insect must not veto a valid one. Apply the output cap only after
+                # abstention so a conflict cannot consume a neighbor's slot.
+                detections = [d for d in detections if d['confidence'] >= thresholds[d['class']]]
+                detections = reject_ambiguous_bugs(detections)
+            elif scene == 'bugs':
                 detections = reject_ambiguous_bugs(detections)
             if scene == 'pet' or (scene == 'discovery' and profile['routes'].get('Dog') == 'pet'):
                 detections = suppress_partial_dogs(detections)
