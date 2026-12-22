@@ -558,9 +558,9 @@ namespace MagicMR {
                 "\nImage: "+(focused?(treeChoice?"tree view active":plantChoice?"plant view active":petChoice?"pet view active":"room view active"):simulated?(matchedPreview && matchedPreview.enabled?"source JPEG replay":"simulation, no image"):fresh && matchedPreview && matchedPreview.enabled?"exact sent frame":"matching frame unavailable")+
                 "\nLocation: "+(simulated?"NOT MEASURED":located && (receiver.Status.StartsWith("TRANSLATION_ONLY") ||
                     receiver.Status=="DISCOVERY: waiting for selected model") ? "Tracked | translation only" : receiver?receiver.Status:LighterLocation())+
-                (controller && receiver && !receiver.discoveryMode && !simulated
+                (controller && receiver && !simulated && (!receiver.discoveryMode || lockedLive)
                     ? "\nTracked: "+controller.TrackedTargetCount
-                    : "\nTargets: "+Selection.Candidates.Count)+" | Selected: "+(Selection.LockedId??(controller && controller.selected?controller.selected.instanceId:"none"))+
+                    : "\nCandidates: "+Selection.Candidates.Count)+" | Selected: "+(Selection.LockedId??(controller && controller.selected?controller.selected.instanceId:"none"))+
                 (controller && controller.scenario==ParkScenario.Bugs && controller.selected?" | Virtual score: "+controller.selected.VirtualScore:"")+
                 (controller && controller.scenario==ParkScenario.Tree && controller.selected?"\nExperience: "+(controller.selected.magicTree?"Whomping willow":"Four seasons"):"")+
                 "\nAuto: "+Selection.automatic+" | "+ShortModelStatus(polling ? Selection.LockedValidation : CurrentFrame?.model_validation)+
