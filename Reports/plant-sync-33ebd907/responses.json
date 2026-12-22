@@ -1,0 +1,4531 @@
+[
+ {
+  "sha256": "b4075af1a4dfcec16e4c3edfd046d7ebfe4fc5657dc5c8f7bdd391f6ae8670dc",
+  "reply": {
+   "frame_id": 1,
+   "timestamp": 1797923947819,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\weights\\best_yolo26n_assgn2_v6_50e.pt",
+   "weights_sha256": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+   "model_validation": "lighter:MAIN_BASELINE",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 70,
+  "state": {
+   "last": 1,
+   "now": 0.0817567,
+   "ticks": 1,
+   "drops": 0,
+   "active": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": null
+  }
+ },
+ {
+  "sha256": "b4075af1a4dfcec16e4c3edfd046d7ebfe4fc5657dc5c8f7bdd391f6ae8670dc",
+  "reply": {
+   "frame_id": 2,
+   "timestamp": 1797923948071,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.6607823371887207,
+     "centerX": 457.62158203125,
+     "centerY": 251.6514892578125,
+     "x1": 375.9193115234375,
+     "y1": 122.87106323242188,
+     "x2": 539.3238525390625,
+     "y2": 380.4319152832031,
+     "class_name": "PottedPlant",
+     "bbox": [
+      375.9193115234375,
+      122.87106323242188,
+      539.3238525390625,
+      380.4319152832031
+     ],
+     "instance_id": "6198c2220e07:left:1",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    },
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.6271712779998779,
+     "centerX": 317.9009704589844,
+     "centerY": 260.55872344970703,
+     "x1": 243.22390747070312,
+     "y1": 152.08522033691406,
+     "x2": 392.5780334472656,
+     "y2": 369.0322265625,
+     "class_name": "PottedPlant",
+     "bbox": [
+      243.22390747070312,
+      152.08522033691406,
+      392.5780334472656,
+      369.0322265625
+     ],
+     "instance_id": "6198c2220e07:left:2",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    }
+   ],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\yolov8n.pt",
+   "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+   "model_validation": "pet:PUBLIC_BASELINE_ONLY_PICO_PENDING; plant:PUBLIC_BASELINE_ONLY_PICO_PENDING",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 44,
+  "state": {
+   "last": 2,
+   "now": 0.2767849,
+   "ticks": 11,
+   "drops": 0,
+   "active": [
+    "6198c2220e07:left:1",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": "6198c2220e07:left:1",
+   "simulatedDepth": "6198c2220e07:left:1"
+  }
+ },
+ {
+  "sha256": "1f562f81282c3b467f426a44c82da2064c618ba1531adcc9f25dbb2f9cce39c5",
+  "reply": {
+   "frame_id": 3,
+   "timestamp": 1797923948324,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\weights\\best_yolo26n_assgn2_v6_50e.pt",
+   "weights_sha256": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+   "model_validation": "lighter:MAIN_BASELINE",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 70,
+  "state": {
+   "last": 3,
+   "now": 0.551845,
+   "ticks": 26,
+   "drops": 0,
+   "active": [
+    "6198c2220e07:left:1",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": "6198c2220e07:left:1",
+   "simulatedDepth": "6198c2220e07:left:1"
+  }
+ },
+ {
+  "sha256": "1f562f81282c3b467f426a44c82da2064c618ba1531adcc9f25dbb2f9cce39c5",
+  "reply": {
+   "frame_id": 4,
+   "timestamp": 1797923948575,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.6164854168891907,
+     "centerX": 464.41864013671875,
+     "centerY": 252.11166381835938,
+     "x1": 385.64154052734375,
+     "y1": 123.0645751953125,
+     "x2": 543.1957397460938,
+     "y2": 381.15875244140625,
+     "class_name": "PottedPlant",
+     "bbox": [
+      385.64154052734375,
+      123.0645751953125,
+      543.1957397460938,
+      381.15875244140625
+     ],
+     "instance_id": "6198c2220e07:left:1",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    },
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.5755082964897156,
+     "centerX": 323.1513366699219,
+     "centerY": 260.2822265625,
+     "x1": 247.15298461914062,
+     "y1": 151.77044677734375,
+     "x2": 399.1496887207031,
+     "y2": 368.79400634765625,
+     "class_name": "PottedPlant",
+     "bbox": [
+      247.15298461914062,
+      151.77044677734375,
+      399.1496887207031,
+      368.79400634765625
+     ],
+     "instance_id": "6198c2220e07:left:2",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    }
+   ],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\yolov8n.pt",
+   "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+   "model_validation": "pet:PUBLIC_BASELINE_ONLY_PICO_PENDING; plant:PUBLIC_BASELINE_ONLY_PICO_PENDING",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 80,
+  "state": {
+   "last": 4,
+   "now": 0.8130369,
+   "ticks": 41,
+   "drops": 0,
+   "active": [
+    "6198c2220e07:left:1",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": "6198c2220e07:left:1",
+   "simulatedDepth": "6198c2220e07:left:1"
+  }
+ },
+ {
+  "sha256": "0fdf4270c9c69d307907e2dd7cef1d0650ee5057848abe5f38ac481901c865b4",
+  "reply": {
+   "frame_id": 5,
+   "timestamp": 1797923948827,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\weights\\best_yolo26n_assgn2_v6_50e.pt",
+   "weights_sha256": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+   "model_validation": "lighter:MAIN_BASELINE",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 74,
+  "state": {
+   "last": 5,
+   "now": 1.0597283,
+   "ticks": 55,
+   "drops": 0,
+   "active": [
+    "6198c2220e07:left:1",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": "6198c2220e07:left:1",
+   "simulatedDepth": "6198c2220e07:left:1"
+  }
+ },
+ {
+  "sha256": "0fdf4270c9c69d307907e2dd7cef1d0650ee5057848abe5f38ac481901c865b4",
+  "reply": {
+   "frame_id": 6,
+   "timestamp": 1797923949080,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.7307280898094177,
+     "centerX": 329.715576171875,
+     "centerY": 260.5772399902344,
+     "x1": 250.4991455078125,
+     "y1": 151.64962768554688,
+     "x2": 408.9320068359375,
+     "y2": 369.5048522949219,
+     "class_name": "PottedPlant",
+     "bbox": [
+      250.4991455078125,
+      151.64962768554688,
+      408.9320068359375,
+      369.5048522949219
+     ],
+     "instance_id": "6198c2220e07:left:2",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    },
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.6194438934326172,
+     "centerX": 468.306396484375,
+     "centerY": 252.19248962402344,
+     "x1": 390.15313720703125,
+     "y1": 123.43954467773438,
+     "x2": 546.4596557617188,
+     "y2": 380.9454345703125,
+     "class_name": "PottedPlant",
+     "bbox": [
+      390.15313720703125,
+      123.43954467773438,
+      546.4596557617188,
+      380.9454345703125
+     ],
+     "instance_id": "6198c2220e07:left:1",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    }
+   ],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\yolov8n.pt",
+   "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+   "model_validation": "pet:PUBLIC_BASELINE_ONLY_PICO_PENDING; plant:PUBLIC_BASELINE_ONLY_PICO_PENDING",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 79,
+  "state": {
+   "last": 6,
+   "now": 1.31765,
+   "ticks": 70,
+   "drops": 0,
+   "active": [
+    "6198c2220e07:left:1",
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": "6198c2220e07:left:1",
+   "simulatedDepth": "6198c2220e07:left:1"
+  }
+ },
+ {
+  "sha256": "431ac4923c59f49d751209d385b34209e36e0ba502d41e2789eb1a89f76e2274",
+  "reply": {
+   "frame_id": 7,
+   "timestamp": 1797923949334,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\weights\\best_yolo26n_assgn2_v6_50e.pt",
+   "weights_sha256": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+   "model_validation": "lighter:MAIN_BASELINE",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 73,
+  "state": {
+   "last": 7,
+   "now": 1.5655535,
+   "ticks": 83,
+   "drops": 0,
+   "active": [
+    "6198c2220e07:left:1",
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": "6198c2220e07:left:1",
+   "simulatedDepth": "6198c2220e07:left:1"
+  }
+ },
+ {
+  "sha256": "431ac4923c59f49d751209d385b34209e36e0ba502d41e2789eb1a89f76e2274",
+  "reply": {
+   "frame_id": 8,
+   "timestamp": 1797923949586,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.563629150390625,
+     "centerX": 334.49280548095703,
+     "centerY": 257.30821990966797,
+     "x1": 254.1839141845703,
+     "y1": 145.3226776123047,
+     "x2": 414.80169677734375,
+     "y2": 369.29376220703125,
+     "class_name": "PottedPlant",
+     "bbox": [
+      254.1839141845703,
+      145.3226776123047,
+      414.80169677734375,
+      369.29376220703125
+     ],
+     "instance_id": "6198c2220e07:left:2",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    },
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.523878276348114,
+     "centerX": 452.69879150390625,
+     "centerY": 251.74588012695312,
+     "x1": 356.5565185546875,
+     "y1": 122.48541259765625,
+     "x2": 548.841064453125,
+     "y2": 381.00634765625,
+     "class_name": "PottedPlant",
+     "bbox": [
+      356.5565185546875,
+      122.48541259765625,
+      548.841064453125,
+      381.00634765625
+     ],
+     "instance_id": "6198c2220e07:left:1",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    },
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.5026106834411621,
+     "centerX": 401.9687194824219,
+     "centerY": 249.64405822753906,
+     "x1": 253.79974365234375,
+     "y1": 125.33114624023438,
+     "x2": 550.1376953125,
+     "y2": 373.95697021484375,
+     "class_name": "PottedPlant",
+     "bbox": [
+      253.79974365234375,
+      125.33114624023438,
+      550.1376953125,
+      373.95697021484375
+     ],
+     "instance_id": "6198c2220e07:left:3",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    }
+   ],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\yolov8n.pt",
+   "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+   "model_validation": "pet:PUBLIC_BASELINE_ONLY_PICO_PENDING; plant:PUBLIC_BASELINE_ONLY_PICO_PENDING",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 81,
+  "state": {
+   "last": 8,
+   "now": 1.8241248,
+   "ticks": 98,
+   "drops": 0,
+   "active": [
+    "6198c2220e07:left:1",
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": "6198c2220e07:left:1",
+   "simulatedDepth": "6198c2220e07:left:1"
+  }
+ },
+ {
+  "sha256": "0fdf4270c9c69d307907e2dd7cef1d0650ee5057848abe5f38ac481901c865b4",
+  "reply": {
+   "frame_id": 9,
+   "timestamp": 1797923949839,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\weights\\best_yolo26n_assgn2_v6_50e.pt",
+   "weights_sha256": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+   "model_validation": "lighter:MAIN_BASELINE",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 70,
+  "state": {
+   "last": 9,
+   "now": 2.0673432,
+   "ticks": 112,
+   "drops": 0,
+   "active": [
+    "6198c2220e07:left:1",
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": "6198c2220e07:left:1",
+   "simulatedDepth": "6198c2220e07:left:1"
+  }
+ },
+ {
+  "sha256": "0fdf4270c9c69d307907e2dd7cef1d0650ee5057848abe5f38ac481901c865b4",
+  "reply": {
+   "frame_id": 10,
+   "timestamp": 1797923950093,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.7307280898094177,
+     "centerX": 329.715576171875,
+     "centerY": 260.5772399902344,
+     "x1": 250.4991455078125,
+     "y1": 151.64962768554688,
+     "x2": 408.9320068359375,
+     "y2": 369.5048522949219,
+     "class_name": "PottedPlant",
+     "bbox": [
+      250.4991455078125,
+      151.64962768554688,
+      408.9320068359375,
+      369.5048522949219
+     ],
+     "instance_id": "6198c2220e07:left:2",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    },
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.6194438934326172,
+     "centerX": 468.306396484375,
+     "centerY": 252.19248962402344,
+     "x1": 390.15313720703125,
+     "y1": 123.43954467773438,
+     "x2": 546.4596557617188,
+     "y2": 380.9454345703125,
+     "class_name": "PottedPlant",
+     "bbox": [
+      390.15313720703125,
+      123.43954467773438,
+      546.4596557617188,
+      380.9454345703125
+     ],
+     "instance_id": "6198c2220e07:left:1",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    }
+   ],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\yolov8n.pt",
+   "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+   "model_validation": "pet:PUBLIC_BASELINE_ONLY_PICO_PENDING; plant:PUBLIC_BASELINE_ONLY_PICO_PENDING",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 80,
+  "state": {
+   "last": 10,
+   "now": 2.3314571,
+   "ticks": 127,
+   "drops": 0,
+   "active": [
+    "6198c2220e07:left:1",
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": "6198c2220e07:left:1"
+  }
+ },
+ {
+  "sha256": "1f562f81282c3b467f426a44c82da2064c618ba1531adcc9f25dbb2f9cce39c5",
+  "reply": {
+   "frame_id": 11,
+   "timestamp": 1797923950345,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\weights\\best_yolo26n_assgn2_v6_50e.pt",
+   "weights_sha256": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+   "model_validation": "lighter:MAIN_BASELINE",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 70,
+  "state": {
+   "last": 11,
+   "now": 2.5737529,
+   "ticks": 141,
+   "drops": 0,
+   "active": [
+    "6198c2220e07:left:1",
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": "6198c2220e07:left:1"
+  }
+ },
+ {
+  "sha256": "1f562f81282c3b467f426a44c82da2064c618ba1531adcc9f25dbb2f9cce39c5",
+  "reply": {
+   "frame_id": 12,
+   "timestamp": 1797923950598,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.6164854168891907,
+     "centerX": 464.41864013671875,
+     "centerY": 252.11166381835938,
+     "x1": 385.64154052734375,
+     "y1": 123.0645751953125,
+     "x2": 543.1957397460938,
+     "y2": 381.15875244140625,
+     "class_name": "PottedPlant",
+     "bbox": [
+      385.64154052734375,
+      123.0645751953125,
+      543.1957397460938,
+      381.15875244140625
+     ],
+     "instance_id": "6198c2220e07:left:1",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    },
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.5755082964897156,
+     "centerX": 323.1513366699219,
+     "centerY": 260.2822265625,
+     "x1": 247.15298461914062,
+     "y1": 151.77044677734375,
+     "x2": 399.1496887207031,
+     "y2": 368.79400634765625,
+     "class_name": "PottedPlant",
+     "bbox": [
+      247.15298461914062,
+      151.77044677734375,
+      399.1496887207031,
+      368.79400634765625
+     ],
+     "instance_id": "6198c2220e07:left:2",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    }
+   ],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\yolov8n.pt",
+   "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+   "model_validation": "pet:PUBLIC_BASELINE_ONLY_PICO_PENDING; plant:PUBLIC_BASELINE_ONLY_PICO_PENDING",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 80,
+  "state": {
+   "last": 12,
+   "now": 2.836126,
+   "ticks": 156,
+   "drops": 0,
+   "active": [
+    "6198c2220e07:left:1",
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": "6198c2220e07:left:1"
+  }
+ },
+ {
+  "sha256": "b4075af1a4dfcec16e4c3edfd046d7ebfe4fc5657dc5c8f7bdd391f6ae8670dc",
+  "reply": {
+   "frame_id": 13,
+   "timestamp": 1797923950852,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\weights\\best_yolo26n_assgn2_v6_50e.pt",
+   "weights_sha256": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+   "model_validation": "lighter:MAIN_BASELINE",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 69,
+  "state": {
+   "last": 13,
+   "now": 3.0798478,
+   "ticks": 170,
+   "drops": 0,
+   "active": [
+    "6198c2220e07:left:1",
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": "6198c2220e07:left:1"
+  }
+ },
+ {
+  "sha256": "b4075af1a4dfcec16e4c3edfd046d7ebfe4fc5657dc5c8f7bdd391f6ae8670dc",
+  "reply": {
+   "frame_id": 14,
+   "timestamp": 1797923951107,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.6607823371887207,
+     "centerX": 457.62158203125,
+     "centerY": 251.6514892578125,
+     "x1": 375.9193115234375,
+     "y1": 122.87106323242188,
+     "x2": 539.3238525390625,
+     "y2": 380.4319152832031,
+     "class_name": "PottedPlant",
+     "bbox": [
+      375.9193115234375,
+      122.87106323242188,
+      539.3238525390625,
+      380.4319152832031
+     ],
+     "instance_id": "6198c2220e07:left:1",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    },
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.6271712779998779,
+     "centerX": 317.9009704589844,
+     "centerY": 260.55872344970703,
+     "x1": 243.22390747070312,
+     "y1": 152.08522033691406,
+     "x2": 392.5780334472656,
+     "y2": 369.0322265625,
+     "class_name": "PottedPlant",
+     "bbox": [
+      243.22390747070312,
+      152.08522033691406,
+      392.5780334472656,
+      369.0322265625
+     ],
+     "instance_id": "6198c2220e07:left:2",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    }
+   ],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\yolov8n.pt",
+   "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+   "model_validation": "pet:PUBLIC_BASELINE_ONLY_PICO_PENDING; plant:PUBLIC_BASELINE_ONLY_PICO_PENDING",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 102,
+  "state": {
+   "last": 14,
+   "now": 3.3662002,
+   "ticks": 187,
+   "drops": 0,
+   "active": [
+    "6198c2220e07:left:1",
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": "6198c2220e07:left:1"
+  }
+ },
+ {
+  "sha256": "1f562f81282c3b467f426a44c82da2064c618ba1531adcc9f25dbb2f9cce39c5",
+  "reply": {
+   "frame_id": 15,
+   "timestamp": 1797923951358,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\weights\\best_yolo26n_assgn2_v6_50e.pt",
+   "weights_sha256": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+   "model_validation": "lighter:MAIN_BASELINE",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 73,
+  "state": {
+   "last": 15,
+   "now": 3.5886962,
+   "ticks": 200,
+   "drops": 0,
+   "active": [
+    "6198c2220e07:left:1",
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": "6198c2220e07:left:1"
+  }
+ },
+ {
+  "sha256": "1f562f81282c3b467f426a44c82da2064c618ba1531adcc9f25dbb2f9cce39c5",
+  "reply": {
+   "frame_id": 16,
+   "timestamp": 1797923951608,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.6164854168891907,
+     "centerX": 464.41864013671875,
+     "centerY": 252.11166381835938,
+     "x1": 385.64154052734375,
+     "y1": 123.0645751953125,
+     "x2": 543.1957397460938,
+     "y2": 381.15875244140625,
+     "class_name": "PottedPlant",
+     "bbox": [
+      385.64154052734375,
+      123.0645751953125,
+      543.1957397460938,
+      381.15875244140625
+     ],
+     "instance_id": "6198c2220e07:left:1",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    },
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.5755082964897156,
+     "centerX": 323.1513366699219,
+     "centerY": 260.2822265625,
+     "x1": 247.15298461914062,
+     "y1": 151.77044677734375,
+     "x2": 399.1496887207031,
+     "y2": 368.79400634765625,
+     "class_name": "PottedPlant",
+     "bbox": [
+      247.15298461914062,
+      151.77044677734375,
+      399.1496887207031,
+      368.79400634765625
+     ],
+     "instance_id": "6198c2220e07:left:2",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    }
+   ],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\yolov8n.pt",
+   "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+   "model_validation": "pet:PUBLIC_BASELINE_ONLY_PICO_PENDING; plant:PUBLIC_BASELINE_ONLY_PICO_PENDING",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 80,
+  "state": {
+   "last": 16,
+   "now": 3.8464718,
+   "ticks": 215,
+   "drops": 0,
+   "active": [
+    "6198c2220e07:left:1",
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": "6198c2220e07:left:1"
+  }
+ },
+ {
+  "sha256": "0fdf4270c9c69d307907e2dd7cef1d0650ee5057848abe5f38ac481901c865b4",
+  "reply": {
+   "frame_id": 17,
+   "timestamp": 1797923951861,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\weights\\best_yolo26n_assgn2_v6_50e.pt",
+   "weights_sha256": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+   "model_validation": "lighter:MAIN_BASELINE",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 83,
+  "state": {
+   "last": 17,
+   "now": 4.103362,
+   "ticks": 229,
+   "drops": 0,
+   "active": [
+    "6198c2220e07:left:1",
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": "6198c2220e07:left:1"
+  }
+ },
+ {
+  "sha256": "0fdf4270c9c69d307907e2dd7cef1d0650ee5057848abe5f38ac481901c865b4",
+  "reply": {
+   "frame_id": 18,
+   "timestamp": 1797923952114,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.7307280898094177,
+     "centerX": 329.715576171875,
+     "centerY": 260.5772399902344,
+     "x1": 250.4991455078125,
+     "y1": 151.64962768554688,
+     "x2": 408.9320068359375,
+     "y2": 369.5048522949219,
+     "class_name": "PottedPlant",
+     "bbox": [
+      250.4991455078125,
+      151.64962768554688,
+      408.9320068359375,
+      369.5048522949219
+     ],
+     "instance_id": "6198c2220e07:left:2",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    },
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.6194438934326172,
+     "centerX": 468.306396484375,
+     "centerY": 252.19248962402344,
+     "x1": 390.15313720703125,
+     "y1": 123.43954467773438,
+     "x2": 546.4596557617188,
+     "y2": 380.9454345703125,
+     "class_name": "PottedPlant",
+     "bbox": [
+      390.15313720703125,
+      123.43954467773438,
+      546.4596557617188,
+      380.9454345703125
+     ],
+     "instance_id": "6198c2220e07:left:1",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    }
+   ],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\yolov8n.pt",
+   "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+   "model_validation": "pet:PUBLIC_BASELINE_ONLY_PICO_PENDING; plant:PUBLIC_BASELINE_ONLY_PICO_PENDING",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 76,
+  "state": {
+   "last": 18,
+   "now": 4.349326,
+   "ticks": 243,
+   "drops": 0,
+   "active": [
+    "6198c2220e07:left:1",
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": "6198c2220e07:left:1"
+  }
+ },
+ {
+  "sha256": "431ac4923c59f49d751209d385b34209e36e0ba502d41e2789eb1a89f76e2274",
+  "reply": {
+   "frame_id": 19,
+   "timestamp": 1797923952366,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\weights\\best_yolo26n_assgn2_v6_50e.pt",
+   "weights_sha256": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+   "model_validation": "lighter:MAIN_BASELINE",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 72,
+  "state": {
+   "last": 19,
+   "now": 4.59496,
+   "ticks": 257,
+   "drops": 0,
+   "active": [
+    "6198c2220e07:left:1",
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": "6198c2220e07:left:1"
+  }
+ },
+ {
+  "sha256": "431ac4923c59f49d751209d385b34209e36e0ba502d41e2789eb1a89f76e2274",
+  "reply": {
+   "frame_id": 20,
+   "timestamp": 1797923952619,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.563629150390625,
+     "centerX": 334.49280548095703,
+     "centerY": 257.30821990966797,
+     "x1": 254.1839141845703,
+     "y1": 145.3226776123047,
+     "x2": 414.80169677734375,
+     "y2": 369.29376220703125,
+     "class_name": "PottedPlant",
+     "bbox": [
+      254.1839141845703,
+      145.3226776123047,
+      414.80169677734375,
+      369.29376220703125
+     ],
+     "instance_id": "6198c2220e07:left:2",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    },
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.523878276348114,
+     "centerX": 452.69879150390625,
+     "centerY": 251.74588012695312,
+     "x1": 356.5565185546875,
+     "y1": 122.48541259765625,
+     "x2": 548.841064453125,
+     "y2": 381.00634765625,
+     "class_name": "PottedPlant",
+     "bbox": [
+      356.5565185546875,
+      122.48541259765625,
+      548.841064453125,
+      381.00634765625
+     ],
+     "instance_id": "6198c2220e07:left:1",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    },
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.5026106834411621,
+     "centerX": 401.9687194824219,
+     "centerY": 249.64405822753906,
+     "x1": 253.79974365234375,
+     "y1": 125.33114624023438,
+     "x2": 550.1376953125,
+     "y2": 373.95697021484375,
+     "class_name": "PottedPlant",
+     "bbox": [
+      253.79974365234375,
+      125.33114624023438,
+      550.1376953125,
+      373.95697021484375
+     ],
+     "instance_id": "6198c2220e07:left:4",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    }
+   ],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\yolov8n.pt",
+   "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+   "model_validation": "pet:PUBLIC_BASELINE_ONLY_PICO_PENDING; plant:PUBLIC_BASELINE_ONLY_PICO_PENDING",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 80,
+  "state": {
+   "last": 20,
+   "now": 4.856676,
+   "ticks": 271,
+   "drops": 0,
+   "active": [
+    "6198c2220e07:left:1",
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": "6198c2220e07:left:1"
+  }
+ },
+ {
+  "sha256": "0fdf4270c9c69d307907e2dd7cef1d0650ee5057848abe5f38ac481901c865b4",
+  "reply": {
+   "frame_id": 21,
+   "timestamp": 1797923952869,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\weights\\best_yolo26n_assgn2_v6_50e.pt",
+   "weights_sha256": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+   "model_validation": "lighter:MAIN_BASELINE",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 75,
+  "state": {
+   "last": 21,
+   "now": 5.1035447,
+   "ticks": 285,
+   "drops": 0,
+   "active": [
+    "6198c2220e07:left:1",
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": "6198c2220e07:left:1"
+  }
+ },
+ {
+  "sha256": "0fdf4270c9c69d307907e2dd7cef1d0650ee5057848abe5f38ac481901c865b4",
+  "reply": {
+   "frame_id": 22,
+   "timestamp": 1797923953122,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.7307280898094177,
+     "centerX": 329.715576171875,
+     "centerY": 260.5772399902344,
+     "x1": 250.4991455078125,
+     "y1": 151.64962768554688,
+     "x2": 408.9320068359375,
+     "y2": 369.5048522949219,
+     "class_name": "PottedPlant",
+     "bbox": [
+      250.4991455078125,
+      151.64962768554688,
+      408.9320068359375,
+      369.5048522949219
+     ],
+     "instance_id": "6198c2220e07:left:2",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    },
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.6194438934326172,
+     "centerX": 468.306396484375,
+     "centerY": 252.19248962402344,
+     "x1": 390.15313720703125,
+     "y1": 123.43954467773438,
+     "x2": 546.4596557617188,
+     "y2": 380.9454345703125,
+     "class_name": "PottedPlant",
+     "bbox": [
+      390.15313720703125,
+      123.43954467773438,
+      546.4596557617188,
+      380.9454345703125
+     ],
+     "instance_id": "6198c2220e07:left:1",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    }
+   ],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\yolov8n.pt",
+   "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+   "model_validation": "pet:PUBLIC_BASELINE_ONLY_PICO_PENDING; plant:PUBLIC_BASELINE_ONLY_PICO_PENDING",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 79,
+  "state": {
+   "last": 22,
+   "now": 5.3593674,
+   "ticks": 299,
+   "drops": 0,
+   "active": [
+    "6198c2220e07:left:1",
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": "6198c2220e07:left:1"
+  }
+ },
+ {
+  "sha256": "1f562f81282c3b467f426a44c82da2064c618ba1531adcc9f25dbb2f9cce39c5",
+  "reply": {
+   "frame_id": 23,
+   "timestamp": 1797923953376,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\weights\\best_yolo26n_assgn2_v6_50e.pt",
+   "weights_sha256": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+   "model_validation": "lighter:MAIN_BASELINE",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 69,
+  "state": {
+   "last": 23,
+   "now": 5.604034,
+   "ticks": 313,
+   "drops": 0,
+   "active": [
+    "6198c2220e07:left:1",
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": "6198c2220e07:left:1"
+  }
+ },
+ {
+  "sha256": "b836570b7dbc9f879da73b7736625d7a6aa9da57ee9008b9ca11b184dce80ac8",
+  "reply": {
+   "frame_id": 24,
+   "timestamp": 1797923953628,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.8793067932128906,
+     "centerX": 309.1903076171875,
+     "centerY": 261.4498291015625,
+     "x1": 246.63104248046875,
+     "y1": 154.254150390625,
+     "x2": 371.74957275390625,
+     "y2": 368.6455078125,
+     "class_name": "PottedPlant",
+     "bbox": [
+      246.63104248046875,
+      154.254150390625,
+      371.74957275390625,
+      368.6455078125
+     ],
+     "instance_id": "6198c2220e07:left:2",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    }
+   ],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\yolov8n.pt",
+   "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+   "model_validation": "pet:PUBLIC_BASELINE_ONLY_PICO_PENDING; plant:PUBLIC_BASELINE_ONLY_PICO_PENDING",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 79,
+  "state": {
+   "last": 24,
+   "now": 5.8642864,
+   "ticks": 328,
+   "drops": 0,
+   "active": [
+    null,
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": "6198c2220e07:left:1"
+  }
+ },
+ {
+  "sha256": "1eb7c07911e7195dca729a2cd53d0acb21f2e300ca121f7c377ddbcd430b44f4",
+  "reply": {
+   "frame_id": 25,
+   "timestamp": 1797923953881,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\weights\\best_yolo26n_assgn2_v6_50e.pt",
+   "weights_sha256": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+   "model_validation": "lighter:MAIN_BASELINE",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 70,
+  "state": {
+   "last": 25,
+   "now": 6.1098504,
+   "ticks": 342,
+   "drops": 0,
+   "active": [
+    null,
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": "6198c2220e07:left:1"
+  }
+ },
+ {
+  "sha256": "1eb7c07911e7195dca729a2cd53d0acb21f2e300ca121f7c377ddbcd430b44f4",
+  "reply": {
+   "frame_id": 26,
+   "timestamp": 1797923954132,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.8600339889526367,
+     "centerX": 306.911865234375,
+     "centerY": 261.17322540283203,
+     "x1": 242.05245971679688,
+     "y1": 153.4191436767578,
+     "x2": 371.7712707519531,
+     "y2": 368.92730712890625,
+     "class_name": "PottedPlant",
+     "bbox": [
+      242.05245971679688,
+      153.4191436767578,
+      371.7712707519531,
+      368.92730712890625
+     ],
+     "instance_id": "6198c2220e07:left:2",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    }
+   ],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\yolov8n.pt",
+   "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+   "model_validation": "pet:PUBLIC_BASELINE_ONLY_PICO_PENDING; plant:PUBLIC_BASELINE_ONLY_PICO_PENDING",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 79,
+  "state": {
+   "last": 26,
+   "now": 6.3695493,
+   "ticks": 356,
+   "drops": 0,
+   "active": [
+    null,
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": "6198c2220e07:left:1"
+  }
+ },
+ {
+  "sha256": "b836570b7dbc9f879da73b7736625d7a6aa9da57ee9008b9ca11b184dce80ac8",
+  "reply": {
+   "frame_id": 27,
+   "timestamp": 1797923954386,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\weights\\best_yolo26n_assgn2_v6_50e.pt",
+   "weights_sha256": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+   "model_validation": "lighter:MAIN_BASELINE",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 71,
+  "state": {
+   "last": 27,
+   "now": 6.6141963,
+   "ticks": 370,
+   "drops": 0,
+   "active": [
+    null,
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": "6198c2220e07:left:1"
+  }
+ },
+ {
+  "sha256": "b836570b7dbc9f879da73b7736625d7a6aa9da57ee9008b9ca11b184dce80ac8",
+  "reply": {
+   "frame_id": 28,
+   "timestamp": 1797923954639,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.8793067932128906,
+     "centerX": 309.1903076171875,
+     "centerY": 261.4498291015625,
+     "x1": 246.63104248046875,
+     "y1": 154.254150390625,
+     "x2": 371.74957275390625,
+     "y2": 368.6455078125,
+     "class_name": "PottedPlant",
+     "bbox": [
+      246.63104248046875,
+      154.254150390625,
+      371.74957275390625,
+      368.6455078125
+     ],
+     "instance_id": "6198c2220e07:left:2",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    }
+   ],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\yolov8n.pt",
+   "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+   "model_validation": "pet:PUBLIC_BASELINE_ONLY_PICO_PENDING; plant:PUBLIC_BASELINE_ONLY_PICO_PENDING",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 80,
+  "state": {
+   "last": 28,
+   "now": 6.8787074,
+   "ticks": 385,
+   "drops": 0,
+   "active": [
+    null,
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": "6198c2220e07:left:1"
+  }
+ },
+ {
+  "sha256": "71a231fb59b87dd33a526dc89eea14484e2f2768b3172b23c1131a74c72d1e50",
+  "reply": {
+   "frame_id": 29,
+   "timestamp": 1797923954890,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\weights\\best_yolo26n_assgn2_v6_50e.pt",
+   "weights_sha256": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+   "model_validation": "lighter:MAIN_BASELINE",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 82,
+  "state": {
+   "last": 29,
+   "now": 7.129346,
+   "ticks": 399,
+   "drops": 0,
+   "active": [
+    null,
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": "6198c2220e07:left:1"
+  }
+ },
+ {
+  "sha256": "71a231fb59b87dd33a526dc89eea14484e2f2768b3172b23c1131a74c72d1e50",
+  "reply": {
+   "frame_id": 30,
+   "timestamp": 1797923955141,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.8624750971794128,
+     "centerX": 311.0959777832031,
+     "centerY": 261.64276123046875,
+     "x1": 250.76046752929688,
+     "y1": 154.27163696289062,
+     "x2": 371.4314880371094,
+     "y2": 369.0138854980469,
+     "class_name": "PottedPlant",
+     "bbox": [
+      250.76046752929688,
+      154.27163696289062,
+      371.4314880371094,
+      369.0138854980469
+     ],
+     "instance_id": "6198c2220e07:left:2",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    }
+   ],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\yolov8n.pt",
+   "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+   "model_validation": "pet:PUBLIC_BASELINE_ONLY_PICO_PENDING; plant:PUBLIC_BASELINE_ONLY_PICO_PENDING",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 78,
+  "state": {
+   "last": 30,
+   "now": 7.377836,
+   "ticks": 413,
+   "drops": 0,
+   "active": [
+    null,
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": null
+  }
+ },
+ {
+  "sha256": "c4897cd697ffb63348eb56714bace913880017014c2f7b517521e67a374cfbfd",
+  "reply": {
+   "frame_id": 31,
+   "timestamp": 1797923955394,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\weights\\best_yolo26n_assgn2_v6_50e.pt",
+   "weights_sha256": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+   "model_validation": "lighter:MAIN_BASELINE",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 89,
+  "state": {
+   "last": 31,
+   "now": 7.6411276,
+   "ticks": 428,
+   "drops": 0,
+   "active": [
+    null,
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": null
+  }
+ },
+ {
+  "sha256": "c4897cd697ffb63348eb56714bace913880017014c2f7b517521e67a374cfbfd",
+  "reply": {
+   "frame_id": 32,
+   "timestamp": 1797923955646,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.820111095905304,
+     "centerX": 313.47130584716797,
+     "centerY": 261.39691162109375,
+     "x1": 255.39207458496094,
+     "y1": 153.87680053710938,
+     "x2": 371.550537109375,
+     "y2": 368.9170227050781,
+     "class_name": "PottedPlant",
+     "bbox": [
+      255.39207458496094,
+      153.87680053710938,
+      371.550537109375,
+      368.9170227050781
+     ],
+     "instance_id": "6198c2220e07:left:2",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    }
+   ],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\yolov8n.pt",
+   "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+   "model_validation": "pet:PUBLIC_BASELINE_ONLY_PICO_PENDING; plant:PUBLIC_BASELINE_ONLY_PICO_PENDING",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 81,
+  "state": {
+   "last": 32,
+   "now": 7.8839564,
+   "ticks": 442,
+   "drops": 0,
+   "active": [
+    null,
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": null
+  }
+ },
+ {
+  "sha256": "71a231fb59b87dd33a526dc89eea14484e2f2768b3172b23c1131a74c72d1e50",
+  "reply": {
+   "frame_id": 33,
+   "timestamp": 1797923955897,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\weights\\best_yolo26n_assgn2_v6_50e.pt",
+   "weights_sha256": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+   "model_validation": "lighter:MAIN_BASELINE",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 75,
+  "state": {
+   "last": 33,
+   "now": 8.129812,
+   "ticks": 456,
+   "drops": 0,
+   "active": [
+    null,
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": null
+  }
+ },
+ {
+  "sha256": "71a231fb59b87dd33a526dc89eea14484e2f2768b3172b23c1131a74c72d1e50",
+  "reply": {
+   "frame_id": 34,
+   "timestamp": 1797923956148,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.8624750971794128,
+     "centerX": 311.0959777832031,
+     "centerY": 261.64276123046875,
+     "x1": 250.76046752929688,
+     "y1": 154.27163696289062,
+     "x2": 371.4314880371094,
+     "y2": 369.0138854980469,
+     "class_name": "PottedPlant",
+     "bbox": [
+      250.76046752929688,
+      154.27163696289062,
+      371.4314880371094,
+      369.0138854980469
+     ],
+     "instance_id": "6198c2220e07:left:2",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    }
+   ],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\yolov8n.pt",
+   "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+   "model_validation": "pet:PUBLIC_BASELINE_ONLY_PICO_PENDING; plant:PUBLIC_BASELINE_ONLY_PICO_PENDING",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 80,
+  "state": {
+   "last": 34,
+   "now": 8.386004,
+   "ticks": 471,
+   "drops": 0,
+   "active": [
+    null,
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": null
+  }
+ },
+ {
+  "sha256": "b836570b7dbc9f879da73b7736625d7a6aa9da57ee9008b9ca11b184dce80ac8",
+  "reply": {
+   "frame_id": 35,
+   "timestamp": 1797923956400,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\weights\\best_yolo26n_assgn2_v6_50e.pt",
+   "weights_sha256": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+   "model_validation": "lighter:MAIN_BASELINE",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 69,
+  "state": {
+   "last": 35,
+   "now": 8.628383,
+   "ticks": 485,
+   "drops": 0,
+   "active": [
+    null,
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": null
+  }
+ },
+ {
+  "sha256": "b836570b7dbc9f879da73b7736625d7a6aa9da57ee9008b9ca11b184dce80ac8",
+  "reply": {
+   "frame_id": 36,
+   "timestamp": 1797923956653,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.8793067932128906,
+     "centerX": 309.1903076171875,
+     "centerY": 261.4498291015625,
+     "x1": 246.63104248046875,
+     "y1": 154.254150390625,
+     "x2": 371.74957275390625,
+     "y2": 368.6455078125,
+     "class_name": "PottedPlant",
+     "bbox": [
+      246.63104248046875,
+      154.254150390625,
+      371.74957275390625,
+      368.6455078125
+     ],
+     "instance_id": "6198c2220e07:left:2",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    }
+   ],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\yolov8n.pt",
+   "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+   "model_validation": "pet:PUBLIC_BASELINE_ONLY_PICO_PENDING; plant:PUBLIC_BASELINE_ONLY_PICO_PENDING",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 79,
+  "state": {
+   "last": 36,
+   "now": 8.8903885,
+   "ticks": 500,
+   "drops": 0,
+   "active": [
+    null,
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": null
+  }
+ },
+ {
+  "sha256": "1eb7c07911e7195dca729a2cd53d0acb21f2e300ca121f7c377ddbcd430b44f4",
+  "reply": {
+   "frame_id": 37,
+   "timestamp": 1797923956907,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\weights\\best_yolo26n_assgn2_v6_50e.pt",
+   "weights_sha256": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+   "model_validation": "lighter:MAIN_BASELINE",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 69,
+  "state": {
+   "last": 37,
+   "now": 9.134619,
+   "ticks": 514,
+   "drops": 0,
+   "active": [
+    null,
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": null
+  }
+ },
+ {
+  "sha256": "1eb7c07911e7195dca729a2cd53d0acb21f2e300ca121f7c377ddbcd430b44f4",
+  "reply": {
+   "frame_id": 38,
+   "timestamp": 1797923957158,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.8600339889526367,
+     "centerX": 306.911865234375,
+     "centerY": 261.17322540283203,
+     "x1": 242.05245971679688,
+     "y1": 153.4191436767578,
+     "x2": 371.7712707519531,
+     "y2": 368.92730712890625,
+     "class_name": "PottedPlant",
+     "bbox": [
+      242.05245971679688,
+      153.4191436767578,
+      371.7712707519531,
+      368.92730712890625
+     ],
+     "instance_id": "6198c2220e07:left:2",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    }
+   ],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\yolov8n.pt",
+   "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+   "model_validation": "pet:PUBLIC_BASELINE_ONLY_PICO_PENDING; plant:PUBLIC_BASELINE_ONLY_PICO_PENDING",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 78,
+  "state": {
+   "last": 38,
+   "now": 9.394681,
+   "ticks": 529,
+   "drops": 0,
+   "active": [
+    null,
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": null
+  }
+ },
+ {
+  "sha256": "b836570b7dbc9f879da73b7736625d7a6aa9da57ee9008b9ca11b184dce80ac8",
+  "reply": {
+   "frame_id": 39,
+   "timestamp": 1797923957411,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\weights\\best_yolo26n_assgn2_v6_50e.pt",
+   "weights_sha256": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+   "model_validation": "lighter:MAIN_BASELINE",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 71,
+  "state": {
+   "last": 39,
+   "now": 9.639254,
+   "ticks": 543,
+   "drops": 0,
+   "active": [
+    null,
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": null
+  }
+ },
+ {
+  "sha256": "b836570b7dbc9f879da73b7736625d7a6aa9da57ee9008b9ca11b184dce80ac8",
+  "reply": {
+   "frame_id": 40,
+   "timestamp": 1797923957664,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.8793067932128906,
+     "centerX": 309.1903076171875,
+     "centerY": 261.4498291015625,
+     "x1": 246.63104248046875,
+     "y1": 154.254150390625,
+     "x2": 371.74957275390625,
+     "y2": 368.6455078125,
+     "class_name": "PottedPlant",
+     "bbox": [
+      246.63104248046875,
+      154.254150390625,
+      371.74957275390625,
+      368.6455078125
+     ],
+     "instance_id": "6198c2220e07:left:2",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    }
+   ],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\yolov8n.pt",
+   "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+   "model_validation": "pet:PUBLIC_BASELINE_ONLY_PICO_PENDING; plant:PUBLIC_BASELINE_ONLY_PICO_PENDING",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 80,
+  "state": {
+   "last": 40,
+   "now": 9.901617,
+   "ticks": 558,
+   "drops": 0,
+   "active": [
+    null,
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": null
+  }
+ },
+ {
+  "sha256": "71a231fb59b87dd33a526dc89eea14484e2f2768b3172b23c1131a74c72d1e50",
+  "reply": {
+   "frame_id": 41,
+   "timestamp": 1797923957917,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\weights\\best_yolo26n_assgn2_v6_50e.pt",
+   "weights_sha256": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+   "model_validation": "lighter:MAIN_BASELINE",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 82,
+  "state": {
+   "last": 41,
+   "now": 10.157692,
+   "ticks": 572,
+   "drops": 0,
+   "active": [
+    null,
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": null
+  }
+ },
+ {
+  "sha256": "71a231fb59b87dd33a526dc89eea14484e2f2768b3172b23c1131a74c72d1e50",
+  "reply": {
+   "frame_id": 42,
+   "timestamp": 1797923958169,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.8624750971794128,
+     "centerX": 311.0959777832031,
+     "centerY": 261.64276123046875,
+     "x1": 250.76046752929688,
+     "y1": 154.27163696289062,
+     "x2": 371.4314880371094,
+     "y2": 369.0138854980469,
+     "class_name": "PottedPlant",
+     "bbox": [
+      250.76046752929688,
+      154.27163696289062,
+      371.4314880371094,
+      369.0138854980469
+     ],
+     "instance_id": "6198c2220e07:left:2",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    }
+   ],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\yolov8n.pt",
+   "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+   "model_validation": "pet:PUBLIC_BASELINE_ONLY_PICO_PENDING; plant:PUBLIC_BASELINE_ONLY_PICO_PENDING",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 96,
+  "state": {
+   "last": 42,
+   "now": 10.4240465,
+   "ticks": 588,
+   "drops": 0,
+   "active": [
+    null,
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": null
+  }
+ },
+ {
+  "sha256": "c4897cd697ffb63348eb56714bace913880017014c2f7b517521e67a374cfbfd",
+  "reply": {
+   "frame_id": 43,
+   "timestamp": 1797923958424,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\weights\\best_yolo26n_assgn2_v6_50e.pt",
+   "weights_sha256": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+   "model_validation": "lighter:MAIN_BASELINE",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 68,
+  "state": {
+   "last": 43,
+   "now": 10.650715,
+   "ticks": 601,
+   "drops": 0,
+   "active": [
+    null,
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": null
+  }
+ },
+ {
+  "sha256": "c4897cd697ffb63348eb56714bace913880017014c2f7b517521e67a374cfbfd",
+  "reply": {
+   "frame_id": 44,
+   "timestamp": 1797923958678,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.820111095905304,
+     "centerX": 313.47130584716797,
+     "centerY": 261.39691162109375,
+     "x1": 255.39207458496094,
+     "y1": 153.87680053710938,
+     "x2": 371.550537109375,
+     "y2": 368.9170227050781,
+     "class_name": "PottedPlant",
+     "bbox": [
+      255.39207458496094,
+      153.87680053710938,
+      371.550537109375,
+      368.9170227050781
+     ],
+     "instance_id": "6198c2220e07:left:2",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    }
+   ],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\yolov8n.pt",
+   "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+   "model_validation": "pet:PUBLIC_BASELINE_ONLY_PICO_PENDING; plant:PUBLIC_BASELINE_ONLY_PICO_PENDING",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 79,
+  "state": {
+   "last": 44,
+   "now": 10.915033,
+   "ticks": 616,
+   "drops": 0,
+   "active": [
+    null,
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": null
+  }
+ },
+ {
+  "sha256": "71a231fb59b87dd33a526dc89eea14484e2f2768b3172b23c1131a74c72d1e50",
+  "reply": {
+   "frame_id": 45,
+   "timestamp": 1797923958930,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\weights\\best_yolo26n_assgn2_v6_50e.pt",
+   "weights_sha256": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+   "model_validation": "lighter:MAIN_BASELINE",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 71,
+  "state": {
+   "last": 45,
+   "now": 11.159487,
+   "ticks": 629,
+   "drops": 0,
+   "active": [
+    null,
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": null
+  }
+ },
+ {
+  "sha256": "71a231fb59b87dd33a526dc89eea14484e2f2768b3172b23c1131a74c72d1e50",
+  "reply": {
+   "frame_id": 46,
+   "timestamp": 1797923959182,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.8624750971794128,
+     "centerX": 311.0959777832031,
+     "centerY": 261.64276123046875,
+     "x1": 250.76046752929688,
+     "y1": 154.27163696289062,
+     "x2": 371.4314880371094,
+     "y2": 369.0138854980469,
+     "class_name": "PottedPlant",
+     "bbox": [
+      250.76046752929688,
+      154.27163696289062,
+      371.4314880371094,
+      369.0138854980469
+     ],
+     "instance_id": "6198c2220e07:left:2",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    }
+   ],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\yolov8n.pt",
+   "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+   "model_validation": "pet:PUBLIC_BASELINE_ONLY_PICO_PENDING; plant:PUBLIC_BASELINE_ONLY_PICO_PENDING",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 83,
+  "state": {
+   "last": 46,
+   "now": 11.422917,
+   "ticks": 644,
+   "drops": 0,
+   "active": [
+    null,
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": null
+  }
+ },
+ {
+  "sha256": "b836570b7dbc9f879da73b7736625d7a6aa9da57ee9008b9ca11b184dce80ac8",
+  "reply": {
+   "frame_id": 47,
+   "timestamp": 1797923959436,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\weights\\best_yolo26n_assgn2_v6_50e.pt",
+   "weights_sha256": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+   "model_validation": "lighter:MAIN_BASELINE",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 75,
+  "state": {
+   "last": 47,
+   "now": 11.668406,
+   "ticks": 658,
+   "drops": 0,
+   "active": [
+    null,
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": null
+  }
+ },
+ {
+  "sha256": "b836570b7dbc9f879da73b7736625d7a6aa9da57ee9008b9ca11b184dce80ac8",
+  "reply": {
+   "frame_id": 48,
+   "timestamp": 1797923959687,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.8793067932128906,
+     "centerX": 309.1903076171875,
+     "centerY": 261.4498291015625,
+     "x1": 246.63104248046875,
+     "y1": 154.254150390625,
+     "x2": 371.74957275390625,
+     "y2": 368.6455078125,
+     "class_name": "PottedPlant",
+     "bbox": [
+      246.63104248046875,
+      154.254150390625,
+      371.74957275390625,
+      368.6455078125
+     ],
+     "instance_id": "6198c2220e07:left:2",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    }
+   ],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\yolov8n.pt",
+   "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+   "model_validation": "pet:PUBLIC_BASELINE_ONLY_PICO_PENDING; plant:PUBLIC_BASELINE_ONLY_PICO_PENDING",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 106,
+  "state": {
+   "last": 48,
+   "now": 11.949764,
+   "ticks": 674,
+   "drops": 0,
+   "active": [
+    null,
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": null
+  }
+ },
+ {
+  "sha256": "1eb7c07911e7195dca729a2cd53d0acb21f2e300ca121f7c377ddbcd430b44f4",
+  "reply": {
+   "frame_id": 49,
+   "timestamp": 1797923959939,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\weights\\best_yolo26n_assgn2_v6_50e.pt",
+   "weights_sha256": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+   "model_validation": "lighter:MAIN_BASELINE",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 70,
+  "state": {
+   "last": 49,
+   "now": 12.16662,
+   "ticks": 686,
+   "drops": 0,
+   "active": [
+    null,
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": null
+  }
+ },
+ {
+  "sha256": "1eb7c07911e7195dca729a2cd53d0acb21f2e300ca121f7c377ddbcd430b44f4",
+  "reply": {
+   "frame_id": 50,
+   "timestamp": 1797923960190,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.8600339889526367,
+     "centerX": 306.911865234375,
+     "centerY": 261.17322540283203,
+     "x1": 242.05245971679688,
+     "y1": 153.4191436767578,
+     "x2": 371.7712707519531,
+     "y2": 368.92730712890625,
+     "class_name": "PottedPlant",
+     "bbox": [
+      242.05245971679688,
+      153.4191436767578,
+      371.7712707519531,
+      368.92730712890625
+     ],
+     "instance_id": "6198c2220e07:left:2",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    }
+   ],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\yolov8n.pt",
+   "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+   "model_validation": "pet:PUBLIC_BASELINE_ONLY_PICO_PENDING; plant:PUBLIC_BASELINE_ONLY_PICO_PENDING",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 80,
+  "state": {
+   "last": 50,
+   "now": 12.427616,
+   "ticks": 701,
+   "drops": 0,
+   "active": [
+    null,
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": null
+  }
+ },
+ {
+  "sha256": "b836570b7dbc9f879da73b7736625d7a6aa9da57ee9008b9ca11b184dce80ac8",
+  "reply": {
+   "frame_id": 51,
+   "timestamp": 1797923960441,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\weights\\best_yolo26n_assgn2_v6_50e.pt",
+   "weights_sha256": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+   "model_validation": "lighter:MAIN_BASELINE",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 81,
+  "state": {
+   "last": 51,
+   "now": 12.679455,
+   "ticks": 715,
+   "drops": 0,
+   "active": [
+    null,
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": null
+  }
+ },
+ {
+  "sha256": "b836570b7dbc9f879da73b7736625d7a6aa9da57ee9008b9ca11b184dce80ac8",
+  "reply": {
+   "frame_id": 52,
+   "timestamp": 1797923960692,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.8793067932128906,
+     "centerX": 309.1903076171875,
+     "centerY": 261.4498291015625,
+     "x1": 246.63104248046875,
+     "y1": 154.254150390625,
+     "x2": 371.74957275390625,
+     "y2": 368.6455078125,
+     "class_name": "PottedPlant",
+     "bbox": [
+      246.63104248046875,
+      154.254150390625,
+      371.74957275390625,
+      368.6455078125
+     ],
+     "instance_id": "6198c2220e07:left:2",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    }
+   ],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\yolov8n.pt",
+   "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+   "model_validation": "pet:PUBLIC_BASELINE_ONLY_PICO_PENDING; plant:PUBLIC_BASELINE_ONLY_PICO_PENDING",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 80,
+  "state": {
+   "last": 52,
+   "now": 12.92962,
+   "ticks": 729,
+   "drops": 0,
+   "active": [
+    null,
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": null
+  }
+ },
+ {
+  "sha256": "71a231fb59b87dd33a526dc89eea14484e2f2768b3172b23c1131a74c72d1e50",
+  "reply": {
+   "frame_id": 53,
+   "timestamp": 1797923960945,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\weights\\best_yolo26n_assgn2_v6_50e.pt",
+   "weights_sha256": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+   "model_validation": "lighter:MAIN_BASELINE",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 70,
+  "state": {
+   "last": 53,
+   "now": 13.172784,
+   "ticks": 743,
+   "drops": 0,
+   "active": [
+    null,
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": null
+  }
+ },
+ {
+  "sha256": "71a231fb59b87dd33a526dc89eea14484e2f2768b3172b23c1131a74c72d1e50",
+  "reply": {
+   "frame_id": 54,
+   "timestamp": 1797923961196,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.8624750971794128,
+     "centerX": 311.0959777832031,
+     "centerY": 261.64276123046875,
+     "x1": 250.76046752929688,
+     "y1": 154.27163696289062,
+     "x2": 371.4314880371094,
+     "y2": 369.0138854980469,
+     "class_name": "PottedPlant",
+     "bbox": [
+      250.76046752929688,
+      154.27163696289062,
+      371.4314880371094,
+      369.0138854980469
+     ],
+     "instance_id": "6198c2220e07:left:2",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    }
+   ],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\yolov8n.pt",
+   "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+   "model_validation": "pet:PUBLIC_BASELINE_ONLY_PICO_PENDING; plant:PUBLIC_BASELINE_ONLY_PICO_PENDING",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 82,
+  "state": {
+   "last": 54,
+   "now": 13.435632,
+   "ticks": 758,
+   "drops": 0,
+   "active": [
+    null,
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": null
+  }
+ },
+ {
+  "sha256": "c4897cd697ffb63348eb56714bace913880017014c2f7b517521e67a374cfbfd",
+  "reply": {
+   "frame_id": 55,
+   "timestamp": 1797923961449,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\weights\\best_yolo26n_assgn2_v6_50e.pt",
+   "weights_sha256": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+   "model_validation": "lighter:MAIN_BASELINE",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 68,
+  "state": {
+   "last": 55,
+   "now": 13.675877,
+   "ticks": 772,
+   "drops": 0,
+   "active": [
+    null,
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": null
+  }
+ },
+ {
+  "sha256": "431ac4923c59f49d751209d385b34209e36e0ba502d41e2789eb1a89f76e2274",
+  "reply": {
+   "frame_id": 56,
+   "timestamp": 1797923961703,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.563629150390625,
+     "centerX": 334.49280548095703,
+     "centerY": 257.30821990966797,
+     "x1": 254.1839141845703,
+     "y1": 145.3226776123047,
+     "x2": 414.80169677734375,
+     "y2": 369.29376220703125,
+     "class_name": "PottedPlant",
+     "bbox": [
+      254.1839141845703,
+      145.3226776123047,
+      414.80169677734375,
+      369.29376220703125
+     ],
+     "instance_id": "6198c2220e07:left:2",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    },
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.523878276348114,
+     "centerX": 452.69879150390625,
+     "centerY": 251.74588012695312,
+     "x1": 356.5565185546875,
+     "y1": 122.48541259765625,
+     "x2": 548.841064453125,
+     "y2": 381.00634765625,
+     "class_name": "PottedPlant",
+     "bbox": [
+      356.5565185546875,
+      122.48541259765625,
+      548.841064453125,
+      381.00634765625
+     ],
+     "instance_id": "6198c2220e07:left:5",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    },
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.5026106834411621,
+     "centerX": 401.9687194824219,
+     "centerY": 249.64405822753906,
+     "x1": 253.79974365234375,
+     "y1": 125.33114624023438,
+     "x2": 550.1376953125,
+     "y2": 373.95697021484375,
+     "class_name": "PottedPlant",
+     "bbox": [
+      253.79974365234375,
+      125.33114624023438,
+      550.1376953125,
+      373.95697021484375
+     ],
+     "instance_id": "6198c2220e07:left:6",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    }
+   ],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\yolov8n.pt",
+   "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+   "model_validation": "pet:PUBLIC_BASELINE_ONLY_PICO_PENDING; plant:PUBLIC_BASELINE_ONLY_PICO_PENDING",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 77,
+  "state": {
+   "last": 56,
+   "now": 13.937579,
+   "ticks": 787,
+   "drops": 0,
+   "active": [
+    null,
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": null
+  }
+ },
+ {
+  "sha256": "0fdf4270c9c69d307907e2dd7cef1d0650ee5057848abe5f38ac481901c865b4",
+  "reply": {
+   "frame_id": 57,
+   "timestamp": 1797923961954,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\weights\\best_yolo26n_assgn2_v6_50e.pt",
+   "weights_sha256": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+   "model_validation": "lighter:MAIN_BASELINE",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 81,
+  "state": {
+   "last": 57,
+   "now": 14.193062,
+   "ticks": 801,
+   "drops": 0,
+   "active": [
+    null,
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": null
+  }
+ },
+ {
+  "sha256": "0fdf4270c9c69d307907e2dd7cef1d0650ee5057848abe5f38ac481901c865b4",
+  "reply": {
+   "frame_id": 58,
+   "timestamp": 1797923962207,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.7307280898094177,
+     "centerX": 329.715576171875,
+     "centerY": 260.5772399902344,
+     "x1": 250.4991455078125,
+     "y1": 151.64962768554688,
+     "x2": 408.9320068359375,
+     "y2": 369.5048522949219,
+     "class_name": "PottedPlant",
+     "bbox": [
+      250.4991455078125,
+      151.64962768554688,
+      408.9320068359375,
+      369.5048522949219
+     ],
+     "instance_id": "6198c2220e07:left:2",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    },
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.6194438934326172,
+     "centerX": 468.306396484375,
+     "centerY": 252.19248962402344,
+     "x1": 390.15313720703125,
+     "y1": 123.43954467773438,
+     "x2": 546.4596557617188,
+     "y2": 380.9454345703125,
+     "class_name": "PottedPlant",
+     "bbox": [
+      390.15313720703125,
+      123.43954467773438,
+      546.4596557617188,
+      380.9454345703125
+     ],
+     "instance_id": "6198c2220e07:left:5",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    }
+   ],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\yolov8n.pt",
+   "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+   "model_validation": "pet:PUBLIC_BASELINE_ONLY_PICO_PENDING; plant:PUBLIC_BASELINE_ONLY_PICO_PENDING",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 77,
+  "state": {
+   "last": 58,
+   "now": 14.4428215,
+   "ticks": 815,
+   "drops": 0,
+   "active": [
+    null,
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": null
+  }
+ },
+ {
+  "sha256": "1f562f81282c3b467f426a44c82da2064c618ba1531adcc9f25dbb2f9cce39c5",
+  "reply": {
+   "frame_id": 59,
+   "timestamp": 1797923962461,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\weights\\best_yolo26n_assgn2_v6_50e.pt",
+   "weights_sha256": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+   "model_validation": "lighter:MAIN_BASELINE",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 73,
+  "state": {
+   "last": 59,
+   "now": 14.691375,
+   "ticks": 829,
+   "drops": 0,
+   "active": [
+    null,
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": null
+  }
+ },
+ {
+  "sha256": "1f562f81282c3b467f426a44c82da2064c618ba1531adcc9f25dbb2f9cce39c5",
+  "reply": {
+   "frame_id": 60,
+   "timestamp": 1797923962712,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.6164854168891907,
+     "centerX": 464.41864013671875,
+     "centerY": 252.11166381835938,
+     "x1": 385.64154052734375,
+     "y1": 123.0645751953125,
+     "x2": 543.1957397460938,
+     "y2": 381.15875244140625,
+     "class_name": "PottedPlant",
+     "bbox": [
+      385.64154052734375,
+      123.0645751953125,
+      543.1957397460938,
+      381.15875244140625
+     ],
+     "instance_id": "6198c2220e07:left:5",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    },
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.5755082964897156,
+     "centerX": 323.1513366699219,
+     "centerY": 260.2822265625,
+     "x1": 247.15298461914062,
+     "y1": 151.77044677734375,
+     "x2": 399.1496887207031,
+     "y2": 368.79400634765625,
+     "class_name": "PottedPlant",
+     "bbox": [
+      247.15298461914062,
+      151.77044677734375,
+      399.1496887207031,
+      368.79400634765625
+     ],
+     "instance_id": "6198c2220e07:left:2",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    }
+   ],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\yolov8n.pt",
+   "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+   "model_validation": "pet:PUBLIC_BASELINE_ONLY_PICO_PENDING; plant:PUBLIC_BASELINE_ONLY_PICO_PENDING",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 78,
+  "state": {
+   "last": 60,
+   "now": 14.948978,
+   "ticks": 844,
+   "drops": 0,
+   "active": [
+    null,
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": null
+  }
+ },
+ {
+  "sha256": "b4075af1a4dfcec16e4c3edfd046d7ebfe4fc5657dc5c8f7bdd391f6ae8670dc",
+  "reply": {
+   "frame_id": 61,
+   "timestamp": 1797923962965,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\weights\\best_yolo26n_assgn2_v6_50e.pt",
+   "weights_sha256": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+   "model_validation": "lighter:MAIN_BASELINE",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 72,
+  "state": {
+   "last": 61,
+   "now": 15.194771,
+   "ticks": 858,
+   "drops": 0,
+   "active": [
+    null,
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": null
+  }
+ },
+ {
+  "sha256": "b4075af1a4dfcec16e4c3edfd046d7ebfe4fc5657dc5c8f7bdd391f6ae8670dc",
+  "reply": {
+   "frame_id": 62,
+   "timestamp": 1797923963218,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.6607823371887207,
+     "centerX": 457.62158203125,
+     "centerY": 251.6514892578125,
+     "x1": 375.9193115234375,
+     "y1": 122.87106323242188,
+     "x2": 539.3238525390625,
+     "y2": 380.4319152832031,
+     "class_name": "PottedPlant",
+     "bbox": [
+      375.9193115234375,
+      122.87106323242188,
+      539.3238525390625,
+      380.4319152832031
+     ],
+     "instance_id": "6198c2220e07:left:5",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    },
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.6271712779998779,
+     "centerX": 317.9009704589844,
+     "centerY": 260.55872344970703,
+     "x1": 243.22390747070312,
+     "y1": 152.08522033691406,
+     "x2": 392.5780334472656,
+     "y2": 369.0322265625,
+     "class_name": "PottedPlant",
+     "bbox": [
+      243.22390747070312,
+      152.08522033691406,
+      392.5780334472656,
+      369.0322265625
+     ],
+     "instance_id": "6198c2220e07:left:2",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    }
+   ],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\yolov8n.pt",
+   "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+   "model_validation": "pet:PUBLIC_BASELINE_ONLY_PICO_PENDING; plant:PUBLIC_BASELINE_ONLY_PICO_PENDING",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 85,
+  "state": {
+   "last": 62,
+   "now": 15.460277,
+   "ticks": 873,
+   "drops": 0,
+   "active": [
+    "6198c2220e07:left:5",
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": "6198c2220e07:left:5",
+   "simulatedDepth": "6198c2220e07:left:5"
+  }
+ },
+ {
+  "sha256": "1f562f81282c3b467f426a44c82da2064c618ba1531adcc9f25dbb2f9cce39c5",
+  "reply": {
+   "frame_id": 63,
+   "timestamp": 1797923963470,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\weights\\best_yolo26n_assgn2_v6_50e.pt",
+   "weights_sha256": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+   "model_validation": "lighter:MAIN_BASELINE",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 70,
+  "state": {
+   "last": 63,
+   "now": 15.6978035,
+   "ticks": 886,
+   "drops": 0,
+   "active": [
+    "6198c2220e07:left:5",
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": "6198c2220e07:left:5",
+   "simulatedDepth": "6198c2220e07:left:5"
+  }
+ },
+ {
+  "sha256": "1f562f81282c3b467f426a44c82da2064c618ba1531adcc9f25dbb2f9cce39c5",
+  "reply": {
+   "frame_id": 64,
+   "timestamp": 1797923963722,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.6164854168891907,
+     "centerX": 464.41864013671875,
+     "centerY": 252.11166381835938,
+     "x1": 385.64154052734375,
+     "y1": 123.0645751953125,
+     "x2": 543.1957397460938,
+     "y2": 381.15875244140625,
+     "class_name": "PottedPlant",
+     "bbox": [
+      385.64154052734375,
+      123.0645751953125,
+      543.1957397460938,
+      381.15875244140625
+     ],
+     "instance_id": "6198c2220e07:left:5",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    },
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.5755082964897156,
+     "centerX": 323.1513366699219,
+     "centerY": 260.2822265625,
+     "x1": 247.15298461914062,
+     "y1": 151.77044677734375,
+     "x2": 399.1496887207031,
+     "y2": 368.79400634765625,
+     "class_name": "PottedPlant",
+     "bbox": [
+      247.15298461914062,
+      151.77044677734375,
+      399.1496887207031,
+      368.79400634765625
+     ],
+     "instance_id": "6198c2220e07:left:2",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    }
+   ],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\yolov8n.pt",
+   "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+   "model_validation": "pet:PUBLIC_BASELINE_ONLY_PICO_PENDING; plant:PUBLIC_BASELINE_ONLY_PICO_PENDING",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 79,
+  "state": {
+   "last": 64,
+   "now": 15.959643,
+   "ticks": 901,
+   "drops": 0,
+   "active": [
+    "6198c2220e07:left:5",
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": "6198c2220e07:left:5",
+   "simulatedDepth": "6198c2220e07:left:5"
+  }
+ },
+ {
+  "sha256": "0fdf4270c9c69d307907e2dd7cef1d0650ee5057848abe5f38ac481901c865b4",
+  "reply": {
+   "frame_id": 65,
+   "timestamp": 1797923963974,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\weights\\best_yolo26n_assgn2_v6_50e.pt",
+   "weights_sha256": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+   "model_validation": "lighter:MAIN_BASELINE",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 85,
+  "state": {
+   "last": 65,
+   "now": 16.217878,
+   "ticks": 916,
+   "drops": 0,
+   "active": [
+    "6198c2220e07:left:5",
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": "6198c2220e07:left:5",
+   "simulatedDepth": "6198c2220e07:left:5"
+  }
+ },
+ {
+  "sha256": "0fdf4270c9c69d307907e2dd7cef1d0650ee5057848abe5f38ac481901c865b4",
+  "reply": {
+   "frame_id": 66,
+   "timestamp": 1797923964225,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.7307280898094177,
+     "centerX": 329.715576171875,
+     "centerY": 260.5772399902344,
+     "x1": 250.4991455078125,
+     "y1": 151.64962768554688,
+     "x2": 408.9320068359375,
+     "y2": 369.5048522949219,
+     "class_name": "PottedPlant",
+     "bbox": [
+      250.4991455078125,
+      151.64962768554688,
+      408.9320068359375,
+      369.5048522949219
+     ],
+     "instance_id": "6198c2220e07:left:2",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    },
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.6194438934326172,
+     "centerX": 468.306396484375,
+     "centerY": 252.19248962402344,
+     "x1": 390.15313720703125,
+     "y1": 123.43954467773438,
+     "x2": 546.4596557617188,
+     "y2": 380.9454345703125,
+     "class_name": "PottedPlant",
+     "bbox": [
+      390.15313720703125,
+      123.43954467773438,
+      546.4596557617188,
+      380.9454345703125
+     ],
+     "instance_id": "6198c2220e07:left:5",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    }
+   ],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\yolov8n.pt",
+   "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+   "model_validation": "pet:PUBLIC_BASELINE_ONLY_PICO_PENDING; plant:PUBLIC_BASELINE_ONLY_PICO_PENDING",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 80,
+  "state": {
+   "last": 66,
+   "now": 16.4632,
+   "ticks": 930,
+   "drops": 0,
+   "active": [
+    "6198c2220e07:left:5",
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": "6198c2220e07:left:5",
+   "simulatedDepth": "6198c2220e07:left:5"
+  }
+ },
+ {
+  "sha256": "431ac4923c59f49d751209d385b34209e36e0ba502d41e2789eb1a89f76e2274",
+  "reply": {
+   "frame_id": 67,
+   "timestamp": 1797923964479,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\weights\\best_yolo26n_assgn2_v6_50e.pt",
+   "weights_sha256": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+   "model_validation": "lighter:MAIN_BASELINE",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 71,
+  "state": {
+   "last": 67,
+   "now": 16.707537,
+   "ticks": 944,
+   "drops": 0,
+   "active": [
+    "6198c2220e07:left:5",
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": "6198c2220e07:left:5",
+   "simulatedDepth": "6198c2220e07:left:5"
+  }
+ },
+ {
+  "sha256": "431ac4923c59f49d751209d385b34209e36e0ba502d41e2789eb1a89f76e2274",
+  "reply": {
+   "frame_id": 68,
+   "timestamp": 1797923964730,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.563629150390625,
+     "centerX": 334.49280548095703,
+     "centerY": 257.30821990966797,
+     "x1": 254.1839141845703,
+     "y1": 145.3226776123047,
+     "x2": 414.80169677734375,
+     "y2": 369.29376220703125,
+     "class_name": "PottedPlant",
+     "bbox": [
+      254.1839141845703,
+      145.3226776123047,
+      414.80169677734375,
+      369.29376220703125
+     ],
+     "instance_id": "6198c2220e07:left:2",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    },
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.523878276348114,
+     "centerX": 452.69879150390625,
+     "centerY": 251.74588012695312,
+     "x1": 356.5565185546875,
+     "y1": 122.48541259765625,
+     "x2": 548.841064453125,
+     "y2": 381.00634765625,
+     "class_name": "PottedPlant",
+     "bbox": [
+      356.5565185546875,
+      122.48541259765625,
+      548.841064453125,
+      381.00634765625
+     ],
+     "instance_id": "6198c2220e07:left:5",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    },
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.5026106834411621,
+     "centerX": 401.9687194824219,
+     "centerY": 249.64405822753906,
+     "x1": 253.79974365234375,
+     "y1": 125.33114624023438,
+     "x2": 550.1376953125,
+     "y2": 373.95697021484375,
+     "class_name": "PottedPlant",
+     "bbox": [
+      253.79974365234375,
+      125.33114624023438,
+      550.1376953125,
+      373.95697021484375
+     ],
+     "instance_id": "6198c2220e07:left:7",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    }
+   ],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\yolov8n.pt",
+   "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+   "model_validation": "pet:PUBLIC_BASELINE_ONLY_PICO_PENDING; plant:PUBLIC_BASELINE_ONLY_PICO_PENDING",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 81,
+  "state": {
+   "last": 68,
+   "now": 16.968874,
+   "ticks": 959,
+   "drops": 0,
+   "active": [
+    "6198c2220e07:left:5",
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": "6198c2220e07:left:5",
+   "simulatedDepth": "6198c2220e07:left:5"
+  }
+ },
+ {
+  "sha256": "0fdf4270c9c69d307907e2dd7cef1d0650ee5057848abe5f38ac481901c865b4",
+  "reply": {
+   "frame_id": 69,
+   "timestamp": 1797923964983,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\weights\\best_yolo26n_assgn2_v6_50e.pt",
+   "weights_sha256": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+   "model_validation": "lighter:MAIN_BASELINE",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 76,
+  "state": {
+   "last": 69,
+   "now": 17.217497,
+   "ticks": 973,
+   "drops": 0,
+   "active": [
+    "6198c2220e07:left:5",
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": "6198c2220e07:left:5",
+   "simulatedDepth": "6198c2220e07:left:5"
+  }
+ },
+ {
+  "sha256": "0fdf4270c9c69d307907e2dd7cef1d0650ee5057848abe5f38ac481901c865b4",
+  "reply": {
+   "frame_id": 70,
+   "timestamp": 1797923965236,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.7307280898094177,
+     "centerX": 329.715576171875,
+     "centerY": 260.5772399902344,
+     "x1": 250.4991455078125,
+     "y1": 151.64962768554688,
+     "x2": 408.9320068359375,
+     "y2": 369.5048522949219,
+     "class_name": "PottedPlant",
+     "bbox": [
+      250.4991455078125,
+      151.64962768554688,
+      408.9320068359375,
+      369.5048522949219
+     ],
+     "instance_id": "6198c2220e07:left:2",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    },
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.6194438934326172,
+     "centerX": 468.306396484375,
+     "centerY": 252.19248962402344,
+     "x1": 390.15313720703125,
+     "y1": 123.43954467773438,
+     "x2": 546.4596557617188,
+     "y2": 380.9454345703125,
+     "class_name": "PottedPlant",
+     "bbox": [
+      390.15313720703125,
+      123.43954467773438,
+      546.4596557617188,
+      380.9454345703125
+     ],
+     "instance_id": "6198c2220e07:left:5",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    }
+   ],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\yolov8n.pt",
+   "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+   "model_validation": "pet:PUBLIC_BASELINE_ONLY_PICO_PENDING; plant:PUBLIC_BASELINE_ONLY_PICO_PENDING",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 79,
+  "state": {
+   "last": 70,
+   "now": 17.473274,
+   "ticks": 988,
+   "drops": 0,
+   "active": [
+    "6198c2220e07:left:5",
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": "6198c2220e07:left:5"
+  }
+ },
+ {
+  "sha256": "1f562f81282c3b467f426a44c82da2064c618ba1531adcc9f25dbb2f9cce39c5",
+  "reply": {
+   "frame_id": 71,
+   "timestamp": 1797923965490,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\weights\\best_yolo26n_assgn2_v6_50e.pt",
+   "weights_sha256": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+   "model_validation": "lighter:MAIN_BASELINE",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 68,
+  "state": {
+   "last": 71,
+   "now": 17.717186,
+   "ticks": 1002,
+   "drops": 0,
+   "active": [
+    "6198c2220e07:left:5",
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": "6198c2220e07:left:5"
+  }
+ },
+ {
+  "sha256": "1f562f81282c3b467f426a44c82da2064c618ba1531adcc9f25dbb2f9cce39c5",
+  "reply": {
+   "frame_id": 72,
+   "timestamp": 1797923965743,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.6164854168891907,
+     "centerX": 464.41864013671875,
+     "centerY": 252.11166381835938,
+     "x1": 385.64154052734375,
+     "y1": 123.0645751953125,
+     "x2": 543.1957397460938,
+     "y2": 381.15875244140625,
+     "class_name": "PottedPlant",
+     "bbox": [
+      385.64154052734375,
+      123.0645751953125,
+      543.1957397460938,
+      381.15875244140625
+     ],
+     "instance_id": "6198c2220e07:left:5",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    },
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.5755082964897156,
+     "centerX": 323.1513366699219,
+     "centerY": 260.2822265625,
+     "x1": 247.15298461914062,
+     "y1": 151.77044677734375,
+     "x2": 399.1496887207031,
+     "y2": 368.79400634765625,
+     "class_name": "PottedPlant",
+     "bbox": [
+      247.15298461914062,
+      151.77044677734375,
+      399.1496887207031,
+      368.79400634765625
+     ],
+     "instance_id": "6198c2220e07:left:2",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    }
+   ],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\yolov8n.pt",
+   "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+   "model_validation": "pet:PUBLIC_BASELINE_ONLY_PICO_PENDING; plant:PUBLIC_BASELINE_ONLY_PICO_PENDING",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 81,
+  "state": {
+   "last": 72,
+   "now": 17.981844,
+   "ticks": 1017,
+   "drops": 0,
+   "active": [
+    "6198c2220e07:left:5",
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": "6198c2220e07:left:5"
+  }
+ },
+ {
+  "sha256": "b4075af1a4dfcec16e4c3edfd046d7ebfe4fc5657dc5c8f7bdd391f6ae8670dc",
+  "reply": {
+   "frame_id": 73,
+   "timestamp": 1797923965995,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\weights\\best_yolo26n_assgn2_v6_50e.pt",
+   "weights_sha256": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+   "model_validation": "lighter:MAIN_BASELINE",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 75,
+  "state": {
+   "last": 73,
+   "now": 18.227816,
+   "ticks": 1031,
+   "drops": 0,
+   "active": [
+    "6198c2220e07:left:5",
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": "6198c2220e07:left:5"
+  }
+ },
+ {
+  "sha256": "b4075af1a4dfcec16e4c3edfd046d7ebfe4fc5657dc5c8f7bdd391f6ae8670dc",
+  "reply": {
+   "frame_id": 74,
+   "timestamp": 1797923966249,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.6607823371887207,
+     "centerX": 457.62158203125,
+     "centerY": 251.6514892578125,
+     "x1": 375.9193115234375,
+     "y1": 122.87106323242188,
+     "x2": 539.3238525390625,
+     "y2": 380.4319152832031,
+     "class_name": "PottedPlant",
+     "bbox": [
+      375.9193115234375,
+      122.87106323242188,
+      539.3238525390625,
+      380.4319152832031
+     ],
+     "instance_id": "6198c2220e07:left:5",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    },
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.6271712779998779,
+     "centerX": 317.9009704589844,
+     "centerY": 260.55872344970703,
+     "x1": 243.22390747070312,
+     "y1": 152.08522033691406,
+     "x2": 392.5780334472656,
+     "y2": 369.0322265625,
+     "class_name": "PottedPlant",
+     "bbox": [
+      243.22390747070312,
+      152.08522033691406,
+      392.5780334472656,
+      369.0322265625
+     ],
+     "instance_id": "6198c2220e07:left:2",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    }
+   ],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\yolov8n.pt",
+   "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+   "model_validation": "pet:PUBLIC_BASELINE_ONLY_PICO_PENDING; plant:PUBLIC_BASELINE_ONLY_PICO_PENDING",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 91,
+  "state": {
+   "last": 74,
+   "now": 18.498386,
+   "ticks": 1047,
+   "drops": 0,
+   "active": [
+    "6198c2220e07:left:5",
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": "6198c2220e07:left:5"
+  }
+ },
+ {
+  "sha256": "1f562f81282c3b467f426a44c82da2064c618ba1531adcc9f25dbb2f9cce39c5",
+  "reply": {
+   "frame_id": 75,
+   "timestamp": 1797923966503,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\weights\\best_yolo26n_assgn2_v6_50e.pt",
+   "weights_sha256": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+   "model_validation": "lighter:MAIN_BASELINE",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 74,
+  "state": {
+   "last": 75,
+   "now": 18.735004,
+   "ticks": 1060,
+   "drops": 0,
+   "active": [
+    "6198c2220e07:left:5",
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": "6198c2220e07:left:5"
+  }
+ },
+ {
+  "sha256": "1f562f81282c3b467f426a44c82da2064c618ba1531adcc9f25dbb2f9cce39c5",
+  "reply": {
+   "frame_id": 76,
+   "timestamp": 1797923966756,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.6164854168891907,
+     "centerX": 464.41864013671875,
+     "centerY": 252.11166381835938,
+     "x1": 385.64154052734375,
+     "y1": 123.0645751953125,
+     "x2": 543.1957397460938,
+     "y2": 381.15875244140625,
+     "class_name": "PottedPlant",
+     "bbox": [
+      385.64154052734375,
+      123.0645751953125,
+      543.1957397460938,
+      381.15875244140625
+     ],
+     "instance_id": "6198c2220e07:left:5",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    },
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.5755082964897156,
+     "centerX": 323.1513366699219,
+     "centerY": 260.2822265625,
+     "x1": 247.15298461914062,
+     "y1": 151.77044677734375,
+     "x2": 399.1496887207031,
+     "y2": 368.79400634765625,
+     "class_name": "PottedPlant",
+     "bbox": [
+      247.15298461914062,
+      151.77044677734375,
+      399.1496887207031,
+      368.79400634765625
+     ],
+     "instance_id": "6198c2220e07:left:2",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    }
+   ],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\yolov8n.pt",
+   "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+   "model_validation": "pet:PUBLIC_BASELINE_ONLY_PICO_PENDING; plant:PUBLIC_BASELINE_ONLY_PICO_PENDING",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 80,
+  "state": {
+   "last": 76,
+   "now": 18.994461,
+   "ticks": 1075,
+   "drops": 0,
+   "active": [
+    "6198c2220e07:left:5",
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": "6198c2220e07:left:5"
+  }
+ },
+ {
+  "sha256": "0fdf4270c9c69d307907e2dd7cef1d0650ee5057848abe5f38ac481901c865b4",
+  "reply": {
+   "frame_id": 77,
+   "timestamp": 1797923967010,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\weights\\best_yolo26n_assgn2_v6_50e.pt",
+   "weights_sha256": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+   "model_validation": "lighter:MAIN_BASELINE",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 72,
+  "state": {
+   "last": 77,
+   "now": 19.24064,
+   "ticks": 1089,
+   "drops": 0,
+   "active": [
+    "6198c2220e07:left:5",
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": "6198c2220e07:left:5"
+  }
+ },
+ {
+  "sha256": "0fdf4270c9c69d307907e2dd7cef1d0650ee5057848abe5f38ac481901c865b4",
+  "reply": {
+   "frame_id": 78,
+   "timestamp": 1797923967264,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.7307280898094177,
+     "centerX": 329.715576171875,
+     "centerY": 260.5772399902344,
+     "x1": 250.4991455078125,
+     "y1": 151.64962768554688,
+     "x2": 408.9320068359375,
+     "y2": 369.5048522949219,
+     "class_name": "PottedPlant",
+     "bbox": [
+      250.4991455078125,
+      151.64962768554688,
+      408.9320068359375,
+      369.5048522949219
+     ],
+     "instance_id": "6198c2220e07:left:2",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    },
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.6194438934326172,
+     "centerX": 468.306396484375,
+     "centerY": 252.19248962402344,
+     "x1": 390.15313720703125,
+     "y1": 123.43954467773438,
+     "x2": 546.4596557617188,
+     "y2": 380.9454345703125,
+     "class_name": "PottedPlant",
+     "bbox": [
+      390.15313720703125,
+      123.43954467773438,
+      546.4596557617188,
+      380.9454345703125
+     ],
+     "instance_id": "6198c2220e07:left:5",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    }
+   ],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\yolov8n.pt",
+   "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+   "model_validation": "pet:PUBLIC_BASELINE_ONLY_PICO_PENDING; plant:PUBLIC_BASELINE_ONLY_PICO_PENDING",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 77,
+  "state": {
+   "last": 78,
+   "now": 19.498941,
+   "ticks": 1104,
+   "drops": 0,
+   "active": [
+    "6198c2220e07:left:5",
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": "6198c2220e07:left:5"
+  }
+ },
+ {
+  "sha256": "431ac4923c59f49d751209d385b34209e36e0ba502d41e2789eb1a89f76e2274",
+  "reply": {
+   "frame_id": 79,
+   "timestamp": 1797923967516,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\weights\\best_yolo26n_assgn2_v6_50e.pt",
+   "weights_sha256": "999bca4f5bf96aeed3ac0f1047e31530e4eb4584873c85dd5bd00031fc71fb3a",
+   "model_validation": "lighter:MAIN_BASELINE",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 70,
+  "state": {
+   "last": 79,
+   "now": 19.74505,
+   "ticks": 1118,
+   "drops": 0,
+   "active": [
+    "6198c2220e07:left:5",
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": "6198c2220e07:left:5"
+  }
+ },
+ {
+  "sha256": "431ac4923c59f49d751209d385b34209e36e0ba502d41e2789eb1a89f76e2274",
+  "reply": {
+   "frame_id": 80,
+   "timestamp": 1797923967770,
+   "width": 640,
+   "height": 480,
+   "scene": "discovery",
+   "status": "OK",
+   "detections": [
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.563629150390625,
+     "centerX": 334.49280548095703,
+     "centerY": 257.30821990966797,
+     "x1": 254.1839141845703,
+     "y1": 145.3226776123047,
+     "x2": 414.80169677734375,
+     "y2": 369.29376220703125,
+     "class_name": "PottedPlant",
+     "bbox": [
+      254.1839141845703,
+      145.3226776123047,
+      414.80169677734375,
+      369.29376220703125
+     ],
+     "instance_id": "6198c2220e07:left:2",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    },
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.523878276348114,
+     "centerX": 452.69879150390625,
+     "centerY": 251.74588012695312,
+     "x1": 356.5565185546875,
+     "y1": 122.48541259765625,
+     "x2": 548.841064453125,
+     "y2": 381.00634765625,
+     "class_name": "PottedPlant",
+     "bbox": [
+      356.5565185546875,
+      122.48541259765625,
+      548.841064453125,
+      381.00634765625
+     ],
+     "instance_id": "6198c2220e07:left:5",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    },
+    {
+     "class": "PottedPlant",
+     "class_id": 58,
+     "confidence": 0.5026106834411621,
+     "centerX": 401.9687194824219,
+     "centerY": 249.64405822753906,
+     "x1": 253.79974365234375,
+     "y1": 125.33114624023438,
+     "x2": 550.1376953125,
+     "y2": 373.95697021484375,
+     "class_name": "PottedPlant",
+     "bbox": [
+      253.79974365234375,
+      125.33114624023438,
+      550.1376953125,
+      373.95697021484375
+     ],
+     "instance_id": "6198c2220e07:left:8",
+     "track_scope": "session:left:temporal_iou",
+     "target_scene": "plant"
+    }
+   ],
+   "weights": "D:\\MagicMRSourceCandidate\\plant-track-2b9216bb\\yolov8n.pt",
+   "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+   "model_validation": "pet:PUBLIC_BASELINE_ONLY_PICO_PENDING; plant:PUBLIC_BASELINE_ONLY_PICO_PENDING",
+   "discovery_model_budget": 1,
+   "resident_model_limit": 2,
+   "pose_available": false,
+   "pose_model_ready": false
+  },
+  "rttMs": 81,
+  "state": {
+   "last": 80,
+   "now": 20.009346,
+   "ticks": 1133,
+   "drops": 0,
+   "active": [
+    "6198c2220e07:left:5",
+    "6198c2220e07:left:2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "selected": null,
+   "simulatedDepth": "6198c2220e07:left:5"
+  }
+ }
+]

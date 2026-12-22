@@ -81,8 +81,9 @@ namespace MagicMR {
                 float age=now-sourceTimes[pair.Key];
                 if(age>candidateLifetime)continue;
                 foreach(var d in pair.Value) {
-                    if(d.confidence>=minimumConfidence || (age<=MaxPlantGap &&
-                       plantEvidence.TryGetValue(d,out var prior) && now-prior.time<=MaxStrongAge))
+                    // Admit checks the strong deadline on every new observation.
+                    // Give the last accepted sample its normal gap, even across a model rotation.
+                    if(d.confidence>=minimumConfidence || (age<=MaxPlantGap && plantEvidence.ContainsKey(d)))
                         Candidates.Add(d);
                 }
             }
