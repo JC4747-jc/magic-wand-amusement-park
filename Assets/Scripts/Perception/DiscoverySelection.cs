@@ -18,7 +18,8 @@ namespace MagicMR {
 
         public void Refresh(List<DetectionMessage> candidates,float now) {
             System.Array.Clear(Visible,0,Count);
-            int length=System.Math.Min(Count,candidates.Count);
+            // Surviving IDs may move beyond the first page as models rotate.
+            int length=candidates.Count;
             // Keep surviving targets in place before allocating any new ones.
             for(int i=0;i<length;i++) {
                 int slot=System.Array.IndexOf(ids,candidates[i].instance_id);
