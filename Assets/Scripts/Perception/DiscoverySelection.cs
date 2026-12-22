@@ -121,9 +121,22 @@ namespace MagicMR {
             if(LockedId!=null && !busy && now-lastSeen>=exitWaitSeconds)Return(now);
         }
         public string Update(DetectionFrameMessage frame,float now,bool busy) {
-            if(frame==null || frame.scene!="discovery" || frame.status!="OK" || frame.frame_id<=lastFrame)return null;
+            if(frame==null || frame.scene!="discovery" || frame.frame_id<=lastFrame)return null;
             RemoveExpiredSources(now);
             lastFrame=frame.frame_id;
+            if(frame.status!="OK") {
+                // Router errors can omit weights. In that case no cached choice is reliable.
+                // Keep lock metadata until the normal timeout, without renewing lastSeen.
+                foreach(var pair in sources) {
+                    if(!string.IsNullOrEmpty(frame.weights) && frame.weights!=pair.Key)continue;
+                    foreach(var stale in pair.Value)plantEvidence.Remove(stale);
+                    pair.Value.Clear();
+                }
+                pendingId=null;
+                confirmations=0;
+                Tick(now,busy);
+                return null;
+            }
             string source=frame.weights??"default";var current=new List<DetectionMessage>();
             foreach(var d in frame.detections??System.Array.Empty<DetectionMessage>())
                 if(ValidCandidate(d,frame.width,frame.height) && Admit(frame,d,source,now))current.Add(d);
