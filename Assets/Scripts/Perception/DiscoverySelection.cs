@@ -2,6 +2,45 @@ using System.Collections.Generic;
 using Perception;
 
 namespace MagicMR {
+    // Reserve the position, never the detection. A missing candidate must
+    // immediately stop accepting input while the user's pinch is in flight.
+    internal sealed class DiscoveryButtonSlots {
+        public const int Count=8;
+        const float HoldSeconds=.7f;
+        readonly string[] ids=new string[Count];
+        readonly float[] lastVisible=new float[Count];
+        public readonly DetectionMessage[] Visible=new DetectionMessage[Count];
+
+        public void Reset() {
+            System.Array.Clear(ids,0,Count);
+            System.Array.Clear(Visible,0,Count);
+        }
+
+        public void Refresh(List<DetectionMessage> candidates,float now) {
+            System.Array.Clear(Visible,0,Count);
+            int length=System.Math.Min(Count,candidates.Count);
+            // Keep surviving targets in place before allocating any new ones.
+            for(int i=0;i<length;i++) {
+                int slot=System.Array.IndexOf(ids,candidates[i].instance_id);
+                if(slot>=0) {
+                    Visible[slot]=candidates[i];
+                    lastVisible[slot]=now;
+                }
+            }
+            for(int slot=0;slot<Count;slot++)
+                if(Visible[slot]==null && now-lastVisible[slot]>=HoldSeconds)ids[slot]=null;
+            for(int i=0;i<length;i++) {
+                var d=candidates[i];
+                if(System.Array.IndexOf(ids,d.instance_id)>=0)continue;
+                int slot=System.Array.IndexOf(ids,null);
+                if(slot<0)break;
+                ids[slot]=d.instance_id;
+                Visible[slot]=d;
+                lastVisible[slot]=now;
+            }
+        }
+    }
+
     // Recognition only: this policy never creates an anchor or claims depth readiness.
     public sealed class DiscoverySelection {
         public float minimumConfidence=.65f,stableSeconds=.8f,cooldownSeconds=2f,exitWaitSeconds=2f;

@@ -52,6 +52,7 @@ namespace MagicMR {
         GameObject candidatesRoot;
         readonly List<Button> candidateButtons=new List<Button>();
         string candidateSignature;
+        readonly DiscoveryButtonSlots candidateSlots=new DiscoveryButtonSlots();
         string[] replayLines;
         int replayIndex;
         float receivedAt=-100,nextReplay,nextTouch;
@@ -100,7 +101,7 @@ namespace MagicMR {
             RetirePanel(statusRoot);RetirePanel(menuRoot);RetirePanel(candidatesRoot);
             if(detectionPanel)RetirePanel(detectionPanel.gameObject);
             statusRoot=null;menuRoot=null;candidatesRoot=null;detectionPanel=null;menuRect=null;status=null;matchedPreview=null;roomWallButton=null;
-            hoveredButton=null;candidateSignature=null;interfaceInitialized=false;
+            hoveredButton=null;candidateSignature=null;candidateSlots.Reset();interfaceInitialized=false;
             candidateButtons.Clear();plantSimulationButtons.Clear();petSimulationButtons.Clear();
             bugSimulationButtons.Clear();treeSimulationButtons.Clear();statueSimulationButtons.Clear();roomExperienceButtons.Clear();plantExperienceButtons.Clear();
             CurrentFrame=null;boxes.Clear();buttons.Clear();
@@ -339,17 +340,19 @@ namespace MagicMR {
         }
         void RefreshCandidates() {
             if(!candidatesRoot)return;
-            string signature=string.Join("|",Selection.Candidates.ConvertAll(d=>d.instance_id+":"+d.confidence.ToString("P0")));
+            candidateSlots.Refresh(Selection.Candidates,Time.unscaledTime);
+            string signature=string.Join("|",Array.ConvertAll(candidateSlots.Visible,
+                d=>d==null?"":d.instance_id+":"+d.confidence.ToString("P0")));
             if(signature==candidateSignature)return;candidateSignature=signature;
-            foreach(var button in candidateButtons)if(button) {buttons.Remove(button);ReleaseGenerated(button.gameObject);}candidateButtons.Clear();
-            for(int i=0;i<Mathf.Min(8,Selection.Candidates.Count);i++) {
-                var d=Selection.Candidates[i];string id=d.instance_id;
+            foreach(var button in candidateButtons)if(button) {buttons.Remove(button);button.gameObject.SetActive(false);ReleaseGenerated(button.gameObject);}candidateButtons.Clear();
+            for(int i=0;i<DiscoveryButtonSlots.Count;i++) {
+                var d=candidateSlots.Visible[i];if(d==null)continue;string id=d.instance_id;
                 string caption=(string.IsNullOrEmpty(d.class_name)?d.@class:d.class_name)+" "+d.confidence.ToString("P0")+"\n"+id;
                 AddButton(candidatesRoot.transform,caption,new Vector2((i%2==0?-1:1)*115,65-i/2*42),()=>Choose(id));
                 var button=buttons[buttons.Count-1];button.GetComponent<RectTransform>().sizeDelta=new Vector2(220,38);
                 var label=button.GetComponentInChildren<Text>();label.rectTransform.sizeDelta=new Vector2(218,38);label.fontSize=15;candidateButtons.Add(button);
             }
-            candidatesRoot.SetActive(Selection.Candidates.Count>0);
+            candidatesRoot.SetActive(candidateButtons.Count>0);
         }
         void ShowActionFeedback() {actionFeedback=Feedback;actionFeedbackUntil=Time.unscaledTime+3;}
         public void Choose(string id) {ExecuteChoice(id);ShowActionFeedback();}
