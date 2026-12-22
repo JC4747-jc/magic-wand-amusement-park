@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'">
+<title>魔法乐园 · 实物联测</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:760px;background:#f4f6f1;color:#19332d;font:16px/1.65 system-ui;padding:22px}small{letter-spacing:.1em;color:#356950}h1{margin:4px 0}article{background:white;padding:16px;border-radius:14px;margin:12px 0;border:1px solid #dde5df}h3{margin:0}p{margin:6px 0 12px}select,input,button{font:inherit;border-radius:8px;padding:8px;margin:4px 0;border:1px solid #abc2b8;background:white;color:inherit;max-width:100%}input{width:100%}button{background:#175541;color:white;padding:9px 18px;cursor:pointer}footer{position:sticky;bottom:0;background:#f4f6f1;padding:10px 0}output{margin-left:12px}
+</style>
+<small>PICO　/　实物联测　·　660705fa</small>
+<h1>实物能否跟上手势？</h1>
+<p>仅供 660705fa 安装包连接电脑 YOLO 测试。先确认手部追踪与透视正常。只填实际测过的项目。离线动画请用原包的 Virtual test 表。</p>
+<label>头显型号与系统<input id="device" maxlength="120"></label>
+<label>本次录屏或日志代号（不含个人信息）<input id="run" maxlength="120"></label>
+<p>记录保留在本页，关闭前请导出。页面不会上传数据。</p>
+<main></main><footer><button id="save">导出实物记录</button><output id="count" aria-live="polite"></output></footer>
+<script>
+const spec={"scope": "PICO physical YOLO self-report", "apkSha256": "660705fa58b4074d72ff73d5fb6ceb6ae15505d4d019fc3f95c6bbdcfbc74ee4", "commit": "1f890086287061bc3df577945b7ef24741c95561", "options": ["未测", "符合预期", "未识别", "无法选中", "定位漂移", "串到其他目标", "手势未触发", "画面异常", "其他问题"], "tasks": [["room-select", "01　出租屋 · 识别家具", "Confirm room → Room。让椅子或床完整入镜，按提示选中并完成定位。记录目标名称与位置是否一致。"], ["room-lake", "02　透视 · 雪山湖", "使用 Magic window。右手离开菜单，快速捏合松开，再用食指画圈。观察湖景展开、现实背景和侧移时的位置。"], ["room-style", "03　风格切换", "湖景展开后再快速捏合松开。检查是否切换风格、湖景是否保持。"], ["room-stop", "04　水母 · 收回与重施", "张掌横挥召唤水母，点 Stop。待水母消失后再次横挥，记录是否重现。"], ["entry-lock", "05　Entry · 多盆锁定", "保持三盆完整入镜，选择右盆，等待 Tracked。观察轮询时是否串到邻盆。"], ["entry-short", "06　短暂遮挡", "短暂遮挡右盆后移开，等定位恢复再施法。记录遮挡时长和恢复后的目标。"], ["entry-button", "07　候选消失", "回到 Entry。指向右盆按钮，让同伴遮住右盆。按钮消失后在原位置半秒内捏合，检查是否误选邻盆。按钮未消失则留未测，备注原因。"], ["entry-release", "08　长遮挡与重选", "重新锁定右盆。只遮住右盆超过 5 秒，检查是否释放且未选邻盆。移开遮挡，重新选右盆并施法。"], ["pet-select", "09　宠物 · 选中与响应", "进入 Pet 实物模式，稳定后指向并捏合选择，按提示确认。记录猫或狗、所做手势、效果是否跟随目标。"]]};
+const el=id=>document.getElementById(id);
+const cards=spec.tasks.map(([id,title,detail])=>{
+ const a=document.createElement('article');
+ a.innerHTML='<h3>'+title+'</h3><p>'+detail+'</p><select aria-label="'+title+' 结果">'+spec.options.map(x=>'<option>'+x+'</option>').join('')+'</select><input maxlength="500" aria-label="'+title+' 观察" placeholder="录屏分秒、目标、发生了什么">';
+ document.querySelector('main').append(a);
+ return {id,result:a.querySelector('select'),note:a.querySelector('input')};
+});
+function report(){
+ return {scope:spec.scope,apkSha256:spec.apkSha256,commit:spec.commit,at:new Date().toISOString(),device:el('device').value.trim(),run:el('run').value.trim(),
+ observations:cards.map(({id,result,note})=>({id,result:result.value,note:note.value.trim()}))};
+}
+function update(){
+ const n=report().observations.filter(x=>x.result!==spec.options[0]).length;
+ el('count').textContent='已填 '+n+' / '+cards.length;
+}
+document.addEventListener('change',update);update();
+el('save').onclick=()=>{
+ const data=report();
+ if(!data.device || !data.run || !data.observations.some(x=>x.result!==spec.options[0])){alert('请填设备、记录代号和至少一个结果。');return}
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ a.download='PICO-field-'+data.apkSha256.slice(0,8)+'-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+};
+</script></html>
