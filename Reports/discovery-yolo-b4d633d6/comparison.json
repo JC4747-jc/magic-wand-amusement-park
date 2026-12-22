@@ -1,0 +1,57 @@
+{
+  "runs": {
+    "r1": {
+      "result": "FAIL: System.InvalidOperationException: Magic target changed: tracked=False, selected=True, shift=0.06679706 m.",
+      "hashes": {
+        "trace.txt": "0e62c1430b76f9ab71033636d964ec5a7bcfa089034f2dae761b82718a4cdccf",
+        "result.txt": "51ee17c4f70aafc28f0dcb622dc43eaf05aeca8a66239357aaffe617976110c2",
+        "live-picf-replies.jsonl": "4266f18ff46fe7f3bcd4059e1f0956e92208078a9b4aac0e37d57de4a6ea5f1e"
+      },
+      "source": {
+        "Assets/Scripts/Perception/DiscoverySelection.cs": "b42c7a96ac2514e529eab6ab597ae2cc7318b1f3b42b38460b13c1131c099e15",
+        "Assets/Scripts/Perception/ParkStereoReceiver.cs": "23f0ae75fa6c585d32c5e62b094d683311bdacb12340f1df17e24bb6773799af",
+        "Assets/Editor/CalibratedRoomMagicChainChecks.cs": "9dee522986f79e3c1a8b78a70643886cfe64cef4fc72b535dba3e7c036dd08a6"
+      }
+    },
+    "r2": {
+      "result": "FAIL: System.InvalidOperationException: Plant switched during recovery.",
+      "hashes": {
+        "trace.txt": "c9f17e50703d8b740a8bcff9d16f48ec05c405e5dd51d300a3ecd066d3345e7b",
+        "result.txt": "463012ded8875c46e8939c3d1c62d3811d3ef6e195988ce05b7b75c4f808659f",
+        "live-picf-replies.jsonl": "49b99878ea9dfef5ae9dc184deaec057fe6760d92f268b5b6e0734f1443fcdb9"
+      },
+      "source": {
+        "Assets/Scripts/Perception/DiscoverySelection.cs": "b42c7a96ac2514e529eab6ab597ae2cc7318b1f3b42b38460b13c1131c099e15",
+        "Assets/Scripts/Perception/ParkStereoReceiver.cs": "23f0ae75fa6c585d32c5e62b094d683311bdacb12340f1df17e24bb6773799af",
+        "Assets/Editor/CalibratedRoomMagicChainChecks.cs": "d1ecfb8057a7a2a1b5503357bc17f6abdefc2bbeb6079986e91b944f96ecf45d"
+      }
+    },
+    "r3": {
+      "result": "PASS: saved BridgeStereoFusion sent live Plant PICF, verified point flower, expiry and same-instance recovery.",
+      "hashes": {
+        "trace.txt": "03fe89703c1e55647d57fb0de8a94368649ecd89b80d17999a8b2c664c0ee0db",
+        "result.txt": "918c35797194ddcd26c2f8ea97c831c9dc7a979a8f11402939e8bf65657f7285",
+        "live-picf-replies.jsonl": "0f80ab438f9d995cd29aa2f5c6f3155a0198d32b7badc06d9c4900814a5a1945"
+      },
+      "source": {
+        "Assets/Scripts/Perception/DiscoverySelection.cs": "36e9ebf0ae8d76ff5e6d4b489c2cc42c756f41df1991ae67edb8556bcd588d3b",
+        "Assets/Scripts/Perception/ParkStereoReceiver.cs": "8328a5f37ac186357c8c594742e3d3c8cb480d4f3e101a95789e37387f6c0f83",
+        "Assets/Editor/CalibratedRoomMagicChainChecks.cs": "d1ecfb8057a7a2a1b5503357bc17f6abdefc2bbeb6079986e91b944f96ecf45d"
+      }
+    }
+  },
+  "policy": "994c219d3ec46302e774fd36e3bcf6492f198a77eabe9595348c5d04f88a55e3",
+  "tests": [
+    "PASS good",
+    "PASS id",
+    "PASS model",
+    "PASS stale",
+    "PASS scene",
+    "PASS low",
+    "PASS invalid",
+    "PASS status",
+    "PASS returned",
+    "PASS noDepth"
+  ],
+  "when": "2026-12-22T08:50:50.832373+08:00"
+}

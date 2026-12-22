@@ -240,6 +240,11 @@ namespace Perception
                 controller.ObserveFrame(d.instance_id,cls,world,new MagicMR.ParkHandEvidence.SourceFrame {
                     frame_id=f.frame_id,sent_timestamp_ms=f.timestamp,capture_ns=expectedCaptureNs,label=cls
                 });
+                var selectedActor=controller.selected;
+                if(discoveryMode && selectedActor && !selectedActor.virtualTarget && selectedActor.tracked &&
+                   selectedActor.instanceId==d.instance_id && selectedActor.latestSource.frame_id==f.frame_id &&
+                   selectedActor.latestSource.sent_timestamp_ms==f.timestamp)
+                    discovery.ConfirmSelectedDepth(f,d,Time.unscaledTime);
                 located=true;
                 if(petHeadPort>0 && controller.PhysicalPetForHead(d.instance_id)) {
                     potentialHeads++;

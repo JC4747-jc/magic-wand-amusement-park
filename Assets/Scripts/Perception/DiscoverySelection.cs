@@ -61,6 +61,15 @@ namespace MagicMR {
             if(confirmations<minimumFrames || now-pendingSince<stableSeconds)return null;
             return Choose(candidate.instance_id,now,false);
         }
+        // A confirmed spatial observation may sustain a manual selection below the
+        // candidate threshold. It must never admit, switch or resurrect a candidate.
+        public void ConfirmSelectedDepth(DetectionFrameMessage frame,DetectionMessage detection,float now) {
+            if(LockedId==null || lockedSource==null || frame==null || frame.frame_id!=lastFrame ||
+               frame.scene!="discovery" || frame.status!="OK" || frame.weights!=lockedSource ||
+               !ValidCandidate(detection,frame.width,frame.height) || detection.confidence<.5f ||
+               detection.instance_id!=LockedId || detection.target_scene!=LockedScene)return;
+            lastSeen=now;
+        }
         public string Choose(string id,float now,bool busy) {
             Tick(now,busy);
             if(busy || now<nextSwitch)return null;
