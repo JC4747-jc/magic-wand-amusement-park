@@ -80,8 +80,18 @@ namespace Perception
         public long EditorExposureNs => poses.Count<2 ? 0 :
             poses[poses.Count-2].ns+(poses[poses.Count-1].ns-poses[poses.Count-2].ns)/2;
 #endif
+        // The UI timeout can expire between replies. Drop the stale scene
+        // selection as well, without changing manual or virtual selections.
+        void ReleaseExpiredDiscoverySelection()
+        {
+            if(!discoveryMode || discovery.LockedId!=null || !controller || controller.simulation ||
+                string.IsNullOrEmpty(controller.recognitionLock))return;
+            controller.recognitionLock=null;
+            controller.ResetScene();
+        }
         void Update()
         {
+            ReleaseExpiredDiscoverySelection();
 #if UNITY_EDITOR
             if(EditorReplayHead.HasValue) {
                 headTracked=true;
@@ -148,6 +158,7 @@ namespace Perception
             if(discoveryMode && f.scene=="discovery") {
                 bool busy=controller.selected && controller.selected.Busy;
                 string requested=discovery.Update(f,Time.unscaledTime,busy);
+                ReleaseExpiredDiscoverySelection();
                 if(requested!=null) {
                     Debug.Log($"[Discovery] class_scene={requested} instance={discovery.LockedId} reason=stable_single_target weights={f.weights}");
                     DiscoverySceneRequested?.Invoke(requested,discovery.LockedId);
