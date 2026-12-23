@@ -23,6 +23,16 @@
 
 当前可用内存约 5.16 GiB，低于两条重任务门槛。ADB 没有头显。110 张盲审回执仍缺，未重训。14 个场景、32 个效果、真实手势和 PICO 都未验收。没有向 `4drestore` 发布。
 
+## 2026-12-23 15:25–15:35 断线自动重连（reconnect1–6，测试专用，生产脚本未改）
+
+在隔离测试里保留场景原本的自动重连，收到首帧真实 YOLO 回包后主动断开一次。
+
+- reconnect5：Unity PASS，约 2.03 秒后自动重连，随后长遮挡释放、第 62 帧重选 `aed23828f2d6:left:2`、第 80 帧重施。但 `verify_reconnect.py` 报 `Incomplete mask interval`：重连后两个模型的轮询奇偶错开一位，等待记录从第 25 帧开始（第 24 帧是非植物模型回包），而校验和遮挡窗口仍按 24–55 写死。这是测试窗口问题，不是重连或识别逻辑问题。
+- reconnect6：把遮挡窗口和校验改为 25–56（`verify_reconnect6.py`），但运行到 17.5 秒时可用内存降到 3.33 GiB，资源守卫停掉了 YOLO 服务（`service-resources.json` 的 `guardStops`），之后 Unity 每次重连都超时，0 条回包。不是重连缺陷，需在可用内存 ≥ 6.05 GiB 时以新标签重跑。
+- 隔离工程已还原为 1840 个文件。
+
+另：`startup14` 中 BridgeTest 画面底部的小红物体是火机模型。编辑器没有头显定位，相机停在原点高度，火机落在视野底边。火机冻结，不改。
+
 ## 2026-12-23 Android 代码生成 r4 与还原脚本
 
 首次 `prepare.py android --run` 后隔离工程变成 1844 个文件：Unity 打包把 XR 模拟资源挪进 `Assets/XR/Temp`，生成 `PerformanceTestRun*`，并改写 `ProjectSettings.asset`，`prepare.restored()` 报 `Isolated Unity fixture changed`。新增 `restore.ps1`（SHA256 `4d4943ed6e9dd071db37e0fceb904cd8d7a19c7d924468230550843d6337c8a5`）：只接受 `integrated-fef665da-rN`，固定 `android-overflow-2b17e56a/before.json` 基线，把 XR 文件挪回，生成物移到 `rN/generated`，从已校验备份还原 `ProjectSettings.asset`。执行后回到 1840 个文件。
